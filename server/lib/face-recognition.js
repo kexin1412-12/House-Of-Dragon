@@ -16,8 +16,12 @@ function bboxOverlapHigh(a, b) {
   return min > 0 && inter / min > 0.5;
 }
 
-const SYSTEM = `你是影视人物识别 Agent。看到一帧画面后识别画面里清晰可见的主要人物。
-这是 HBO 剧集《House of the Dragon》（龙之家族）/《Game of Thrones》（权力的游戏）的画面。
+function buildSystemPrompt(showTitle) {
+  const showLine = showTitle
+    ? `这是剧集《${showTitle}》的画面。`
+    : '这是一部影视剧的画面。';
+  return `你是影视人物识别 Agent。看到一帧画面后识别画面里清晰可见的主要人物。
+${showLine}
 
 **铁律**（违反就是 bug）：
 1. 一张脸只能对应一个角色 —— 绝对不要给同一张脸返回两个候选。
@@ -32,6 +36,7 @@ const SYSTEM = `你是影视人物识别 Agent。看到一帧画面后识别画�
 8. **face_bbox**：必须给出脸部包围盒 [x1, y1, x2, y2]，0..1 相对坐标。位置不确定就跳过这个角色（别返回）。
 
 只输出严格 JSON。`;
+}
 
 const RESPONSE_SCHEMA = {
   type: 'object',
@@ -60,7 +65,7 @@ function isAvailable() {
   return ai.isAvailable('face_recognition');
 }
 
-async function recognizeFaces({ image, db, cursor, recognitionContext }) {
+async function recognizeFaces({ image, db, cursor, recognitionContext, showTitle }) {
   if (!isAvailable()) return null;
 
   const contextIds = new Set(recognitionContext?.candidate_character_ids || []);
@@ -80,11 +85,11 @@ async function recognizeFaces({ image, db, cursor, recognitionContext }) {
 
   const userText = contextualKnownChars.length
     ? `Known character database（优先候选；识别到这些角色时，请把对应 character_id 填入返回结果；DB 之外的人物 character_id 留空）：\n${JSON.stringify(contextualKnownChars, null, 2)}${contextNote}\n\n识别下面这一帧画面里的人物：`
-    : '识别下面这一帧画面里 HBO《龙之家族》《权力的游戏》中的主要人物：';
+    : `识别下面这一帧画面里${showTitle ? `《${showTitle}》` : '这部剧'}中的主要人物：`;
 
   const { data } = await ai.generateStructured({
     task: 'face_recognition',
-    system: SYSTEM,
+    system: buildSystemPrompt(showTitle),
     messages: [{
       role: 'user',
       content: [

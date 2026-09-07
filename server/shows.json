@@ -1,0 +1,11 @@
+{
+  "house-of-the-dragon": {
+    "title_zh": "龙之家族",
+    "title_en": "House of the Dragon",
+    "genre": "fantasy",
+    "universe": "冰与火之歌",
+    "wiki_id": "gameofthrones",
+    "cursor_format": "S{ss}E{ee}",
+    "default_reference_insights": "references/【大聪看电影】—一口气看完《龙之家族》全季10集！剧情解说纯享版！—【2022-10-31】.knowledge.json"
+  }
+}

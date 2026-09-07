@@ -952,7 +952,8 @@ function register(app) {
     const t0 = Date.now();
     let characters = [];
     try {
-      const llmPromise = recognizeFaces({ image, db, cursor, recognitionContext });
+      const showTitle = kb?.title || db?.show_title_zh || 'House of the Dragon（龙之家族）';
+      const llmPromise = recognizeFaces({ image, db, cursor, recognitionContext, showTitle });
       const result = await Promise.race([
         llmPromise,
         new Promise((_, reject) =>
