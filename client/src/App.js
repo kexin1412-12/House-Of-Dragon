@@ -2128,13 +2128,13 @@ function episodeTag(filename) {
   return null;
 }
 
-// 把 [事实]/[解读]/[推测] 标签的回答切成段。任何 tag 之前的纯文本视为 [事实]。
+// 把导演注和立场推演的分层标签切成段。任何 tag 之前的纯文本视为 [事实]。
 // 同一 tag 重复出现的话取第一段（system prompt 里要求每个 tag 最多一次）。
 function parseTaggedAnswer(text) {
   if (!text) return [];
   // 支持多次出现 —— 立场推演会有连续 [事实]→[解读]→[推测]→[事实]→...→[问] 分段。
   // 老版本只 indexOf 找第一次，后续段就被吃掉了；改成 global regex 扫所有位置。
-  const TAG_RE = /\[(事实|解读|推测|问)\]/g;
+  const TAG_RE = /\[(事实|解读|关联|推测|问)\]/g;
   const positions = [];
   let m;
   while ((m = TAG_RE.exec(text)) !== null) {
@@ -2158,7 +2158,7 @@ function parseTaggedAnswer(text) {
   return segments;
 }
 
-// 三层标注 → 用字体色（+ 推测斜体）区分。Disco Elysium 风格：去掉小标签和左 border，
+// 分层标注 → 用字体色区分。导演注深挖使用“事实 / 解读 / 关联”，立场推演仍使用“推测”。
 // 让回答像台词流动，而不是 UI 表格。
 
 const QUICK_QUESTIONS = [
@@ -2297,7 +2297,7 @@ const DEPTH_OPTIONS = [
 
 /* DE 风格 · 一行叙事（user / agent） —— 不要气泡，平面文本流。
    user：  你 — "..."           (你=白米色加粗 / 引文=暖灰斜体)
-   agent： 导演注 — 三层标注     ([事实]暖灰 / [解读]灰蓝 / [推测]琥珀斜体) */
+   agent：导演注分层标注（[事实]暖灰 / [解读]灰蓝 / [关联]琥珀） */
 function DELine({ message }) {
   const m = message;
   if (m.role === 'user') {

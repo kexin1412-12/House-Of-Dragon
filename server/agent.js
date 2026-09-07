@@ -1597,7 +1597,7 @@ ${JSON.stringify(prepared.context, null, 2)}
       return res.end();
     }
 
-    // 三档输出（一句 / 简明 / 深挖）+ 三层标注（事实 / 解读 / 推测）
+    // 三档输出：一句；简明（事实 / 解读）；深挖（事实 / 解读 / 关联）。
     // depth 在前面 wantClipFrames 那段已经规整过 → 这里直接复用 requestedDepth
     const baseSystem = visualMode ? VISION_SYSTEM_PROMPT : SYSTEM_PROMPT;
     const systemWithSpec = baseSystem + buildAnswerSpec(depth);
