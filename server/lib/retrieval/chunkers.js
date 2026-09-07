@@ -36,10 +36,55 @@ function makeChunk({ kb, id, knowledge_type, content, retrieval_text, scene_id, 
   };
 }
 
+function sceneCharacterIds(scene) {
+  const ids = [];
+  for (const value of scene?.characters || []) {
+    const id = typeof value === 'string' ? value : (value?.id || value?.character_id);
+    if (id) ids.push(id);
+  }
+  for (const value of scene?.characters_on_screen || []) {
+    const id = typeof value === 'string' ? value : (value?.character_id || value?.id);
+    if (id) ids.push(id);
+  }
+  return [...new Set(ids)];
+}
+
+function sceneRetrievalTerms(scene) {
+  const location = typeof scene?.location === 'string'
+    ? scene.location
+    : (scene?.location?.label_zh || scene?.location?.name || '');
+  return [...sceneCharacterIds(scene), ...(scene?.tags || []), location].filter(Boolean);
+}
+
+// Very short cuts (the recap video averages only a few seconds per scene) are
+// grouped into a spoiler-safe semantic window. A window never crosses episodes,
+// spans at most ~30 seconds and contains at most 6 source scenes. Long scenes stay
+// independent. available_from_time is the END of the window so later facts in the
+// same window cannot leak early.
+function groupSceneWindows(kb, { maxSeconds = 30, maxScenes = 6 } = {}) {
+  const groups = [];
+  let current = [];
+  let currentEpisode = null;
+  const flush = () => { if (current.length) groups.push(current); current = []; };
+
+  for (const scene of kb.scenes || []) {
+    const episode = episodeForScene(kb, scene.scene_id);
+    const wouldSpan = current.length
+      ? Number(scene.end_time) - Number(current[0].start_time) > maxSeconds
+      : false;
+    if (current.length && (episode !== currentEpisode || wouldSpan || current.length >= maxScenes)) flush();
+    if (!current.length) currentEpisode = episode;
+    current.push(scene);
+  }
+  flush();
+  return groups;
+}
+
 function chunkScenes(kb) {
   const out = [];
   for (const scene of kb.scenes || []) {
     const episode = episodeForScene(kb, scene.scene_id);
+    const characterIds = sceneCharacterIds(scene);
     for (const beat of scene.visual_beats || []) {
       const parts = [beat.meaning, beat.aesthetic_reading, ...(beat.thematic_mirrors || [])].filter(Boolean);
       if (parts.length === 0) continue;
@@ -47,10 +92,10 @@ function chunkScenes(kb) {
       out.push(makeChunk({
         kb, id: `${kb.video_id}:scene:${scene.scene_id}:${beat.beat_id}:reading`,
         knowledge_type: 'scene_reading', content,
-        retrieval_text: [content, ...(scene.characters || [])].join(' '),
+        retrieval_text: [content, ...sceneRetrievalTerms(scene)].join(' '),
         scene_id: scene.scene_id, episode,
         time: typeof beat.start_time === 'number' ? beat.start_time : scene.start_time,
-        character_ids: scene.characters || [],
+        character_ids: characterIds,
       }));
     }
     const tap = scene.tapestry_meta_reading;
@@ -61,9 +106,54 @@ function chunkScenes(kb) {
           kb, id: `${kb.video_id}:scene:${scene.scene_id}:tapestry:reading`,
           knowledge_type: 'scene_reading', content,
           scene_id: scene.scene_id, episode, time: scene.start_time,
-          character_ids: scene.characters || [],
+          character_ids: characterIds,
         }));
       }
+    }
+  }
+
+  for (const group of groupSceneWindows(kb)) {
+    const first = group[0];
+    const last = group[group.length - 1];
+    const episode = episodeForScene(kb, first.scene_id);
+    const characterIds = [...new Set(group.flatMap(sceneCharacterIds))];
+    const terms = [...new Set(group.flatMap(sceneRetrievalTerms))];
+    const suffix = first.scene_id === last.scene_id ? first.scene_id : `${first.scene_id}-${last.scene_id}`;
+    const availableAt = Number.isFinite(Number(last.end_time)) ? Number(last.end_time) : Number(first.start_time);
+
+    const facts = [];
+    for (const scene of group) {
+      if (scene.plot?.fact) facts.push(`${scene.scene_id}：${scene.plot.fact}`);
+      const subtitles = (scene.subtitles || []).map(s => s?.text).filter(Boolean);
+      if (subtitles.length) facts.push(`${scene.scene_id}台词：${subtitles.join(' ')}`);
+    }
+    if (facts.length) {
+      const content = facts.join('\n');
+      out.push(makeChunk({
+        kb, id: `${kb.video_id}:scene-window:${suffix}:fact`, knowledge_type: 'scene_fact',
+        content, retrieval_text: [content, ...terms].join(' '), scene_id: first.scene_id,
+        episode, time: availableAt, character_ids: characterIds,
+      }));
+    }
+
+    const readings = [];
+    for (const scene of group) {
+      const parts = [
+        scene.plot?.reading,
+        scene.narrative?.role,
+        scene.shot?.intent,
+        scene.shot?.emotion,
+        scene.foreshadow?.setup_hint,
+      ].filter(Boolean);
+      if (parts.length) readings.push(`${scene.scene_id}：${parts.join('；')}`);
+    }
+    if (readings.length) {
+      const content = readings.join('\n');
+      out.push(makeChunk({
+        kb, id: `${kb.video_id}:scene-window:${suffix}:reading`, knowledge_type: 'scene_reading',
+        content, retrieval_text: [content, ...terms].join(' '), scene_id: first.scene_id,
+        episode, time: availableAt, character_ids: characterIds,
+      }));
     }
   }
   return out;
@@ -162,4 +252,7 @@ function chunkRecap(taggedPoints, meta) {
   return out;
 }
 
-module.exports = { hashContent, episodeForScene, chunkScenes, makeChunk, sceneIdNum, epToNum, chunkCharacters, chunkLore, chunkRecap };
+module.exports = {
+  hashContent, episodeForScene, chunkScenes, makeChunk, sceneIdNum, epToNum,
+  sceneCharacterIds, groupSceneWindows, chunkCharacters, chunkLore, chunkRecap,
+};

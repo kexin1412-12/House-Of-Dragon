@@ -1385,7 +1385,8 @@ function register(app) {
         characterAliases: charAliases,
         cursor: retrieveCursor,
         currentScene: scene,
-        characterIds: (scene && scene.characters) || [],
+        characterIds: [...sceneCharIds],
+        intent: primaryIntent,
       };
 
       retrievedKnowledge = [];

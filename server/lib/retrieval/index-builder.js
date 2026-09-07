@@ -19,12 +19,29 @@ function syncIndex(existing, freshChunks) {
   return { merged, added, updated, deleted };
 }
 
-async function embedMissing(chunks, { embedFn }) {
-  for (const c of chunks) {
-    if (c.embedding == null) {
-      c.embedding = await embedFn(c.retrieval_text || c.content);
-      c.embedding_model = EMBEDDING_MODEL;
+async function embedMissing(chunks, { embedFn, embedBatchFn, batchSize = 64 }) {
+  const missing = chunks.filter(c => c.embedding == null);
+  if (embedBatchFn) {
+    for (let i = 0; i < missing.length; i += batchSize) {
+      const batch = missing.slice(i, i + batchSize);
+      const vectors = await embedBatchFn(batch.map(c => c.retrieval_text || c.content));
+      if (!Array.isArray(vectors) || vectors.length !== batch.length) {
+        throw new Error(`embedding batch size mismatch: expected ${batch.length}, got ${vectors?.length}`);
+      }
+      batch.forEach((c, j) => {
+        c.embedding = vectors[j];
+        c.embedding_model = EMBEDDING_MODEL;
+      });
     }
+    return chunks;
+  }
+
+  if (typeof embedFn !== 'function' && missing.length) {
+    throw new Error('embedFn or embedBatchFn is required');
+  }
+  for (const c of missing) {
+    c.embedding = await embedFn(c.retrieval_text || c.content);
+    c.embedding_model = EMBEDDING_MODEL;
   }
   return chunks;
 }

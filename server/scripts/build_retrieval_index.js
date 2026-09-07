@@ -44,8 +44,11 @@ async function main() {
 
   const { createOpenAIClient } = require('../lib/ai/openai-client');
   const client = createOpenAIClient();
-  const embedFn = async (text) => (await client.embeddings.create({ model: EMBEDDING_MODEL, input: text })).data[0].embedding;
-  await embedMissing(merged, { embedFn });
+  const embedBatchFn = async (texts) => {
+    const response = await client.embeddings.create({ model: EMBEDDING_MODEL, input: texts });
+    return response.data.sort((a, b) => a.index - b.index).map(item => item.embedding);
+  };
+  await embedMissing(merged, { embedBatchFn, batchSize: 64 });
 
   fs.writeFileSync(outPath, JSON.stringify(merged));
   console.error(`index: +${added.length} ~${updated.length} -${deleted.length}, total ${merged.length} → ${outPath}`);

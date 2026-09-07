@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { chunkScenes, episodeForScene, hashContent } = require('../lib/retrieval/chunkers');
+const { chunkScenes, episodeForScene, hashContent, sceneCharacterIds, groupSceneWindows } = require('../lib/retrieval/chunkers');
 
 const kb = {
   show_id: 'house-of-the-dragon', video_id: 'v1', season: 3,
@@ -33,4 +33,31 @@ test('chunkScenes emits reading chunks with schema fields', () => {
   // tapestry reading uses the scene start_time
   const tap = chunks.find(c => c.id.includes('tapestry'));
   assert.strictEqual(tap.available_from_time, 812.4);
+});
+
+test('sceneCharacterIds normalizes object and string character records', () => {
+  assert.deepStrictEqual(sceneCharacterIds({
+    characters: [{ id: 'rhaenyra' }, 'alicent'],
+    characters_on_screen: [{ character_id: 'rhaenyra' }, { id: 'daemon' }],
+  }), ['rhaenyra', 'alicent', 'daemon']);
+});
+
+test('short scenes become spoiler-safe fact and reading windows', () => {
+  const localKb = {
+    show_id: 'show', video_id: 'video', season: 1,
+    episode_map: [{ from_scene: 's01', to_scene: 's03', episode: 'S01E01' }],
+    scenes: [
+      { scene_id: 's01', start_time: 0, end_time: 5, plot: { fact: '甲进入大厅', reading: '局势开始变化' }, shot: { intent: '强调犹豫' }, characters: [{ id: 'a' }] },
+      { scene_id: 's02', start_time: 5, end_time: 11, plot: { fact: '乙递出信件', reading: '秘密开始传递' }, characters: [{ character_id: 'b' }] },
+    ],
+  };
+  assert.strictEqual(groupSceneWindows(localKb).length, 1);
+  const chunks = chunkScenes(localKb);
+  const fact = chunks.find(c => c.knowledge_type === 'scene_fact');
+  const reading = chunks.find(c => c.id.endsWith(':reading'));
+  assert.ok(fact.content.includes('甲进入大厅'));
+  assert.ok(reading.content.includes('局势开始变化'));
+  assert.strictEqual(fact.available_from_time, 11);
+  assert.deepStrictEqual(fact.character_ids, ['a', 'b']);
+  assert.ok(!fact.retrieval_text.includes('[object Object]'));
 });

@@ -3,7 +3,8 @@
 // single state slot, which the on-screen character's state could occupy instead of the
 // queried one. Relaxed so up to 2-3 of the most relevant type survive.
 const DEFAULT_QUOTAS = {
-  scene_reading: 3, character_state: 2, character_relationship: 2,
+  scene_fact: 3, scene_reading: 3, scene_shot: 2, subtitle_window: 2,
+  character_state: 2, character_relationship: 2,
   character_motivation: 2, lore_card: 2, external_knowledge: 2,
 };
 

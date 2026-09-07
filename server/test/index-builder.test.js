@@ -28,3 +28,18 @@ test('embedMissing only fills null embeddings', async () => {
   assert.strictEqual(out.find(c => c.id === 'a').embedding_model, 'text-embedding-3-small');
   assert.deepStrictEqual(out.find(c => c.id === 'b').embedding, [9]); // untouched
 });
+
+test('embedMissing batches missing chunks and preserves response order', async () => {
+  const calls = [];
+  const chunks = [
+    { id: 'a', content: 'A', embedding: null },
+    { id: 'keep', content: 'K', embedding: [9] },
+    { id: 'b', retrieval_text: 'B-search', content: 'B', embedding: null },
+  ];
+  const out = await embedMissing(chunks, {
+    batchSize: 1,
+    embedBatchFn: async texts => { calls.push(texts); return [[texts[0].length]]; },
+  });
+  assert.deepStrictEqual(calls, [['A'], ['B-search']]);
+  assert.deepStrictEqual(out.map(c => c.embedding), [[1], [9], [8]]);
+});

@@ -9,8 +9,12 @@
 
 const INTENT_TYPE_BONUS = {
   character: { character_motivation: 3, character_relationship: 2.5, scene_reading: 1 },
-  shot: { scene_shot: 3, symbol_occurrence: 2, symbol_definition: 1 },
+  shot: { scene_shot: 3, scene_reading: 2.5, scene_fact: 1 },
+  plot: { scene_fact: 3, scene_reading: 2, external_knowledge: 1 },
   fact: { scene_fact: 3, subtitle_window: 2 },
+  foreshadow: { scene_reading: 3, symbol_occurrence: 2, symbol_definition: 1 },
+  emotion: { scene_reading: 2.5, scene_shot: 2 },
+  navigation: { scene_fact: 2.5, scene_reading: 1 },
 };
 
 // Bounded context bonus, ~0..2.9. Kept small relative to the 1.0 gap between adjacent
