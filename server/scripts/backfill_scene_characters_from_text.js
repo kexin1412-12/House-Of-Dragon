@@ -6,41 +6,27 @@ const kbPaths = require('../lib/kb-paths');
 
 const SERVER_DIR = path.join(__dirname, '..');
 
-// Legacy HotD terms kept as merge-fallback (covers nicknames not in the DB).
-const HOTD_EXTRA_TERMS = {
-  corlys_velaryon: ['海蛇'],
-  aemond_targaryen: ['伊蒙德'],
-  alicent_hightower: ['阿莉森'],
-  helaena_targaryen: ['海伦娜'],
-  jacaerys_velaryon: ['杰斯'],
-};
-
-function loadCharacterTerms(showId) {
-  const dbPath = kbPaths.charactersDb(showId);
-  if (!fs.existsSync(dbPath)) return [];
-  const db = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
-  return (db.characters || [])
-    .filter(c => !(c.tags || []).includes('dragon'))
-    .map(c => {
-      const nameParts = (c.display_name_zh || '').split('·').filter(Boolean);
-      const firstName = nameParts[0] || '';
-      const terms = [firstName, ...(c.nicknames || [])].filter(Boolean);
-      const extra = HOTD_EXTRA_TERMS[c.character_id];
-      if (extra) terms.push(...extra);
-      return {
-        id: c.character_id,
-        display_name: c.display_name_zh || c.canonical_name,
-        terms: [...new Set(terms)],
-      };
-    })
-    .filter(e => e.terms.length > 0);
-}
+const CHARACTER_TERMS = [
+  { id: 'rhaenyra_targaryen', display_name: '雷妮拉·坦格利安', terms: ['雷妮拉'] },
+  { id: 'daemon_targaryen', display_name: '戴蒙·坦格利安', terms: ['戴蒙'] },
+  { id: 'corlys_velaryon', display_name: '科利斯·瓦列利安', terms: ['科利斯', '海蛇'] },
+  { id: 'aegon_targaryen_ii', display_name: '伊耿二世·坦格利安', terms: ['伊耿'] },
+  { id: 'aemond_targaryen', display_name: '艾蒙德·坦格利安', terms: ['伊蒙德', '艾蒙德'] },
+  { id: 'alicent_hightower', display_name: '阿莉森特·海塔尔', terms: ['阿莉森特', '阿莉森'] },
+  { id: 'helaena_targaryen', display_name: '海拉娜·坦格利安', terms: ['海拉娜', '海伦娜'] },
+  { id: 'criston_cole', display_name: '克里斯顿·科尔', terms: ['克里斯顿', '科尔'] },
+  { id: 'rhaena_targaryen', display_name: '雷妮亚·坦格利安', terms: ['雷妮亚'] },
+  { id: 'baela_targaryen', display_name: '贝妮拉·坦格利安', terms: ['贝妮拉', '贝拉', 'Baela'] },
+  { id: 'jacaerys_velaryon', display_name: '杰卡里斯·瓦列利安', terms: ['杰卡里斯', '杰斯'] },
+  { id: 'ulf_white', display_name: '乌尔夫·怀特', terms: ['乌尔夫'] },
+  { id: 'hugh_hammer', display_name: '休·锤', terms: ['休·锤'] },
+  { id: 'alys_rivers', display_name: '亚莉·河文', terms: ['亚莉·河文', '亚莉'] },
+];
 
 function parseArgs(argv) {
-  const opts = { videoId: null, showId: 'house-of-the-dragon', dryRun: false, append: false };
+  const opts = { videoId: null, dryRun: false, append: false };
   for (let i = 2; i < argv.length; i++) {
     const arg = argv[i];
-    if (arg === '--show' && argv[i + 1]) { opts.showId = argv[++i]; continue; }
     if (arg === '--dry-run') { opts.dryRun = true; continue; }
     if (arg === '--append') { opts.append = true; continue; }
     if (arg === '-h' || arg === '--help') { opts.help = true; continue; }
@@ -78,11 +64,11 @@ function collectSceneText(scene) {
   return parts.join('\n');
 }
 
-function inferCharacters(scene, characterTerms) {
+function inferCharacters(scene) {
   const text = collectSceneText(scene);
   const found = [];
   const seen = new Set();
-  for (const entry of characterTerms) {
+  for (const entry of CHARACTER_TERMS) {
     if (entry.terms.some(term => text.includes(term)) && !seen.has(entry.id)) {
       seen.add(entry.id);
       found.push({
@@ -115,13 +101,6 @@ function main() {
   if (opts.help) return printHelp();
   if (!opts.videoId) throw new Error('Usage: node scripts/backfill_scene_characters_from_text.js <video_id>');
 
-  const characterTerms = loadCharacterTerms(opts.showId);
-  if (characterTerms.length === 0) {
-    console.warn(`Warning: no characters loaded for show "${opts.showId}". Backfill will match nothing.`);
-  } else {
-    console.log(`Loaded ${characterTerms.length} character terms from ${opts.showId}`);
-  }
-
   const kbPath = kbPaths.sceneKb(opts.videoId);
   if (!fs.existsSync(kbPath)) throw new Error(`KB not found: ${kbPath}`);
   const kb = JSON.parse(fs.readFileSync(kbPath, 'utf8'));
@@ -130,7 +109,7 @@ function main() {
   for (const scene of kb.scenes || []) {
     const existing = Array.isArray(scene.characters) ? scene.characters : [];
     if (!opts.append && existing.length > 0) continue;
-    const inferred = inferCharacters(scene, characterTerms);
+    const inferred = inferCharacters(scene);
     if (inferred.length === 0) continue;
     scene.characters = mergeCharacters(existing, inferred);
     changes.push({

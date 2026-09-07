@@ -15,7 +15,7 @@ let CHARACTER_CACHE = new Map();
 
 function defaultLoadChunks(showId) {
   if (VECTOR_CACHE) return VECTOR_CACHE;
-  const fp = kbPaths.vectors(showId || process.env.DEFAULT_SHOW_ID || 'house-of-the-dragon');
+  const fp = kbPaths.vectors(showId || 'house-of-the-dragon');
   VECTOR_CACHE = fs.existsSync(fp) ? JSON.parse(fs.readFileSync(fp, 'utf8')) : [];
   return VECTOR_CACHE;
 }
@@ -28,7 +28,7 @@ function defaultEmbedClient() {
 
 function defaultLoadCharacterDb(showId) {
   if (CHARACTER_CACHE.has(showId)) return CHARACTER_CACHE.get(showId);
-  const fp = kbPaths.charactersDb(showId || process.env.DEFAULT_SHOW_ID || 'house-of-the-dragon');
+  const fp = kbPaths.charactersDb(showId || 'house-of-the-dragon');
   const db = fs.existsSync(fp) ? JSON.parse(fs.readFileSync(fp, 'utf8')) : { characters: [] };
   CHARACTER_CACHE.set(showId, db);
   return db;

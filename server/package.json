@@ -18,8 +18,7 @@
     "bind-keyframes": "node scripts/bind_scene_keyframes.js",
     "backfill-scene-characters": "node scripts/backfill_scene_characters_from_text.js",
     "import-hbo-locations": "node scripts/import_hbo_official_locations.js",
-    "bind-scene-locations": "node scripts/bind_scene_locations.js",
-    "ingest": "node scripts/ingest-episode.js"
+    "bind-scene-locations": "node scripts/bind_scene_locations.js"
   },
   "dependencies": {
     "@google/genai": "^1.50.1",
