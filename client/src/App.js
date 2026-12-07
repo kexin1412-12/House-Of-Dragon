@@ -2133,8 +2133,8 @@ function episodeTag(filename) {
 function parseTaggedAnswer(text) {
   if (!text) return [];
   // 支持多次出现 —— 立场推演会有连续 [事实]→[解读]→[推测]→[事实]→...→[问] 分段。
-  // 老版本只 indexOf 找第一次，后续段就被吃掉了；改成 global regex 扫所有位置。
-  const TAG_RE = /\[(事实|解读|关联|推测|问)\]/g;
+  // 兼容模型常见的中英文括号、括号内空格和 Markdown 加粗；标签只负责分段，不进入正文。
+  const TAG_RE = /(?:\*{1,2}\s*)?(?:\[|［|【)\s*(事实|解读|关联|推测|问)\s*(?:\]|］|】)(?:\s*\*{1,2})?/g;
   const positions = [];
   let m;
   while ((m = TAG_RE.exec(text)) !== null) {

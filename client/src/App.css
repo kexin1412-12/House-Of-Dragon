@@ -1319,7 +1319,7 @@ body {
 .de-body { display: inline; }
 .de-body-you   { color: #d4c4a8; font-style: italic; }                 /* 你的话 = 暖灰斜体 */
 .de-body-agent { display: block; margin-top: 4px; }
-.de-seg { margin: 0 0 10px; line-height: 1.85; }
+.de-seg { display: block; margin: 0 0 10px; line-height: 1.85; }
 .de-seg:last-child { margin-bottom: 0; }
 .de-seg-事实 { color: #d4c4a8; }                                       /* 暖灰：客观叙事 */
 .de-seg-解读 { color: #9bb8d4; }                                       /* 灰蓝：观点 / 角色心理 */
