@@ -27,7 +27,7 @@ function feelsLikeShortChoppyMonologue(text) {
 }
 
 // 角色对谈/平行视角等浮层 LLM 输出的负面词库 —— 命中即视为"又写成模板/古风/小说"。
-// 我们要的是 HBO 译制风的冷峻政治语气，不是史书学士、不是仙侠、不是套话煽情。
+// 保持作品配置要求的克制语气，不写史书学士、仙侠或套话煽情。
 const BANNED_HOTD_OVERLAY = [
   // 模板套话
   '此刻就在你面前', '就在你面前',

@@ -1,5 +1,33 @@
 # AI Prompt 分层
 
+## Core Prompt / Show Profile / Season State
+
+新生成链路使用 `prompt-compiler.js` 统一编译，组合顺序固定为：
+
+1. `core/*.md`：跨电视剧复用的任务、证据、剧透和输出原则。
+2. `kb/shows/<show_id>/show-profile.json`：作品标题、类型、分析重点、语言风格、可信来源及本剧 ontology。
+3. `kb/shows/<show_id>/seasons/Sxx/season-state.json`：本季叙事弧、活动群体、关系/状态关注点和人工审批规则。
+4. 调用时的 season、episode、cursor：只描述本次运行边界。
+
+稳定的 Core 放在最前，动态配置放在最后。调用方继续通过 Structured Output Schema 约束 JSON 结构，Prompt 不复制整份 Schema。没有 Show Profile 的新电视剧会使用通用 profile，而不会回落到《龙之家族》。旧的 `kb/episodes/<show>.season-<n>.json` 仍可作为 Season State 的兼容读取源。
+
+每部电视剧拥有自己的动态本体。Show Profile 的 `ontology` 声明实体类型、关系类型、状态维度、事件类型和可选分析模块；Season State 的 `ontology_delta` 可以按季增加、移除或覆盖这些定义。Prompt Compiler 会计算 `effective_ontology`，所有 Agent 和动态 Structured Output Schema 共同使用它。需要人工审批时，只有 `ontology_delta.status=approved` 的变更才进入生产运行。`group_dynamics`、`investigation`、`romance_progression` 等都是可选模块，未启用时 Agent 不得自行生成对应结构。
+
+新电视剧可以先运行 `npm run ontology-propose -- --show <show_id> --season 1 --description-file intro.txt --subtitle episode.srt`。流程依次调用 Show Classifier、Module Planner，并根据 `kb/ontology/module-catalog.json` 确定性地产生 `status=proposed` 的初始本体。处理更多剧集后，可以通过 `--review-observations observations.json` 调用 Ontology Review Agent。两种模式都只写入 `kb/shows/<show_id>/proposals/`，不会自动修改生产配置。
+
+Show Profile 可以通过 `prompt_overlay` 引用作品级写作规则，通过 `voice_profile` 引用角色内心声音与观众立场词典。动态人物卡的标签和主角 id 也由 Show Profile 决定，因此非政治剧不必使用“阵营”等字段。
+
+当前已接入统一编译器的入口包括：
+
+- 实时文字陪看与多模态视觉陪看；
+- 动态人物卡、人物档案、角色内心起手与持续对谈；
+- 平行世界线起手、继续推演与观众立场总结；
+- Scene Analyst、符号 Hotspot、人脸识别与 Evidence Gate；
+- 整集标注、逐场景增强、角色校对、字幕知识提炼、lore 提炼与 recap 时间标注；
+- 检索相关性、回答质量和剧透安全评测。
+
+新增电视剧时至少创建 `show-profile.json`。只有确实需要作品专属语气时才增加 `prompt-overlay.md`；只有启用多声部角色内心功能时才增加 `voice-profile.json`。缺少后两者时编译器和声音加载器会使用通用配置。
+
 当前解析 prompt 分成三类入口：
 
 1. `server/agent.js`：播放器旁边的实时问答入口。

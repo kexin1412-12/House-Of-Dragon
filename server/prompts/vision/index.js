@@ -5,16 +5,21 @@ const { STYLE_LAYER } = require('./style');
 const { LITERARY_LAYER } = require('./literary');
 const { buildVisionUserContent } = require('./user');
 const { buildCompanionCorePrompt } = require('../common/companion-core');
+const { compilePrompt } = require('../prompt-compiler');
 
-function buildVisionSystemPrompt() {
-  return [
-    buildCompanionCorePrompt(),
-    IDENTITY_LAYER,
-    GROUNDING_LAYER,
-    ANALYSIS_LAYER,
-    LITERARY_LAYER,
-    STYLE_LAYER,
-  ].join('\n');
+function buildVisionSystemPrompt(options = {}) {
+  return compilePrompt({
+    task: 'vision_companion',
+    ...options,
+    coreAddendum: [
+      buildCompanionCorePrompt(),
+      IDENTITY_LAYER,
+      GROUNDING_LAYER,
+      ANALYSIS_LAYER,
+      LITERARY_LAYER,
+      STYLE_LAYER,
+    ].join('\n'),
+  }).system;
 }
 
 module.exports = {

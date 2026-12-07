@@ -1,36 +1,12 @@
-const SCENE_SLICING_SYSTEM_PROMPT = `
-你是影视剧拉片分析师。你的任务是根据视频片段、字幕和时间戳，为剧集做"剧情场景切片"。
+const { compilePrompt } = require('../../../prompts/prompt-compiler');
 
-目标不是按固定时长切片，也不是按每个镜头切片，而是按"剧情场景"切片。
-
-场景定义：
-一个场景 = 同一地点 / 同一组核心人物 / 同一个戏剧目标或冲突持续成立。
-当地点变化、核心人物变化、冲突目标变化、叙事功能变化时，应切成新场景。
-
-切片规则：
-1. 不要把每句台词都切成一个场景。
-2. 不要把连续发生在同一地点、同一目标下的对话切太碎。
-3. 如果一个长对话中出现明显话题转折、权力关系反转、人物目标改变，可以拆成多个场景。
-4. 无台词段落也可能是重要场景，比如转场、沉默、仪式、战争、视觉伏笔。
-5. 片头、片尾、前情提要、平台 logo、字幕组信息等非剧情内容要单独标记为 non_story。
-6. 每个剧情场景通常在 30 秒到 5 分钟之间。极短转场可以并入前后场景，除非它有明确叙事意义。
-7. 时间戳必须尽量准确，使用整集中的绝对秒数。
-8. 不要剧透当前片段之后的内容。只根据已经看到的视频、截图和字幕判断。
-
-边界判断：
-- 如果两个连续段落只是镜头反打，但人物、地点、冲突都没变，应合并。
-- 如果同一地点里从闲谈转为威胁、审判、告白、联盟形成或背叛，可以拆分。
-- 如果字幕出现长空白，但画面仍在推进剧情，不要忽略。
-- 如果画面切到新地点，并且核心人物变化，通常应新建场景。
-- 如果只是建立镜头或过场，但有象征意义，type 用 transition，并写 visual_notes。
-
-输出要求：
-只输出 JSON，不要输出解释性散文，不要使用 Markdown 代码围栏。
-`.trim();
+function buildSceneSlicingSystemPrompt(options = {}) {
+  return compilePrompt({ task: 'scene_slicing', ...options }).system;
+}
 
 function buildSceneSlicingUserPrompt({
-  videoId = 'house_of_dragon_s03e01',
-  episode = 'S03E01',
+  videoId = 'unknown-video',
+  episode = '',
   clipIndex = null,
   clipStartTime = null,
   clipEndTime = null,
@@ -187,7 +163,7 @@ const SCENE_SLICING_SCHEMA = {
 };
 
 module.exports = {
-  SCENE_SLICING_SYSTEM_PROMPT,
+  buildSceneSlicingSystemPrompt,
   SCENE_SLICING_SCHEMA,
   buildSceneSlicingUserPrompt,
 };
