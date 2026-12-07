@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
-  proposeGapEvents, buildExtractionInput, acceptExtraction,
+  proposeGapEvents, buildExtractionInput, acceptExtraction, extractionSystemPrompt,
 } = require('../lib/narrative-extract');
 
 const scene = (id, start, end, chars = [], extra = {}) => ({
@@ -23,7 +23,7 @@ function gapFixture() {
     scene('s07', 230, 240, ['d']), // no overlap with s06 -> new segment
     scene('s08', 240, 300, ['d']), // covered by ev_002
     scene('s09', 300, 320, []),
-    scene('s10', 320, 330, []), // empty sets never intersect -> separate
+    scene('s10', 320, 330, []), // character-less scenes merge with their neighbour
     scene('s11', 330, 400, ['e']), // covered by ev_003
     scene('s12', 400, 420, ['e']),
   ];
@@ -54,7 +54,7 @@ test('proposeGapEvents: segments disjoint, avoid existing events, <=120s, skip t
   for (let i = 1; i < sorted.length; i++) assert.ok(sorted[i].start >= sorted[i - 1].end, 'segments overlap');
   assert.ok(!seen.has('s01'), 'title card scene must be skipped');
   // s02+s03 merge (share a), s04 starts a new segment because of the 120s cap
-  assert.deepEqual(gaps.map(g => g.scene_ids), [['s02', 's03'], ['s04'], ['s06'], ['s07'], ['s09'], ['s10'], ['s12']]);
+  assert.deepEqual(gaps.map(g => g.scene_ids), [['s02', 's03'], ['s04'], ['s06'], ['s07'], ['s09', 's10'], ['s12']]);
   assert.deepEqual(gaps[0], { scene_ids: ['s02', 's03'], start: 10, end: 110 });
 });
 
@@ -181,4 +181,71 @@ test('acceptExtraction: tolerates malformed raw output', () => {
   const event = { id: 'ev_022', scene_ids: ['s1'], start: 0, end: 10 };
   const out = acceptExtraction({ claims: 'nope', beliefs: null }, { event, castIds: [], nextId: counter(), episode: 'S01E05' });
   assert.deepEqual([out.claims, out.beliefs, out.questions], [[], [], []]);
+});
+
+// ---- fix round 1
+
+test('proposeGapEvents: character-less scenes are absorbed into a neighbouring segment within maxSeconds', () => {
+  const scenes = [
+    scene('s1', 0, 10, ['a']),
+    scene('s2', 10, 12, []), // absorbed into previous (s1)
+    scene('s3', 12, 20, ['a']), // still shares 'a' with s1
+    scene('s4', 20, 30, ['b']), // new segment
+    scene('s5', 30, 200, []), // would exceed 120s with s4 -> own segment
+    scene('s6', 200, 210, []), // s5 is already past the cap -> starts a new character-less segment
+    scene('s7', 210, 212, []), // joins s6
+    scene('s8', 212, 220, ['c']), // joins the character-less s6/s7 segment (next neighbour)
+    scene('s9', 220, 230, ['d']), // no overlap with c -> new
+  ];
+  const gaps = proposeGapEvents({ scenes }, []);
+  assert.deepEqual(gaps.map(g => g.scene_ids), [['s1', 's2', 's3'], ['s4'], ['s5'], ['s6', 's7', 's8'], ['s9']]);
+  for (const g of gaps) assert.ok(g.end - g.start <= 120 || g.scene_ids.length === 1);
+});
+
+test('extraction system prompt carries no season-wide (later-episode) arc or group labels', () => {
+  const system = extractionSystemPrompt({ showId: 'house-of-the-dragon', episode: 'S01E05' });
+  assert.ok(system.length > 200);
+  for (const label of ['时间跳跃后的家族裂痕', '继承争议转为战争', '阿莉森特与伊耿阵营']) {
+    assert.ok(!system.includes(label), `prompt leaks later-arc label ${label}`);
+  }
+  assert.doesNotMatch(system, /"narrative_arcs"/);
+});
+
+test('R11: inferred claims and beliefs reveal at the latest evidence, observed at the earliest', () => {
+  const event = { id: 'ev_030', scene_ids: ['s1', 's2'], start: 300, end: 400 };
+  const scenes = [{ scene_id: 's1', start_time: 300, end_time: 320, plot: { fact: 'x' } },
+    { scene_id: 's2', start_time: 380, end_time: 400, plot: { fact: 'y' } }];
+  const evid = [ev('s1', 300, 310), ev('s2', 380, 390)];
+  const raw = {
+    claims: [
+      { type: 'inferred', statement: 'inf', speaker_id: null, evidence: evid, unconfirmed: true },
+      { type: 'observed', statement: 'obs', speaker_id: null, evidence: evid, unconfirmed: null },
+    ],
+    beliefs: [{ character_id: 'a', claim_index: 1, attitude: 'knows', via: 'saw', evidence: evid }],
+    questions: [],
+  };
+  const out = acceptExtraction(raw, { event, castIds: ['a'], nextId: counter(), episode: 'S01E05', scenes });
+  const [inf, obs] = out.claims;
+  assert.equal(inf.revealed_at.t, 380);
+  assert.equal(obs.revealed_at.t, 300);
+  assert.equal(out.beliefs[0].revealed_at.t, 380);
+});
+
+test('subtitle anchoring prefers a matching cue inside the cited scene', () => {
+  const event = { id: 'ev_031', scene_ids: ['s1', 's2'], start: 300, end: 400 };
+  const scenes = [{ scene_id: 's1', start_time: 300, end_time: 350, plot: { fact: 'x' } },
+    { scene_id: 's2', start_time: 350, end_time: 400, plot: { fact: 'y' } }];
+  const srtLines = [{ start: 305, end: 306, text: 'Cousin?' }, { start: 360, end: 361, text: 'Cousin?' }];
+  const raw = {
+    claims: [
+      { type: 'stated', statement: 'late', speaker_id: null, evidence: [ev('s2', 360, 361, 'Cousin?')], unconfirmed: null },
+      { type: 'stated', statement: 'early', speaker_id: null, evidence: [ev('s1', 305, 306, 'Cousin?')], unconfirmed: null },
+    ],
+    beliefs: [], questions: [],
+  };
+  const out = acceptExtraction(raw, { event, castIds: [], nextId: counter(), episode: 'S01E05', scenes, srtLines });
+  assert.equal(out.claims[0].evidence[0].start, 360);
+  assert.equal(out.claims[0].evidence[0].scene_id, 's2');
+  assert.equal(out.claims[0].revealed_at.t, 360);
+  assert.equal(out.claims[1].evidence[0].start, 305);
 });

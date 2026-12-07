@@ -13,8 +13,9 @@ const kbPaths = require('../../lib/kb-paths');
 const { parseSrt } = require('../../lib/srt');
 const { EXTRACTION_SCHEMA } = require('../../lib/narrative-schema');
 const { validateNarrative } = require('../../lib/narrative-validate');
-const { proposeGapEvents, buildExtractionInput, acceptExtraction } = require('../../lib/narrative-extract');
-const { compilePrompt } = require('../../prompts/prompt-compiler');
+const {
+  proposeGapEvents, buildExtractionInput, acceptExtraction, extractionSystemPrompt,
+} = require('../../lib/narrative-extract');
 
 const PRIOR_CLAIMS_LIMIT = 40;
 const CACHE_DIR = path.join(__dirname, '.cache');
@@ -119,7 +120,7 @@ async function main() {
   });
   const gapIds = new Set(gapEvents.map(e => e.id));
   const ordered = [...doc.events, ...gapEvents].sort((a, b) => a.start - b.start || a.end - b.end);
-  const system = compilePrompt({ task: 'narrative_extraction', showId: doc.show_id, episode: doc.episode }).system;
+  const system = extractionSystemPrompt({ showId: doc.show_id, episode: doc.episode });
 
   const stats = { calls: 0, cacheHits: 0, failures: 0, failedEvents: [] };
   const out = { claims: [], beliefs: [], questions: [], dropped: [] };

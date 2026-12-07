@@ -2,6 +2,7 @@
 // Model output is shown to viewers (labelled "AI 提议、未核验") without human review,
 // so acceptExtraction drops anything that is not anchored inside the event it came from.
 const { NARRATIVE_ENUMS: E } = require('./narrative-schema');
+const { compilePrompt } = require('../prompts/prompt-compiler');
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -20,13 +21,22 @@ function proposeGapEvents(sceneKb, events, { maxSeconds = 120 } = {}) {
   let cur = null;
   let prevChars = null;
   const flush = () => { if (cur) out.push(cur); cur = null; prevChars = null; };
+  const fits = (s) => cur && s.end_time - cur.start <= maxSeconds;
+  const append = (s) => { cur.scene_ids.push(s.scene_id); cur.end = s.end_time; };
   for (const s of scenes) {
     if (covered.has(s.scene_id) || isTitleCard(s)) { flush(); continue; }
     const chars = new Set(charIdsOf(s));
+    if (!chars.size) {
+      // character-less scene: absorb into the running segment (previous neighbour) when it fits
+      if (fits(s)) { append(s); continue; }
+      flush();
+      cur = { scene_ids: [s.scene_id], start: s.start_time, end: s.end_time };
+      continue; // prevChars stays null: the next scene may join this segment (next neighbour)
+    }
+    const charless = cur && prevChars === null;
     const shares = prevChars && [...chars].some(c => prevChars.has(c));
-    if (cur && shares && s.end_time - cur.start <= maxSeconds) {
-      cur.scene_ids.push(s.scene_id);
-      cur.end = s.end_time;
+    if ((charless || shares) && fits(s)) {
+      append(s);
     } else {
       flush();
       cur = { scene_ids: [s.scene_id], start: s.start_time, end: s.end_time };
@@ -87,7 +97,12 @@ function anchorEvidence(raw, { event, sceneSet, sceneById, cues }) {
   if (!isObj(raw) || !sceneSet.has(raw.scene_id)) return null;
   const q = norm(raw.quote);
   if (q.length >= 4) {
-    const hit = cues.find(c => norm(c.text).includes(q) || (norm(c.text).length >= 8 && q.includes(norm(c.text))));
+    const matches = (c) => norm(c.text).includes(q) || (norm(c.text).length >= 8 && q.includes(norm(c.text)));
+    const cited = sceneById.get(raw.scene_id);
+    const inCited = (c) => cited && isNum(cited.start_time) && isNum(cited.end_time)
+      && c.start >= cited.start_time && c.start < cited.end_time;
+    // prefer a cue inside the cited scene; fall back to the whole event window
+    const hit = cues.find(c => inCited(c) && matches(c)) || cues.find(matches);
     if (hit) {
       const home = [...sceneById.values()].find(s => sceneSet.has(s.scene_id) && hit.start >= s.start_time && hit.start < s.end_time);
       return {
@@ -119,7 +134,10 @@ function acceptExtraction(raw, { event, castIds, nextId, episode, scenes = [], s
   const cues = asArr(srtLines).filter(c => inWindow(c, event));
   const ctx = { event, sceneSet, sceneById, cues };
   const ep = episode;
-  const revealT = (evidence, floor = event.start) => Math.max(floor, ...evidence.map(e => e.start));
+  // R11: observed/stated/world_rule claims reveal at the earliest evidence; inferred claims and
+  // beliefs only once all their evidence has been shown (latest evidence start).
+  const earliest = (evidence, floor = event.start) => Math.max(floor, Math.min(...evidence.map(e => e.start)));
+  const latest = (evidence, floor = event.start) => Math.max(floor, ...evidence.map(e => e.start));
 
   // all evidence must anchor inside the event; any stray entry drops the whole record
   const anchorAll = (list, tag) => {
@@ -151,7 +169,7 @@ function acceptExtraction(raw, { event, castIds, nextId, episode, scenes = [], s
       id, status: 'proposed', source: 'model', type: c.type, statement, speaker_id: speaker,
       about_event_ids: [event.id], truth: 'unknown', truth_revealed_at: null,
       unconfirmed: typeof c.unconfirmed === 'boolean' ? c.unconfirmed : null,
-      revealed_at: { episode: ep, t: revealT(evidence) }, evidence,
+      revealed_at: { episode: ep, t: (c.type === 'inferred' ? latest : earliest)(evidence) }, evidence,
     });
     return undefined;
   });
@@ -172,7 +190,7 @@ function acceptExtraction(raw, { event, castIds, nextId, episode, scenes = [], s
     beliefs.push({
       id: nextId('bf'), status: 'proposed', source: 'model', character_id: b.character_id, claim_id: claimId,
       attitude: b.attitude, via: b.via, from_event_id: event.id,
-      revealed_at: { episode: ep, t: revealT(evidence, floor) }, evidence,
+      revealed_at: { episode: ep, t: latest(evidence, floor) }, evidence,
     });
     return undefined;
   });
@@ -199,4 +217,10 @@ function acceptExtraction(raw, { event, castIds, nextId, episode, scenes = [], s
   return { claims, beliefs, questions, dropped };
 }
 
-module.exports = { proposeGapEvents, buildExtractionInput, acceptExtraction };
+// System prompt for extraction. seasonState: null keeps the season-wide arc/group labels
+// (which describe later episodes) out of the prompt.
+function extractionSystemPrompt({ showId, episode }) {
+  return compilePrompt({ task: 'narrative_extraction', showId, episode, seasonState: null }).system;
+}
+
+module.exports = { proposeGapEvents, buildExtractionInput, acceptExtraction, extractionSystemPrompt };
