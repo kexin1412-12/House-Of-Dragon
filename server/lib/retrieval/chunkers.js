@@ -160,12 +160,14 @@ function chunkScenes(kb) {
   return out;
 }
 
-function charChunk({ meta, id, knowledge_type, content, episode, character_ids, confidence, retrieval_text }) {
+function charChunk({ meta, id, knowledge_type, content, episode, character_ids, confidence, retrieval_text, triggered_by_scene_id }) {
   return {
     id, knowledge_type, content, retrieval_text: retrieval_text || content,
     show_id: meta.show_id, video_id: meta.video_id, season: meta.season,
     episode, scene_id: null, start_time: null, end_time: null,
     available_from_episode: episode, available_from_time: null,
+    // scene of `episode` that triggered this entry; timeCharacterChunks turns it into a time
+    triggered_by_scene_id: triggered_by_scene_id || null,
     character_ids, location_ids: [], symbol_ids: [],
     source_type: 'character_kb', canonicality: 'episode_verified',
     canon_layer: 'screen_canon', authority_class: 'screen_content',
@@ -192,12 +194,12 @@ function chunkCharacters(charDb, meta) {
     for (const [i, st] of (ch.state_timeline || []).entries()) {
       const content = [st.title_zh, st.political_role_zh, st.safe_summary_zh].filter(Boolean).join(' / ');
       if (!content) continue;
-      out.push(charChunk({ meta, id: `${meta.show_id}:char:${cid}:state:${i}`, knowledge_type: 'character_state', content, retrieval_text: `${content} ${names}`.trim(), episode: st.from || 'S01E01', character_ids: [cid] }));
+      out.push(charChunk({ meta, id: `${meta.show_id}:char:${cid}:state:${i}`, knowledge_type: 'character_state', content, retrieval_text: `${content} ${names}`.trim(), episode: st.from || 'S01E01', character_ids: [cid], triggered_by_scene_id: st.triggered_by_scene_id }));
     }
     for (const [i, mo] of (ch.motivations_timeline || []).entries()) {
       const content = [mo.motivation_zh, mo.evidence_zh].filter(Boolean).join(' — ');
       if (!content) continue;
-      out.push(charChunk({ meta, id: `${meta.show_id}:char:${cid}:motive:${i}`, knowledge_type: 'character_motivation', content, retrieval_text: `${content} ${names}`.trim(), episode: mo.from || 'S01E01', character_ids: [cid] }));
+      out.push(charChunk({ meta, id: `${meta.show_id}:char:${cid}:motive:${i}`, knowledge_type: 'character_motivation', content, retrieval_text: `${content} ${names}`.trim(), episode: mo.from || 'S01E01', character_ids: [cid], triggered_by_scene_id: mo.triggered_by_scene_id }));
     }
   }
   for (const [i, rel] of ((charDb && charDb.relationships) || []).entries()) {
@@ -205,10 +207,51 @@ function chunkCharacters(charDb, meta) {
     for (const [j, t] of (rel.timeline || []).entries()) {
       const content = [t.relation_zh || t.relation_en, t.summary_zh, t.evidence_zh].filter(Boolean).join(' — ');
       if (!content) continue;
-      out.push(charChunk({ meta, id: `${meta.show_id}:rel:${i}:${j}`, knowledge_type: 'character_relationship', content, retrieval_text: `${content} ${relNames}`.trim(), episode: t.from || 'S01E01', character_ids: [rel.source, rel.target].filter(Boolean) }));
+      out.push(charChunk({ meta, id: `${meta.show_id}:rel:${i}:${j}`, knowledge_type: 'character_relationship', content, retrieval_text: `${content} ${relNames}`.trim(), episode: t.from || 'S01E01', character_ids: [rel.source, rel.target].filter(Boolean), triggered_by_scene_id: t.triggered_by_scene_id }));
     }
   }
   return out;
+}
+
+const CHARACTER_TYPES = new Set(['character_state', 'character_motivation', 'character_relationship']);
+
+// Character KB entries carry only an episode key, so without this step an entry that changes
+// inside an episode ("killed by Daemon") is visible from second 0 of that episode. For each
+// processed episode, a character chunk whose entry is keyed to that episode AND names a trigger
+// scene that exists in THAT episode's scene KB gets available_from_time = the scene's start
+// (scene ids repeat across videos, so they are never resolved against another episode's KB).
+// `floors` (optional, scene_id -> t) can push the time later; see overlaySceneFloors.
+// episodeTimes: Map(episode -> { sceneKb, floors? }). Pure: returns new chunk objects.
+function timeCharacterChunks(chunks, episodeTimes) {
+  return (chunks || []).map((c) => {
+    if (!c || !CHARACTER_TYPES.has(c.knowledge_type) || c.available_from_time != null || !c.triggered_by_scene_id) return c;
+    const ep = episodeTimes && episodeTimes.get(c.available_from_episode);
+    if (!ep || !ep.sceneKb) return c;
+    const scene = (ep.sceneKb.scenes || []).find(s => s && s.scene_id === c.triggered_by_scene_id);
+    if (!scene || !Number.isFinite(Number(scene.start_time))) return c;
+    const floor = ep.floors && ep.floors.get(scene.scene_id);
+    const t = Math.max(Number(scene.start_time), Number.isFinite(floor) ? floor : -Infinity);
+    return { ...c, available_from_time: t };
+  });
+}
+
+// A legacy overlay may open later than its trigger scene (narrative-legacy step 5: a teaser
+// trigger scene is re-anchored to the moment the change is actually shown). Every character
+// entry triggered by the same scene describes the same change, so it inherits that later time.
+// Returns Map(scene_id -> latest overlay revealed_at.t) for non-rejected state overlays.
+function overlaySceneFloors(narrative, charDb) {
+  const floors = new Map();
+  if (!narrative) return floors;
+  const chars = new Map(((charDb && charDb.characters) || []).map(c => [c.character_id, c]));
+  for (const o of narrative.character_overlays || []) {
+    if (!o || o.status === 'rejected' || !o.ref || !o.revealed_at || typeof o.revealed_at.t !== 'number') continue;
+    if (o.revealed_at.episode !== narrative.episode) continue;
+    const st = ((chars.get(o.ref.character_id) || {}).state_timeline || [])[o.ref.state_index];
+    const sid = st && st.from === narrative.episode && st.triggered_by_scene_id;
+    if (!sid) continue;
+    floors.set(sid, Math.max(floors.get(sid) ?? -Infinity, o.revealed_at.t));
+  }
+  return floors;
 }
 
 function genericChunk({ meta, id, knowledge_type, content, episode, character_ids, source_type, confidence,
@@ -330,4 +373,5 @@ function chunkNarrative(doc, sceneKb, charDb) {
 module.exports = {
   hashContent, episodeForScene, chunkScenes, makeChunk, sceneIdNum, epToNum,
   sceneCharacterIds, groupSceneWindows, chunkCharacters, chunkLore, chunkRecap, chunkNarrative,
+  timeCharacterChunks, overlaySceneFloors,
 };

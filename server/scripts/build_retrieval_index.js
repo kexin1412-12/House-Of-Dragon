@@ -4,7 +4,10 @@
 const fs = require('fs');
 const path = require('path');
 const kbPaths = require('../lib/kb-paths');
-const { chunkScenes, chunkCharacters, chunkLore, chunkRecap, chunkNarrative } = require('../lib/retrieval/chunkers');
+const {
+  chunkScenes, chunkCharacters, chunkLore, chunkRecap, chunkNarrative, timeCharacterChunks, overlaySceneFloors,
+} = require('../lib/retrieval/chunkers');
+const { epToNum } = require('../lib/retrieval/temporal-filter');
 const { syncIndex, embedMissing } = require('../lib/retrieval/index-builder');
 const { EMBEDDING_MODEL } = require('../lib/retrieval/vector-store');
 
@@ -15,6 +18,22 @@ function gatherNarrativeChunks(vid, charDb) {
   const p = kbPaths.narrativeKb(vid);
   if (!fs.existsSync(p)) return [];
   return chunkNarrative(readJson(p), readJson(kbPaths.sceneKb(vid)), charDb);
+}
+
+// episode -> { sceneKb, floors } for the processed videos, used to time same-episode character
+// chunks (timeCharacterChunks). A video whose scene KB has no single valid episode is skipped;
+// if two videos claim the same episode, the first one wins.
+function gatherEpisodeTimes(videoIds, charDb) {
+  const out = new Map();
+  for (const vid of videoIds) {
+    const sceneKb = readJson(kbPaths.sceneKb(vid));
+    const ep = sceneKb.episode;
+    if (epToNum(ep) == null || out.has(ep)) continue;
+    const np = kbPaths.narrativeKb(vid);
+    const floors = fs.existsSync(np) ? overlaySceneFloors(readJson(np), charDb) : new Map();
+    out.set(ep, { sceneKb, floors });
+  }
+  return out;
 }
 
 async function main() {
@@ -30,8 +49,9 @@ async function main() {
   const charPath = kbPaths.charactersDb(showId);
   const charDb = fs.existsSync(charPath) ? readJson(charPath) : null;
   for (const vid of videoIds) fresh.push(...gatherNarrativeChunks(vid, charDb));
-  if (fs.existsSync(charPath)) {
-    fresh.push(...chunkCharacters(readJson(charPath), { show_id: showId, video_id: null, season: 1 }));
+  if (charDb) {
+    const charChunks = chunkCharacters(charDb, { show_id: showId, video_id: null, season: 1 });
+    fresh.push(...timeCharacterChunks(charChunks, gatherEpisodeTimes(videoIds, charDb)));
   }
   const refsDir = path.join(SERVER, 'references');
   for (const f of fs.readdirSync(refsDir)) {
@@ -63,4 +83,4 @@ async function main() {
   console.error(`index: +${added.length} ~${updated.length} -${deleted.length}, total ${merged.length} → ${outPath}`);
 }
 if (require.main === module) main();
-module.exports = { gatherNarrativeChunks };
+module.exports = { gatherNarrativeChunks, gatherEpisodeTimes };
