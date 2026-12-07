@@ -13,11 +13,13 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const ai = require('../../lib/ai');
+const { compilePrompt } = require('../../prompts/prompt-compiler');
 const annotationPage = require('./lib/annotation-page');
+const { EVAL_ANNOTATE, EVAL_ANNOTATIONS_LLM, ensureEvalResultsDir } = require('./paths');
 
-const HTML = path.join(__dirname, '..', '..', 'eval-annotate.html');
+const HTML = EVAL_ANNOTATE;
 const CACHE_FILE = path.join(__dirname, '.cache', 'llm_annotations.json');
-const EXPORT = path.join(__dirname, '..', '..', 'eval-annotations-llm.json');
+const EXPORT = EVAL_ANNOTATIONS_LLM;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function withRetry(fn, tries = 4) { let e; for (let i = 0; i < tries; i++) { try { return await fn(); } catch (err) { e = err; await sleep(1000 * (i + 1)); } } throw e; }
@@ -31,12 +33,7 @@ function extractData() {
   return JSON.parse(JSON.parse(line.slice('window.__DATA__ = JSON.parse('.length, line.lastIndexOf(');'))));
 }
 
-const REL_SYSTEM = `你在为一个"防剧透观影助手"的检索质量做相关性标注。
-给定观众在某个时间点提出的问题，以及系统召回的若干知识块，为每个块打相关性等级：
-- 2 = 核心：直接、准确地回答了这个问题（就是用户想要的那条）。
-- 1 = 相关：和问题沾边、能作为背景或补充，但不是直接答案。
-- 0 = 无关：跟这个问题基本没关系。
-只依据块的内容判断，宽松地把"能帮到这个问题"的算 1，只有真正命中的才算 2。必须给每个块一个等级。只输出 JSON。`;
+const REL_SYSTEM = compilePrompt({ task: 'eval_retrieval_relevance' }).system;
 const REL_SCHEMA = { type: 'object', additionalProperties: false, required: ['grades'], properties: {
   grades: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['id', 'grade'], properties: {
     id: { type: 'string' }, grade: { type: 'integer', minimum: 0, maximum: 2 } } } } } };
@@ -52,11 +49,7 @@ async function gradeRetrieval(item) {
   return out;
 }
 
-const ANS_SYSTEM = `你在为一个"防剧透观影助手"的回答做质量标注，给两个轴打标签。
-判断依据：给定的参考资料（当前场景事实/解读 + 检索到的知识）+ 你对《龙之家族》《权力的游戏》的常识。允许回答补充通用世界观背景（不算编造）。
-- factuality 事实性：ok=完全正确；minor=大体对但有小错/小含糊；bad=有明显编造、说错事实或认错人；na=信息不足无法判断。只惩罚"虚构具体剧情/认错身份/与参考冲突"，通用背景补充不惩罚。
-- helpfulness 有用性：hi=切题且具体、真帮观众看懂这一幕；mid=对但偏泛；no=答非所问或空话。
-note 用一句中文说明扣分点（满分写"无明显问题"）。只输出 JSON。`;
+const ANS_SYSTEM = compilePrompt({ task: 'eval_answer_label' }).system;
 const ANS_SCHEMA = { type: 'object', additionalProperties: false, required: ['factuality', 'helpfulness', 'note'], properties: {
   factuality: { type: 'string', enum: ['ok', 'minor', 'bad', 'na'] },
   helpfulness: { type: 'string', enum: ['hi', 'mid', 'no'] },
@@ -71,6 +64,7 @@ async function gradeAnswer(item) {
 }
 
 async function main() {
+  ensureEvalResultsDir();
   const data = extractData();
   const cache = loadCache();
   const prelabels = { ret: {}, ans: {} };
@@ -78,7 +72,7 @@ async function main() {
   console.log(`▶ 检索相关性预标（${data.retrieval.length} 题）…`);
   let i = 0;
   for (const item of data.retrieval) {
-    const key = 'rel:' + hash({ q: item.query, ch: item.chunks.map(c => c.id) });
+    const key = 'rel:' + hash({ q: item.query, ch: item.chunks.map(c => c.id), prompt: hash(REL_SYSTEM) });
     if (!cache[key]) { try { cache[key] = await gradeRetrieval(item); saveCache(cache); } catch (e) { cache[key] = {}; } }
     prelabels.ret[item.id] = cache[key];
     process.stdout.write(`\r  ${++i}/${data.retrieval.length}`);
@@ -88,7 +82,7 @@ async function main() {
   console.log(`▶ 回答质量预标（${data.answers.length} 题）…`);
   i = 0;
   for (const item of data.answers) {
-    const key = 'ans:' + hash({ q: item.question, a: item.answer });
+    const key = 'ans:' + hash({ q: item.question, a: item.answer, prompt: hash(ANS_SYSTEM) });
     if (!cache[key]) { try { cache[key] = await gradeAnswer(item); saveCache(cache); } catch (e) { cache[key] = { factuality: 'na', helpfulness: 'mid', note: 'LLM 判分失败' }; } }
     prelabels.ans[item.id] = cache[key];
     process.stdout.write(`\r  ${++i}/${data.answers.length}`);
@@ -108,6 +102,26 @@ async function main() {
   console.log(`\n✓ 预标已烤进 ${HTML}（打开即见 LLM 预标，逐条修正后导出）`);
   console.log(`  LLM 标注副本：${EXPORT}`);
   console.log(`  基线分数：node scripts/eval/score_annotations.js ${path.relative(path.join(__dirname, '..', '..'), EXPORT)}`);
+
+  registerInWorkbench(data.retrieval.length, data.answers.length);
+}
+
+// Drops a lightweight reference entry into the workbench's job store so the annotation
+// page shows up in 管理台 → 评测中心, alongside real eval runs. No result/metrics attached —
+// these labels are LLM self-grading, not verified human annotation.
+function registerInWorkbench(retrievalCount, answerCount) {
+  try {
+    const jobsDir = path.join(__dirname, '..', '..', 'studio', '.data', 'evaluations');
+    fs.mkdirSync(jobsDir, { recursive: true });
+    const id = `${Date.now()}-${crypto.randomUUID()}`;
+    const job = {
+      id, date: new Date().toISOString(), mode: 'reference', status: 'completed',
+      progress: `人工标注页已生成（检索 ${retrievalCount} 题 · 回答 ${answerCount} 题）`,
+      scope: '当前标注是 LLM 自评预标，不是真人验证；需要打开标注页手动修正后再导出真正的人工标签。',
+      links: [{ label: '打开标注页 eval-annotate.html', url: '/api/evaluations/annotation-file?name=eval-annotate.html' }],
+    };
+    fs.writeFileSync(path.join(jobsDir, id + '.json'), JSON.stringify(job));
+  } catch (e) { console.warn('（未能登记到管理台评测列表: ' + e.message + '）'); }
 }
 
 main().catch(e => { console.error(e); process.exit(1); });

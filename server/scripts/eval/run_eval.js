@@ -19,6 +19,7 @@ const answerEval = require('./lib/answer_eval');
 const faceFramesEval = require('./lib/face_frames_eval');
 const spoilerEval = require('./lib/spoiler_eval');
 const report = require('./lib/report');
+const { EVAL_REPORT, ensureEvalResultsDir } = require('./paths');
 
 function arg(name, def) {
   const i = process.argv.indexOf(name);
@@ -28,10 +29,12 @@ function arg(name, def) {
 }
 
 async function main() {
+  ensureEvalResultsDir();
   const refresh = process.argv.includes('--refresh');
   const rejudge = process.argv.includes('--rejudge');
   const skipLlm = process.argv.includes('--skip-llm');
-  const outPath = arg('--out', path.join(__dirname, '..', '..', 'eval-report.html'));
+  const outPath = path.resolve(arg('--out', EVAL_REPORT));
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
 
   const dataDir = path.join(__dirname, 'datasets');
   const retrievalSet = JSON.parse(fs.readFileSync(path.join(dataDir, 'retrieval.json'), 'utf8'));

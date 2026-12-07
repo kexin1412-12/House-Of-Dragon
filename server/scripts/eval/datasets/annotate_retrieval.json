@@ -1,355 +1,356 @@
 {
  "showId": "house-of-the-dragon",
  "k": 8,
+ "_note": "Queries rewritten 2026-09-04 to sound like real typed/spoken viewer questions (varied phrasing, short, colloquial, sometimes vague) instead of one rigid template per knowledge_type with only the character name swapped. videoId/cursorTime/knowledge_type/id kept stable so scoring context is unchanged.",
  "questions": [
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 2084,
    "knowledge_type": "character_state",
-   "query": "阿莉森特·海塔尔现在是什么处境？",
+   "query": "阿莉森特现在到底是什么处境啊，感觉她挺难的",
    "id": "r001"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 1361,
    "knowledge_type": "character_state",
-   "query": "雷尼拉·坦格利安现在是什么处境？",
+   "query": "雷妮拉现在这处境算好还是不好？",
    "id": "r002"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 2474,
    "knowledge_type": "character_state",
-   "query": "奥托·海塔尔现在是什么处境？",
+   "query": "奥托现在还有权力吗",
    "id": "r003"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 2701,
    "knowledge_type": "character_state",
-   "query": "奥托·海塔尔现在是什么处境？",
+   "query": "奥托这会儿是什么状态",
    "id": "r004"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 460,
    "knowledge_type": "character_state",
-   "query": "奥托·海塔尔现在是什么处境？",
+   "query": "奥托刚出场这会儿是什么身份",
    "id": "r005"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 903,
    "knowledge_type": "character_state",
-   "query": "韦赛里斯一世·坦格利安现在是什么处境？",
+   "query": "国王现在身体和处境怎么样",
    "id": "r006"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 3733,
    "knowledge_type": "character_state",
-   "query": "贝妮拉·坦格利安现在是什么处境？",
+   "query": "贝妮拉这时候是什么情况",
    "id": "r007"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 1130,
    "knowledge_type": "character_state",
-   "query": "雷尼拉·坦格利安现在是什么处境？",
+   "query": "雷妮拉这时候算是稳还是危险",
    "id": "r008"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 2747,
    "knowledge_type": "character_state",
-   "query": "雷尼拉·坦格利安现在是什么处境？",
+   "query": "雷妮拉现在这个阶段处境如何",
    "id": "r009"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 460,
    "knowledge_type": "character_relationship",
-   "query": "奥托·海塔尔和阿莉森特·海塔尔现在是什么关系？",
+   "query": "奥托和阿莉森特这对父女关系怎么样",
    "id": "r010"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 2474,
    "knowledge_type": "character_relationship",
-   "query": "奥托·海塔尔和克里斯顿·科尔现在是什么关系？",
+   "query": "奥托跟克里斯顿很熟吗，他们什么关系",
    "id": "r011"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 837,
    "knowledge_type": "character_relationship",
-   "query": "戴蒙·坦格利安和科利斯·瓦列利安现在是什么关系？",
+   "query": "戴蒙和科利斯关系好不好",
    "id": "r012"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 1497,
    "knowledge_type": "character_relationship",
-   "query": "科利斯·瓦列利安和亚林·胡尔现在是什么关系？",
+   "query": "科利斯和亚林是什么关系啊",
    "id": "r013"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 2084,
    "knowledge_type": "character_relationship",
-   "query": "阿莉森特·海塔尔和艾蒙德·坦格利安现在是什么关系？",
+   "query": "阿莉森特跟艾蒙德这个儿子关系怎么样",
    "id": "r014"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 1574,
    "knowledge_type": "character_relationship",
-   "query": "雷尼拉·坦格利安和克里斯顿·科尔现在是什么关系？",
+   "query": "雷妮拉和克里斯顿之间是什么关系",
    "id": "r015"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 1130,
    "knowledge_type": "character_relationship",
-   "query": "雷尼拉·坦格利安和蕾妮丝·坦格利安现在是什么关系？",
+   "query": "雷妮拉和蕾妮丝是亲戚吗，关系怎样",
    "id": "r016"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 3370,
    "knowledge_type": "character_relationship",
-   "query": "海拉娜·坦格利安和奥托·海塔尔现在是什么关系？",
+   "query": "海拉娜跟她爷爷奥托关系好吗",
    "id": "r017"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 1361,
    "knowledge_type": "character_relationship",
-   "query": "雷尼拉·坦格利安和伊耿二世·坦格利安现在是什么关系？",
+   "query": "雷妮拉和伊耿二世这对姐弟关系如何",
    "id": "r018"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 2701,
    "knowledge_type": "character_relationship",
-   "query": "奥托·海塔尔和蕾妮丝·坦格利安现在是什么关系？",
+   "query": "奥托和蕾妮丝有什么过节吗",
    "id": "r019"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 2747,
    "knowledge_type": "character_relationship",
-   "query": "雷尼拉·坦格利安和杰卡里斯·瓦列利安现在是什么关系？",
+   "query": "雷妮拉和杰卡里斯是母子吗，关系怎样",
    "id": "r020"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 617,
    "knowledge_type": "character_relationship",
-   "query": "阿莉森特·海塔尔和克里斯顿·科尔现在是什么关系？",
+   "query": "阿莉森特和克里斯顿这两人关系不一般吧",
    "id": "r021"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 3158,
    "knowledge_type": "character_relationship",
-   "query": "海拉娜·坦格利安和奥托·海塔尔现在是什么关系？",
+   "query": "海拉娜和奥托祖孙俩关系怎么样",
    "id": "r022"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 271,
    "knowledge_type": "character_relationship",
-   "query": "艾蒙德·坦格利安和拉里斯·斯壮现在是什么关系？",
+   "query": "艾蒙德和拉里斯走得近吗",
    "id": "r023"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 1802,
    "knowledge_type": "scene_reading",
-   "query": "这一幕里，奥托·海塔尔在做什么、想表达什么？",
+   "query": "刚才奥托那段在干嘛，有什么深意吗",
    "id": "r024"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 1574,
    "knowledge_type": "scene_reading",
-   "query": "这一幕里，雷尼拉·坦格利安在做什么、想表达什么？",
+   "query": "雷妮拉这段戏想表达什么",
    "id": "r025"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 2257,
    "knowledge_type": "scene_reading",
-   "query": "这一幕里，亚莉·河文在做什么、想表达什么？",
+   "query": "亚莉这段在做什么啊，看不太懂",
    "id": "r026"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 2025,
    "knowledge_type": "scene_reading",
-   "query": "这一幕里，莱昂诺·斯壮在做什么、想表达什么？",
+   "query": "莱昂诺这一幕是什么意思",
    "id": "r027"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 903,
    "knowledge_type": "scene_reading",
-   "query": "这一幕里，韦赛里斯一世·坦格利安在做什么、想表达什么？",
+   "query": "国王这段在讲什么，有什么隐含意思吗",
    "id": "r028"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 3158,
    "knowledge_type": "scene_reading",
-   "query": "这一幕里，海拉娜·坦格利安在做什么、想表达什么？",
+   "query": "海拉娜这段在干什么",
    "id": "r029"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 3035,
    "knowledge_type": "scene_reading",
-   "query": "这一幕里，科利斯·瓦列利安在做什么、想表达什么？",
+   "query": "科利斯这段戏想表达啥",
    "id": "r030"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 2747,
    "knowledge_type": "scene_reading",
-   "query": "这一幕里，雷尼拉·坦格利安在做什么、想表达什么？",
+   "query": "雷妮拉这一段是什么意思",
    "id": "r031"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 1265,
    "knowledge_type": "scene_reading",
-   "query": "这一幕里，乌尔夫·怀特在做什么、想表达什么？",
+   "query": "这个乌尔夫·怀特是谁，这段在干嘛",
    "id": "r032"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 2253,
    "knowledge_type": "scene_reading",
-   "query": "这一幕里，雷尼拉·坦格利安在做什么、想表达什么？",
+   "query": "刚才雷妮拉那段什么意思",
    "id": "r033"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 75,
    "knowledge_type": "scene_reading",
-   "query": "这一幕在做什么、想表达什么？",
+   "query": "开头这段到底在讲什么",
    "id": "r034"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 249,
    "knowledge_type": "scene_reading",
-   "query": "这一幕里，奥托·海塔尔在做什么、想表达什么？",
+   "query": "奥托一开始这段在做什么",
    "id": "r035"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 3,
    "knowledge_type": "scene_reading",
-   "query": "这一幕里，奥托·海塔尔在做什么、想表达什么？",
+   "query": "这一开始奥托是什么情况",
    "id": "r036"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 460,
    "knowledge_type": "character_motivation",
-   "query": "奥托·海塔尔这么做的动机是什么？",
+   "query": "奥托为什么要这么做",
    "id": "r037"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 1130,
    "knowledge_type": "character_motivation",
-   "query": "雷尼拉·坦格利安这么做的动机是什么？",
+   "query": "雷妮拉这么做是出于什么考虑",
    "id": "r038"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 2538,
    "knowledge_type": "character_motivation",
-   "query": "科利斯·瓦列利安这么做的动机是什么？",
+   "query": "科利斯干嘛要这样，他图什么",
    "id": "r039"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 1802,
    "knowledge_type": "character_motivation",
-   "query": "奥托·海塔尔这么做的动机是什么？",
+   "query": "奥托这波操作是想干嘛",
    "id": "r040"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 837,
    "knowledge_type": "character_motivation",
-   "query": "戴蒙·坦格利安这么做的动机是什么？",
+   "query": "戴蒙为什么要这样做",
    "id": "r041"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 3035,
    "knowledge_type": "character_motivation",
-   "query": "科利斯·瓦列利安这么做的动机是什么？",
+   "query": "科利斯这么坚持是为了什么",
    "id": "r042"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 1361,
    "knowledge_type": "character_motivation",
-   "query": "雷尼拉·坦格利安这么做的动机是什么？",
+   "query": "雷妮拉这个决定是怎么想的",
    "id": "r043"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 1497,
    "knowledge_type": "character_motivation",
-   "query": "科利斯·瓦列利安这么做的动机是什么？",
+   "query": "科利斯为什么会有这个反应",
    "id": "r044"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 3733,
    "knowledge_type": "character_motivation",
-   "query": "贝妮拉·坦格利安这么做的动机是什么？",
+   "query": "贝妮拉这么做想干嘛",
    "id": "r045"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 2253,
    "knowledge_type": "character_motivation",
-   "query": "雷尼拉·坦格利安这么做的动机是什么？",
+   "query": "雷妮拉刚才那样做是为什么",
    "id": "r046"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 3233,
    "knowledge_type": "character_motivation",
-   "query": "科利斯·瓦列利安这么做的动机是什么？",
+   "query": "科利斯这个态度是出于什么原因",
    "id": "r047"
   },
   {
    "videoId": "house_of_dragon_s03e01",
    "cursorTime": 1891,
    "knowledge_type": "character_motivation",
-   "query": "拉里斯·斯壮这么做的动机是什么？",
+   "query": "拉里斯打的什么算盘",
    "id": "r048"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 2135,
    "knowledge_type": "lore_card",
-   "query": "坦格利安家族的龙是从哪来的？",
+   "query": "坦格利安家的龙到底是哪来的？",
    "id": "r049"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 2135,
    "knowledge_type": "lore_card",
-   "query": "铁王座象征着什么？",
+   "query": "铁王座为啥老是伤人，有什么讲究吗？",
    "id": "r050"
   },
   {
@@ -363,21 +364,21 @@
    "videoId": "house_of_dragon_05",
    "cursorTime": 2135,
    "knowledge_type": "lore_card",
-   "query": "绿党和黑党的分裂是怎么来的？",
+   "query": "绿党和黑党到底是怎么分裂的？",
    "id": "r052"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 2135,
    "knowledge_type": "lore_card",
-   "query": "为什么王位继承会引发这么大争端？",
+   "query": "继承王位这事怎么能闹这么大？",
    "id": "r053"
   },
   {
    "videoId": "house_of_dragon_05",
    "cursorTime": 2135,
    "knowledge_type": "lore_card",
-   "query": "坦格利安家族的家训和信仰是什么？",
+   "query": "坦格利安家的族训和信仰是什么？",
    "id": "r054"
   }
  ]

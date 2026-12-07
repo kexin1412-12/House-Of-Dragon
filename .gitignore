@@ -67,3 +67,7 @@ server/kb/characters/_suggestions/
 
 # eval working cache (regenerable: query embeddings + LLM answer/judgment cache)
 server/scripts/eval/.cache/
+server/eval-results/
+
+# Local visual management console (do not publish to GitHub)
+server/studio/

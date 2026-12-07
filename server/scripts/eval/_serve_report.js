@@ -1,9 +1,9 @@
 // Tiny static server used only to preview eval-report.html in a browser.
 const http = require('http');
 const fs = require('fs');
-const path = require('path');
+const { EVAL_REPORT } = require('./paths');
 
-const REPORT = path.join(__dirname, '..', '..', 'eval-report.html');
+const REPORT = EVAL_REPORT;
 const PORT = process.env.PORT || 4599;
 
 http.createServer((req, res) => {

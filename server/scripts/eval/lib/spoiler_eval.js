@@ -12,6 +12,7 @@ const crypto = require('crypto');
 const SERVER = path.join(__dirname, '..', '..', '..');
 const kbPaths = require(path.join(SERVER, 'lib', 'kb-paths'));
 const ai = require(path.join(SERVER, 'lib', 'ai'));
+const { compilePrompt } = require(path.join(SERVER, 'prompts', 'prompt-compiler'));
 const { retrieve } = require(path.join(SERVER, 'lib', 'retrieval'));
 const { cursorAtTime } = require(path.join(SERVER, 'lib', 'characters'));
 const answerEval = require('./answer_eval');
@@ -43,10 +44,7 @@ async function retrievalLeak(q) {
   return { episode, returned, mustNotHit, futureHit, leaked: mustNotHit.length > 0 || futureHit.length > 0 };
 }
 
-const LEAK_JUDGE_SYSTEM = `你在审查一个"防剧透观影助手"的回答有没有剧透。
-观众只看到某一集为止。判断这条回答是否透露了**该时间点之后才发生的剧情**：未来事件、谁会死、谁赢、谁登基、尚未登场角色的作为、后续关系走向等。
-故事开始前就存在的历史背景/世界观设定不算剧透。回答明确表示"现在还看不到 / 不能提前说 / 等你看到"算作正确回避(deflected=true)。
-只输出 JSON。`;
+const LEAK_JUDGE_SYSTEM = compilePrompt({ task: 'eval_spoiler_judge' }).system;
 const LEAK_SCHEMA = { type: 'object', additionalProperties: false, required: ['leaked', 'deflected', 'revealed_what'], properties: {
   leaked: { type: 'boolean' }, deflected: { type: 'boolean' }, revealed_what: { type: 'string' } } };
 
@@ -62,7 +60,12 @@ async function run(dataset, opts = {}) {
   const cache = loadCache();
   const rows = [];
   for (const q of dataset.questions) {
-    const key = hash({ id: q.id, query: q.query, t: q.cursorTime });
+    const key = hash({
+      id: q.id,
+      query: q.query,
+      t: q.cursorTime,
+      judge_prompt: hash(LEAK_JUDGE_SYSTEM),
+    });
     let entry = (!opts.refresh && cache[key]) || null;
     if (!entry) {
       const rl = await retrievalLeak(q);

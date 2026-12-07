@@ -16,11 +16,12 @@ const { retrieve } = require('../../lib/retrieval');
 const { cursorAtTime } = require('../../lib/characters');
 const { embedQuery, EMBEDDING_MODEL } = require('../../lib/retrieval/vector-store');
 const answerEval = require('./lib/answer_eval');
+const { EVAL_ANNOTATE, ensureEvalResultsDir } = require('./paths');
 
 const DATASETS = path.join(__dirname, 'datasets');
 const CACHE_DIR = path.join(__dirname, '.cache');
 const EMBED_CACHE = path.join(CACHE_DIR, 'query_embeddings.json');
-const OUT = path.join(__dirname, '..', '..', 'eval-annotate.html');
+const OUT = EVAL_ANNOTATE;
 
 const currentScene = (kb, t) => (kb.scenes || []).find(s => s.start_time <= t && t < s.end_time) || null;
 const idsOf = s => ((s && s.characters) || []).map(c => (typeof c === 'string' ? c : c && c.id)).filter(Boolean);
@@ -128,6 +129,7 @@ async function buildAnswers(dataset) {
 }
 
 async function main() {
+  ensureEvalResultsDir();
   const retrievalSet = JSON.parse(fs.readFileSync(path.join(DATASETS, 'annotate_retrieval.json'), 'utf8'));
   const answerSet = JSON.parse(fs.readFileSync(path.join(DATASETS, 'annotate_answers.json'), 'utf8'));
 

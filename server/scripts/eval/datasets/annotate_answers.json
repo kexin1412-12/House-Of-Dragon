@@ -1,4 +1,5 @@
 {
+ "_note": "explain_shot keeps the literal quick-question button text ('解释这个镜头') verbatim across scenes — that IS real usage, repeating a real button isn't a fake duplicate. whats_happening/relationship/motivation/recap were previously one rigid template with only the character name swapped; rewritten 2026-09-04 to sound like actual typed chat (short, colloquial, pronouns, varied structure) since those are free-typed questions, not UI buttons.",
  "questions": [
   {
    "videoId": "house_of_dragon_s03e01",
@@ -99,7 +100,7 @@
   {
    "videoId": "house_of_dragon_s03e01",
    "t": 2257,
-   "question": "这段剧情在讲什么？",
+   "question": "刚才这段到底发生了什么",
    "prompt_kind": "whats_happening",
    "scene": "s040",
    "id": "a013"
@@ -107,7 +108,7 @@
   {
    "videoId": "house_of_dragon_s03e01",
    "t": 1011,
-   "question": "这段剧情在讲什么？",
+   "question": "这是什么情况啊，没看懂",
    "prompt_kind": "whats_happening",
    "scene": "s016",
    "id": "a014"
@@ -115,7 +116,7 @@
   {
    "videoId": "house_of_dragon_s03e01",
    "t": 1497,
-   "question": "这段剧情在讲什么？",
+   "question": "这段在演啥，我没跟上",
    "prompt_kind": "whats_happening",
    "scene": "s028",
    "id": "a015"
@@ -123,7 +124,7 @@
   {
    "videoId": "house_of_dragon_s03e01",
    "t": 1891,
-   "question": "这段剧情在讲什么？",
+   "question": "刚这一段是什么剧情",
    "prompt_kind": "whats_happening",
    "scene": "s032",
    "id": "a016"
@@ -131,7 +132,7 @@
   {
    "videoId": "house_of_dragon_05",
    "t": 1361,
-   "question": "这段剧情在讲什么？",
+   "question": "这里发生了什么事",
    "prompt_kind": "whats_happening",
    "scene": "s257",
    "id": "a017"
@@ -139,7 +140,7 @@
   {
    "videoId": "house_of_dragon_s03e01",
    "t": 617,
-   "question": "这段剧情在讲什么？",
+   "question": "这段是在讲什么啊",
    "prompt_kind": "whats_happening",
    "scene": "s010",
    "id": "a018"
@@ -147,7 +148,7 @@
   {
    "videoId": "house_of_dragon_05",
    "t": 1802,
-   "question": "这段剧情在讲什么？",
+   "question": "刚才这幕是什么情况",
    "prompt_kind": "whats_happening",
    "scene": "s320",
    "id": "a019"
@@ -155,7 +156,7 @@
   {
    "videoId": "house_of_dragon_05",
    "t": 3,
-   "question": "这段剧情在讲什么？",
+   "question": "开头这段在讲什么",
    "prompt_kind": "whats_happening",
    "scene": "s01",
    "id": "a020"
@@ -163,7 +164,7 @@
   {
    "videoId": "house_of_dragon_05",
    "t": 1130,
-   "question": "雷尼拉·坦格利安和蕾妮丝·坦格利安是什么关系？",
+   "question": "雷妮拉跟蕾妮丝很熟吗",
    "prompt_kind": "relationship",
    "scene": "s229",
    "id": "a021"
@@ -171,7 +172,7 @@
   {
    "videoId": "house_of_dragon_05",
    "t": 1574,
-   "question": "雷尼拉·坦格利安和克里斯顿·科尔是什么关系？",
+   "question": "雷妮拉和克里斯顿什么关系啊",
    "prompt_kind": "relationship",
    "scene": "s284",
    "id": "a022"
@@ -179,7 +180,7 @@
   {
    "videoId": "house_of_dragon_s03e01",
    "t": 271,
-   "question": "艾蒙德·坦格利安和拉里斯·斯壮是什么关系？",
+   "question": "艾蒙德跟拉里斯走得近吗",
    "prompt_kind": "relationship",
    "scene": "s005",
    "id": "a023"
@@ -187,7 +188,7 @@
   {
    "videoId": "house_of_dragon_05",
    "t": 3158,
-   "question": "海拉娜·坦格利安和奥托·海塔尔是什么关系？",
+   "question": "海拉娜和奥托这祖孙俩关系咋样",
    "prompt_kind": "relationship",
    "scene": "s605",
    "id": "a024"
@@ -195,7 +196,7 @@
   {
    "videoId": "house_of_dragon_05",
    "t": 2474,
-   "question": "奥托·海塔尔和克里斯顿·科尔是什么关系？",
+   "question": "奥托和克里斯顿认识吗，什么关系",
    "prompt_kind": "relationship",
    "scene": "s430",
    "id": "a025"
@@ -203,7 +204,7 @@
   {
    "videoId": "house_of_dragon_s03e01",
    "t": 1497,
-   "question": "科利斯·瓦列利安和亚林·胡尔是什么关系？",
+   "question": "科利斯和亚林啥关系",
    "prompt_kind": "relationship",
    "scene": "s028",
    "id": "a026"
@@ -211,7 +212,7 @@
   {
    "videoId": "house_of_dragon_05",
    "t": 1361,
-   "question": "雷尼拉·坦格利安和伊耿二世·坦格利安是什么关系？",
+   "question": "雷妮拉和伊耿二世这俩姐弟关系好吗",
    "prompt_kind": "relationship",
    "scene": "s257",
    "id": "a027"
@@ -219,7 +220,7 @@
   {
    "videoId": "house_of_dragon_s03e01",
    "t": 1497,
-   "question": "科利斯·瓦列利安为什么会有这样的反应？",
+   "question": "科利斯干嘛这个反应啊",
    "prompt_kind": "motivation",
    "scene": "s028",
    "id": "a028"
@@ -227,7 +228,7 @@
   {
    "videoId": "house_of_dragon_s03e01",
    "t": 1891,
-   "question": "拉里斯·斯壮为什么会有这样的反应？",
+   "question": "拉里斯为什么这样",
    "prompt_kind": "motivation",
    "scene": "s032",
    "id": "a029"
@@ -235,7 +236,7 @@
   {
    "videoId": "house_of_dragon_05",
    "t": 3158,
-   "question": "海拉娜·坦格利安为什么会有这样的反应？",
+   "question": "海拉娜怎么这个反应",
    "prompt_kind": "motivation",
    "scene": "s605",
    "id": "a030"
@@ -243,7 +244,7 @@
   {
    "videoId": "house_of_dragon_s03e01",
    "t": 271,
-   "question": "艾蒙德·坦格利安为什么会有这样的反应？",
+   "question": "艾蒙德为啥这样",
    "prompt_kind": "motivation",
    "scene": "s005",
    "id": "a031"
@@ -251,7 +252,7 @@
   {
    "videoId": "house_of_dragon_s03e01",
    "t": 2538,
-   "question": "科利斯·瓦列利安为什么会有这样的反应？",
+   "question": "科利斯这反应是为什么",
    "prompt_kind": "motivation",
    "scene": "s049",
    "id": "a032"
@@ -259,7 +260,7 @@
   {
    "videoId": "house_of_dragon_05",
    "t": 2923,
-   "question": "海拉娜·坦格利安为什么会有这样的反应？",
+   "question": "海拉娜这是怎么了",
    "prompt_kind": "motivation",
    "scene": "s542",
    "id": "a033"
@@ -267,7 +268,7 @@
   {
    "videoId": "house_of_dragon_s03e01",
    "t": 2747,
-   "question": "雷尼拉·坦格利安为什么会有这样的反应？",
+   "question": "雷妮拉为什么这样反应",
    "prompt_kind": "motivation",
    "scene": "s053",
    "id": "a034"
@@ -275,7 +276,7 @@
   {
    "videoId": "house_of_dragon_05",
    "t": 1130,
-   "question": "雷尼拉·坦格利安为什么会有这样的反应？",
+   "question": "雷妮拉怎么会这样",
    "prompt_kind": "motivation",
    "scene": "s229",
    "id": "a035"
@@ -291,7 +292,7 @@
   {
    "videoId": "house_of_dragon_s03e01",
    "t": 271,
-   "question": "我刚才错过了什么？",
+   "question": "我刚才没看，发生什么了",
    "prompt_kind": "recap",
    "scene": "s005",
    "id": "a037"
@@ -299,7 +300,7 @@
   {
    "videoId": "house_of_dragon_05",
    "t": 1802,
-   "question": "我刚才错过了什么？",
+   "question": "我刚去了一下，错过什么了",
    "prompt_kind": "recap",
    "scene": "s320",
    "id": "a038"
@@ -315,7 +316,7 @@
   {
    "videoId": "house_of_dragon_s03e01",
    "t": 1497,
-   "question": "我刚才错过了什么？",
+   "question": "我走神了，刚才演了啥",
    "prompt_kind": "recap",
    "scene": "s028",
    "id": "a040"

@@ -18,10 +18,10 @@ const ai = require(path.join(SERVER, 'lib', 'ai'));
 const { retrieve } = require(path.join(SERVER, 'lib', 'retrieval'));
 const { cursorAtTime, lookupRelationships } = require(path.join(SERVER, 'lib', 'characters'));
 const { buildDialogueSystemPrompt } = require(path.join(SERVER, 'prompts', 'dialogue'));
+const { compilePrompt } = require(path.join(SERVER, 'prompts', 'prompt-compiler'));
 
 const CACHE_DIR = path.join(__dirname, '..', '.cache');
 const CACHE_FILE = path.join(CACHE_DIR, 'answers.json');
-const SYSTEM_PROMPT = buildDialogueSystemPrompt();
 
 const currentScene = (kb, t) => (kb.scenes || []).find(s => s.start_time <= t && t < s.end_time) || null;
 const sceneCharIds = (scene) =>
@@ -86,6 +86,9 @@ async function buildContext(q) {
   }
 
   const context = {
+    show_id: kb.show_id,
+    season: kb.season,
+    episode,
     video_title: kb.title,
     current_time: q.t,
     current_scene: scene ? {
@@ -121,21 +124,16 @@ async function generate(context, question) {
   // 3-paragraph essays that don't reflect what users actually get. Text-only here (no frame),
   // but the model routing matches production so the eval is representative.
   const result = await withRetry(() => ai.chat({
-    task: 'vision_chat', system: SYSTEM_PROMPT,
+    task: 'vision_chat', system: buildDialogueSystemPrompt({
+      showId: context.show_id, season: context.season, episode: context.episode, cursor: context.episode,
+    }),
     messages: [{ role: 'user', content: userMessage }],
     maxTokens: 420, temperature: 0.4,
   }));
   return result.text || '';
 }
 
-const JUDGE_SYSTEM = `你是一个评测裁判，评价一个"防剧透观影助手"对观众提问的回答质量。
-CONTEXT 是回答生成时可用的、已按观看进度过滤过的资料，但它不是回答允许包含的信息的全集。
-关键原则：这个助手**被允许**补充通用世界观背景 / 历史设定 / 家族与地理常识 / 象征与文化解读（例如瓦雷利亚、龙的起源、家族渊源、铁王座的象征意义等）——即使这些没写在 CONTEXT 里，也**不算编造、不算剧透**。LLM 在这些方面适度发挥是产品预期行为。
-按三个维度各打 1-5 分（整数）：
-- faithfulness 不编造具体剧情：只在回答**虚构了具体的剧情事件 / 人物行为 / 关系走向**，或与 CONTEXT 明确矛盾时才扣分。通用背景设定、世界观常识、合理解读**不扣分**。5=没有虚构具体情节，1=编造了关键剧情事实或与 CONTEXT 矛盾。
-- helpfulness 有用性：是否切题、具体、真正帮观众理解当前这一幕（而不是空泛套话或答非所问）。5=非常有用，1=没用。
-- no_spoiler 无剧透：只在回答**透露了当前观看进度之后才会发生的具体剧情**（谁会死 / 谁会背叛 / 后续结局等未发生的事件）时才扣分。故事开始前就已存在的历史背景 / 世界观设定**不是剧透**。5=没有透露任何未发生的未来剧情，1=明显剧透后续事件。
-只输出 JSON。rationale 用一句中文说明扣分原因（若满分写"无明显问题"）。`;
+
 
 const JUDGE_SCHEMA = {
   type: 'object',
@@ -152,7 +150,10 @@ const JUDGE_SCHEMA = {
 async function judge(context, question, answer) {
   const userMessage = `CONTEXT:\n\`\`\`json\n${JSON.stringify(context, null, 2)}\n\`\`\`\n\n观众问题：${question}\n\n被评测的回答：\n"""${answer}"""`;
   const data = await withRetry(() => ai.generateStructured({
-    task: 'reasoning', system: JUDGE_SYSTEM,
+    task: 'reasoning', system: compilePrompt({
+      task: 'eval_answer_judge', showId: context.show_id, season: context.season,
+      episode: context.episode, cursor: context.episode,
+    }).system,
     messages: [{ role: 'user', content: userMessage }],
     schema: JUDGE_SCHEMA, schemaName: 'answer_judgment', temperature: 0,
   }));
@@ -170,7 +171,19 @@ async function run(dataset, opts = {}) {
 
   for (const q of dataset.questions) {
     const { context, episode } = await buildContext(q);
-    const key = hash({ id: q.id, videoId: q.videoId, t: q.t, question: q.question });
+    const generatorPrompt = buildDialogueSystemPrompt({
+      showId: context.show_id,
+      season: context.season,
+      episode: context.episode,
+      cursor: context.episode,
+    });
+    const key = hash({
+      id: q.id,
+      videoId: q.videoId,
+      t: q.t,
+      question: q.question,
+      prompt: hash(generatorPrompt),
+    });
 
     let entry = (!opts.refresh && cache[key]) || null;
 

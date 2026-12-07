@@ -10,16 +10,18 @@ node scripts/eval/run_eval.js --out foo.html
 ```
 
 产出：
-- `server/eval-report.html` —— 浏览器直接打开的可视化报告
-- `server/eval-report.json` —— 原始指标（便于 CI / diff）
+- `server/eval-results/eval-report.html` —— 浏览器直接打开的可视化报告
+- `server/eval-results/eval-report.json` —— 原始指标
+
+`server/eval-results/` 是本地评测产物目录，已被 Git 忽略，不会上传到 GitHub。
 
 ## 人工标注工作流（扩样本 + 事实性/相关性地面真值）
 
 自动指标之外，用人工标注建立更大、去单人偏差的地面真值。三个轴：检索**分级相关性**、回答**事实性**、回答**有用性**。
 
 ```bash
-node scripts/eval/build_annotation.js         # 跑 54 检索 + 生成 40 回答 → server/eval-annotate.html
-# 浏览器打开 eval-annotate.html，逐条标注（localStorage 自动存），点「导出」下载 eval-annotations.json
+node scripts/eval/build_annotation.js         # 跑 54 检索 + 生成 40 回答 → server/eval-results/eval-annotate.html
+# 浏览器打开 eval-results/eval-annotate.html，逐条标注（localStorage 自动存），点「导出」下载 eval-annotations.json
 node scripts/eval/score_annotations.js <下载的 eval-annotations.json>   # → annotation-scores.json + 控制台汇总
 ```
 
