@@ -1,0 +1,184 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {
+  proposeGapEvents, buildExtractionInput, acceptExtraction,
+} = require('../lib/narrative-extract');
+
+const scene = (id, start, end, chars = [], extra = {}) => ({
+  scene_id: id, start_time: start, end_time: end,
+  characters: chars.map(c => ({ id: c })),
+  plot: { fact: `fact ${id}` }, tags: [], ...extra,
+});
+
+// ---- proposeGapEvents
+
+function gapFixture() {
+  const scenes = [
+    scene('s01', 0, 10, ['a'], { tags: ['片头', '字幕'] }), // title card: skipped
+    scene('s02', 10, 60, ['a']),
+    scene('s03', 60, 110, ['a', 'b']),
+    scene('s04', 110, 170, ['b']), // would push s02..s04 past 120s
+    scene('s05', 170, 200, ['c']), // covered by ev_001
+    scene('s06', 200, 230, ['c']),
+    scene('s07', 230, 240, ['d']), // no overlap with s06 -> new segment
+    scene('s08', 240, 300, ['d']), // covered by ev_002
+    scene('s09', 300, 320, []),
+    scene('s10', 320, 330, []), // empty sets never intersect -> separate
+    scene('s11', 330, 400, ['e']), // covered by ev_003
+    scene('s12', 400, 420, ['e']),
+  ];
+  const events = [
+    { id: 'ev_001', scene_ids: ['s05'], start: 170, end: 200 },
+    { id: 'ev_002', scene_ids: ['s08'], start: 240, end: 300 },
+    { id: 'ev_003', scene_ids: ['s11'], start: 330, end: 400 },
+  ];
+  return { sceneKb: { scenes }, events };
+}
+
+test('proposeGapEvents: segments disjoint, avoid existing events, <=120s, skip title cards', () => {
+  const { sceneKb, events } = gapFixture();
+  const gaps = proposeGapEvents(sceneKb, events);
+  assert.ok(gaps.length > 0);
+  const covered = new Set(events.flatMap(e => e.scene_ids));
+  const seen = new Set();
+  for (const g of gaps) {
+    assert.ok(g.end - g.start <= 120, `segment too long: ${g.start}-${g.end}`);
+    for (const s of g.scene_ids) {
+      assert.ok(!covered.has(s), `${s} is already covered`);
+      assert.ok(!seen.has(s), `${s} appears twice`);
+      seen.add(s);
+    }
+    for (const e of events) assert.ok(g.end <= e.start || g.start >= e.end, 'overlaps existing event');
+  }
+  const sorted = [...gaps].sort((a, b) => a.start - b.start);
+  for (let i = 1; i < sorted.length; i++) assert.ok(sorted[i].start >= sorted[i - 1].end, 'segments overlap');
+  assert.ok(!seen.has('s01'), 'title card scene must be skipped');
+  // s02+s03 merge (share a), s04 starts a new segment because of the 120s cap
+  assert.deepEqual(gaps.map(g => g.scene_ids), [['s02', 's03'], ['s04'], ['s06'], ['s07'], ['s09'], ['s10'], ['s12']]);
+  assert.deepEqual(gaps[0], { scene_ids: ['s02', 's03'], start: 10, end: 110 });
+});
+
+// ---- buildExtractionInput
+
+test('buildExtractionInput: only in-window subtitles, only earlier prior claims', () => {
+  const sceneKb = { scenes: [scene('s1', 300, 350, ['a']), scene('s2', 350, 400, ['x_unknown']), scene('s3', 400, 500, ['b'])] };
+  const event = { id: 'ev_005', scene_ids: ['s1', 's2'], start: 300, end: 400, participants: [{ character_id: 'b', role: 'actor' }] };
+  const srtLines = [
+    { start: 290, end: 295, text: 'LINE BEFORE' },
+    { start: 350, end: 352, text: 'LINE INSIDE' },
+    { start: 410, end: 412, text: 'LINE AFTER' },
+  ];
+  const charDb = { characters: [{ character_id: 'a', display_name_zh: '甲' }, { character_id: 'b', display_name_zh: '乙' }] };
+  const priorClaims = [
+    { statement: 'EARLY CLAIM', event_start: 100, revealed_t: 120 },
+    { statement: 'LATE CLAIM', event_start: 500, revealed_t: 510 },
+  ];
+  const { user, sceneIds, castIds } = buildExtractionInput({ event, sceneKb, srtLines, charDb, priorClaims });
+  assert.match(user, /LINE INSIDE/);
+  assert.doesNotMatch(user, /LINE BEFORE/);
+  assert.doesNotMatch(user, /LINE AFTER/);
+  assert.match(user, /EARLY CLAIM/);
+  assert.doesNotMatch(user, /LATE CLAIM/);
+  assert.match(user, /fact s1/);
+  assert.doesNotMatch(user, /fact s3/);
+  assert.match(user, /甲/);
+  assert.deepEqual(sceneIds, ['s1', 's2']);
+  assert.deepEqual(castIds.sort(), ['a', 'b']); // unknown id filtered, participant included
+});
+
+test('buildExtractionInput: prior claim revealed after this event start is excluded', () => {
+  const sceneKb = { scenes: [scene('s1', 300, 400, ['a'])] };
+  const event = { id: 'ev_006', scene_ids: ['s1'], start: 300, end: 400, participants: [] };
+  const priorClaims = [{ statement: 'FROM OVERLAPPING PARENT', event_start: 200, revealed_t: 350 }];
+  const { user } = buildExtractionInput({ event, sceneKb, srtLines: [], charDb: { characters: [] }, priorClaims });
+  assert.doesNotMatch(user, /FROM OVERLAPPING PARENT/);
+});
+
+// ---- acceptExtraction
+
+function counter() {
+  const n = {};
+  return (prefix) => { n[prefix] = (n[prefix] || 0) + 1; return `${prefix}_${String(n[prefix]).padStart(3, '0')}`; };
+}
+const ev = (sceneId, start, end, quote = 'q') => ({ scene_id: sceneId, start, end, quote, precision: 'exact' });
+
+test('acceptExtraction: drops ungrounded entries, keeps the rest as proposed model records', () => {
+  const event = { id: 'ev_020', scene_ids: ['s1', 's2'], start: 300, end: 400 };
+  const raw = {
+    claims: [
+      { type: 'observed', statement: 'kept', speaker_id: null, evidence: [ev('s2', 360, 362)], unconfirmed: null },
+      { type: 'observed', statement: 'outside', speaker_id: null, evidence: [ev('s9', 500, 510)], unconfirmed: null },
+      { type: 'inferred', statement: 'no evidence', speaker_id: null, evidence: [], unconfirmed: true },
+    ],
+    beliefs: [
+      { character_id: 'stranger', claim_index: 0, attitude: 'knows', via: 'saw', evidence: [ev('s2', 360, 362)] },
+      { character_id: 'a', claim_index: 0, attitude: 'suspects', via: 'saw', evidence: [ev('s2', 370, 371)] },
+      { character_id: 'a', claim_index: 1, attitude: 'knows', via: 'saw', evidence: [ev('s2', 370, 371)] },
+    ],
+    questions: [{ question: 'why?', status: 'open', evidence_claim_indexes: [0, 1, 2, 7] }],
+  };
+  const out = acceptExtraction(raw, { event, castIds: ['a'], nextId: counter(), episode: 'S01E05' });
+  assert.equal(out.claims.length, 1);
+  assert.equal(out.beliefs.length, 1);
+  assert.equal(out.questions.length, 1);
+  const joined = out.dropped.join('\n');
+  assert.match(joined, /stranger/);
+  assert.match(joined, /s9/);
+  assert.match(joined, /no evidence/i);
+  assert.ok(out.dropped.length >= 4); // + belief pointing at dropped claim
+
+  const [c] = out.claims;
+  assert.equal(c.id, 'cl_001');
+  assert.equal(c.status, 'proposed');
+  assert.equal(c.source, 'model');
+  assert.equal(c.truth, 'unknown');
+  assert.equal(c.truth_revealed_at, null);
+  assert.deepEqual(c.about_event_ids, ['ev_020']);
+  assert.deepEqual(c.revealed_at, { episode: 'S01E05', t: 360 });
+  assert.equal(c.evidence[0].scene_id, 's2');
+
+  const [b] = out.beliefs;
+  assert.equal(b.status, 'proposed');
+  assert.equal(b.source, 'model');
+  assert.equal(b.claim_id, 'cl_001');
+  assert.equal(b.from_event_id, 'ev_020');
+  assert.equal(b.revealed_at.t, 370);
+
+  const [q] = out.questions;
+  assert.equal(q.status, 'proposed');
+  assert.equal(q.source, 'model');
+  assert.deepEqual(q.related_event_ids, ['ev_020']);
+  assert.deepEqual(q.status_timeline, [{ from: { episode: 'S01E05', t: 400 }, status: 'open', evidence_claim_ids: ['cl_001'] }]);
+});
+
+test('acceptExtraction: revealed_at never earlier than event start; times clamped into scene', () => {
+  const event = { id: 'ev_021', scene_ids: ['s1', 's2'], start: 300, end: 400 };
+  const scenes = [{ scene_id: 's1', start_time: 300, end_time: 350, plot: { fact: 'a man rides' } },
+    { scene_id: 's2', start_time: 350, end_time: 400, plot: { fact: 'a woman speaks' } }];
+  const raw = {
+    claims: [
+      { type: 'observed', statement: 'early time', speaker_id: null, evidence: [ev('s2', 100, 120, 'a woman speaks')], unconfirmed: null },
+      { type: 'stated', statement: 'spoken', speaker_id: 'a', evidence: [ev('s1', 301, 302, 'Hello there')], unconfirmed: null },
+      { type: 'stated', statement: 'unknown speaker', speaker_id: 'zz', evidence: [ev('s1', 301, 302)], unconfirmed: null },
+    ],
+    beliefs: [], questions: [],
+  };
+  const srtLines = [{ start: 380, end: 383, text: 'Hello there, cousin.' }];
+  const out = acceptExtraction(raw, { event, castIds: ['a'], nextId: counter(), episode: 'S01E05', scenes, srtLines });
+  assert.equal(out.claims.length, 2);
+  const [c1, c2] = out.claims;
+  assert.ok(c1.revealed_at.t >= 350, 'clamped to scene s2 start');
+  assert.equal(c1.evidence[0].kind, 'knowledge_base');
+  // subtitle match: time comes from the cue, scene follows the cue
+  assert.equal(c2.evidence[0].kind, 'subtitle');
+  assert.equal(c2.evidence[0].start, 380);
+  assert.equal(c2.evidence[0].scene_id, 's2');
+  assert.equal(c2.revealed_at.t, 380);
+  assert.match(out.dropped.join('\n'), /zz/);
+});
+
+test('acceptExtraction: tolerates malformed raw output', () => {
+  const event = { id: 'ev_022', scene_ids: ['s1'], start: 0, end: 10 };
+  const out = acceptExtraction({ claims: 'nope', beliefs: null }, { event, castIds: [], nextId: counter(), episode: 'S01E05' });
+  assert.deepEqual([out.claims, out.beliefs, out.questions], [[], [], []]);
+});

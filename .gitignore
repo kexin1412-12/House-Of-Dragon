@@ -71,3 +71,6 @@ server/eval-results/
 
 # Local visual management console (do not publish to GitHub)
 server/studio/
+
+# narrative extraction model-response cache
+server/scripts/narrative/.cache/
