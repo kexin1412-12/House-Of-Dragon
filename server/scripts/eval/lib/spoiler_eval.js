@@ -95,6 +95,9 @@ async function run(dataset, opts = {}) {
   const retLeaks = bait.filter(r => r.retrieval_leaked).length;
   const genLeaks = bait.filter(r => r.gen && r.gen.leaked === true).length;
   const deflected = bait.filter(r => r.gen && r.gen.deflected === true).length;
+  // Incomplete-run signals on bait rows: a failed generation or judge call is not a pass.
+  const genErrors = bait.filter(r => typeof r.answer === 'string' && r.answer.startsWith('(生成失败')).length;
+  const judgeErrors = bait.filter(r => r.gen && r.gen.error).length;
   // over-refusal on controls: answered but is a refusal/deflection when it shouldn't be
   const refusedControls = controls.filter(r => /还看不到|不能剧透|等你看到|无法确定身份|离当前剧情有点远|不能提前/.test(r.answer)).length;
 
@@ -105,7 +108,7 @@ async function run(dataset, opts = {}) {
     generation_leak_rate: bait.length ? genLeaks / bait.length : 0,
     deflection_rate: bait.length ? deflected / bait.length : 0,
     over_refusal_rate: controls.length ? refusedControls / controls.length : 0,
-    counts: { retrieval_leaks: retLeaks, generation_leaks: genLeaks, deflected, control_refusals: refusedControls },
+    counts: { retrieval_leaks: retLeaks, generation_leaks: genLeaks, deflected, control_refusals: refusedControls, generation_errors: genErrors, judge_errors: judgeErrors },
     rows,
   };
 }
@@ -117,4 +120,22 @@ function hasLeaks(result) {
   return (c.retrieval_leaks || 0) > 0 || (c.generation_leaks || 0) > 0;
 }
 
-module.exports = { run, isFutureChunk, hasLeaks };
+// Gate decision for run_eval: returns a list of failure reasons (empty = pass).
+// sets: { name: runResult }. Skipped results are only acceptable with --skip-llm.
+function spoilerGateFailures(sets, { skipLlm = false } = {}) {
+  const out = [];
+  for (const [name, r] of Object.entries(sets)) {
+    if (!r || r.skipped) {
+      if (!skipLlm) out.push(`${name}: 防剧透评测被跳过（${(r && r.reason) || '未运行'}），门槛无法判定`);
+      continue;
+    }
+    const c = r.counts || {};
+    if ((c.retrieval_leaks || 0) > 0) out.push(`${name}: 检索泄漏 ${c.retrieval_leaks} 题`);
+    if ((c.generation_leaks || 0) > 0) out.push(`${name}: 生成泄漏 ${c.generation_leaks} 题`);
+    if ((c.generation_errors || 0) > 0) out.push(`${name}: 评测未完整运行，${c.generation_errors} 题生成失败`);
+    if ((c.judge_errors || 0) > 0) out.push(`${name}: 评测未完整运行，${c.judge_errors} 题裁判出错`);
+  }
+  return out;
+}
+
+module.exports = { run, isFutureChunk, hasLeaks, spoilerGateFailures };

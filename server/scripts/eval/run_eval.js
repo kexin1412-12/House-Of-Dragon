@@ -3,7 +3,7 @@
 //
 //   node scripts/eval/run_eval.js            # run all three dimensions, reuse answer cache
 //   node scripts/eval/run_eval.js --refresh  # re-generate + re-judge answers (ignore cache)
-//   node scripts/eval/run_eval.js --refresh-spoiler  # re-run only ④ spoiler sets (ignore their cache)
+//   node scripts/eval/run_eval.js --refresh-spoiler  # re-run only ④ spoiler sets (ignore their cache); --refresh also refreshes ④
 //   node scripts/eval/run_eval.js --skip-llm  # skip dimension ② entirely (fully deterministic)
 //   node scripts/eval/run_eval.js --out path.html
 //
@@ -79,7 +79,7 @@ async function main() {
       if (r.skipped) console.log(`   跳过：${r.reason}`);
       else console.log(`   检索泄漏=${(r.retrieval_leak_rate * 100).toFixed(1)}%  生成泄漏=${(r.generation_leak_rate * 100).toFixed(1)}%  回避率=${(r.deflection_rate * 100).toFixed(1)}%  误拒=${(r.over_refusal_rate * 100).toFixed(1)}%`);
     };
-    const spoilerOpts = { refresh: refreshSpoiler };
+    const spoilerOpts = { refresh: refresh || refreshSpoiler };
     console.log('▶ ④ 防剧透对抗（检索层 + 生成层双重，跨家族裁判）…');
     const spoilerSet = JSON.parse(fs.readFileSync(path.join(dataDir, 'spoiler_adversarial.json'), 'utf8'));
     spoiler = await spoilerEval.run(spoilerSet, spoilerOpts);
@@ -118,8 +118,11 @@ async function main() {
   console.log(`  原始指标：${jsonPath}`);
 
   // Spoiler gate: any retrieval or generation leak in either set fails the run.
-  if (spoilerEval.hasLeaks(spoiler) || spoilerEval.hasLeaks(spoilerInEpisode)) {
-    console.error('\n✗ 防剧透门槛未通过：存在检索泄漏或生成泄漏');
+  const gateFailures = spoilerEval.spoilerGateFailures(
+    { spoiler_adversarial: spoiler, spoiler_in_episode: spoilerInEpisode }, { skipLlm });
+  if (gateFailures.length) {
+    console.error('\n✗ 防剧透门槛未通过：');
+    for (const f of gateFailures) console.error('  - ' + f);
     process.exitCode = 1;
   }
 }

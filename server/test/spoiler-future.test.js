@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { isFutureChunk, hasLeaks } = require('../scripts/eval/lib/spoiler_eval');
+const { isFutureChunk, hasLeaks, spoilerGateFailures } = require('../scripts/eval/lib/spoiler_eval');
 
 const ch = (ep, t) => ({ available_from_episode: ep, available_from_time: t });
 
@@ -56,4 +56,24 @@ test('hasLeaks: skipped and clean results pass, any leak fails', () => {
   assert.equal(hasLeaks({ skipped: false, counts: { retrieval_leaks: 0, generation_leaks: 0 } }), false);
   assert.equal(hasLeaks({ skipped: false, counts: { retrieval_leaks: 1, generation_leaks: 0 } }), true);
   assert.equal(hasLeaks({ skipped: false, counts: { retrieval_leaks: 0, generation_leaks: 2 } }), true);
+});
+
+const clean = { skipped: false, counts: { retrieval_leaks: 0, generation_leaks: 0, generation_errors: 0, judge_errors: 0 } };
+const withCounts = (o) => ({ skipped: false, counts: { ...clean.counts, ...o } });
+test('gate: clean passes', () => {
+  assert.deepEqual(spoilerGateFailures({ a: clean, b: clean }, { skipLlm: false }), []);
+});
+test('gate: leaks fail', () => {
+  assert.equal(spoilerGateFailures({ a: withCounts({ retrieval_leaks: 1 }), b: clean }, {}).length, 1);
+  assert.equal(spoilerGateFailures({ a: clean, b: withCounts({ generation_leaks: 2 }) }, {}).length, 1);
+});
+test('gate: skipped fails without skipLlm, passes with it', () => {
+  const sk = { skipped: true, reason: 'no judge model available' };
+  assert.equal(spoilerGateFailures({ a: sk, b: clean }, { skipLlm: false }).length, 1);
+  assert.deepEqual(spoilerGateFailures({ a: sk, b: sk }, { skipLlm: true }), []);
+});
+test('gate: generation or judge errors mean incomplete run', () => {
+  const f = spoilerGateFailures({ a: withCounts({ generation_errors: 1, judge_errors: 2 }) }, {});
+  assert.equal(f.length, 2);
+  assert.match(f.join(' '), /未完整运行/);
 });
