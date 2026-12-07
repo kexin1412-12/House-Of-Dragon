@@ -151,3 +151,23 @@ test('null-t reveal point reached only for strictly earlier episode', () => {
   doc.events[1].story_order_revealed_at = { episode: 'S01E05', t: null };
   assert.equal(getNarrativeAt('v1', cur(3500), { doc }).events.find(e => e.id === 'ev_002').story_order, null);
 });
+
+// ---- final review fixes (I3, belief evidence)
+test('I3 model event title hidden until event end like summary', () => {
+  const doc = makeDoc();
+  doc.events[0].title = 'TITLE';
+  assert.equal(getNarrativeAt('v1', cur(150), { doc }).events[0].title, null);
+  assert.equal(getNarrativeAt('v1', cur(250), { doc }).events[0].title, 'TITLE');
+  assert.equal(doc.events[0].title, 'TITLE');
+});
+
+test('belief evidence gated by reached time', () => {
+  const doc = makeDoc();
+  doc.beliefs[0].evidence = [
+    { kind: 'subtitle', scene_id: 's', start: 110, end: 125, quote: 'x', precision: 'exact' },
+    { kind: 'subtitle', scene_id: 's', start: 180, end: 190, quote: 'y', precision: 'exact' },
+  ];
+  const b = getNarrativeAt('v1', cur(150), { doc }).beliefs.find(x => x.id === 'bf_001');
+  assert.deepEqual(b.evidence.map(e => e.quote), ['x']);
+  assert.equal(doc.beliefs[0].evidence.length, 2);
+});

@@ -65,6 +65,8 @@ function getNarrativeAt(videoId, cursor, opts = {}) {
       evidence: evidenceAt(e.evidence, ep),
       legacy_refs: summaryOut ? e.legacy_refs : null,
       summary: summaryOut ? e.summary : null,
+      // model gap events carry a title; it can name the outcome, so it is gated like summary
+      ...(e.title !== undefined ? { title: summaryOut ? e.title : null } : {}),
       story_order: orderOut ? e.story_order : null,
     };
   });
@@ -77,7 +79,8 @@ function getNarrativeAt(videoId, cursor, opts = {}) {
 
   const known = new Set([...eventIds, ...claimIds]);
   const links = (doc.links || []).filter(l => visible(l) && known.has(l.from) && known.has(l.to));
-  const beliefs = (doc.beliefs || []).filter(b => visible(b) && claimIds.has(b.claim_id));
+  const beliefs = (doc.beliefs || []).filter(b => visible(b) && claimIds.has(b.claim_id))
+    .map(b => ({ ...b, evidence: evidenceAt(b.evidence, b.revealed_at.episode) }));
 
   const questions = [];
   for (const q of doc.questions || []) {
