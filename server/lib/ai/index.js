@@ -54,6 +54,18 @@ function _resolve(task) {
   return { provider, providerName, model };
 }
 
+function _resolveRuntimeFallback(task, activeProviderName) {
+  const cfg = TASK_CONFIG[task];
+  if (!cfg?.fallback || cfg.fallback === activeProviderName) return null;
+  const provider = PROVIDERS[cfg.fallback];
+  if (!provider?.isAvailable()) return null;
+  return {
+    provider,
+    providerName: cfg.fallback,
+    model: cfg.fallbackModel || cfg.model,
+  };
+}
+
 function isAvailable(task) {
   try {
     const { provider } = _resolve(task);
@@ -83,29 +95,50 @@ function describe() {
 }
 
 async function* chatStream({ task, system, messages, maxTokens, temperature, signal }) {
-  const { provider, model, providerName } = _resolve(task);
+  const primary = _resolve(task);
+  const { provider, model, providerName } = primary;
+  let emittedText = false;
   yield { type: 'meta', provider: providerName, model };
-  yield* provider.chatStream({ system, messages, model, maxTokens, temperature, signal });
+  try {
+    for await (const chunk of provider.chatStream({ system, messages, model, maxTokens, temperature, signal })) {
+      if (chunk.type === 'text' && chunk.delta) emittedText = true;
+      yield chunk;
+    }
+  } catch (error) {
+    const fallback = !emittedText && !signal?.aborted
+      ? _resolveRuntimeFallback(task, providerName)
+      : null;
+    if (!fallback) throw error;
+    yield { type: 'meta', provider: fallback.providerName, model: fallback.model, fallbackFrom: providerName };
+    yield* fallback.provider.chatStream({ system, messages, model: fallback.model, maxTokens, temperature, signal });
+  }
 }
 
 async function chat({ task, system, messages, maxTokens, temperature }) {
-  const { provider, model, providerName } = _resolve(task);
-  const result = await provider.chat({ system, messages, model, maxTokens, temperature });
-  return { ...result, provider: providerName, model };
+  const primary = _resolve(task);
+  try {
+    const result = await primary.provider.chat({ system, messages, model: primary.model, maxTokens, temperature });
+    return { ...result, provider: primary.providerName, model: primary.model };
+  } catch (error) {
+    const fallback = _resolveRuntimeFallback(task, primary.providerName);
+    if (!fallback) throw error;
+    const result = await fallback.provider.chat({ system, messages, model: fallback.model, maxTokens, temperature });
+    return { ...result, provider: fallback.providerName, model: fallback.model, fallbackFrom: primary.providerName };
+  }
 }
 
 async function generateStructured({ task, system, messages, schema, schemaName, temperature, maxTokens }) {
-  const { provider, model, providerName } = _resolve(task);
-  const data = await provider.generateStructured({
-    system,
-    messages,
-    model,
-    schema,
-    schemaName,
-    temperature,
-    maxTokens,
-  });
-  return { data, provider: providerName, model };
+  const primary = _resolve(task);
+  const args = { system, messages, schema, schemaName, temperature, maxTokens };
+  try {
+    const data = await primary.provider.generateStructured({ ...args, model: primary.model });
+    return { data, provider: primary.providerName, model: primary.model };
+  } catch (error) {
+    const fallback = _resolveRuntimeFallback(task, primary.providerName);
+    if (!fallback) throw error;
+    const data = await fallback.provider.generateStructured({ ...args, model: fallback.model });
+    return { data, provider: fallback.providerName, model: fallback.model, fallbackFrom: primary.providerName };
+  }
 }
 
 // 单轮工具调用。需要 provider 实现 chatWithTools（目前只有 OpenAI）。
@@ -121,11 +154,12 @@ async function chatWithTools({ task, system, messages, tools, maxTokens, tempera
   return { ...result, provider: providerName, model };
 }
 
+const { traceFunction, traceStream } = require('../trace');
 module.exports = {
-  chat,
-  chatStream,
-  generateStructured,
-  chatWithTools,
+  chat: traceFunction('LLM', chat),
+  chatStream: traceStream(chatStream),
+  generateStructured: traceFunction('LLM', generateStructured),
+  chatWithTools: traceFunction('LLM', chatWithTools),
   isAvailable,
   describe,
   // 暴露原始 provider 供脚本直接使用（如 Whisper）

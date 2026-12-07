@@ -93,6 +93,11 @@ function getVerifiedIds(sessionId) {
   return new Set(SESSIONS.get(sessionId).verified_evidence.map(e => e.id));
 }
 
+function getVerifiedEvidence(sessionId) {
+  if (!sessionId || !SESSIONS.has(sessionId)) return [];
+  return SESSIONS.get(sessionId).verified_evidence.map(e => ({ ...e }));
+}
+
 function getSummary(sessionId) {
   if (!sessionId || !SESSIONS.has(sessionId)) return null;
   const mem = SESSIONS.get(sessionId);
@@ -109,4 +114,4 @@ function clear(sessionId) {
   SESSIONS.delete(sessionId);
 }
 
-module.exports = { getOrCreate, memorize, getVerifiedIds, getSummary, clear };
+module.exports = { getOrCreate, memorize, getVerifiedIds, getVerifiedEvidence, getSummary, clear };

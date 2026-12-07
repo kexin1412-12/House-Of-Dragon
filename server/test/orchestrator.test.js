@@ -35,3 +35,27 @@ test('hybrid path with fake embed client also excludes future chunk', async () =
   });
   assert.ok(!out.map(c => c.id).includes('future'));
 });
+
+test('source canon always stays out of production retrieval', async () => {
+  const sourceChunks = [
+    { id: 'screen', knowledge_type: 'scene_fact', show_id: 's', video_id: 'v1', season: 1,
+      available_from_episode: 'S01E01', available_from_time: null, character_ids: [],
+      content: 'screen fact', retrieval_text: 'dragon screen fact', canon_layer: 'screen_canon',
+      authority_class: 'screen_content' },
+    { id: 'book', knowledge_type: 'lore_card', show_id: 's', video_id: 'v1', season: 1,
+      available_from_episode: 'S01E01', available_from_time: null, character_ids: [],
+      content: 'book fact', retrieval_text: 'dragon book fact', canon_layer: 'source_canon',
+      authority_class: 'official_publisher' },
+  ];
+  const profile = {
+    knowledge_sources: {
+      official_only: true,
+      allowed_authority_classes: ['screen_content', 'official_publisher'],
+    },
+  };
+  const out = await retrieve({
+    query: 'dragon fact', cursor,
+    _deps: { loadChunks: () => sourceChunks, loadShowProfile: () => profile, embedClient: null },
+  });
+  assert.deepEqual(out.map(item => item.id), ['screen']);
+});

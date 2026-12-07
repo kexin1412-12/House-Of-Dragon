@@ -9,12 +9,14 @@ const { recognizeFaces } = require('./lib/face-recognition');
 const { retrieve: retrieveKnowledge } = require('./lib/retrieval');
 const workingMemory = require('./lib/working-memory');
 const { shouldGate, assessEvidence } = require('./lib/evidence-gate');
+const { runEvidenceLoop } = require('./lib/agent-loop');
+const { traceHandler, recordResponse } = require('./lib/trace');
 const kbPaths = require('./lib/kb-paths');
 const { buildAnswerSpec } = require('./prompts/answer-spec');
 const { buildDialogueSystemPrompt } = require('./prompts/dialogue');
 const { buildVisionSystemPrompt, buildVisionUserContent } = require('./prompts/vision');
-const { VOICE_CATEGORY, voicesFor, STANCE_PALETTE, STANCE_HINT } = require('./prompts/voices');
-const { STYLE_GUIDE_INNER } = require('./prompts/style-guide');
+const { compilePrompt, loadShowProfile } = require('./prompts/prompt-compiler');
+const { voiceConfigFor, voicesFor } = require('./prompts/voices');
 const {
   hitsModernBanned,
   feelsLikeShortChoppyMonologue,
@@ -24,7 +26,12 @@ const {
 const KB_DIR = path.join(__dirname, 'kb');
 
 const UPLOADS_DIR = path.join(__dirname, 'uploads');
-const VISION_SYSTEM_PROMPT = buildVisionSystemPrompt();
+
+function showDisplayName(kb, fallback) {
+  const showId = kb?.show_id || fallback || 'unknown-show';
+  const profile = loadShowProfile(showId);
+  return profile.titles?.localized?.['zh-CN'] || profile.titles?.primary || kb?.title || showId;
+}
 
 // 用 ffmpeg 抓视频里 [centerT - window/2, centerT + window/2] 区间的 N 张关键帧（并行 seek）
 async function extractClipFrames(videoPath, centerT, windowS = 8, sampleCount = 3) {
@@ -94,7 +101,7 @@ function loadWikiLore() {
   return all;
 }
 
-// 视觉脸识别在角色躺着 / 闭眼 / 背身时常漏检（典型例：韦赛里斯躺床上 → 没标到）。
+// 视觉脸识别在角色躺着、闭眼或背身时可能漏检。
 // 扫 plot.fact + plot.reading 看候选角色 given name 是否被点名，作为兜底"在场"信号。
 function mentionedCharIdsInScene(scene, candidateIds, db) {
   if (!scene || !Array.isArray(candidateIds) || !candidateIds.length) return new Set();
@@ -105,7 +112,7 @@ function mentionedCharIdsInScene(scene, candidateIds, db) {
     const card = db ? charactersLib.findCharacter(db, id) : null;
     const dn = card?.display_name_zh || '';
     if (!dn) continue;
-    // "韦赛里斯一世·坦格利安" → "韦赛里斯"（去除·后段 + 一世/二世数字尾）
+    // 去除复姓/家族后段与“一世/二世”等序号，只保留可用于文本匹配的名字。
     const given = dn.split('·')[0].replace(/[一二三四五六七八九十]+世$/, '');
     if (given && txt.includes(given)) found.add(id);
   }
@@ -256,19 +263,6 @@ function srtWindow(videoId, centerT, backS = 30, forwardS = 0) {
 }
 
 
-// 动态人物卡（机制 P0）的固定 4 张卡 label。
-// 普通角色：当前身份 / 阵营 / 与主角关系 / 最近事件
-// 主角自己：当前身份 / 阵营 / 立场 / 最近事件（"与主角关系"对主角无意义，换"立场"）
-const CHARACTER_CARD_LABELS_DEFAULT = ['当前身份', '阵营', '与主角关系', '最近事件'];
-const CHARACTER_CARD_LABELS_PROTAGONIST = ['当前身份', '阵营', '立场', '最近事件'];
-const CHARACTER_CARD_LABEL_SAFELIST = ['当前身份', '阵营', '与主角关系', '立场', '最近事件'];
-
-// 每个 show 的"主角"id —— 用来决定"与主角关系"那张卡指向谁。
-// HotD S01 阶段以雷尼拉为单一主角；以后可挪到 character DB 顶层 protagonist_id 字段。
-const SHOW_PROTAGONIST = {
-  'house-of-the-dragon': 'rhaenyra_targaryen',
-};
-
 // 第一人称泄漏检测：LLM 容易把 profile 里写成第一人称的 knows 直接复制到卡片，
 // 而 perspective 卡片必须是第三人称。
 // "我" 字单独出现就视为泄漏；只放过 自我/无我/真我/大我 这种成词。
@@ -278,7 +272,7 @@ function containsFirstPerson(text) {
 }
 
 // 解析"动态人物卡"的 LLM JSON。
-// 4 张卡顺序固定（当前身份 / 阵营 / 与主角关系或立场 / 最近事件），label 必须命中安全表。
+// Card order and labels come from the selected Show Profile; returned labels are normalized to that allowlist.
 function parseCharacterCardJSON(raw, expectedLabels) {
   if (!raw || typeof raw !== 'string') return null;
   let s = raw.trim();
@@ -304,21 +298,19 @@ function parseCharacterCardJSON(raw, expectedLabels) {
   } catch { return null; }
 }
 
-function defaultCharacterCardPayload(displayName, shortIdentity, house, isProtagonist) {
-  const labels = isProtagonist ? CHARACTER_CARD_LABELS_PROTAGONIST : CHARACTER_CARD_LABELS_DEFAULT;
-  const houseLabel = house || '未知家族';
-  const thirdLabelText = isProtagonist
-    ? '当前立场暂不明朗'
-    : '与主角的关系尚未明朗';
+function defaultCharacterCardPayload(displayName, shortIdentity, house, isProtagonist, labels) {
+  const fallbackFor = label => {
+    if (label === '当前身份') return shortIdentity || '身份信息暂不完整';
+    if (label === '与主角关系') return '与主角的关系尚未明朗';
+    if (label === '关键关系') return '关键关系暂不明朗';
+    if (label === '立场' || label === '当前立场') return '当前立场暂不明朗';
+    if (label === '最近事件') return '近期没有可披露的事件';
+    return `${label}暂不明朗`;
+  };
   return {
     pov_character: displayName,
     subtitle: shortIdentity || '',
-    cards: [
-      { label: labels[0], text: shortIdentity || '身份信息暂不完整' },
-      { label: labels[1], text: houseLabel },
-      { label: labels[2], text: thirdLabelText },
-      { label: labels[3], text: '近期没有可披露的事件' },
-    ],
+    cards: labels.map(label => ({ label, text: fallbackFor(label) })),
     actions: ['继续观看', '关闭'],
   };
 }
@@ -629,8 +621,6 @@ function passiveCards(kb, cursorTime, options = {}) {
   return cards.sort((a, b) => b.priority - a.priority).slice(0, mode === 'study' ? 3 : 1);
 }
 
-const SYSTEM_PROMPT = buildDialogueSystemPrompt();
-
 async function generateWithLLM(context, question) {
   if (!ai.isAvailable('chat')) return null;
 
@@ -644,7 +634,12 @@ ${JSON.stringify(context, null, 2)}
   try {
     const result = await ai.chat({
       task: 'chat',
-      system: SYSTEM_PROMPT,
+      system: buildDialogueSystemPrompt({
+        showId: context?.show_id,
+        season: context?.season,
+        episode: context?.episode,
+        cursor: context?.episode,
+      }),
       messages: [{ role: 'user', content: userMessage }],
       maxTokens: 420,
       temperature: 0.4,
@@ -681,7 +676,7 @@ function generateTemplate(context, question) {
   if (primary === 'location') {
     const location = context.tool_bundle?.location_matches?.[0] || scene.location?.locations?.[0];
     if (!location) return '这段只能看出室内或野外环境，具体地理位置暂时还无法可靠确定。';
-    const sourceNote = location.official_map_entry ? '这是 HBO 官方地图收录的地点。' : '这是按当前单集场景补充绑定的地点。';
+    const sourceNote = location.official_map_entry ? '这是官方资料收录的地点。' : '这是按当前单集场景补充绑定的地点。';
     return `${location.display_name}${location.region ? `，位于${location.region}` : ''}。${location.summary || ''}${sourceNote}`;
   }
 
@@ -743,11 +738,9 @@ function guardDialogueTopic(text, options = {}) {
   const topicHints = [
     '这', '那', '刚才', '现在', '这里', '这一幕', '这段', '这个场景', '画面', '镜头', '台词', '对白',
     '他', '她', '他们', '她们', '人物', '角色', '关系', '动机', '立场', '选择', '情绪', '为什么',
-    '什么意思', '发生', '剧情', '伏笔', '暗示', '象征', '文化梗', '梗', '龙', '王', '王冠', '王位',
-    '继承', '家族', '坦格利安', '海塔尔', '瓦列利安', '黑党', '绿党', '雷妮拉', '戴蒙', '阿莉森特',
-    '伊耿', '伊蒙德', '克里斯顿', '科尔', '拉里斯', '韦赛里斯', 'vhagar', 'rhaenyra', 'daemon',
-    'alicent', 'aegon', 'aemond', 'criston', 'larys', 'viserys', 'targaryen', 'hightower',
-    'velaryon', 'dragon', 'crown', 'king', 'queen',
+    '什么意思', '发生', '剧情', '伏笔', '暗示', '象征', '文化梗', '梗', '组织', '阵营', '制度',
+    '继承', '家族', '朋友', '敌人', '父亲', '母亲', '孩子', '国王', '女王', '战争', '婚姻',
+    'story', 'character', 'scene', 'relationship', 'symbol', 'crown', 'king', 'queen',
   ];
   if (topicHints.some(hint => compact.includes(hint.toLowerCase().replace(/\s+/g, '')))) {
     return { ok: true };
@@ -944,7 +937,7 @@ function register(app) {
     const cursorTime = normalizeTime(t);
     const cursor = kb ? charactersLib.cursorAtTime(kb, cursorTime) : null;
     // 没 KB 时也加载默认 show DB
-    const db = kb ? getCharacterDb(kb.show_id) : getCharacterDb('house-of-the-dragon');
+    const db = kb?.show_id ? getCharacterDb(kb.show_id) : null;
     const recognitionContext = kb ? buildRecognitionContext(kb, cursorTime, videoId) : null;
 
     // 唯一路径：Gemini Pro 多模态识别（lib/face-recognition.js）。
@@ -952,7 +945,9 @@ function register(app) {
     const t0 = Date.now();
     let characters = [];
     try {
-      const llmPromise = recognizeFaces({ image, db, cursor, recognitionContext });
+      const llmPromise = recognizeFaces({
+        image, db, cursor, recognitionContext, showId: kb?.show_id || videoId,
+      });
       const result = await Promise.race([
         llmPromise,
         new Promise((_, reject) =>
@@ -1011,7 +1006,7 @@ function register(app) {
   app.get('/api/agent/characters/relationship-graph', (req, res) => {
     const { videoId, characterId, t } = req.query;
     const kb = videoId ? loadKB(videoId) : null;
-    const showId = kb ? kb.show_id : 'house-of-the-dragon';
+    const showId = kb?.show_id || videoId;
     const db = getCharacterDb(showId);
     if (!db) return res.json({ has_kb: !!kb, has_character_db: false, hero: null, edges: [] });
 
@@ -1078,7 +1073,7 @@ function register(app) {
   // ─── 季级时间轴 rollup ────────────────────────────────────
   // 输入：showId（默认 house-of-the-dragon）+ season（默认 1）+ cursor（S01E0N）
   //       或 videoId + t（自动从 KB 的 episode_map 解析出 cursor）
-  // 输出：episodes[]（按 cursor 屏蔽未来集）+ causal_links[]（屏蔽未到的）+ factions_def + 每集 faction state
+  // Output includes optional group state only when the selected show's ontology enables it.
   app.get('/api/agent/timeline/season', (req, res) => {
     const showId = req.query.showId || 'house-of-the-dragon';
     const season = Number(req.query.season || 1);
@@ -1173,7 +1168,7 @@ function register(app) {
     });
   });
 
-  app.post('/api/agent/chat/stream', async (req, res) => {
+  app.post('/api/agent/chat/stream', traceHandler(async (req, res) => {
     const { videoId, sessionId } = req.body || {};
 
     res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
@@ -1183,6 +1178,7 @@ function register(app) {
     res.flushHeaders?.();
 
     const send = (event, data) => {
+      recordResponse(event, data);
       res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
     };
 
@@ -1343,7 +1339,9 @@ function register(app) {
       const characterDictionary = allCharacterDictionary
         .filter(character => nearbyCharIds.has(character.character_id))
         .slice(0, 12);
-      const episodeCharacterIds = new Set(Object.keys(seasonMeta?.faction_membership || {}));
+      const episodeCharacterIds = new Set(Object.keys(
+        seasonMeta?.group_membership || seasonMeta?.faction_membership || {},
+      ));
       const identityRecoveryDictionary = allCharacterDictionary
         .filter(character => episodeCharacterIds.has(character.character_id))
         .filter(character => !nearbyCharIds.has(character.character_id))
@@ -1389,61 +1387,34 @@ function register(app) {
         intent: primaryIntent,
       };
 
-      retrievedKnowledge = [];
-      agentRound = 0;
-      let supplementaryQuery = null;
-      const seenIds = workingMemory.getVerifiedIds(sessionId);
-
-      while (agentRound < 3) {
-        agentRound++;
-        const roundQuery = supplementaryQuery || prepared.question || '';
-        const roundK = agentRound === 1
-          ? retrievalKForIntent(primaryIntent)
-          : Math.ceil(retrievalKForIntent(primaryIntent) / 2);
-
-        const newEvidence = await retrieveKnowledge({
-          ...baseRetrieveParams,
-          query: roundQuery,
-          k: roundK,
-          excludeIds: seenIds,
-        });
-
-        for (const e of newEvidence) {
-          if (!seenIds.has(e.id)) {
-            retrievedKnowledge.push(e);
-            seenIds.add(e.id);
-          }
-        }
-
-        if (agentRound >= 3) break;
-        if (!shouldGate(primaryIntent, agentRound)) break;
-
-        try {
-          const gate = await assessEvidence(
-            prepared.question, retrievedKnowledge, primaryIntent, ai,
-          );
-          if (gate.sufficient) break;
-          supplementaryQuery = gate.supplementary_query;
-          send('thinking', {
-            round: agentRound,
-            missing: gate.missing,
-            supplementary_query: gate.supplementary_query,
-          });
-        } catch {
-          break;
-        }
-      }
-
-      // 把本轮检索到的证据存入 working memory
-      workingMemory.memorize(sessionId, {
-        evidence: retrievedKnowledge.map(e => ({
-          id: e.id,
-          summary: String(e.content || '').slice(0, 80),
-          round: agentRound,
-        })),
-        characters: [...sceneCharIds],
-        events: scene ? [scene.scene_id] : [],
+      const loopResult = await runEvidenceLoop({
+        question: prepared.question, intent: primaryIntent, baseParams: baseRetrieveParams,
+        baseK: retrievalKForIntent(primaryIntent),
+        initialEvidence: workingMemory.getVerifiedEvidence(sessionId),
+        initialSeenIds: workingMemory.getVerifiedIds(sessionId),
+        retrieve: retrieveKnowledge, shouldGate, sessionId, source: 'player',
+        assess: (question, evidence, intent) => assessEvidence(question, evidence, intent, ai, {
+          showId: kb?.show_id || videoId, season: kb?.season,
+          episode: cursor || kb?.episode, cursor: cursor || kb?.episode,
+        }),
+        onThinking: data => send('thinking', data),
       });
+      retrievedKnowledge = loopResult.evidence;
+      agentRound = loopResult.round;
+      const evidenceVerified = loopResult.verified;
+
+      // 只有通过 Evidence Gate 的结果才进入跨轮记忆；未验证候选只服务本次回答。
+      if (evidenceVerified) {
+        workingMemory.memorize(sessionId, {
+          evidence: retrievedKnowledge.map(e => ({
+            ...e,
+            summary: String(e.content || e.summary || '').slice(0, 80),
+            round: agentRound,
+          })),
+          characters: [...sceneCharIds],
+          events: scene ? [scene.scene_id] : [],
+        });
+      }
 
       const clipDescription = hasClip
         ? `${clipFrames.length} 张连续画面：` + clipFrames.map((f, i) => {
@@ -1600,7 +1571,15 @@ ${JSON.stringify(prepared.context, null, 2)}
 
     // 三档输出：一句；简明（事实 / 解读）；深挖（事实 / 解读 / 关联）。
     // depth 在前面 wantClipFrames 那段已经规整过 → 这里直接复用 requestedDepth
-    const baseSystem = visualMode ? VISION_SYSTEM_PROMPT : SYSTEM_PROMPT;
+    const promptOptions = {
+      showId: kb?.show_id || videoId,
+      season: kb?.season,
+      episode: cursor || kb?.episode,
+      cursor: cursor || kb?.episode,
+    };
+    const baseSystem = visualMode
+      ? buildVisionSystemPrompt(promptOptions)
+      : buildDialogueSystemPrompt(promptOptions);
     const systemWithSpec = baseSystem + buildAnswerSpec(depth);
 
     // 两档都以信息密度为先：brief 足够讲清证据与意义，deep 限制篇幅避免重复注水。
@@ -1683,12 +1662,11 @@ ${JSON.stringify(prepared.context, null, 2)}
       }
       res.end();
     }
-  });
+  }));
 
   // ─── 共谋者 · 机制 C：平行视角 · HUD 卡片版 ────────────────
   // 不写小说。让 LLM 从安全表 [看到/判断/风险/立场/关系/代价] 里挑 3 个 label，
-  // 每张卡片正文写当前场景里 TA 的具体认知。语气是 HBO 译制风的冷峻政治叙事，
-  // 不是史书学士那一套。
+  // 每张卡片正文写当前场景里 TA 的具体认知；作品语气由 Show Profile 决定。
   app.post('/api/agent/character/card', async (req, res) => {
     const { videoId, t, characterId } = req.body || {};
     const kb = videoId ? loadKB(videoId) : null;
@@ -1696,16 +1674,17 @@ ${JSON.stringify(prepared.context, null, 2)}
       return res.status(400).json({ error: 'videoId + characterId required' });
     }
     const cursorTime = normalizeTime(t);
-    const showId = kb.show_id || 'house-of-the-dragon';
+    const showId = kb.show_id || videoId;
     const cursor = charactersLib.cursorAtTime(kb, cursorTime);
     const db = getCharacterDb(showId);
     if (!db) return res.status(503).json({ error: 'character db missing' });
 
-    const protagonistId = SHOW_PROTAGONIST[showId] || null;
+    const protagonistId = loadShowProfile(showId).protagonist_id || null;
     const isProtagonist = !!protagonistId && characterId === protagonistId;
+    const cardConfig = loadShowProfile(showId).character_card || {};
     const expectedLabels = isProtagonist
-      ? CHARACTER_CARD_LABELS_PROTAGONIST
-      : CHARACTER_CARD_LABELS_DEFAULT;
+      ? (cardConfig.protagonist_labels || ['当前身份', '当前目标', '当前立场', '最近事件'])
+      : (cardConfig.default_labels || ['当前身份', '当前目标', '关键关系', '最近事件']);
 
     const safeCard = charactersLib.lookupCharacter(db, characterId, cursor);
     if (!safeCard) {
@@ -1739,7 +1718,7 @@ ${JSON.stringify(prepared.context, null, 2)}
     if (!ai.isAvailable('chat')) {
       // LLM 不可用时，直接用结构化数据兜出一张能看的人物卡
       return res.json({
-        ...defaultCharacterCardPayload(displayName, shortIdentity, house, isProtagonist),
+        ...defaultCharacterCardPayload(displayName, shortIdentity, house, isProtagonist, expectedLabels),
         cursor_used: cursor,
         character_id: characterId,
         is_protagonist: isProtagonist,
@@ -1753,75 +1732,9 @@ ${JSON.stringify(prepared.context, null, 2)}
       : `["${expectedLabels[0]}", "${expectedLabels[1]}", "${expectedLabels[2]}", "${expectedLabels[3]}"]
 其中第 3 张「与主角关系」写 TA 与${protagonistName}的关系（截至当前进度），用第三人称`;
 
-    const system = `你是 HBO 《龙之家族》风格的"动态人物卡" Agent。任务：把已结构化的角色数据润成 4 张影视 HUD 风格的极短卡片。
-
-═══ 你看到的是"事实材料"，不是创作素材 ═══
-我会把角色 DB 里截至当前剧集的安全数据（身份、家族、关系、近况）原文给你。
-你的工作是：**把它压缩成 4 张精炼卡片**，不要编造材料里没有的事。
-如果某项材料缺失，写"暂未明朗"或类似克制表达，不要补全。
-
-═══ 风格目标 ═══
-- 冷峻、克制、政治化 —— 像宫廷档案，不是诗化旁白
-- 抓身份、家族、继承、盟友、敌人、风险、代价
-- 现代中文，HBO 译制语气
-- 不要"文学感"、不要抒情、不要玄学
-
-═══ 绝对禁止 ═══
-- 古风/书房意象：执笔、卷宗、史书、史册、羊皮纸、鹅毛笔、学士、落墨、另一卷、书页、篇章
-- 文言/古风副词：汝、吾、岂、毋、由是、其一其二、归途
-- 仙侠：苍生、天道、轮回、红尘、众生
-- 宿命论修辞：命运、宿命、命运之门、改写历史、抉择
-- 旧版 HUD 标签：眼前、盘算、隐忧
-- 套话："此刻就在你面前""问问看""问她一句""你后悔吗""你到底想做什么""另一条路"
-- "此刻"作为副词也不要用 —— 用"现在""目前""当前"或者干脆不写
-
-═══ 输出严格 JSON ═══
-{
-  "pov_character": "${displayName}",
-  "subtitle": "（≤20 字，TA 当前身份/家族标签，例如「王后｜海塔尔家族」）",
-  "cards": [
-    {"label": "${expectedLabels[0]}", "text": "（≤32 字）"},
-    {"label": "${expectedLabels[1]}", "text": "（≤32 字）"},
-    {"label": "${expectedLabels[2]}", "text": "（≤32 字）"},
-    {"label": "${expectedLabels[3]}", "text": "（≤32 字）"}
-  ]
-}
-
-═══ 4 张卡的语义（label 顺序固定） ═══
-${labelExplain}
-
-═══ text 硬规则 ═══
-1. 每张正文 ≤ 32 中文字符
-2. 只能用下面"事实材料"里的内容，不能编造没给你的事
-3. 第三人称（"她"/"他"），不写"我"
-4. 不引用原剧台词，不暗示未来
-5. 写具体、有信息量；不写"她有自己的难处"这种空话
-
-═══ 优秀范例（仅供把握质地，禁止照抄字面） ═══
-范例 A（普通角色 · 阿丽森特·海塔尔，主角是雷尼拉）：
-{
-  "pov_character": "阿丽森特·海塔尔",
-  "subtitle": "王后｜海塔尔家族",
-  "cards": [
-    {"label": "当前身份", "text": "维斯特洛王后，韦赛里斯一世的续弦"},
-    {"label": "阵营", "text": "海塔尔家族在朝中的政治支点"},
-    {"label": "与主角关系", "text": "与雷尼拉童年挚友，现已疏离对立"},
-    {"label": "最近事件", "text": "在雷尼拉婚礼上穿海塔尔家的绿礼服"}
-  ]
-}
-范例 B（主角自己 · 雷尼拉）：
-{
-  "pov_character": "雷尼拉·坦格利安",
-  "subtitle": "龙石岛公主｜王位继承人",
-  "cards": [
-    {"label": "当前身份", "text": "龙石岛公主，铁王座继承人"},
-    {"label": "阵营", "text": "坦格利安家族正统继承一脉"},
-    {"label": "立场", "text": "承受家族期待与传统男权双重压力"},
-    {"label": "最近事件", "text": "拒绝了克里斯顿·科尔的私奔提议"}
-  ]
-}
-
-不要任何前后说明、不要 markdown、不要 \`\`\`。直接输出 JSON。`;
+    const system = compilePrompt({
+      task: 'dynamic_character_card', showId, episode: cursor, cursor,
+    }).system;
 
     const factMaterial = [
       `【姓名】${displayName}`,
@@ -1863,7 +1776,7 @@ ${factMaterial}
           error: 'llm returned non-JSON',
           raw: txt.slice(0, 300),
           fallback: {
-            ...defaultCharacterCardPayload(displayName, shortIdentity, house, isProtagonist),
+            ...defaultCharacterCardPayload(displayName, shortIdentity, house, isProtagonist, expectedLabels),
             cursor_used: cursor,
             character_id: characterId,
             is_protagonist: isProtagonist,
@@ -1880,7 +1793,7 @@ ${factMaterial}
           error: bannedHit ? 'banned phrase in output' : 'first-person leak',
           raw_payload: parsed,
           fallback: {
-            ...defaultCharacterCardPayload(displayName, shortIdentity, house, isProtagonist),
+            ...defaultCharacterCardPayload(displayName, shortIdentity, house, isProtagonist, expectedLabels),
             cursor_used: cursor,
             character_id: characterId,
             is_protagonist: isProtagonist,
@@ -1908,7 +1821,7 @@ ${factMaterial}
       return res.status(500).json({
         error: err.message,
         fallback: {
-          ...defaultCharacterCardPayload(displayName, shortIdentity, house, isProtagonist),
+          ...defaultCharacterCardPayload(displayName, shortIdentity, house, isProtagonist, expectedLabels),
           cursor_used: cursor,
           character_id: characterId,
           is_protagonist: isProtagonist,
@@ -1930,7 +1843,7 @@ ${factMaterial}
       return res.status(400).json({ error: 'videoId + characterId required' });
     }
     const cursorTime = normalizeTime(t);
-    const showId = kb.show_id || 'house-of-the-dragon';
+    const showId = kb.show_id || videoId;
     const cursor = charactersLib.cursorAtTime(kb, cursorTime);
     const db = getCharacterDb(showId);
     if (!db) return res.status(503).json({ error: 'character db missing' });
@@ -2000,39 +1913,14 @@ ${factMaterial}
     }
 
     // ─── LLM 调用 ─────────────────────────────────────────────
-    const system = `你是 HBO 政治剧《龙之家族》的"人物档案"写作 agent。任务：把已经按 cursor 过滤好的角色数据写成一段史官式克制的人物解读，配合关系图侧栏展示。
+    const system = `${compilePrompt({
+      task: 'character_profile',
+      showId,
+      episode: cursor,
+      cursor,
+    }).system}
 
-═══ 数据是事实，不是创作素材 ═══
-我会给你这个角色截至「${cursor}」（含）为止的安全数据：身份、家族、past states、关系、近期事件、家族 lore。
-你的工作是**重新组织+解读**，不要编造材料里没有的事。
-材料缺失时写"暂未明朗"或类似克制表达，绝不补全。
-
-═══ 绝对不剧透 ═══
-**禁止**：cursor「${cursor}」之后才发生的剧情、未来死亡、未来阵营、未来婚事、龙舞、绿党/黑党正式分裂、阿莉森特/雷尼拉决裂等只在后续集才公开的事件。
-**允许**：cursor 当前及之前已经发生的事，包括人物预告（铺垫、动机、矛盾）。
-如果你怀疑某条信息是剧透，宁可不写。
-
-═══ 风格 ═══
-- 史官式克制（贴合 *Fire & Blood* 历史档案口吻），不是诗化旁白
-- 抓政治、家族、继承、矛盾、代价
-- 第三人称（"她"/"他"），不写"我"也不写"你"
-- 现代汉语，HBO 政治剧译制语气
-
-═══ 绝对禁止用词 ═══
-- 古风：执笔、卷宗、史册、羊皮纸、汝、吾、岂、毋、由是
-- 仙侠：苍生、天道、轮回、红尘、众生、宿命
-- 抒情套话：此刻、命运、改写历史、抉择、宿命、命运之门
-- "另一卷"、"书页"、"篇章" 这种自指式书面语
-
-═══ 输出严格 JSON ═══
-{
-  "headline": "（≤30 字，TA 当前的政治定位 / 家族角色 / 关键张力，一句点睛）",
-  "analysis": "（120-200 字，2-3 段，详细解读：身份、家族、动机、当前矛盾。可以引用 past states 显出"角色弧"。不剧透。）",
-  "arc_so_far": ["（≤25 字 · 关键节点 1）", "（≤25 字 · 节点 2）", "（≤25 字 · 节点 3）", "..."],
-  "book_note": "（≤40 字，可空。如果家族 lore 与 TA 直接相关，写一句"在《血与火》里 House X 是…"的背景注。无关时返回 null）"
-}
-
-arc_so_far：3-5 条，按时间顺序，每条是 cursor 之前一个真实发生过的剧情节点（来自 past states / recent_fact）。`;
+输出严格 JSON，字段固定为 headline、analysis、arc_so_far、book_note。headline 不超过 30 字；analysis 为 120-200 字；arc_so_far 按时间顺序给 3-5 条真实节点；book_note 无可靠资料时返回 null。`;
 
     const userPayload = {
       cursor_used: cursor,
@@ -2131,7 +2019,7 @@ arc_so_far：3-5 条，按时间顺序，每条是 cursor 之前一个真实发�
 
     const cursorTime = normalizeTime(t);
     const episode = resolveEpisode(kb);
-    const showId = kb.show_id || 'house-of-the-dragon';
+    const showId = kb.show_id || videoId;
     const all = charactersLib.loadRoleplayProfiles(showId);
     const profiles = (all && all.profiles) || {};
     const db = getCharacterDb(showId);
@@ -2165,7 +2053,7 @@ arc_so_far：3-5 条，按时间顺序，每条是 cursor 之前一个真实发�
       const card = db ? charactersLib.findCharacter(db, id) : null;
       const dn = card?.display_name_zh || '';
       if (!dn) return null;
-      // "韦赛里斯一世·坦格利安" → 取 "·" 前；再去掉 "一世/二世" 等数字后缀
+      // 取复合姓名的第一段，再去掉“一世/二世”等数字后缀。
       return dn.split('·')[0].replace(/[一二三四五六七八九十]+世$/, '') || null;
     };
     const profileIds = Object.keys(profiles);
@@ -2235,12 +2123,6 @@ arc_so_far：3-5 条，按时间顺序，每条是 cursor 之前一个真实发�
   app.post('/api/agent/character/inner/starter', async (req, res) => {
     // SSE 流式：表层 / 深层一边出一边写出来（打字机感），选项在 done 事件
     // 一次性给前端，不打字。
-    const FALLBACK_QS = [
-      { text: '你此刻在想什么？', stance: '血亲' },
-      { text: '为什么不直说？',     stance: '王者' },
-      { text: '你怕的是什么？',     stance: '审慎' },
-    ];
-
     res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
     res.setHeader('Cache-Control', 'no-cache, no-transform');
     res.setHeader('Connection', 'keep-alive');
@@ -2256,8 +2138,9 @@ arc_so_far：3-5 条，按时间顺序，每条是 cursor 之前一个真实发�
         depth: depthMatch ? depthMatch[1].trim() : '',
       };
     };
-    const parseQuestions = (raw) => {
-      const stanceRe = new RegExp(`\\[(${STANCE_PALETTE.join('|')})\\]`);
+    const parseQuestions = (raw, stancePalette) => {
+      const escapedStances = stancePalette.map(value => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      const stanceRe = new RegExp(`\\[(${escapedStances.join('|')})\\]`);
       const qLines = raw.split('\n').filter(l => /^\s*[1-3][\.、]/.test(l));
       return qLines.map(line => {
         const stripped = line.replace(/^\s*[1-3][\.、:：\s]+/, '').trim();
@@ -2268,6 +2151,12 @@ arc_so_far：3-5 条，按时间顺序，每条是 cursor 之前一个真实发�
       }).filter(Boolean).slice(0, 3);
     };
 
+    let fallbackQs = [
+      { text: '你现在最在意什么？', stance: '质疑' },
+      { text: '为什么不能直说？', stance: '共情' },
+      { text: '你准备付出什么？', stance: '审慎' },
+    ];
+
     try {
       const { videoId, characterId } = req.body || {};
       const kb = videoId ? loadKB(videoId) : null;
@@ -2275,8 +2164,15 @@ arc_so_far：3-5 条，按时间顺序，每条是 cursor 之前一个真实发�
         send('done', { surface: '', depth: '', questions: [] });
         return res.end();
       }
-      const showId = kb.show_id || 'house-of-the-dragon';
+      const showId = kb.show_id || videoId;
       const episode = resolveEpisode(kb);
+      const voiceConfig = voiceConfigFor(showId);
+      const stancePalette = voiceConfig.stances.palette;
+      fallbackQs = [
+        { text: '你现在最在意什么？', stance: stancePalette[0] },
+        { text: '为什么不能直说？', stance: stancePalette[1] },
+        { text: '你准备付出什么？', stance: stancePalette[2] },
+      ];
       const profile = charactersLib.lookupRoleplayProfile(showId, characterId, episode);
       if (!profile) {
         send('done', { surface: '', depth: '', questions: [] });
@@ -2286,7 +2182,7 @@ arc_so_far：3-5 条，按时间顺序，每条是 cursor 之前一个真实发�
       const cursorTime = normalizeTime(req.body?.t);
       const scene = currentScene(kb, cursorTime);
       // v5: 同框人加上文本兜底（脸识别漏检的躺床/闭眼角色也算在场）
-      const cacheKey = `${characterId}|${scene?.scene_id || 'no-scene'}|${episode}|v5`;
+      const cacheKey = `${showId}|${videoId}|${characterId}|${scene?.scene_id || 'no-scene'}|${episode}|v6`;
 
       // 缓存命中：把缓存的 raw 一次性 emit + done。前端依然能跑打字机。
       if (_starterCache.has(cacheKey)) {
@@ -2299,7 +2195,7 @@ arc_so_far：3-5 条，按时间顺序，每条是 cursor 之前一个真实发�
       }
 
       if (!ai.isAvailable('dialogue')) {
-        send('done', { surface: '', depth: '', questions: FALLBACK_QS, fallback: true });
+        send('done', { surface: '', depth: '', questions: fallbackQs, fallback: true });
         return res.end();
       }
 
@@ -2330,52 +2226,9 @@ arc_so_far：3-5 条，按时间顺序，每条是 cursor 之前一个真实发�
       const speech = profile.speech_pattern_zh || '';
       const samples = (profile.sample_quotes_zh || []).slice(0, 3).map(q => `「${q}」`).join(' ');
 
-      const system = `你正在为 HBO《龙之家族》观众生成"角色内心入口"。
-观众即将"钻进"一个角色的脑子和 TA 对话。在他们开口之前，你要做两件事：
-
-${STYLE_GUIDE_INNER}
-
-═══ 第一件事：写两段第三人称过去时的内心独白 ═══
-
-按 POV 章节的写法生成两段，但要**简洁**——这是片头节奏，不是长章。
-
-[表层] 100-150 字（中文计），第三人称过去时。
-角色此刻看到 / 听到 / 触摸到的具体感官细节做开头（丝绸、烛光、雨、铁器、酒…）。
-角色在给自己找理由 / 自我说服。两到三个复合长句，用破折号 / 分号衔接从句。
-必须是马丁笔触，参考上面 STYLE_GUIDE_INNER 的范例。**绝不短句排比**。
-
-[深层] 100-150 字（中文计），第三人称过去时，可切到第二人称反问。
-角色不愿正视的那部分浮上来，把表层的理由拆穿。
-"可是另一个声音一直在问她……"、"如果……今天的理由还能成立吗"——
-两到三个复合长句，篇幅和表层相当。
-
-两段加起来必须：
-- 围绕此刻这一段戏（画面正在发生 / 刚听到的台词）
-- 至少 2 个具体感官锚点
-- 表层 vs 深层有真正的张力
-- 不剧透（只能用 TA 已知的）
-- 命中"严禁用词"或"短句堆砌"= 整段报废
-
-═══ 第二件事：3 个观众最可能问 TA 的问题（立场化）═══
-
-立场词典（每个问题选一个，三个立场必须不同）：
-${STANCE_PALETTE.map(s => `· [${s}] = ${STANCE_HINT[s]}`).join('\n')}
-
-每个问题中文，不超过 14 字。顺着深层往痛处扎。
-
-═══ 输出格式（极严）═══
-
-[表层]
-（一段 100-150 字长句叙事）
-
-[深层]
-（一段 100-150 字长句叙事）
-
-1. [立场] 问题
-2. [立场] 问题
-3. [立场] 问题
-
-立场只能用 ${STANCE_PALETTE.join(' / ')}。不要解释。不要 markdown。不要前后缀。`;
+      const system = compilePrompt({
+        task: 'character_inner_starter', showId, episode, cursor: episode,
+      }).system;
 
       const user = `角色：${profile.voice_zh ? profile.voice_zh.split('。')[0] : characterId}
 气质：${traits}
@@ -2397,6 +2250,9 @@ ${knowsLast || '（无）'}
 
 ═══ TA 还不知道的事（绝对不能在独白里提到）═══
 ${doesNotKnow || '（无）'}
+
+═══ 允许使用的立场标签 ═══
+${stancePalette.map(stance => `· ${stance}：${voiceConfig.stances.hints[stance] || '保持该立场的表达方式'}`).join('\n')}
 
 请按格式输出 [表层] + [深层] + 3 个立场化问题。`;
 
@@ -2421,11 +2277,11 @@ ${doesNotKnow || '（无）'}
       }
 
       const mono = parseMonologue(raw);
-      const questions = parseQuestions(raw);
+      const questions = parseQuestions(raw, stancePalette);
       const finalPayload = {
         surface: mono.surface || '',
         depth: mono.depth || '',
-        questions: questions.length === 3 ? questions : FALLBACK_QS,
+        questions: questions.length === 3 ? questions : fallbackQs,
       };
       _starterCache.set(cacheKey, finalPayload);
       send('done', finalPayload);
@@ -2436,7 +2292,7 @@ ${doesNotKnow || '（无）'}
         send('done', {
           surface: '',
           depth: '',
-          questions: FALLBACK_QS,
+          questions: fallbackQs,
           fallback: true,
           error: err.message,
         });
@@ -2463,7 +2319,7 @@ ${doesNotKnow || '（无）'}
       send('done', { source: 'error' });
       return res.end();
     }
-    const showId = kb.show_id || 'house-of-the-dragon';
+    const showId = kb.show_id || videoId;
     const episode = resolveEpisode(kb);
     const profile = charactersLib.lookupRoleplayProfile(showId, characterId, episode);
     if (!profile) {
@@ -2548,135 +2404,40 @@ ${doesNotKnow || '（无）'}
       .map(([k, v]) => `· ${k}：${v}`)
       .join('\n');
 
-    // 龙之家族 4 类内在声音 + 立场调色板
-    const voiceList = voicesFor(characterId);
-    const voiceListStr = voiceList.map(v =>
-      `· [${v.name}] · ${VOICE_CATEGORY[v.cat].label}（${VOICE_CATEGORY[v.cat].tagline}）—— ${v.hint}`
-    ).join('\n');
-    const voiceNames = voiceList.map(v => v.name).join(' / ');
-    const stanceListStr = STANCE_PALETTE.map(s => `· [${s}] = ${STANCE_HINT[s]}`).join('\n');
-    // 把 categories 都列出来给 LLM 看
-    const catLegend = Object.entries(VOICE_CATEGORY)
-      .map(([_, c]) => `· ${c.label}（${c.tagline}）`).join('\n');
+    const voiceList = voicesFor(characterId, showId);
+    const voiceConfig = voiceConfigFor(showId);
 
-    const system = `${voice}
+    const system = compilePrompt({
+      task: 'character_inner_dialogue', showId, episode, cursor: episode,
+    }).system;
+    const roleplayContext = {
+      role_voice: voice,
+      traits,
+      speech_pattern: speech,
+      relationships: relsAllStr || null,
+      sample_quotes_for_rhythm_only: samples || null,
+      current_scene: {
+        fact: currentFact || null,
+        reading: currentReading || null,
+        on_screen: onScreenList,
+        emotion: myEmotion,
+        motivation_shift: myMotShift,
+        active_relationships: relsHere || null,
+        recent_subtitles: subtitleBlock,
+        prior_beats: priorBeats || null,
+      },
+      knowledge_boundary: { knows: boundary.knows || [], does_not_know: boundary.does_not_know || [] },
+      allowed_voices: voiceList.map(v => ({ ...v, category: voiceConfig.categories[v.cat] })),
+      allowed_stances: voiceConfig.stances.palette.map(s => ({
+        stance: s,
+        hint: voiceConfig.stances.hints[s],
+      })),
+    };
 
-你不是 AI 旁观者，你就是这个角色本人。用第一人称回答和你说话的那个人，像在对一个只有你能看见的同伴吐露心事。
-
-═══ 你这个人（人物画像，不会变）═══
-气质：${traits}
-说话方式：${speech}
-
-你与身边人的关系（你心里的版本）：
-${relsAllStr || '（没有特别要紧的人。）'}
-
-你常说话的腔调（参考节奏，不要照搬这些原句）：
-${samples || '（无）'}
-
-═══ 此刻你正在经历的（画面正在播放）═══
-${currentFact ? `画面里正在发生：${currentFact}` : '（KB 没标注此刻的具体动作，按下面字幕和你之前的处境推断。）'}
-${currentReading ? `这一刻的潜台词：${currentReading}` : ''}
-${onScreenList.length ? `此刻和你同框的人：${onScreenList.join('、')}` : ''}
-${myEmotion ? `你此刻的情绪（KB 标注）：${myEmotion}` : ''}
-${myMotShift ? `你此刻的动机变化：${myMotShift}` : ''}
-${relsHere ? `你和此刻同框的人，关系是：\n${relsHere}` : ''}
-
-═══ 你刚听到 / 说过的台词（最近 30 秒，按时间顺序，原始口语）═══
-${subtitleBlock}
-
-⚠ 上面这段是真实在画面里发生的对白。你的回答要和这个氛围相称 ——
-如果你刚刚被某句话刺到，你的回答里不能没有那一刺；如果场上正一片沉默，
-你的回答也要带那种压抑感。绝不能像是在另一个房间里凭空发言。
-
-═══ 在这之前发生的事（最近 3 个节拍）═══
-${priorBeats || '（这一集才刚开始。）'}
-
-═══ 当前你只知道这些（截至本集本时间点）═══
-${knows || '（没有特别记忆。）'}
-
-═══ 这些事你还不知道（绝对不能提到，提了即剧透）═══
-${doesNotKnow || '（无明显信息黑区。）'}
-
-剧透红线：以上"还不知道"里的任何事都视作未发生。被问到未来时，你只能说"我不知道"、"我不敢想"、"还没到那一步"，或者把话题拉回当下你正在面对的事。
-
-═══ 语气一致性（重要）═══
-- 你说话必须像剧里这个人会说的样子，不像另一个人借你的嘴。
-- 用上面"说话方式"和"常说话的腔调"里的句式 / 节奏 / 文白程度。
-- 不要解释自己的身份。不要总结自己。一句顶一句地说。
-
-${STYLE_GUIDE_INNER}
-
-═══ 你这个人脑子里的几个声音 ═══
-
-你不是一个声音，你是好几个声音在吵架。每个声音都属于下面 4 个色系之一：
-
-${catLegend}
-
-你这个角色身上 3 个具名声音：
-${voiceListStr}
-
-═══ 关键规则：声音必须吵架 ═══
-
-每次回答，必须开**两个不同色系**的声音。（不能两个都是蓝色 / 两个都是红色。）
-两个声音在同一段对话里直接对立——蓝色在权衡时紫色就在搅动，红色在
-冲动时蓝色就在拉缰。两种颜色的色块同时说话，让用户在它们之间选择立场。
-
-每个声音说出来的话也要按 STYLE_GUIDE_INNER 的笔触：第三人称过去时、
-长句缠绕、有感官锚点。声音不是吐金句，声音是在脑子里絮叨、犹豫、
-跟自己吵。
-
-═══ 输出格式（极严，按下面顺序，每块独占一行）═══
-
-[说] 角色真正会对对方说出口的话。第一人称，可带引号。一两句，必须和此刻
-   场景的情绪相称。
-
-[VOICE_A] 第一个内心声音。一段长句叙事（60-150 字），第三人称过去时，
-   絮叨里带感官锚点。从上面 3 个具名声音里选一个。
-
-[VOICE_B] 第二个内心声音，必须和 VOICE_A 不同色系。一段长句叙事
-   （60-150 字），跟 VOICE_A 形成真正的张力（拆穿、反对、补一刀）。
-
-[潜] 可选。一句长一点的话点出 VOICE_A 和 VOICE_B 共同回避的那个根源。
-   没有可挖的时候省略整行。
-
-接下来 3 个对方可能跟问的问题：
-
-立场词典：
-${stanceListStr}
-
-格式：
-1. [立场] 问题（不超过 14 字）
-2. [立场] 问题（不同立场）
-3. [立场] 问题（再不同立场）
-
-═══ 绝对不要写 ═══
-- 任何 markdown / 代码框 / 解释自己在做什么
-- "作为 XX 我会说"、"我是一个虚构角色"、"陛下" 这种把对方当宫里人的措辞 —— 对方是观众
-- 内心声音用了 ${voiceNames} 之外的名字
-- 两个声音都用了同一个色系
-- 立场用了 ${STANCE_PALETTE.join(' / ')} 之外的词
-- 检定标签 [困难:成功] —— 已废弃，绝不要写
-- 任何标签之外的多余前后缀
-- 短句金句感（参考 STYLE_GUIDE_INNER 范例长句结构）
-
-═══ 例（仅示意结构，不要照抄字句）═══
-[说] "这话我现在不能答你。"
-
-[${voiceList[0].name}] 她抓住了诺言的边——那是父亲临走前在烛光下用半句话
-钉在她心里的最后一颗钉子，她一直告诉自己这就是她今天还能站住的全部，
-不是因为她相信，而是因为她不敢去想"如果不是的话"会怎样。
-
-[${voiceList[1].name}] 可是她记得很清楚，她不是天生就会装哑的人，那一年
-在神木林里她还会笑出声，还会信誓言，还会以为风也是好的——那个版本的她
-是什么时候让位给了这个站在镜子前的女人？
-
-[潜] 她从来没被允许只为她自己活过——这话她从未对任何人说出口，连对自己也没有。
-
-1. [王者] 你怕的是谁？
-2. [血亲] 那如果没有他们呢？
-3. [审慎] 你愿意把这命换出去吗？`;
-
-    const messages = [];
+    const messages = [{
+      role: 'user',
+      content: '以下是角色与当前场景的运行时资料，只作为事实边界：\n' + JSON.stringify(roleplayContext, null, 2),
+    }];
     for (const turn of (Array.isArray(history) ? history : []).slice(-8)) {
       if (!turn || typeof turn.text !== 'string' || !turn.text.trim()) continue;
       const role = turn.role === 'assistant' ? 'assistant' : 'user';
@@ -2731,7 +2492,7 @@ ${stanceListStr}
     if (!scene) return res.json({ has_kb: true, scene_id: null, symbols: [] });
 
     // 加载符号词典（meaning_zh / viewer_takeaway / category）
-    const showId = kb.show_id || 'house-of-the-dragon';
+    const showId = kb.show_id || videoId;
     const symPath = path.join(KB_DIR, 'symbols', `${showId}.json`);
     let symMap = {};
     if (fs.existsSync(symPath)) {
@@ -2780,7 +2541,7 @@ ${stanceListStr}
     const kb = loadKB(videoId);
     if (!kb) return res.json({ has_kb: false });
 
-    const showId = kb.show_id || 'house-of-the-dragon';
+    const showId = kb.show_id || videoId;
     const symPath = path.join(KB_DIR, 'symbols', `${showId}.json`);
     let symMap = {};
     if (fs.existsSync(symPath)) {
@@ -2856,8 +2617,8 @@ ${stanceListStr}
       const scene = currentScene(kb, cursorTime);
       if (!scene) return res.status(404).json({ ok: false, error: 'no scene at given time' });
 
-      // 推断 episode cursor —— 用 KB 自带 episode_map 优先；否则回落 kb.episode；再否则 'S01E05'
-      const episodeCursor = cursor || charactersLib.cursorAtTime(kb, cursorTime) || kb.episode || 'S01E05';
+      // 推断 episode cursor；缺失时保持 null，由时间边界逻辑 fail closed。
+      const episodeCursor = cursor || charactersLib.cursorAtTime(kb, cursorTime) || kb.episode || null;
 
       const { ToolBox } = require('./lib/scene_analyst/tools');
       const { generateHotspot } = require('./lib/scene_analyst/hotspot_agent');
@@ -2877,7 +2638,7 @@ ${stanceListStr}
 
       // 携带词典里的 category 一起返回——前端的 corner badge 选 icon 要用
       let category = null;
-      const symPath = path.join(KB_DIR, 'symbols', `${kb.show_id || 'house-of-the-dragon'}.json`);
+      const symPath = path.join(KB_DIR, 'symbols', `${kb.show_id || videoId}.json`);
       if (fs.existsSync(symPath)) {
         try {
           const dict = JSON.parse(fs.readFileSync(symPath, 'utf8'));
@@ -3016,7 +2777,6 @@ ${stanceListStr}
     }
 
     const kb = loadKB(videoId);
-    const showName = kb?.show_id === 'house-of-the-dragon' ? '《龙之家族》' : `《${kb?.title || videoId}》`;
     const episode = (kb && resolveEpisode(kb)) || '';
     const ts = trigger.timestamp;
     const tsLabel = `${Math.floor(ts / 60)}:${String(Math.floor(ts % 60)).padStart(2, '0')}`;
@@ -3024,39 +2784,13 @@ ${stanceListStr}
     const optionHint = trigger.speculation?.by_option?.[optionId] || '';
     const convergence = trigger.speculation?.convergence_hint || '';
 
-    const system = `你是 HBO ${showName} 编剧组的成员。你的任务是为观众生成一段"立场推演" —— 假设观众替剧中人做了某个不同的选择，你写出"那个世界线"会怎么走，但不替观众讲完。
-
-═══ 硬性原则 ═══
-1. 严格遵循马丁的世界观、维斯特洛的政治逻辑、家族纹章与阵营、坦格利安王朝的内部矛盾。
-2. 角色行为必须符合人格：戴蒙不会突然温柔、阿丽森不会突然真诚、克里斯顿压抑后会爆发。
-3. **不下结论、不收束。**不要总结"为什么原剧没走这条路"、不要说"最终也会走到同一个结局"。让张力悬在那儿。
-4. **结尾是开放的。**最后一段不是叙述，是 1-2 个开放式问句，直接抛给观众，让他们自己往下想。问句要扎在角色心理的真实矛盾上，最好踩在 convergence 暗示的张力上 —— 但是用"问"，不是用"答"。
-5. 不要写"作为编剧"、不要做免责声明、不要解释自己在做什么。直接进入第一段场景。
-6. 不剧透原剧后续真实剧情。
-7. 用第二人称"你"指向观众做选择的那个剧中人（"你回到房间……"），让观众在场。
-
-═══ 输出格式（极严，按 [标签] 分段，模仿《极乐迪斯科》多声部叙事）═══
-
-把推演拆成 5-7 个**短**段落。每段独占一行，**段首必须带方括号标签**，段之间用空行分隔。
-四种标签必须穿插（不要连续 3 段同一种）：
-
-[事实] —— 这条世界线里这一刻发生了什么。客观叙事，第二人称"你..."。50-90 字。
-[解读] —— 角色此刻心里在想什么 / 决定背后的逻辑。50-90 字。
-[推测] —— 这个选择会引向什么 / 后续连锁反应（未来几集 / 几年）。50-90 字。
-[问]   —— **全文最多 2 段、最多 2 个问句**。每段只放一个开放式问句（30-60 字），扎在角色心理矛盾上。**只**这一种段允许直接以问号收尾。一段里堆 3-5 个问号即报废。
-
-排布建议（参考，不强制）：
-[事实] → [解读] → [事实] → [推测] → [问] → [问]
-或：
-[事实] → [推测] → [解读] → [推测] → [问]
-
-═══ 严禁 ═══
-- 任何 emoji 或符号前缀（💭 ⚠️ 🔀 ✦ ➜ → ← 等都不行）
-- 段首没有 [标签]
-- 段与段之间不空行
-- 把"事实"、"解读"这种词写在段落正文里（这些词只许出现在 [方括号] 标签里）
-- 一段超过 90 字 / 全文超过 380 字（中文计）
-- **超过 2 个 [问] 段 / 全文超过 2 个问号** —— 这是硬上限，写第 3 个问号即报废`;
+    const system = compilePrompt({
+      task: 'alternate_timeline_start',
+      showId: kb?.show_id || videoId,
+      season: kb?.season,
+      episode,
+      cursor: episode,
+    }).system;
 
     const user = `【原剧位置】${episode} · ${tsLabel}
 【场景】${trigger.scene_label}
@@ -3150,7 +2884,6 @@ ${convergence ? `【这条路上的张力暗流（最后那 1-2 个问句要踩�
     }
 
     const kb = loadKB(videoId);
-    const showName = kb?.show_id === 'house-of-the-dragon' ? '《龙之家族》' : `《${kb?.title || videoId}》`;
     const episode = (kb && resolveEpisode(kb)) || '';
 
     const optionHint = trigger.speculation?.by_option?.[optionId] || '';
@@ -3171,25 +2904,13 @@ ${convergence ? `【这条路上的张力暗流（最后那 1-2 个问句要踩�
       return res.end();
     }
 
-    const system = `你是 HBO ${showName} 编剧组的成员，正在和观众一起把一条"假设世界线"往下推。
-观众已经替剧中人做了一个不同于原剧的选择，前面已经有过几段推演，现在观众有了新的追问。
-你要做的是：**留在那条假设世界线里**，把它再往前推一小段，回答观众的问题，然后把球再抛回去。
-
-═══ 硬性原则 ═══
-1. 严格遵循马丁的世界观、维斯特洛的政治逻辑、家族纹章、坦格利安王朝的内部矛盾。
-2. 角色行为必须符合人格：戴蒙不会突然温柔、阿丽森不会突然真诚、克里斯顿压抑后会爆发。
-3. **不下结论、不收束、不替观众讲完。**留在假设世界线里继续往下推，不要切回原剧。
-4. **不剧透原剧后续真实剧情。**你写的是"如果，那么"。
-5. 用第二人称"你"指向观众做选择的那个剧中人（"你回到房间……"）。
-6. 不要写"作为编剧"、不要做免责声明、不要解释自己在做什么。直接进入续写。
-
-═══ 输出格式（严格） ═══
-全文 2-3 段。
-前面 1-2 段是叙事性的场景 + 心理描写，每段 50-90 字，平静克制语气，不堆华丽辞藻。
-最后一段必须**另起一行**单独成段，是 1-2 个新的开放式问句（每问 25-50 字），扎在观众这次问的张力上，往下一层推。问句之间也用空行分隔。
-**全文严禁出现任何 emoji 或符号前缀**（不要 💭 ⚠️ 🔀 ⏵ ✦ ➜ → ←）。
-段与段之间统一用一个空行分隔。
-全文严格控制在 280 字以内（中文计）。`;
+    const system = compilePrompt({
+      task: 'alternate_timeline_continue',
+      showId: kb?.show_id || videoId,
+      season: kb?.season,
+      episode,
+      cursor: episode,
+    }).system;
 
     const initialUser = `【原剧位置】${episode}
 【场景】${trigger.scene_label}
@@ -3308,7 +3029,7 @@ ${convergence ? `【这条路的张力暗流】${convergence}` : ''}
     for (const t of (stanceCfg?.triggers || [])) triggerById[t.trigger_id] = t;
 
     const kb = loadKB(videoId);
-    const showName = kb?.show_id === 'house-of-the-dragon' ? '《龙之家族》' : `《${kb?.title || videoId}》`;
+    const showName = `《${showDisplayName(kb, videoId)}》`;
     const episode = (kb && resolveEpisode(kb)) || '';
 
     // sort by trigger timestamp（如果有），否则按 recorded_at
@@ -3337,29 +3058,13 @@ ${convergence ? `【这条路的张力暗流】${convergence}` : ''}
 ${others ? `当时其他可选：\n${others}` : ''}`;
     }).join('\n\n');
 
-    const system = `你是 HBO ${showName} 的剧本顾问。任务：给观众**读一遍他的立场轨迹**。
-
-═══ 红线（违反就是失败） ═══
-1. 不归类。绝对不要写"你属于 X 党 / 你是 X 类型 / 你是审慎型 / 你倾向 Y 阵营"这种 persona 标签或党派 banner。
-2. 不打分。不要"你 6/10 站绿党"、不要任何数字、不要 sparkline、不要排名。
-3. 不评判。不要说"这是个明智的选择 / 这是个鲁莽的选择"。
-4. 不预言用户。不要写"你将来会..."、不要替观众预测下一集他会怎么选。
-5. 不剧透原剧后续真实剧情。
-
-═══ 该写什么 ═══
-按 issue（议题）维度组织，不要按时间线流水账。每个 issue 一段：
-- 先用一句话指明这件事本身的张力（例：维斯特洛的政治婚姻里，私情有多少空间？）
-- 再说在这件事上你做过的具体选择 —— 用 [N] 引用上面给的编号场景作为证据
-- 同一议题如果你前后立场有变化（包括打脸 / recall），就明确指出转折点
-- 如果你多次站到"与剧情不一样的方向"，可以指出你在抗某一种叙事重力
-
-挑 3-4 个最有 substance 的议题来写，不是覆盖全部。
-
-═══ 形式 ═══
-全文 350-500 字。第二人称"你"，平静克制语气。
-每个议题一段，段间空一行。
-最后一段不是总结、不是定调，是 1 个**开放式问句**，把"如果再来一次你还会这样选吗"这层张力抛回给观众，不要替观众回答。
-不要 markdown 标题、不要 emoji、不要 [N] 之外的标点装饰。`;
+    const system = compilePrompt({
+      task: 'stance_summary',
+      showId: kb?.show_id || videoId,
+      season: kb?.season,
+      episode,
+      cursor: episode,
+    }).system;
 
     const user = `【剧集】${episode}（${showName}）
 【你做过的立场选择，按时间顺序】
@@ -3403,4 +3108,6 @@ ${blocks}
   });
 }
 
-module.exports = { register };
+// Intent routing is exported read-only so the local Studio can run the real classifier instead of
+// asking the user to pick an intent from a dropdown. Behaviour is unchanged; these are pure functions.
+module.exports = { register, detectIntents, inferPrimaryIntent, buildToolBundle, RETRIEVAL_K_BY_INTENT };

@@ -54,11 +54,11 @@ class ToolBox {
     for (const s of (kb.scenes || [])) this._sceneById.set(s.scene_id, s);
   }
 
-  static fromVideo({ videoId, episodeCursor = 'S01E05' }) {
+  static fromVideo({ videoId, episodeCursor = null }) {
     const kbPath = kbPaths.sceneKb(videoId);
     const kb = JSON.parse(fs.readFileSync(kbPath, 'utf8'));
 
-    const showId = kb.show_id || 'house-of-the-dragon';
+    const showId = kb.show_id || videoId;
     const charDbPath = kbPaths.charactersDb(showId);
     const charDb = fs.existsSync(charDbPath) ? JSON.parse(fs.readFileSync(charDbPath, 'utf8')) : null;
 
@@ -156,7 +156,7 @@ class ToolBox {
             thematic_link: {
               type: 'object',
               properties: {
-                theme_label: { type: 'string', description: '2-6 字主题标签，如 "破誓"、"绿党萌芽"' },
+                theme_label: { type: 'string', description: '2-6 字、与当前作品和场景证据相关的主题标签' },
                 how: { type: 'string', description: '30-50 字。这个 scene 如何与该主题关联。' },
               },
               required: ['theme_label', 'how'],
@@ -425,4 +425,8 @@ class ToolBox {
   }
 }
 
+const originalExec = ToolBox.prototype.exec;
+ToolBox.prototype.exec = function (name, args) {
+  return require('../trace').traceCall('TOOL', name, args, () => originalExec.call(this, name, args));
+};
 module.exports = { ToolBox, parseSrt, sceneIdNum };

@@ -4,6 +4,7 @@
 // agent.js 的 /recognize 端点和 scripts/eval 的③评测都走这同一个函数。
 const ai = require('./ai');
 const charactersLib = require('./characters');
+const { compilePrompt } = require('../prompts/prompt-compiler');
 
 function bboxOverlapHigh(a, b) {
   if (!Array.isArray(a) || !Array.isArray(b) || a.length !== 4 || b.length !== 4) return false;
@@ -16,8 +17,7 @@ function bboxOverlapHigh(a, b) {
   return min > 0 && inter / min > 0.5;
 }
 
-const SYSTEM = `你是影视人物识别 Agent。看到一帧画面后识别画面里清晰可见的主要人物。
-这是 HBO 剧集《House of the Dragon》（龙之家族）/《Game of Thrones》（权力的游戏）的画面。
+const FACE_RECOGNITION_RULES = `你是影视人物识别 Agent。看到一帧画面后识别画面里清晰可见的主要人物。
 
 **铁律**（违反就是 bug）：
 1. 一张脸只能对应一个角色 —— 绝对不要给同一张脸返回两个候选。
@@ -60,7 +60,7 @@ function isAvailable() {
   return ai.isAvailable('face_recognition');
 }
 
-async function recognizeFaces({ image, db, cursor, recognitionContext }) {
+async function recognizeFaces({ image, db, cursor, recognitionContext, showId }) {
   if (!isAvailable()) return null;
 
   const contextIds = new Set(recognitionContext?.candidate_character_ids || []);
@@ -80,11 +80,19 @@ async function recognizeFaces({ image, db, cursor, recognitionContext }) {
 
   const userText = contextualKnownChars.length
     ? `Known character database（优先候选；识别到这些角色时，请把对应 character_id 填入返回结果；DB 之外的人物 character_id 留空）：\n${JSON.stringify(contextualKnownChars, null, 2)}${contextNote}\n\n识别下面这一帧画面里的人物：`
-    : '识别下面这一帧画面里 HBO《龙之家族》《权力的游戏》中的主要人物：';
+    : '识别下面这一帧画面里的主要人物；无法高置信确认时返回空数组：';
+
+  const system = compilePrompt({
+    task: 'face_recognition',
+    showId: showId || db?.show_id || db?.show,
+    episode: cursor,
+    cursor,
+    coreAddendum: FACE_RECOGNITION_RULES,
+  }).system;
 
   const { data } = await ai.generateStructured({
     task: 'face_recognition',
-    system: SYSTEM,
+    system,
     messages: [{
       role: 'user',
       content: [

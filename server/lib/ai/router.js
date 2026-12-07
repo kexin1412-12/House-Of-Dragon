@@ -43,6 +43,16 @@ const TASK_CONFIG = {
   chat: {
     provider: process.env.AI_CHAT_PROVIDER || 'openai',
     model: process.env.AI_CHAT_MODEL || process.env.OPENAI_MODEL || 'gpt-4o-mini',
+    fallback: 'gemini',
+    fallbackModel: process.env.GEMINI_CHAT_MODEL || 'gemini-2.5-flash',
+  },
+
+  // Agent Loop 的证据充分性判断：要求结构化输出，任一文本模型都可承担。
+  evidence_gate: {
+    provider: process.env.AI_EVIDENCE_GATE_PROVIDER || 'openai',
+    model: process.env.AI_EVIDENCE_GATE_MODEL || process.env.OPENAI_MODEL || 'gpt-4o-mini',
+    fallback: 'gemini',
+    fallbackModel: process.env.GEMINI_CHAT_MODEL || 'gemini-2.5-flash',
   },
 
   // 角色对谈生成：玩家立场选项 / 入场前奏 / 内心声音 —— 文案要尽量贴《血与火》原作口吻，
@@ -58,6 +68,8 @@ const TASK_CONFIG = {
   reasoning: {
     provider: process.env.AI_REASONING_PROVIDER || 'openai',
     model: process.env.AI_REASONING_MODEL || 'gpt-4o',
+    fallback: 'gemini',
+    fallbackModel: process.env.AI_REASONING_FALLBACK_MODEL || 'gemini-2.5-flash',
   },
 
   // Scene-analyst agent：带工具的多轮推理（看 KB / 查角色 / 查母题 / 查字幕）。

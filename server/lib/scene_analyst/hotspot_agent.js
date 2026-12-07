@@ -19,8 +19,9 @@
 const ai = require('../ai');
 const { sceneIdNum } = require('./tools');
 const { ANTI_BLOAT_SCENE_RULES } = require('../../prompts/common/anti-bloat');
+const { compilePrompt } = require('../../prompts/prompt-compiler');
 
-const SYSTEM_PROMPT = `你是 HBO《龙之家族》的"剧情符号热点"撰稿人。
+const HOTSPOT_RULES = `你是当前影视作品的剧情符号热点 Agent。
 
 # 任务
 用户在某个 scene 里指定了一个热点（要么直接挑了符号词典里的某个 symbol_id，要么只给了模糊的中文描述）。请用工具查证后，输出**单个热点条目**——格式与 scene.symbols[] 元素一致：
@@ -47,7 +48,7 @@ const SYSTEM_PROMPT = `你是 HBO《龙之家族》的"剧情符号热点"撰稿
 - meaning_zh 不要照抄词典，要把通用含义"贴"到当前 scene。
 - 不剧透 cursor 之后的事件。
 ${ANTI_BLOAT_SCENE_RULES}
-- 禁止古风词（宿命/此刻/盘算/眼前/红尘/命运），HBO 政治剧的克制口吻。
+- 禁止空泛古风和宿命论套话，使用 Show Profile 指定的作品语气。
 - 工具调用上限 6 次，超额会被强制 finalize。`;
 
 const FINALIZE_TOOL = {
@@ -183,6 +184,14 @@ async function generateHotspot({
   temperature = 0.25,
   log = () => {},
 }) {
+  const systemPrompt = compilePrompt({
+    task: 'hotspot_analysis',
+    showId: kb?.show_id,
+    season: kb?.season,
+    episode: cursor || kb?.episode,
+    cursor: cursor || kb?.episode,
+    coreAddendum: HOTSPOT_RULES,
+  }).system;
   // 用 ToolBox 的所有查询工具 + 自定义 finalize_hotspot
   const queryTools = toolBox.describeTools().filter(t => t.name !== 'finalize_analysis');
   const tools = [...queryTools, FINALIZE_TOOL];
@@ -211,7 +220,7 @@ async function generateHotspot({
     try {
       resp = await callWithRetry(() => ai.chatWithTools({
         task: 'agent_analysis',
-        system: SYSTEM_PROMPT,
+        system: systemPrompt,
         messages,
         tools: activeTools,
         temperature,
@@ -281,4 +290,4 @@ async function generateHotspot({
   return { ok: false, error: `agent did not finalize within ${maxIters} iters`, transcript, toolCalls: toolCallsLog, usage };
 }
 
-module.exports = { generateHotspot, SYSTEM_PROMPT, FINALIZE_TOOL };
+module.exports = { generateHotspot, HOTSPOT_RULES, FINALIZE_TOOL };

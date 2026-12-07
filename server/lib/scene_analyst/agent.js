@@ -13,14 +13,15 @@
 const ai = require('../ai');
 const { sceneIdNum } = require('./tools');
 const { ANTI_BLOAT_SCENE_RULES, BANNED_CLICHES } = require('../../prompts/common/anti-bloat');
+const { compilePrompt } = require('../../prompts/prompt-compiler');
 
-const SYSTEM_PROMPT = `你是 HBO《龙之家族》的剧情解读 agent。
+const SCENE_ANALYSIS_RULES = `你是当前影视作品的剧情解读 Agent。
 
 # 任务
 为传入的 scene 生成结构化解读。**你必须使用工具**——不要凭印象写。
 建议路径：
   1. 先看 scene 自身和近邻的事实（get_scenes_in_range 取 ±5 个邻居）
-  2. 如果画面里有显著母题（鱼梁木 / 铁王座 / 月亮茶 / 绿色礼服），调 lookup_motif
+  2. 如果画面里有显著且有证据支持的作品母题，调 lookup_motif
   3. 如果不确定某角色当前的政治位置，调 get_character_profile
   4. 如果要找"之前 / 之后是否出现过 X"，调 search_kb_scenes（用 time_lt / time_gt 限定方向）
   5. 调用次数有上限，**最多 8 次**——别浪费。
@@ -30,7 +31,7 @@ const SYSTEM_PROMPT = `你是 HBO《龙之家族》的剧情解读 agent。
 - foreshadowing.target_scene_id 必须**严格大于**当前 scene_id；callback.source_scene_id 必须**严格小于**当前 scene_id。违反时间方向请直接置 null。
 - 没把握就 null。**宁可少出，不要硬塞**。普通对话 scene 经常 foreshadowing 和 callback 都是 null，这是正常的。
 - evidence_used 数组里要列出你**实际依赖**的工具调用，例如 ["lookup_motif(weirwood)", "get_scenes_in_range(s014, s020)"]。这是审计字段，不要造假。
-- HBO 政治剧的克制口吻。**禁止古风**词（宿命/此刻/盘算/隐忧/眼前/红尘/命运）。
+- 使用 Show Profile 指定的作品语气；默认采用克制现代中文，禁止空泛古风和宿命论套话。
 - 具体 > 抽象。"暗示了悲剧" → 垃圾；"预示 27 分钟后 Joffrey 在婚宴上被杀" → 合格。
 ${ANTI_BLOAT_SCENE_RULES}
 
@@ -161,6 +162,14 @@ async function analyzeScene({
   temperature = 0.25,
   log = () => {},
 }) {
+  const systemPrompt = compilePrompt({
+    task: 'scene_analysis',
+    showId: kb?.show_id,
+    season: kb?.season,
+    episode: cursor || kb?.episode,
+    cursor: cursor || kb?.episode,
+    coreAddendum: SCENE_ANALYSIS_RULES,
+  }).system;
   const tools = toolBox.describeTools();
   const messages = [
     { role: 'user', content: buildUserPrompt({ scene, kb, charDb, cursor }) },
@@ -186,7 +195,7 @@ async function analyzeScene({
     try {
       resp = await callWithRetry(() => ai.chatWithTools({
         task: 'agent_analysis',
-        system: SYSTEM_PROMPT,
+        system: systemPrompt,
         messages,
         tools: remaining <= 0 ? tools.filter(t => t.name === 'finalize_analysis') : tools,
         temperature,
@@ -295,4 +304,13 @@ function validateTimeDirection(reading, currentSceneId) {
   return { error: null };
 }
 
-module.exports = { analyzeScene, SYSTEM_PROMPT };
+module.exports = {
+  analyzeScene: options => require('../trace').runTrace('scene-analyst', {
+    sceneId: options.scene?.scene_id, cursor: options.cursor,
+    maxIters: options.maxIters || 12, maxToolCalls: options.maxToolCalls || 8,
+  }, () => analyzeScene(options), {
+    source: 'scene-analyst',
+    sink: require('../agent-loop').readPolicy().recordTraces ? require('../trace').persist : () => {},
+  }),
+  SCENE_ANALYSIS_RULES,
+};
