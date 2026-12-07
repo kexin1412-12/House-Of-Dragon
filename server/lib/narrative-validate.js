@@ -6,6 +6,7 @@ const { epToNum } = require('./retrieval/temporal-filter');
 const EVIDENCE_KINDS = ['subtitle', 'visual', 'knowledge_base'];
 const EPS = 1e-3;
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const fmt = (r) => (r ? `${r.episode}@${r.t}` : String(r));
 
 function validateNarrative(doc, { sceneKb, charDb } = {}) {
@@ -13,16 +14,39 @@ function validateNarrative(doc, { sceneKb, charDb } = {}) {
   const warnings = [];
   const err = (id, msg) => errors.push(`${id || '(no id)'}: ${msg}`);
 
-  const events = doc.events || [];
-  const claims = doc.claims || [];
-  const links = doc.links || [];
-  const beliefs = doc.beliefs || [];
-  const questions = doc.questions || [];
-  const overlays = doc.character_overlays || [];
+  if (!isObj(doc)) return { errors: ['doc: narrative document is not an object'], warnings };
 
-  const scenes = new Map(((sceneKb && sceneKb.scenes) || []).map(s => [s.scene_id, s]));
-  const chars = new Map(((charDb && charDb.characters) || []).map(c => [c.character_id, c]));
-  const rels = (charDb && charDb.relationships) || [];
+  if (epToNum(doc.episode) == null) err('doc', `episode "${doc.episode}" is missing or not a valid episode`);
+  if (!doc.video_id || typeof doc.video_id !== 'string') err('doc', 'video_id is missing');
+  if (!doc.show_id || typeof doc.show_id !== 'string') err('doc', 'show_id is missing');
+
+  // Collections: must be arrays of objects; non-objects are reported and dropped.
+  const coll = (name) => {
+    const v = doc[name];
+    if (!Array.isArray(v)) { err('doc', `${name} must be an array`); return []; }
+    return v.filter((r, i) => {
+      if (isObj(r)) return true;
+      err('doc', `${name}[${i}] is not an object`);
+      return false;
+    });
+  };
+  const events = coll('events');
+  const claims = coll('claims');
+  const links = coll('links');
+  const beliefs = coll('beliefs');
+  const questions = coll('questions');
+  const overlays = coll('character_overlays');
+
+  const objs = (v) => (Array.isArray(v) ? v.filter(isObj) : []);
+  const scenes = new Map(objs(sceneKb && sceneKb.scenes).map(s => [s.scene_id, s]));
+  const chars = new Map(objs(charDb && charDb.characters).map(c => [c.character_id, c]));
+  const rels = objs(charDb && charDb.relationships);
+  // Inner array field: absent/non-array is reported (when required) and treated as empty.
+  const arr = (id, field, v, required = true) => {
+    if (Array.isArray(v)) return v;
+    if (required || v != null) err(id, `${field} must be an array`);
+    return [];
+  };
 
   // 1. unique ids across the whole document
   const seen = new Set();
@@ -42,7 +66,7 @@ function validateNarrative(doc, { sceneKb, charDb } = {}) {
     if (!chars.has(cid)) err(id, `${field} references unknown character "${cid}"`);
   };
   const checkRevealT = (id, field, r) => {
-    if (!r || typeof r !== 'object') return err(id, `${field} missing`);
+    if (!isObj(r)) return err(id, `${field} missing or not an object`);
     if (epToNum(r.episode) == null) err(id, `${field}.episode "${r.episode}" is not a valid episode`);
     if (!isNum(r.t)) err(id, `${field}.t must be a number (got ${JSON.stringify(r.t)})`);
   };
@@ -58,6 +82,7 @@ function validateNarrative(doc, { sceneKb, charDb } = {}) {
     if (!Array.isArray(list)) return err(r.id, 'evidence must be an array');
     for (const [i, ev] of list.entries()) {
       const tag = `evidence[${i}]`;
+      if (!isObj(ev)) { err(r.id, `${tag} is not an object`); continue; }
       checkEnum(r.id, `${tag}.kind`, ev.kind, EVIDENCE_KINDS);
       checkEnum(r.id, `${tag}.precision`, ev.precision, E.EVIDENCE_PRECISION);
       if (!isNum(ev.start) || !isNum(ev.end)) err(r.id, `${tag} start/end must be numbers`);
@@ -69,18 +94,18 @@ function validateNarrative(doc, { sceneKb, charDb } = {}) {
     }
   };
   const checkNotBeforeEvidence = (r) => {
-    const starts = (r.evidence || []).map(e => e.start).filter(isNum);
-    if (!starts.length || !r.revealed_at || !isNum(r.revealed_at.t)) return;
-    if (r.revealed_at.episode !== doc.episode) return;
+    const starts = (Array.isArray(r.evidence) ? r.evidence : []).filter(isObj).map(e => e.start).filter(isNum);
+    if (!starts.length || !isObj(r.revealed_at) || !isNum(r.revealed_at.t)) return;
+    if (epToNum(doc.episode) == null) return; // reported at doc level
     const min = Math.min(...starts);
-    if (r.revealed_at.t < min) err(r.id, `revealed_at ${fmt(r.revealed_at)} is earlier than earliest evidence start ${min}`);
+    if (!revealLte({ episode: doc.episode, t: min }, r.revealed_at)) err(r.id, `revealed_at ${fmt(r.revealed_at)} is earlier than earliest evidence start ${min}`);
   };
 
   const scenesOfEvents = (ids) => {
     const set = new Set();
     for (const id of ids) {
       const e = eventById.get(id);
-      if (e) for (const s of e.scene_ids || []) set.add(s);
+      if (e && Array.isArray(e.scene_ids)) for (const s of e.scene_ids) set.add(s);
     }
     return set;
   };
@@ -89,31 +114,36 @@ function validateNarrative(doc, { sceneKb, charDb } = {}) {
   for (const e of events) {
     checkCommon(e);
     checkRevealT(e.id, 'revealed_at', e.revealed_at);
-    const sids = e.scene_ids || [];
-    if (!sids.length) err(e.id, 'scene_ids is empty');
+    const sids = arr(e.id, 'scene_ids', e.scene_ids);
+    if (!sids.length && Array.isArray(e.scene_ids)) err(e.id, 'scene_ids is empty');
     for (const s of sids) if (!scenes.has(s)) err(e.id, `scene_id "${s}" not in scene KB`);
     const first = scenes.get(sids[0]);
     const last = scenes.get(sids[sids.length - 1]);
-    if (first && Math.abs(e.start - first.start_time) > EPS) {
+    if (!isNum(e.start)) err(e.id, `start must be a number (got ${JSON.stringify(e.start)})`);
+    if (!isNum(e.end)) err(e.id, `end must be a number (got ${JSON.stringify(e.end)})`);
+    if (first && isNum(e.start) && Math.abs(e.start - first.start_time) > EPS) {
       err(e.id, `start ${e.start} != first scene "${sids[0]}" start_time ${first.start_time}`);
     }
-    if (last && Math.abs(e.end - last.end_time) > EPS) {
+    if (last && isNum(e.end) && Math.abs(e.end - last.end_time) > EPS) {
       err(e.id, `end ${e.end} != last scene "${sids[sids.length - 1]}" end_time ${last.end_time}`);
     }
-    for (const p of e.participants || []) {
+    for (const [i, p] of arr(e.id, 'participants', e.participants).entries()) {
+      if (!isObj(p)) { err(e.id, `participants[${i}] is not an object`); continue; }
       checkChar(e.id, 'participant', p.character_id);
       checkEnum(e.id, 'participant role', p.role, E.PARTICIPANT_ROLE);
     }
     checkEvidence(e, new Set(sids), 'the event itself');
-    if (e.revealed_at && isNum(e.revealed_at.t) && isNum(e.start)
-        && e.revealed_at.episode === doc.episode && e.revealed_at.t < e.start) {
+    if (isObj(e.revealed_at) && isNum(e.revealed_at.t) && isNum(e.start) && epToNum(doc.episode) != null
+        && !revealLte({ episode: doc.episode, t: e.start }, e.revealed_at)) {
       err(e.id, `revealed_at ${fmt(e.revealed_at)} is earlier than event start ${e.start}`);
     }
     checkNotBeforeEvidence(e);
     const sor = e.story_order_revealed_at;
     if (sor != null) {
-      if (epToNum(sor.episode) == null) err(e.id, `story_order_revealed_at.episode "${sor.episode}" invalid`);
-      else if (e.revealed_at && !revealLte(e.revealed_at, sor)) {
+      if (!isObj(sor)) err(e.id, 'story_order_revealed_at must be an object or null');
+      else if (epToNum(sor.episode) == null) err(e.id, `story_order_revealed_at.episode "${sor.episode}" invalid`);
+      else if (!isNum(sor.t)) err(e.id, `story_order_revealed_at.t must be a number (got ${JSON.stringify(sor.t)})`);
+      else if (isObj(e.revealed_at) && !revealLte(e.revealed_at, sor)) {
         err(e.id, `story_order_revealed_at ${fmt(sor)} is earlier than revealed_at ${fmt(e.revealed_at)}`);
       }
     }
@@ -125,16 +155,20 @@ function validateNarrative(doc, { sceneKb, charDb } = {}) {
     checkEnum(c.id, 'type', c.type, E.CLAIM_TYPE);
     checkRevealT(c.id, 'revealed_at', c.revealed_at);
     if (c.speaker_id != null) checkChar(c.id, 'speaker_id', c.speaker_id);
-    const about = c.about_event_ids || [];
+    const about = arr(c.id, 'about_event_ids', c.about_event_ids);
+    if (Array.isArray(c.about_event_ids) && !about.length) {
+      err(c.id, 'about_event_ids is empty; a claim must reference at least one event');
+    }
     for (const id of about) if (!eventById.has(id)) err(c.id, `about_event_ids references unknown event "${id}"`);
-    checkEvidence(c, about.length ? scenesOfEvents(about) : null, `its about_event_ids (${about.join(', ')})`);
-    if (c.type === 'inferred' && !(c.evidence || []).length) err(c.id, 'inferred claim has no evidence');
+    checkEvidence(c, scenesOfEvents(about), `its about_event_ids (${about.join(', ')})`);
+    if (c.type === 'inferred' && !(Array.isArray(c.evidence) && c.evidence.length)) err(c.id, 'inferred claim has no evidence');
     checkNotBeforeEvidence(c);
     const tr = c.truth_revealed_at;
     if (tr != null) {
-      if (epToNum(tr.episode) == null) err(c.id, `truth_revealed_at.episode "${tr.episode}" invalid`);
+      if (!isObj(tr)) err(c.id, 'truth_revealed_at must be an object or null');
+      else if (epToNum(tr.episode) == null) err(c.id, `truth_revealed_at.episode "${tr.episode}" invalid`);
       else if (tr.t != null && !isNum(tr.t)) err(c.id, 'truth_revealed_at.t must be a number or null');
-      else if (c.revealed_at && !revealLte(c.revealed_at, tr)) {
+      else if (isObj(c.revealed_at) && !revealLte(c.revealed_at, tr)) {
         err(c.id, `truth_revealed_at ${fmt(tr)} is earlier than revealed_at ${fmt(c.revealed_at)}`);
       }
     }
@@ -153,7 +187,7 @@ function validateNarrative(doc, { sceneKb, charDb } = {}) {
       if (!k) { err(l.id, `${name} references unknown event/claim "${id}"`); continue; }
       if (sig && k !== sig[i]) err(l.id, `${name} "${id}" is a ${k} but ${l.type} requires ${sig[i]}`);
       const rec = eventById.get(id) || claimById.get(id);
-      if (l.revealed_at && rec.revealed_at && !revealLte(rec.revealed_at, l.revealed_at)) {
+      if (isObj(l.revealed_at) && isObj(rec.revealed_at) && !revealLte(rec.revealed_at, l.revealed_at)) {
         err(l.id, `revealed_at ${fmt(l.revealed_at)} is earlier than ${name} "${id}" (${fmt(rec.revealed_at)})`);
       }
     }
@@ -181,15 +215,16 @@ function validateNarrative(doc, { sceneKb, charDb } = {}) {
   // ---- questions
   for (const q of questions) {
     checkCommon(q);
-    for (const id of q.related_event_ids || []) {
+    for (const id of arr(q.id, 'related_event_ids', q.related_event_ids, false)) {
       if (!eventById.has(id)) err(q.id, `related_event_ids references unknown event "${id}"`);
     }
     checkEvidence(q, null);
     if (!Array.isArray(q.status_timeline) || !q.status_timeline.length) err(q.id, 'status_timeline is empty');
-    for (const [i, s] of (q.status_timeline || []).entries()) {
+    for (const [i, s] of (Array.isArray(q.status_timeline) ? q.status_timeline : []).entries()) {
+      if (!isObj(s)) { err(q.id, `status_timeline[${i}] is not an object`); continue; }
       checkEnum(q.id, `status_timeline[${i}].status`, s.status, E.QUESTION_STATUS);
       checkRevealT(q.id, `status_timeline[${i}].from`, s.from);
-      for (const id of s.evidence_claim_ids || []) {
+      for (const id of arr(q.id, `status_timeline[${i}].evidence_claim_ids`, s.evidence_claim_ids, false)) {
         if (!claimById.has(id)) err(q.id, `status_timeline[${i}] references unknown claim "${id}"`);
       }
     }
@@ -205,19 +240,19 @@ function validateNarrative(doc, { sceneKb, charDb } = {}) {
     if (!eventById.has(o.triggered_by_event_id)) {
       err(o.id, `triggered_by_event_id references unknown event "${o.triggered_by_event_id}"`);
     }
-    const ref = o.ref;
+    const ref = isObj(o.ref) ? o.ref : null;
     if (ref && ref.character_id !== undefined) {
       const c = chars.get(ref.character_id);
       if (!c) err(o.id, `ref.character_id "${ref.character_id}" not in character DB`);
       else if (!Number.isInteger(ref.state_index) || ref.state_index < 0
-               || ref.state_index >= (c.state_timeline || []).length) {
+               || ref.state_index >= (Array.isArray(c.state_timeline) ? c.state_timeline : []).length) {
         err(o.id, `ref.state_index ${ref.state_index} out of range for "${ref.character_id}"`);
       }
     } else if (ref && ref.relationship_source !== undefined) {
       const rel = rels.find(r => r.source === ref.relationship_source && r.target === ref.relationship_target);
       if (!rel) err(o.id, `relationship ${ref.relationship_source} -> ${ref.relationship_target} not in character DB`);
       else if (!Number.isInteger(ref.timeline_index) || ref.timeline_index < 0
-               || ref.timeline_index >= (rel.timeline || []).length) {
+               || ref.timeline_index >= (Array.isArray(rel.timeline) ? rel.timeline : []).length) {
         err(o.id, `ref.timeline_index ${ref.timeline_index} out of range for relationship`);
       }
     } else {
@@ -230,7 +265,7 @@ function validateNarrative(doc, { sceneKb, charDb } = {}) {
     warnings.push(`event count ${events.length} is outside the expected 40-60 range`);
   }
   const covered = new Set();
-  for (const c of claims) for (const id of c.about_event_ids || []) covered.add(id);
+  for (const c of claims) if (Array.isArray(c.about_event_ids)) for (const id of c.about_event_ids) covered.add(id);
   for (const e of events) if (!covered.has(e.id)) warnings.push(`${e.id}: event has no claims`);
 
   return { errors, warnings };

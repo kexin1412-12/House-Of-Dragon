@@ -144,3 +144,63 @@ test('rejected records are still validated', () => {
   const d = makeDoc(); d.claims[0].status = 'rejected'; d.claims[0].type = 'bogus';
   assert.ok(has(d, 'cl_001:'));
 });
+
+// ---- fix round 1: assert on message content so another rule can't satisfy a test
+const hasMsg = (doc, prefix, re) => run(doc).errors.some(e => e.startsWith(prefix) && re.test(e));
+
+test('R1 story_order_revealed_at must have numeric t', () => {
+  for (const bad of [null, undefined, '350']) {
+    const d = makeDoc(); d.events[1].story_order_revealed_at = { episode: 'S01E05', t: bad };
+    assert.ok(hasMsg(d, 'ev_002:', /story_order_revealed_at\.t must be a number/), String(bad));
+  }
+  const d = makeDoc(); d.events[1].story_order_revealed_at = null;
+  assert.deepEqual(run(d).errors, []);
+});
+test('R2 earlier-episode reveal is rejected (evidence and event start)', () => {
+  let d = makeDoc(); d.claims[0].revealed_at = { episode: 'S01E04', t: 500 };
+  assert.ok(hasMsg(d, 'cl_001:', /earlier than earliest evidence start/));
+  d = makeDoc(); d.events[1].revealed_at = { episode: 'S01E04', t: 500 };
+  assert.ok(hasMsg(d, 'ev_002:', /earlier than event start/));
+});
+test('R2 doc-level episode / video_id / show_id', () => {
+  let d = makeDoc(); delete d.episode;
+  assert.ok(hasMsg(d, 'doc:', /episode/));
+  d = makeDoc(); d.episode = 'bogus';
+  assert.ok(hasMsg(d, 'doc:', /episode/));
+  d = makeDoc(); delete d.video_id;
+  assert.ok(hasMsg(d, 'doc:', /video_id/));
+  d = makeDoc(); delete d.show_id;
+  assert.ok(hasMsg(d, 'doc:', /show_id/));
+});
+test('R3 missing / non-numeric event start/end is an explicit error', () => {
+  let d = makeDoc(); delete d.events[0].start;
+  assert.ok(hasMsg(d, 'ev_001:', /start must be a number/));
+  d = makeDoc(); d.events[0].end = 'x';
+  assert.ok(hasMsg(d, 'ev_001:', /end must be a number/));
+});
+test('R4 grossly malformed doc reports errors without throwing', () => {
+  const bad = {
+    episode: 'S01E05', video_id: 'v1', show_id: 'show',
+    events: { not: 'array' },
+    claims: [null, { id: 'cl_x', evidence: [null], about_event_ids: 'nope' }],
+    links: [42], beliefs: 'x',
+    questions: [{ id: 'q_x', status_timeline: [null] }],
+    character_overlays: [{ id: 'ov_x', ref: null }],
+  };
+  let r;
+  assert.doesNotThrow(() => { r = run(bad); });
+  assert.ok(r.errors.some(e => /^doc: events must be an array/.test(e)));
+  assert.ok(r.errors.some(e => /^doc: claims\[0\] is not an object/.test(e)));
+  assert.ok(r.errors.some(e => /^cl_x: evidence\[0\] is not an object/.test(e)));
+  assert.ok(r.errors.some(e => /^q_x: status_timeline\[0\] is not an object/.test(e)));
+  assert.ok(r.errors.some(e => /^ov_x: ref must have/.test(e)));
+  assert.doesNotThrow(() => validateNarrative(null, {}));
+  assert.doesNotThrow(() => validateNarrative({}, {}));
+  assert.doesNotThrow(() => validateNarrative(makeDoc(), {}));
+});
+test('R5 claim with empty or missing about_event_ids is an error', () => {
+  let d = makeDoc(); d.claims[0].about_event_ids = [];
+  assert.ok(hasMsg(d, 'cl_001:', /about_event_ids is empty/));
+  d = makeDoc(); delete d.claims[0].about_event_ids;
+  assert.ok(hasMsg(d, 'cl_001:', /about_event_ids must be an array/));
+});
