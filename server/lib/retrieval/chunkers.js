@@ -326,7 +326,13 @@ function chunkNarrative(doc, sceneKb, charDb) {
   const out = [];
   const finish = (chunk, rec) => {
     const model = rec.source === 'model';
-    if (model) chunk.content += UNVERIFIED;
+    if (model) {
+      chunk.content += UNVERIFIED;
+      // not episode-verified screen content; canon_layer stays screen_canon (derived from the
+      // episode), so the source policy still admits it (source-registry isChunkAllowed)
+      chunk.canonicality = 'model_proposed';
+      chunk.authority_class = 'model_inference';
+    }
     chunk.retrieval_text = chunk.content;
     chunk.content_hash = hashContent(chunk.retrieval_text);
     chunk.confidence = model ? 0.6 : 0.9;

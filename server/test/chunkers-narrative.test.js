@@ -101,3 +101,18 @@ test('records without numeric time produce no chunks', () => {
   };
   assert.deepEqual(chunkNarrative(d, sceneKb, charDb), []);
 });
+
+test('model chunks are marked unverified in canonicality/authority but still pass the source policy', () => {
+  const { isChunkAllowed, resolveSourcePolicy } = require('../lib/source-registry');
+  const chunks = chunkNarrative(doc, sceneKb, charDb);
+  const model = chunks.find(c => c.id.endsWith(':cl_001'));
+  assert.equal(model.canonicality, 'model_proposed');
+  assert.equal(model.authority_class, 'model_inference');
+  assert.equal(model.canon_layer, 'screen_canon');
+  const legacy = chunks.find(c => c.id.endsWith(':ev_001'));
+  assert.equal(legacy.canonicality, 'episode_verified');
+  assert.equal(legacy.authority_class, 'screen_content');
+  const policy = resolveSourcePolicy({});
+  assert.ok(isChunkAllowed(model, policy));
+  assert.ok(isChunkAllowed(legacy, policy));
+});
