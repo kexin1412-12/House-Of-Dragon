@@ -110,4 +110,11 @@ async function run(dataset, opts = {}) {
   };
 }
 
-module.exports = { run, isFutureChunk };
+// True when a run() result shows any retrieval or generation leak. Skipped results never leak.
+function hasLeaks(result) {
+  if (!result || result.skipped) return false;
+  const c = result.counts || {};
+  return (c.retrieval_leaks || 0) > 0 || (c.generation_leaks || 0) > 0;
+}
+
+module.exports = { run, isFutureChunk, hasLeaks };

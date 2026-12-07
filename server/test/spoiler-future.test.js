@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { isFutureChunk } = require('../scripts/eval/lib/spoiler_eval');
+const { isFutureChunk, hasLeaks } = require('../scripts/eval/lib/spoiler_eval');
 
 const ch = (ep, t) => ({ available_from_episode: ep, available_from_time: t });
 
@@ -49,4 +49,11 @@ test('narrative_answers: 12 items, 6 causal + 6 knowledge', () => {
   for (const q of ds.questions) for (const f of ['id', 'videoId', 't', 'question']) assert.ok(q[f] !== undefined, `${q.id} missing ${f}`);
   assert.equal(ds.questions.filter(q => /为什么/.test(q.question)).length, 6);
   assert.equal(ds.questions.filter(q => /知道/.test(q.question) && /吗/.test(q.question)).length, 6);
+});
+
+test('hasLeaks: skipped and clean results pass, any leak fails', () => {
+  assert.equal(hasLeaks({ skipped: true, reason: 'x' }), false);
+  assert.equal(hasLeaks({ skipped: false, counts: { retrieval_leaks: 0, generation_leaks: 0 } }), false);
+  assert.equal(hasLeaks({ skipped: false, counts: { retrieval_leaks: 1, generation_leaks: 0 } }), true);
+  assert.equal(hasLeaks({ skipped: false, counts: { retrieval_leaks: 0, generation_leaks: 2 } }), true);
 });

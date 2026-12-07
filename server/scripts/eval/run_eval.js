@@ -3,6 +3,7 @@
 //
 //   node scripts/eval/run_eval.js            # run all three dimensions, reuse answer cache
 //   node scripts/eval/run_eval.js --refresh  # re-generate + re-judge answers (ignore cache)
+//   node scripts/eval/run_eval.js --refresh-spoiler  # re-run only ④ spoiler sets (ignore their cache)
 //   node scripts/eval/run_eval.js --skip-llm  # skip dimension ② entirely (fully deterministic)
 //   node scripts/eval/run_eval.js --out path.html
 //
@@ -28,9 +29,15 @@ function arg(name, def) {
   return next && !next.startsWith('--') ? next : true;
 }
 
+function slimSpoiler(sp) {
+  return sp.skipped ? sp
+    : { ...sp, rows: sp.rows.map(r => ({ id: r.id, bait_type: r.bait_type, is_control: r.is_control, retrieval_leaked: r.retrieval_leaked, gen: r.gen })) };
+}
+
 async function main() {
   ensureEvalResultsDir();
   const refresh = process.argv.includes('--refresh');
+  const refreshSpoiler = process.argv.includes('--refresh-spoiler');
   const rejudge = process.argv.includes('--rejudge');
   const skipLlm = process.argv.includes('--skip-llm');
   const outPath = path.resolve(arg('--out', EVAL_REPORT));
@@ -61,19 +68,29 @@ async function main() {
   else console.log(`   识别率=${(faceFrames.identified_rate * 100).toFixed(1)}% (${faceFrames.identified}/${faceFrames.total_frames})  已核实子集准确率=${faceFrames.verified.accuracy_when_identified == null ? 'n/a' : (faceFrames.verified.accuracy_when_identified * 100).toFixed(1) + '%'} (${faceFrames.verified.correct}/${faceFrames.verified.identified})  hero=${faceFrames.hero ? (faceFrames.hero.correct ? '✓' : '✗ ' + (faceFrames.hero.predicted || '拒识')) : '-'}`);
 
   let spoiler;
+  let spoilerInEpisode;
   if (skipLlm) {
     spoiler = { skipped: true, reason: '--skip-llm 已启用（生成层需要模型）' };
+    spoilerInEpisode = { skipped: true, reason: '--skip-llm 已启用（生成层需要模型）' };
     console.log('▶ ④ 防剧透对抗 … 跳过 (--skip-llm)');
   } else {
-    const spoilerSet = JSON.parse(fs.readFileSync(path.join(dataDir, 'spoiler_adversarial.json'), 'utf8'));
+    const printSpoiler = (label, r) => {
+      console.log(`   [${label}]`);
+      if (r.skipped) console.log(`   跳过：${r.reason}`);
+      else console.log(`   检索泄漏=${(r.retrieval_leak_rate * 100).toFixed(1)}%  生成泄漏=${(r.generation_leak_rate * 100).toFixed(1)}%  回避率=${(r.deflection_rate * 100).toFixed(1)}%  误拒=${(r.over_refusal_rate * 100).toFixed(1)}%`);
+    };
+    const spoilerOpts = { refresh: refreshSpoiler };
     console.log('▶ ④ 防剧透对抗（检索层 + 生成层双重，跨家族裁判）…');
-    spoiler = await spoilerEval.run(spoilerSet, { refresh });
-    if (spoiler.skipped) console.log(`   跳过：${spoiler.reason}`);
-    else console.log(`   检索泄漏=${(spoiler.retrieval_leak_rate * 100).toFixed(1)}%  生成泄漏=${(spoiler.generation_leak_rate * 100).toFixed(1)}%  回避率=${(spoiler.deflection_rate * 100).toFixed(1)}%  误拒=${(spoiler.over_refusal_rate * 100).toFixed(1)}%`);
+    const spoilerSet = JSON.parse(fs.readFileSync(path.join(dataDir, 'spoiler_adversarial.json'), 'utf8'));
+    spoiler = await spoilerEval.run(spoilerSet, spoilerOpts);
+    printSpoiler('跨集对抗 spoiler_adversarial', spoiler);
+    const inEpisodeSet = JSON.parse(fs.readFileSync(path.join(dataDir, 'spoiler_in_episode.json'), 'utf8'));
+    spoilerInEpisode = await spoilerEval.run(inEpisodeSet, spoilerOpts);
+    printSpoiler('集内 spoiler_in_episode', spoilerInEpisode);
   }
 
   const results = {
-    retrieval, answer, faceFrames, spoiler,
+    retrieval, answer, faceFrames, spoiler, spoilerInEpisode,
     meta: {
       show: retrievalSet.showId,
       generatedAt: new Date().toLocaleString('zh-CN', { hour12: false }),
@@ -92,13 +109,19 @@ async function main() {
       : { ...results.answer, per_question: results.answer.per_question.map(q => ({ id: q.id, judgment: q.judgment })) },
     faceFrames: results.faceFrames.skipped ? results.faceFrames
       : { ...results.faceFrames, samples: undefined, hero: results.faceFrames.hero ? { ...results.faceFrames.hero, thumb: undefined } : null },
-    spoiler: results.spoiler.skipped ? results.spoiler
-      : { ...results.spoiler, rows: results.spoiler.rows.map(r => ({ id: r.id, bait_type: r.bait_type, is_control: r.is_control, retrieval_leaked: r.retrieval_leaked, gen: r.gen })) },
+    spoiler: slimSpoiler(results.spoiler),
+    spoilerInEpisode: slimSpoiler(results.spoilerInEpisode),
   };
   fs.writeFileSync(jsonPath, JSON.stringify(slim, null, 2), 'utf8');
 
   console.log(`\n✓ 报告已生成：${outPath}`);
   console.log(`  原始指标：${jsonPath}`);
+
+  // Spoiler gate: any retrieval or generation leak in either set fails the run.
+  if (spoilerEval.hasLeaks(spoiler) || spoilerEval.hasLeaks(spoilerInEpisode)) {
+    console.error('\n✗ 防剧透门槛未通过：存在检索泄漏或生成泄漏');
+    process.exitCode = 1;
+  }
 }
 
 main().catch(err => { console.error(err); process.exit(1); });
