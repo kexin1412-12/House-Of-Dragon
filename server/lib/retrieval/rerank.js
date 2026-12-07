@@ -8,11 +8,11 @@
 // cursor returned near-identical results — see scripts/eval dimension ①.)
 
 const INTENT_TYPE_BONUS = {
-  character: { character_motivation: 3, character_relationship: 2.5, scene_reading: 1 },
+  character: { character_motivation: 3, character_relationship: 2.5, scene_reading: 1, narrative_claim: 2.5 },
   shot: { scene_shot: 3, scene_reading: 2.5, scene_fact: 1 },
-  plot: { scene_fact: 3, scene_reading: 2, external_knowledge: 1 },
+  plot: { scene_fact: 3, scene_reading: 2, external_knowledge: 1, narrative_event: 3 },
   fact: { scene_fact: 3, subtitle_window: 2 },
-  foreshadow: { scene_reading: 3, symbol_occurrence: 2, symbol_definition: 1 },
+  foreshadow: { scene_reading: 3, symbol_occurrence: 2, symbol_definition: 1, narrative_event: 2 },
   emotion: { scene_reading: 2.5, scene_shot: 2 },
   navigation: { scene_fact: 2.5, scene_reading: 1 },
 };

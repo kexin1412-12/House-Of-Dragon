@@ -4,11 +4,18 @@
 const fs = require('fs');
 const path = require('path');
 const kbPaths = require('../lib/kb-paths');
-const { chunkScenes, chunkCharacters, chunkLore, chunkRecap } = require('../lib/retrieval/chunkers');
+const { chunkScenes, chunkCharacters, chunkLore, chunkRecap, chunkNarrative } = require('../lib/retrieval/chunkers');
 const { syncIndex, embedMissing } = require('../lib/retrieval/index-builder');
 const { EMBEDDING_MODEL } = require('../lib/retrieval/vector-store');
 
 function readJson(p) { return JSON.parse(fs.readFileSync(p, 'utf8')); }
+
+// Narrative chunks for one episode; [] when the episode has no narrative.json.
+function gatherNarrativeChunks(vid, charDb) {
+  const p = kbPaths.narrativeKb(vid);
+  if (!fs.existsSync(p)) return [];
+  return chunkNarrative(readJson(p), readJson(kbPaths.sceneKb(vid)), charDb);
+}
 
 async function main() {
   const [showId, ...videoIds] = process.argv.slice(2);
@@ -21,6 +28,8 @@ async function main() {
     fresh.push(...chunkScenes(kb));
   }
   const charPath = kbPaths.charactersDb(showId);
+  const charDb = fs.existsSync(charPath) ? readJson(charPath) : null;
+  for (const vid of videoIds) fresh.push(...gatherNarrativeChunks(vid, charDb));
   if (fs.existsSync(charPath)) {
     fresh.push(...chunkCharacters(readJson(charPath), { show_id: showId, video_id: null, season: 1 }));
   }
@@ -53,4 +62,5 @@ async function main() {
   fs.writeFileSync(outPath, JSON.stringify(merged));
   console.error(`index: +${added.length} ~${updated.length} -${deleted.length}, total ${merged.length} → ${outPath}`);
 }
-main();
+if (require.main === module) main();
+module.exports = { gatherNarrativeChunks };

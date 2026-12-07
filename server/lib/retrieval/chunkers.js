@@ -264,7 +264,66 @@ function chunkRecap(taggedPoints, meta) {
   return out;
 }
 
+const CLAIM_PREFIX = { observed: '画面观察：', inferred: '推断：', world_rule: '世界规则：' };
+const UNVERIFIED = '（AI 提议、未核验）';
+const TRUTH_LABEL = { true: '属实', false: '不属实' };
+
+// Narrative-layer records -> chunks. Rejected records are skipped. Event chunks open at the
+// event END (the summary may describe the whole span); claim chunks open at revealed_at.t and
+// never state whether the claim is true. A claim with a known truth and truth_revealed_at gets a
+// second ":truth" chunk gated at truth_revealed_at (episode-gated when t is null).
+// charDb (optional) supplies display_name_zh for "<name>说：" prefixes; falls back to the speaker id.
+function chunkNarrative(doc, sceneKb, charDb) {
+  if (!doc) return [];
+  const kb = {
+    show_id: doc.show_id || sceneKb?.show_id, video_id: doc.video_id || sceneKb?.video_id,
+    season: sceneKb?.season ?? 1,
+  };
+  const names = new Map((charDb?.characters || []).map(c => [c.character_id, c.display_name_zh]));
+  const out = [];
+  const finish = (chunk, rec) => {
+    const model = rec.source === 'model';
+    if (model) chunk.content += UNVERIFIED;
+    chunk.retrieval_text = chunk.content;
+    chunk.content_hash = hashContent(chunk.retrieval_text);
+    chunk.confidence = model ? 0.6 : 0.9;
+    out.push(chunk);
+  };
+
+  for (const ev of doc.events || []) {
+    if (ev.status === 'rejected' || !ev.summary) continue;
+    finish(makeChunk({
+      kb, id: `${kb.video_id}:narr:${ev.id}`, knowledge_type: 'narrative_event',
+      content: ev.summary, scene_id: (ev.scene_ids || [])[0] || null,
+      episode: ev.revealed_at?.episode || doc.episode,
+      time: typeof ev.end === 'number' ? ev.end : ev.revealed_at?.t,
+      character_ids: (ev.participants || []).map(p => p.character_id).filter(Boolean),
+    }), ev);
+  }
+
+  for (const cl of doc.claims || []) {
+    if (cl.status === 'rejected' || !cl.statement) continue;
+    const prefix = cl.type === 'stated'
+      ? `${names.get(cl.speaker_id) || cl.speaker_id || '有人'}说：`
+      : (CLAIM_PREFIX[cl.type] || '');
+    const common = { kb, knowledge_type: 'narrative_claim', character_ids: cl.speaker_id ? [cl.speaker_id] : [] };
+    finish(makeChunk({
+      ...common, id: `${kb.video_id}:narr:${cl.id}`, content: prefix + cl.statement,
+      episode: cl.revealed_at?.episode || doc.episode, time: cl.revealed_at?.t,
+    }), cl);
+    const label = TRUTH_LABEL[cl.truth];
+    if (label && cl.truth_revealed_at) {
+      finish(makeChunk({
+        ...common, id: `${kb.video_id}:narr:${cl.id}:truth`,
+        content: `${prefix}${cl.statement}（后来揭示：该说法${label}）`,
+        episode: cl.truth_revealed_at.episode, time: cl.truth_revealed_at.t ?? null,
+      }), cl);
+    }
+  }
+  return out;
+}
+
 module.exports = {
   hashContent, episodeForScene, chunkScenes, makeChunk, sceneIdNum, epToNum,
-  sceneCharacterIds, groupSceneWindows, chunkCharacters, chunkLore, chunkRecap,
+  sceneCharacterIds, groupSceneWindows, chunkCharacters, chunkLore, chunkRecap, chunkNarrative,
 };

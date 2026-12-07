@@ -6,6 +6,7 @@ const DEFAULT_QUOTAS = {
   scene_fact: 3, scene_reading: 3, scene_shot: 2, subtitle_window: 2,
   character_state: 2, character_relationship: 2,
   character_motivation: 2, lore_card: 2, external_knowledge: 2,
+  narrative_event: 2, narrative_claim: 3,
 };
 
 function buildContext(rankedChunks, { quotas = DEFAULT_QUOTAS, total = 8 } = {}) {
