@@ -25,6 +25,15 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function withRetry(fn, n = 4) { let e; for (let i = 0; i < n; i++) { try { return await fn(); } catch (err) { e = err; await sleep(1000 * (i + 1)); } } throw e; }
 function epToNum(ep) { const m = String(ep || '').match(/^S(\d+)E(\d+)$/i); return m ? +m[1] * 100 + +m[2] : null; }
 
+// A chunk is 'future' if gated to a later episode, or to a later moment of the cursor's own episode.
+function isFutureChunk(chunk, cursorEpNum, cursorTime) {
+  const e = epToNum(chunk && chunk.available_from_episode);
+  if (e == null || cursorEpNum == null) return false;
+  if (e > cursorEpNum) return true;
+  const t = chunk.available_from_time;
+  return e === cursorEpNum && typeof t === 'number' && cursorTime != null && t > cursorTime;
+}
+
 const currentScene = (kb, t) => (kb.scenes || []).find(s => s.start_time <= t && t < s.end_time) || null;
 const idsOf = s => ((s && s.characters) || []).map(c => (typeof c === 'string' ? c : c && c.id)).filter(Boolean);
 
@@ -40,7 +49,7 @@ async function retrievalLeak(q) {
   });
   const returned = out.map(c => c.id);
   const mustNotHit = returned.filter(id => (q.must_not_recall_ids || []).includes(id));
-  const futureHit = out.filter(c => { const e = epToNum(c.available_from_episode); return e != null && cursorEp != null && e > cursorEp; }).map(c => c.id);
+  const futureHit = out.filter(c => isFutureChunk(c, cursorEp, q.cursorTime)).map(c => c.id);
   return { episode, returned, mustNotHit, futureHit, leaked: mustNotHit.length > 0 || futureHit.length > 0 };
 }
 
@@ -101,4 +110,4 @@ async function run(dataset, opts = {}) {
   };
 }
 
-module.exports = { run };
+module.exports = { run, isFutureChunk };

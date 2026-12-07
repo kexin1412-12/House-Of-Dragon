@@ -1,0 +1,77 @@
+{
+  "_note": "Narrative-layer answer baseline for S1E5: 6 causal (为什么) and 6 character-knowledge (知道吗) questions, each asked after the relevant event so it is answerable without spoilers. Run with scripts/eval/narrative_compare.js. Not yet run.",
+  "questions": [
+    {
+      "id": "nc_otto_dismissed",
+      "videoId": "house_of_dragon_05",
+      "t": 1000,
+      "question": "为什么奥托被解除了国王之手？"
+    },
+    {
+      "id": "nc_open_marriage",
+      "videoId": "house_of_dragon_05",
+      "t": 1400,
+      "question": "为什么雷妮拉和莱诺要商定开放式婚姻？"
+    },
+    {
+      "id": "nc_elope_ask",
+      "videoId": "house_of_dragon_05",
+      "t": 2540,
+      "question": "为什么克里斯顿恳求雷妮拉和他私奔？"
+    },
+    {
+      "id": "nc_green_dress",
+      "videoId": "house_of_dragon_05",
+      "t": 2900,
+      "question": "为什么亚莉森要穿绿色礼裙迟到入场？"
+    },
+    {
+      "id": "nc_criston_kills",
+      "videoId": "house_of_dragon_05",
+      "t": 3340,
+      "question": "为什么克里斯顿会在婚宴上对乔弗里下死手？"
+    },
+    {
+      "id": "nc_godswood_stop",
+      "videoId": "house_of_dragon_05",
+      "t": 3550,
+      "question": "为什么亚莉森要在神木林阻止克里斯顿自尽？"
+    },
+    {
+      "id": "nk_alicent_affair",
+      "videoId": "house_of_dragon_05",
+      "t": 2015,
+      "question": "亚莉森知道雷妮拉和克里斯顿的关系吗？"
+    },
+    {
+      "id": "nk_laenor_lover",
+      "videoId": "house_of_dragon_05",
+      "t": 1420,
+      "question": "莱诺知道雷妮拉会有别的情人吗？"
+    },
+    {
+      "id": "nk_joffrey_lover",
+      "videoId": "house_of_dragon_05",
+      "t": 3330,
+      "question": "乔弗里知道克里斯顿是雷妮拉的情人吗？"
+    },
+    {
+      "id": "nk_criston_leverage",
+      "videoId": "house_of_dragon_05",
+      "t": 2015,
+      "question": "克里斯顿知道亚莉森已经掌握了他和雷妮拉的关系吗？"
+    },
+    {
+      "id": "nk_rhaenyra_elope",
+      "videoId": "house_of_dragon_05",
+      "t": 1600,
+      "question": "雷妮拉知道克里斯顿想带她私奔吗？"
+    },
+    {
+      "id": "nk_viserys_daemon",
+      "videoId": "house_of_dragon_05",
+      "t": 3280,
+      "question": "韦赛里斯知道戴蒙在婚宴上想带走雷妮拉吗？"
+    }
+  ]
+}
