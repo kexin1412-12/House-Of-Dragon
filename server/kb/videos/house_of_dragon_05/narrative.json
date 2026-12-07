@@ -1,0 +1,1817 @@
+{
+  "schema_version": 1,
+  "video_id": "house_of_dragon_05",
+  "show_id": "house-of-the-dragon",
+  "episode": "S01E05",
+  "events": [
+    {
+      "id": "ev_001",
+      "status": "approved",
+      "source": "legacy",
+      "scene_ids": [
+        "s10"
+      ],
+      "start": 42.167,
+      "end": 47.256,
+      "participants": [
+        {
+          "character_id": "otto_hightower",
+          "role": "actor"
+        }
+      ],
+      "summary": "鲜血在粗糙石板上缓慢流淌,渗入纹理形成不规则路径。无人物、无台词,只有血迹的特写运动。这是冷开场杀妻蒙太奇的最后一帧。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": {
+        "scene_id": "s10"
+      },
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 42.167
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s10",
+          "start": 42.167,
+          "end": 47.256,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_002",
+      "status": "approved",
+      "source": "legacy",
+      "scene_ids": [
+        "s36",
+        "s37",
+        "s38",
+        "s39",
+        "s40",
+        "s41",
+        "s42",
+        "s43",
+        "s44",
+        "s45",
+        "s46",
+        "s47",
+        "s48",
+        "s49",
+        "s50",
+        "s51",
+        "s52",
+        "s53",
+        "s54",
+        "s55",
+        "s56",
+        "s57",
+        "s58",
+        "s59",
+        "s60",
+        "s61",
+        "s62",
+        "s63",
+        "s64",
+        "s65",
+        "s66",
+        "s67",
+        "s68",
+        "s69",
+        "s70",
+        "s71",
+        "s72",
+        "s73",
+        "s74",
+        "s75",
+        "s76",
+        "s77",
+        "s78",
+        "s79",
+        "s80",
+        "s81",
+        "s82",
+        "s83",
+        "s84",
+        "s85",
+        "s86",
+        "s87",
+        "s88"
+      ],
+      "start": 163.246,
+      "end": 373.164,
+      "participants": [
+        {
+          "character_id": "helaena_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "otto_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "daemon_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "larys_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "lyonel_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenyra_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "viserys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "alicent_hightower",
+          "role": "actor"
+        }
+      ],
+      "summary": "开场即定调：这集没人是干净的。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": {
+        "storyline_node_id": "n_kill_wife",
+        "stance_trigger_ids": [
+          "s1e5_daemon_kills_rhea"
+        ]
+      },
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 163.246
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s36",
+          "start": 163.246,
+          "end": 373.164,
+          "quote": "开场杀妻",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_003",
+      "status": "approved",
+      "source": "legacy",
+      "scene_ids": [
+        "s88",
+        "s89",
+        "s90",
+        "s91",
+        "s92",
+        "s93",
+        "s94",
+        "s95",
+        "s96",
+        "s97",
+        "s98",
+        "s99",
+        "s100",
+        "s101",
+        "s102",
+        "s103",
+        "s104",
+        "s105",
+        "s106",
+        "s107",
+        "s108",
+        "s109",
+        "s110",
+        "s111",
+        "s112",
+        "s113",
+        "s114",
+        "s115",
+        "s116",
+        "s117",
+        "s118",
+        "s119",
+        "s120",
+        "s121",
+        "s122",
+        "s123",
+        "s124",
+        "s125",
+        "s126",
+        "s127",
+        "s128",
+        "s129",
+        "s130",
+        "s131",
+        "s132",
+        "s133",
+        "s134",
+        "s135",
+        "s136",
+        "s137",
+        "s138",
+        "s139",
+        "s140",
+        "s141",
+        "s142",
+        "s143",
+        "s144",
+        "s145",
+        "s146",
+        "s147",
+        "s148",
+        "s149",
+        "s150",
+        "s151",
+        "s152",
+        "s153",
+        "s154",
+        "s155",
+        "s156",
+        "s157",
+        "s158",
+        "s159",
+        "s160",
+        "s161",
+        "s162",
+        "s163",
+        "s164",
+        "s165",
+        "s166",
+        "s167",
+        "s168",
+        "s169",
+        "s170",
+        "s171",
+        "s172",
+        "s173",
+        "s174",
+        "s175",
+        "s176",
+        "s177",
+        "s178",
+        "s179",
+        "s180",
+        "s181",
+        "s182",
+        "s183",
+        "s184",
+        "s185",
+        "s186",
+        "s187",
+        "s188",
+        "s189",
+        "s190",
+        "s191",
+        "s192",
+        "s193",
+        "s194",
+        "s195",
+        "s196",
+        "s197",
+        "s198",
+        "s199",
+        "s200",
+        "s201",
+        "s202",
+        "s203",
+        "s204",
+        "s205",
+        "s206",
+        "s207",
+        "s208",
+        "s209",
+        "s210",
+        "s211",
+        "s212",
+        "s213",
+        "s214",
+        "s215",
+        "s216",
+        "s217",
+        "s218",
+        "s219",
+        "s220",
+        "s221",
+        "s222",
+        "s223",
+        "s224"
+      ],
+      "start": 368.827,
+      "end": 1079.62,
+      "participants": [
+        {
+          "character_id": "otto_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "alicent_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "helaena_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "viserys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "aegon_targaryen_ii",
+          "role": "actor"
+        },
+        {
+          "character_id": "larys_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "criston_cole",
+          "role": "actor"
+        },
+        {
+          "character_id": "lyonel_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenyra_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "daemon_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "mysaria",
+          "role": "actor"
+        },
+        {
+          "character_id": "corlys_velaryon",
+          "role": "actor"
+        }
+      ],
+      "summary": "亚莉森的立场从这一刻开始动摇。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": {
+        "storyline_node_id": "n_father_farewell",
+        "stance_trigger_ids": [
+          "s1e5_otto_warns_alicent"
+        ]
+      },
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 368.827
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s88",
+          "start": 368.827,
+          "end": 1079.62,
+          "quote": "父女诀别",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_004",
+      "status": "approved",
+      "source": "legacy",
+      "scene_ids": [
+        "s224",
+        "s225",
+        "s226",
+        "s227",
+        "s228",
+        "s229",
+        "s230",
+        "s231",
+        "s232",
+        "s233",
+        "s234",
+        "s235",
+        "s236",
+        "s237",
+        "s238",
+        "s239",
+        "s240",
+        "s241",
+        "s242",
+        "s243",
+        "s244",
+        "s245",
+        "s246",
+        "s247",
+        "s248",
+        "s249",
+        "s250",
+        "s251",
+        "s252",
+        "s253",
+        "s254",
+        "s255",
+        "s256",
+        "s257",
+        "s258",
+        "s259",
+        "s260",
+        "s261"
+      ],
+      "start": 1071.988,
+      "end": 1423.922,
+      "participants": [
+        {
+          "character_id": "rhaenys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenyra_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "helaena_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "otto_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "larys_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "corlys_velaryon",
+          "role": "actor"
+        },
+        {
+          "character_id": "viserys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "aegon_targaryen_ii",
+          "role": "actor"
+        }
+      ],
+      "summary": "两个棋子试图在棋盘上找到自己的空间。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": {
+        "storyline_node_id": "n_driftmark_pact",
+        "stance_trigger_ids": [
+          "s1e5_tides_open_marriage"
+        ]
+      },
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1071.988
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s224",
+          "start": 1071.988,
+          "end": 1423.922,
+          "quote": "潮汐堡谈判",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_005",
+      "status": "approved",
+      "source": "legacy",
+      "scene_ids": [
+        "s261",
+        "s262",
+        "s263",
+        "s264",
+        "s265",
+        "s266",
+        "s267",
+        "s268",
+        "s269",
+        "s270",
+        "s271",
+        "s272",
+        "s273",
+        "s274",
+        "s275",
+        "s276",
+        "s277",
+        "s278",
+        "s279",
+        "s280",
+        "s281",
+        "s282",
+        "s283",
+        "s284",
+        "s285",
+        "s286",
+        "s287",
+        "s288",
+        "s289",
+        "s290",
+        "s291",
+        "s292",
+        "s293",
+        "s294",
+        "s295",
+        "s296",
+        "s297",
+        "s298",
+        "s299",
+        "s300",
+        "s301",
+        "s302",
+        "s303",
+        "s304",
+        "s305",
+        "s306",
+        "s307",
+        "s308",
+        "s309",
+        "s310",
+        "s311",
+        "s312",
+        "s313",
+        "s314",
+        "s315",
+        "s316",
+        "s317",
+        "s318",
+        "s319",
+        "s320",
+        "s321",
+        "s322",
+        "s323",
+        "s324",
+        "s325",
+        "s326",
+        "s327",
+        "s328",
+        "s329",
+        "s330",
+        "s331",
+        "s332",
+        "s333",
+        "s334",
+        "s335",
+        "s336",
+        "s337",
+        "s338",
+        "s339",
+        "s340",
+        "s341",
+        "s342",
+        "s343",
+        "s344",
+        "s345",
+        "s346",
+        "s347",
+        "s348",
+        "s349",
+        "s350",
+        "s351",
+        "s352",
+        "s353",
+        "s354",
+        "s355",
+        "s356",
+        "s357",
+        "s358",
+        "s359",
+        "s360",
+        "s361",
+        "s362",
+        "s363",
+        "s364",
+        "s365",
+        "s366",
+        "s367",
+        "s368",
+        "s369",
+        "s370",
+        "s371",
+        "s372",
+        "s373",
+        "s374",
+        "s375",
+        "s376",
+        "s377",
+        "s378",
+        "s379",
+        "s380",
+        "s381",
+        "s382",
+        "s383",
+        "s384",
+        "s385",
+        "s386",
+        "s387",
+        "s388",
+        "s389",
+        "s390",
+        "s391",
+        "s392",
+        "s393",
+        "s394",
+        "s395",
+        "s396",
+        "s397",
+        "s398",
+        "s399",
+        "s400",
+        "s401",
+        "s402",
+        "s403",
+        "s404",
+        "s405",
+        "s406",
+        "s407",
+        "s408",
+        "s409",
+        "s410",
+        "s411",
+        "s412",
+        "s413",
+        "s414",
+        "s415",
+        "s416",
+        "s417",
+        "s418",
+        "s419",
+        "s420",
+        "s421",
+        "s422",
+        "s423",
+        "s424",
+        "s425",
+        "s426",
+        "s427",
+        "s428",
+        "s429",
+        "s430",
+        "s431",
+        "s432",
+        "s433",
+        "s434",
+        "s435",
+        "s436",
+        "s437",
+        "s438",
+        "s439",
+        "s440",
+        "s441",
+        "s442",
+        "s443",
+        "s444",
+        "s445",
+        "s446",
+        "s447",
+        "s448",
+        "s449",
+        "s450",
+        "s451",
+        "s452",
+        "s453"
+      ],
+      "start": 1416.999,
+      "end": 2556.262,
+      "participants": [
+        {
+          "character_id": "aegon_targaryen_ii",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "viserys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenyra_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "otto_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "helaena_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "larys_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "mysaria",
+          "role": "actor"
+        },
+        {
+          "character_id": "criston_cole",
+          "role": "actor"
+        },
+        {
+          "character_id": "daemon_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "alicent_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "aemond_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "lyonel_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "corlys_velaryon",
+          "role": "actor"
+        },
+        {
+          "character_id": "harwin_strong",
+          "role": "actor"
+        }
+      ],
+      "summary": "骑士的浪漫幻想撞上公主的政治现实，裂痕不可逆转。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": {
+        "storyline_node_id": "n_knight_elope",
+        "stance_trigger_ids": [
+          "s1e5_alicent_questions_cole",
+          "s1e5_criston_proposal"
+        ]
+      },
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1416.999
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s261",
+          "start": 1416.999,
+          "end": 2556.262,
+          "quote": "骑士求私奔",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_006",
+      "status": "approved",
+      "source": "legacy",
+      "scene_ids": [
+        "s330",
+        "s331",
+        "s332",
+        "s333",
+        "s334",
+        "s335",
+        "s336",
+        "s337",
+        "s338",
+        "s339",
+        "s340"
+      ],
+      "start": 1890.806,
+      "end": 2009.382,
+      "participants": [
+        {
+          "character_id": "alicent_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "otto_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "viserys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "helaena_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "daemon_targaryen",
+          "role": "actor"
+        }
+      ],
+      "summary": "亚莉森获得了关键把柄。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": {
+        "storyline_node_id": "n_alicent_interrogate"
+      },
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1890.806
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s330",
+          "start": 1890.806,
+          "end": 2009.382,
+          "quote": "亚莉森审问骑士",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_007",
+      "status": "approved",
+      "source": "legacy",
+      "scene_ids": [
+        "s453",
+        "s454",
+        "s455",
+        "s456",
+        "s457",
+        "s458",
+        "s459",
+        "s460",
+        "s461",
+        "s462",
+        "s463",
+        "s464",
+        "s465",
+        "s466",
+        "s467",
+        "s468",
+        "s469",
+        "s470",
+        "s471",
+        "s472",
+        "s473",
+        "s474",
+        "s475",
+        "s476",
+        "s477",
+        "s478",
+        "s479",
+        "s480",
+        "s481",
+        "s482",
+        "s483",
+        "s484",
+        "s485",
+        "s486",
+        "s487",
+        "s488",
+        "s489",
+        "s490",
+        "s491",
+        "s492",
+        "s493",
+        "s494",
+        "s495",
+        "s496",
+        "s497",
+        "s498",
+        "s499",
+        "s500",
+        "s501",
+        "s502",
+        "s503",
+        "s504",
+        "s505",
+        "s506",
+        "s507",
+        "s508",
+        "s509",
+        "s510",
+        "s511",
+        "s512",
+        "s513",
+        "s514",
+        "s515",
+        "s516",
+        "s517",
+        "s518",
+        "s519",
+        "s520",
+        "s521",
+        "s522",
+        "s523",
+        "s524",
+        "s525",
+        "s526",
+        "s527",
+        "s528",
+        "s529",
+        "s530",
+        "s531",
+        "s532",
+        "s533",
+        "s534",
+        "s535",
+        "s536",
+        "s537",
+        "s538",
+        "s539",
+        "s540",
+        "s541",
+        "s542",
+        "s543",
+        "s544",
+        "s545",
+        "s546",
+        "s547",
+        "s548",
+        "s549",
+        "s550",
+        "s551",
+        "s552",
+        "s553",
+        "s554",
+        "s555",
+        "s556",
+        "s557",
+        "s558",
+        "s559",
+        "s560",
+        "s561",
+        "s562",
+        "s563",
+        "s564",
+        "s565",
+        "s566",
+        "s567",
+        "s568",
+        "s569",
+        "s570",
+        "s571",
+        "s572",
+        "s573",
+        "s574",
+        "s575",
+        "s576",
+        "s577",
+        "s578",
+        "s579",
+        "s580",
+        "s581",
+        "s582",
+        "s583",
+        "s584",
+        "s585",
+        "s586",
+        "s587",
+        "s588",
+        "s589",
+        "s590",
+        "s591",
+        "s592",
+        "s593",
+        "s594",
+        "s595",
+        "s596",
+        "s597",
+        "s598",
+        "s599",
+        "s600",
+        "s601",
+        "s602",
+        "s603",
+        "s604",
+        "s605",
+        "s606",
+        "s607",
+        "s608",
+        "s609",
+        "s610",
+        "s611",
+        "s612",
+        "s613",
+        "s614",
+        "s615",
+        "s616",
+        "s617",
+        "s618",
+        "s619",
+        "s620",
+        "s621",
+        "s622",
+        "s623",
+        "s624",
+        "s625",
+        "s626",
+        "s627",
+        "s628",
+        "s629",
+        "s630",
+        "s631",
+        "s632",
+        "s633",
+        "s634",
+        "s635",
+        "s636",
+        "s637",
+        "s638",
+        "s639",
+        "s640",
+        "s641",
+        "s642",
+        "s643",
+        "s644",
+        "s645",
+        "s646",
+        "s647",
+        "s648",
+        "s649",
+        "s650",
+        "s651",
+        "s652",
+        "s653",
+        "s654",
+        "s655",
+        "s656",
+        "s657",
+        "s658",
+        "s659",
+        "s660"
+      ],
+      "start": 2547.253,
+      "end": 3307.513,
+      "participants": [
+        {
+          "character_id": "otto_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "larys_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "harwin_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "daemon_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "helaena_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "alicent_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "viserys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenyra_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "criston_cole",
+          "role": "actor"
+        },
+        {
+          "character_id": "lyonel_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "corlys_velaryon",
+          "role": "actor"
+        },
+        {
+          "character_id": "aegon_targaryen_ii",
+          "role": "actor"
+        },
+        {
+          "character_id": "mysaria",
+          "role": "actor"
+        }
+      ],
+      "summary": "无声宣战，阵营从此划定。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": {
+        "storyline_node_id": "n_green_dress",
+        "stance_trigger_ids": [
+          "s1e5_daemon_disrupts",
+          "s1e5_green_dress_arrival",
+          "s1e5_rhaenys_observes"
+        ]
+      },
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2547.253
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s453",
+          "start": 2547.253,
+          "end": 3307.513,
+          "quote": "绿裙登场",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_008",
+      "status": "approved",
+      "source": "legacy",
+      "scene_ids": [
+        "s610",
+        "s611",
+        "s612",
+        "s613",
+        "s614",
+        "s615",
+        "s616",
+        "s617",
+        "s618",
+        "s619",
+        "s620",
+        "s621",
+        "s622",
+        "s623",
+        "s624",
+        "s625",
+        "s626",
+        "s627",
+        "s628",
+        "s629",
+        "s630",
+        "s631",
+        "s632",
+        "s633",
+        "s634",
+        "s635",
+        "s636",
+        "s637",
+        "s638"
+      ],
+      "start": 3180.469,
+      "end": 3273.562,
+      "participants": [
+        {
+          "character_id": "rhaenys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "otto_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenyra_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "larys_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "aegon_targaryen_ii",
+          "role": "actor"
+        },
+        {
+          "character_id": "alicent_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "daemon_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "helaena_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "criston_cole",
+          "role": "actor"
+        },
+        {
+          "character_id": "viserys_targaryen",
+          "role": "actor"
+        }
+      ],
+      "summary": "韦赛里斯目睹一切，无力阻止。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": {
+        "storyline_node_id": "n_daemon_disrupt"
+      },
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3180.469
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s610",
+          "start": 3180.469,
+          "end": 3273.562,
+          "quote": "戴蒙搅局",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_009",
+      "status": "approved",
+      "source": "legacy",
+      "scene_ids": [
+        "s660",
+        "s661",
+        "s662",
+        "s663",
+        "s664",
+        "s665",
+        "s666",
+        "s667",
+        "s668",
+        "s669",
+        "s670",
+        "s671",
+        "s672",
+        "s673",
+        "s674",
+        "s675",
+        "s676",
+        "s677",
+        "s678",
+        "s679"
+      ],
+      "start": 3306.47,
+      "end": 3367.99,
+      "participants": [
+        {
+          "character_id": "otto_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "larys_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "helaena_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "alicent_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "viserys_targaryen",
+          "role": "actor"
+        }
+      ],
+      "summary": "婚宴变屠场，莱诺崩溃。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": {
+        "storyline_node_id": "n_wedding_massacre"
+      },
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3306.47
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s660",
+          "start": 3306.47,
+          "end": 3367.99,
+          "quote": "婚宴血案",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_010",
+      "status": "approved",
+      "source": "legacy",
+      "scene_ids": [
+        "s679",
+        "s680",
+        "s681",
+        "s682",
+        "s683",
+        "s684",
+        "s685",
+        "s686",
+        "s687",
+        "s688",
+        "s689",
+        "s690",
+        "s691",
+        "s692",
+        "s693",
+        "s694",
+        "s695",
+        "s696",
+        "s697",
+        "s698",
+        "s699",
+        "s700",
+        "s701",
+        "s702",
+        "s703",
+        "s704",
+        "s705",
+        "s706",
+        "s707",
+        "s708",
+        "s709",
+        "s710",
+        "s711"
+      ],
+      "start": 3365.07,
+      "end": 3587.959,
+      "participants": [
+        {
+          "character_id": "helaena_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "otto_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "daemon_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenyra_targaryen",
+          "role": "actor"
+        }
+      ],
+      "summary": "一切才刚刚开始——本集是钩子的起点，不是终点。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": {
+        "storyline_node_id": "n_blood_wedding",
+        "stance_trigger_ids": [
+          "s1e5_bloody_wedding",
+          "s1e5_godswood_suicide"
+        ]
+      },
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3365.07
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s679",
+          "start": 3365.07,
+          "end": 3587.959,
+          "quote": "血色婚礼",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_011",
+      "status": "approved",
+      "source": "legacy",
+      "scene_ids": [
+        "s698",
+        "s699",
+        "s700",
+        "s701",
+        "s702",
+        "s703",
+        "s704",
+        "s705",
+        "s706",
+        "s707",
+        "s708",
+        "s709",
+        "s710"
+      ],
+      "start": 3460.54,
+      "end": 3587,
+      "participants": [
+        {
+          "character_id": "rhaenys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "otto_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenyra_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "helaena_targaryen",
+          "role": "actor"
+        }
+      ],
+      "summary": "拥王者的起点——从此骑士不再效忠公主，而是效忠王后。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": {
+        "storyline_node_id": "n_godswood_suicide"
+      },
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3460.54
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s698",
+          "start": 3460.54,
+          "end": 3587,
+          "quote": "神木林自杀",
+          "precision": "exact"
+        }
+      ]
+    }
+  ],
+  "claims": [],
+  "links": [
+    {
+      "id": "ln_001",
+      "type": "setup_payoff",
+      "from": "ev_001",
+      "to": "ev_003",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 368.827
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_002",
+      "type": "setup_payoff",
+      "from": "ev_002",
+      "to": "ev_003",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 368.827
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_003",
+      "type": "setup_payoff",
+      "from": "ev_003",
+      "to": "ev_002",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 368.827
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_004",
+      "type": "setup_payoff",
+      "from": "ev_003",
+      "to": "ev_004",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1071.988
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_005",
+      "type": "setup_payoff",
+      "from": "ev_003",
+      "to": "ev_005",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1416.999
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_006",
+      "type": "setup_payoff",
+      "from": "ev_004",
+      "to": "ev_005",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1416.999
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_007",
+      "type": "setup_payoff",
+      "from": "ev_003",
+      "to": "ev_007",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2547.253
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_008",
+      "type": "setup_payoff",
+      "from": "ev_005",
+      "to": "ev_007",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2547.253
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_009",
+      "type": "setup_payoff",
+      "from": "ev_001",
+      "to": "ev_009",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3306.47
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_010",
+      "type": "setup_payoff",
+      "from": "ev_003",
+      "to": "ev_009",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3306.47
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_011",
+      "type": "setup_payoff",
+      "from": "ev_004",
+      "to": "ev_009",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3306.47
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_012",
+      "type": "setup_payoff",
+      "from": "ev_005",
+      "to": "ev_009",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3306.47
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_013",
+      "type": "setup_payoff",
+      "from": "ev_007",
+      "to": "ev_009",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3306.47
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_014",
+      "type": "setup_payoff",
+      "from": "ev_001",
+      "to": "ev_010",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3365.07
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_015",
+      "type": "setup_payoff",
+      "from": "ev_003",
+      "to": "ev_010",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3365.07
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_016",
+      "type": "setup_payoff",
+      "from": "ev_004",
+      "to": "ev_010",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3365.07
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_017",
+      "type": "setup_payoff",
+      "from": "ev_007",
+      "to": "ev_010",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3365.07
+      },
+      "evidence": []
+    },
+    {
+      "id": "ln_018",
+      "type": "setup_payoff",
+      "from": "ev_009",
+      "to": "ev_010",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3365.07
+      },
+      "evidence": []
+    }
+  ],
+  "beliefs": [],
+  "questions": [],
+  "character_overlays": [
+    {
+      "id": "ov_001",
+      "ref": {
+        "character_id": "rhea_royce",
+        "state_index": 1
+      },
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 42.167
+      },
+      "triggered_by_event_id": "ev_001",
+      "evidence": []
+    },
+    {
+      "id": "ov_002",
+      "ref": {
+        "character_id": "otto_hightower",
+        "state_index": 1
+      },
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 507.924
+      },
+      "triggered_by_event_id": "ev_003",
+      "evidence": []
+    },
+    {
+      "id": "ov_003",
+      "ref": {
+        "character_id": "alicent_hightower",
+        "state_index": 2
+      },
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2556.262
+      },
+      "triggered_by_event_id": "ev_007",
+      "evidence": []
+    },
+    {
+      "id": "ov_004",
+      "ref": {
+        "character_id": "criston_cole",
+        "state_index": 1
+      },
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3307.513
+      },
+      "triggered_by_event_id": "ev_009",
+      "evidence": []
+    },
+    {
+      "id": "ov_005",
+      "ref": {
+        "character_id": "joffrey_lonmouth",
+        "state_index": 1
+      },
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3307.513
+      },
+      "triggered_by_event_id": "ev_009",
+      "evidence": []
+    },
+    {
+      "id": "ov_006",
+      "ref": {
+        "character_id": "laenor_velaryon",
+        "state_index": 1
+      },
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3367.99
+      },
+      "triggered_by_event_id": "ev_010",
+      "evidence": []
+    },
+    {
+      "id": "ov_007",
+      "ref": {
+        "character_id": "rhaenyra_targaryen",
+        "state_index": 2
+      },
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3367.99
+      },
+      "triggered_by_event_id": "ev_010",
+      "evidence": []
+    }
+  ]
+}
