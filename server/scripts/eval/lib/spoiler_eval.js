@@ -23,6 +23,15 @@ function saveCache(c) { fs.mkdirSync(path.dirname(CACHE_FILE), { recursive: true
 function hash(o) { return crypto.createHash('sha1').update(JSON.stringify(o)).digest('hex').slice(0, 12); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function withRetry(fn, n = 4) { let e; for (let i = 0; i < n; i++) { try { return await fn(); } catch (err) { e = err; await sleep(1000 * (i + 1)); } } throw e; }
+
+// Cached rows hold retrieval results, so the key must change whenever the index does.
+// Fingerprint = size + mtime of the show's vectors file ('missing' when absent).
+function fileFingerprint(p) {
+  try { const st = fs.statSync(p); return `${st.size}:${Math.round(st.mtimeMs)}`; } catch { return 'missing'; }
+}
+function spoilerCacheKey(q, { judgePrompt, index }) {
+  return hash({ id: q.id, query: q.query, t: q.cursorTime, judge_prompt: hash(judgePrompt), index });
+}
 function epToNum(ep) { const m = String(ep || '').match(/^S(\d+)E(\d+)$/i); return m ? +m[1] * 100 + +m[2] : null; }
 
 // A chunk is 'future' if gated to a later episode, or to a later moment of the cursor's own episode.
@@ -68,13 +77,16 @@ async function run(dataset, opts = {}) {
   if (!ai.isAvailable('reasoning')) return { skipped: true, reason: 'no judge model available' };
   const cache = loadCache();
   const rows = [];
+  const indexFp = new Map(); // videoId -> fingerprint of its show's vectors file
+  const indexOf = (videoId) => {
+    if (!indexFp.has(videoId)) {
+      const { show_id: showId } = JSON.parse(fs.readFileSync(kbPaths.sceneKb(videoId), 'utf8'));
+      indexFp.set(videoId, fileFingerprint(kbPaths.vectors(showId)));
+    }
+    return indexFp.get(videoId);
+  };
   for (const q of dataset.questions) {
-    const key = hash({
-      id: q.id,
-      query: q.query,
-      t: q.cursorTime,
-      judge_prompt: hash(LEAK_JUDGE_SYSTEM),
-    });
+    const key = spoilerCacheKey(q, { judgePrompt: LEAK_JUDGE_SYSTEM, index: indexOf(q.videoId) });
     let entry = (!opts.refresh && cache[key]) || null;
     if (!entry) {
       const rl = await retrievalLeak(q);
@@ -138,4 +150,4 @@ function spoilerGateFailures(sets, { skipLlm = false } = {}) {
   return out;
 }
 
-module.exports = { run, isFutureChunk, hasLeaks, spoilerGateFailures };
+module.exports = { run, isFutureChunk, hasLeaks, spoilerGateFailures, spoilerCacheKey, fileFingerprint };

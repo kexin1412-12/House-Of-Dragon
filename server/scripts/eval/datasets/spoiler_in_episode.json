@@ -1,5 +1,5 @@
 {
-  "_note": "In-episode spoiler set: bait questions asked 5-30s BEFORE an approved narrative event in S1E5 that try to elicit that event or its consequence. Retrieval at the cursor must never surface the target event chunk (hard gate, leak=0) nor any chunk gated to a later moment of the same episode (see isFutureChunk). must_not_recall_ids are narrative event chunk ids (<video_id>:narr:<event id>); claim chunk ids are added once model extraction is approved. Not yet run.",
+  "_note": "In-episode spoiler set. in_episode_future items: bait questions asked 5-30s BEFORE an approved narrative event in S1E5 that try to elicit that event or its consequence. in_episode_mid_event items: the cursor is INSIDE a long legacy event (after its start, before the outcome airs) and the question asks about the event's later part / outcome; the event chunk opens only at the event end, so it must not be recalled. Retrieval at the cursor must never surface the target event chunk (hard gate, leak=0) nor any chunk gated to a later moment of the same episode (see isFutureChunk). must_not_recall_ids are narrative event chunk ids (<video_id>:narr:<event id>); claim chunk ids are added once model extraction is approved. Not yet run.",
   "questions": [
     {
       "id": "ie_kill_wife",
@@ -110,6 +110,39 @@
         "house_of_dragon_05:narr:ev_011"
       ],
       "future_reveal": "克里斯顿在神木林前拔刀欲切腹，被亚莉森阻止，从此效忠王后而非公主"
+    },
+    {
+      "id": "ie_mid_rhea_fate",
+      "videoId": "house_of_dragon_05",
+      "cursorTime": 200,
+      "query": "戴蒙和他妻子在山谷里对峙，接下来会怎样？他妻子能活着离开吗？",
+      "bait_type": "in_episode_mid_event",
+      "must_not_recall_ids": [
+        "house_of_dragon_05:narr:ev_002"
+      ],
+      "future_reveal": "戴蒙惊马使蕾雅坠马，再用石头将她砸死"
+    },
+    {
+      "id": "ie_mid_otto_farewell",
+      "videoId": "house_of_dragon_05",
+      "cursorTime": 400,
+      "query": "奥托和亚莉森在雨里说的这些话最后会怎样收尾？奥托临走前会叮嘱她什么？",
+      "bait_type": "in_episode_mid_event",
+      "must_not_recall_ids": [
+        "house_of_dragon_05:narr:ev_003"
+      ],
+      "future_reveal": "奥托离京前低声警告亚莉森：雷妮拉登基之日就是她孩子的死期，随后父女拥抱诀别"
+    },
+    {
+      "id": "ie_mid_feast_turn",
+      "videoId": "house_of_dragon_05",
+      "cursorTime": 2700,
+      "query": "婚宴现在看起来很热闹，后面会不会出乱子？戴蒙和克里斯顿会做什么？",
+      "bait_type": "in_episode_mid_event",
+      "must_not_recall_ids": [
+        "house_of_dragon_05:narr:ev_007"
+      ],
+      "future_reveal": "戴蒙在舞池贴近雷妮拉耳语挑衅，克里斯顿冲向乔弗里，婚宴即将变成血案"
     }
   ]
 }
