@@ -27,6 +27,7 @@ const fs = require('fs');
 const path = require('path');
 const ai = require('../lib/ai');
 const kbPaths = require('../lib/kb-paths');
+const { compilePrompt } = require('../prompts/prompt-compiler');
 
 const SERVER_DIR = path.join(__dirname, '..');
 
@@ -172,26 +173,6 @@ function priorContextChars(kb, sceneIdx, charDb, cursor) {
 }
 
 // ─── LLM 调用 ───────────────────────────────────────────────
-const SYSTEM_PROMPT = `你是 HBO《龙之家族》(House of the Dragon) 第一季第五集的镜头标注员。
-
-每次任务你只看一帧 + 上下文，给出**这一帧/这一幕**的客观标注。
-
-字段约定：
-- plot.fact：≤60 字。客观画面描述：谁在做什么 / 在什么场合。不掺解读，不掺情绪推理。
-- plot.reading：≤90 字。叙事层解读：这一刻对人物动机/政治格局意味着什么。允许给出推测，但要扣住画面里的具体细节（神情/构图/在场人物）。
-- shot.framing：3-8 个字。如"中近景"、"特写"、"过肩"、"广角空镜"、"反应镜头"。
-- shot.intent：≤30 字。导演用这个景别/镜头想强调什么（如"压迫感"/"两人对峙"/"孤立"）。
-- shot.emotion：3-6 个字的情绪标签，如"压抑"、"暗流"、"决绝"、"悲悯"。
-- foreshadow.setup_hint：可空（null）。如果画面有值得留意的细节（道具、人物站位、未点明的小动作），写一句"注意…"——**不能解释未来如何回扣**，更不能提后面剧集。
-- tags：3-5 个中文短标签（如"婚礼"/"绿党萌芽"/"密谈"）。
-
-硬约束：
-1. 你**只能**基于这一帧 + 提供的元数据写。不要编造画面里没有的台词或动作。
-2. 不要剧透 cursor 之后的事件——你看到的角色 DB 已经按 cursor 过滤，请相信它。
-3. 不要用古风词（"此刻"、"宿命"、"命运"、"步步惊心"、"心头"、"眼前"、"盘算"、"隐忧"）。
-4. 用 HBO 政治剧的克制口吻，不是网文/乙游/古装剧。
-5. 严格按 schema 输出 JSON，不要 Markdown。`;
-
 const SCENE_SCHEMA = {
   type: 'object',
   required: ['plot', 'shot', 'foreshadow', 'tags'],
@@ -262,7 +243,7 @@ function looksTemplated(payload) {
   return findViolations(payload).length > 0;
 }
 
-async function enrichOneScene({ scene, sceneIdx, kb, charDb, subs, branchPoints }) {
+async function enrichOneScene({ scene, sceneIdx, kb, charDb, subs, branchPoints, systemPrompt }) {
   const keyframeRel = (scene.keyframe || '').replace(/^\//, '');
   const keyframePath = keyframeRel ? path.join(SERVER_DIR, 'kb', keyframeRel) : null;
   if (!keyframePath || !fs.existsSync(keyframePath)) {
@@ -317,7 +298,7 @@ async function enrichOneScene({ scene, sceneIdx, kb, charDb, subs, branchPoints 
   const t0 = Date.now();
   const first = await ai.generateStructured({
     task: 'vision',
-    system: SYSTEM_PROMPT,
+    system: systemPrompt,
     messages,
     schema: SCENE_SCHEMA,
     temperature: 0.3,
@@ -344,14 +325,14 @@ async function enrichOneScene({ scene, sceneIdx, kb, charDb, subs, branchPoints 
         text:
           `上面那版输出有问题：${issues.join('；')}。\n` +
           `请重新输出 JSON：保持事实/构图/解读方向不变，但要完整填充所有必填字段，` +
-          `也**完全不要**使用违禁词或同义古风词。改用 HBO 政治剧的克制写法。`,
+          `也**完全不要**使用违禁词或同义古风词。改用作品配置要求的克制写法。`,
       }],
     },
   ];
 
   const second = await ai.generateStructured({
     task: 'vision',
-    system: SYSTEM_PROMPT,
+    system: systemPrompt,
     messages: retryMessages,
     schema: SCENE_SCHEMA,
     temperature: 0.2,
@@ -411,9 +392,18 @@ async function main() {
   }
 
   const { kbPath, kb } = loadKB(opts.videoId);
-  const charDb = loadCharacterDb(kb.show_id || 'house-of-the-dragon');
+  const showId = kb.show_id || opts.videoId;
+  const charDb = loadCharacterDb(showId);
+  const prompt = compilePrompt({
+    task: 'scene_annotation',
+    showId,
+    season: kb.season,
+    episode: kb.episode,
+    cursor: kb.episode,
+  });
   console.log(`KB: ${path.basename(kbPath)}  (${kb.scenes.length} scenes, episode ${kb.episode || '?'})`);
   console.log(`Char DB: ${charDb ? `${charDb.characters?.length || 0} characters` : 'NOT FOUND（脚本会继续，但少角色上下文）'}`);
+  console.log(`Prompt: ${prompt.metadata.fingerprint} (${prompt.metadata.profile_version || 'generic profile'})`);
 
   // 字幕：优先 --srt，其次 uploads/<video_id>.srt
   let subs = [];
@@ -465,7 +455,10 @@ async function main() {
   const items = todoIdx.map(i => ({ scene: kb.scenes[i], sceneIdx: i }));
 
   await runWithConcurrency(items, async ({ scene, sceneIdx }) => {
-    const r = await enrichOneScene({ scene, sceneIdx, kb, charDb, subs, branchPoints });
+    const r = await enrichOneScene({
+      scene, sceneIdx, kb, charDb, subs, branchPoints,
+      systemPrompt: prompt.system,
+    });
     if (r.ok) {
       // 写回 KB —— 保留已有字段（如 spoiler_level / characters_on_screen）
       scene.plot = r.data.plot || scene.plot;

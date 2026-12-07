@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { tagAll } = require('../lib/retrieval/recap-tagger');
+const { compilePrompt } = require('../prompts/prompt-compiler');
 
 async function main() {
   const [srcPath, showId] = process.argv.slice(2);
@@ -11,13 +12,18 @@ async function main() {
   const { createOpenAIClient } = require('../lib/ai/openai-client');
   const client = createOpenAIClient();
   const model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+  const system = compilePrompt({ task: 'recap_episode_tagging', showId }).system;
 
   const kb = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'kb', `${showId}_scene_episodes.json`), 'utf8'));
   const sceneEpisodes = kb.scene_episodes || []; // [{episode, keywords[]}]
   const points = (JSON.parse(fs.readFileSync(srcPath, 'utf8')).knowledge_points) || [];
 
   const llmFn = async (prompt) => {
-    const r = await client.chat.completions.create({ model, messages: [{ role: 'user', content: prompt }], temperature: 0 });
+    const r = await client.chat.completions.create({
+      model,
+      messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }],
+      temperature: 0,
+    });
     return r.choices[0].message.content || 'UNKNOWN';
   };
   const tagged = await tagAll(points, { sceneEpisodes, llmFn });

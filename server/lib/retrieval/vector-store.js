@@ -26,4 +26,15 @@ async function embedQuery(text, { client, cache } = {}) {
   return vec;
 }
 
-module.exports = { cosine, rankDense, embedQuery, EMBEDDING_MODEL };
+module.exports = {
+  cosine, embedQuery, EMBEDDING_MODEL,
+  // The query embedding is 1536 floats; only its dimensionality is worth recording.
+  rankDense: require('../trace').traceStage('RETRIEVER', 'rankDense', rankDense, {
+    input: (chunks, queryEmbedding) => ({
+      pool: (chunks || []).length,
+      withEmbedding: (chunks || []).filter(c => Array.isArray(c.embedding)).length,
+      queryDims: Array.isArray(queryEmbedding) ? queryEmbedding.length : 0,
+    }),
+    output: result => ({ ranked: result.length, top: result.slice(0, 40) }),
+  }),
+};

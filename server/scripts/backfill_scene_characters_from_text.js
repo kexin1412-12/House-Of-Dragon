@@ -4,24 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const kbPaths = require('../lib/kb-paths');
 
-const SERVER_DIR = path.join(__dirname, '..');
-
-const CHARACTER_TERMS = [
-  { id: 'rhaenyra_targaryen', display_name: '雷妮拉·坦格利安', terms: ['雷妮拉'] },
-  { id: 'daemon_targaryen', display_name: '戴蒙·坦格利安', terms: ['戴蒙'] },
-  { id: 'corlys_velaryon', display_name: '科利斯·瓦列利安', terms: ['科利斯', '海蛇'] },
-  { id: 'aegon_targaryen_ii', display_name: '伊耿二世·坦格利安', terms: ['伊耿'] },
-  { id: 'aemond_targaryen', display_name: '艾蒙德·坦格利安', terms: ['伊蒙德', '艾蒙德'] },
-  { id: 'alicent_hightower', display_name: '阿莉森特·海塔尔', terms: ['阿莉森特', '阿莉森'] },
-  { id: 'helaena_targaryen', display_name: '海拉娜·坦格利安', terms: ['海拉娜', '海伦娜'] },
-  { id: 'criston_cole', display_name: '克里斯顿·科尔', terms: ['克里斯顿', '科尔'] },
-  { id: 'rhaena_targaryen', display_name: '雷妮亚·坦格利安', terms: ['雷妮亚'] },
-  { id: 'baela_targaryen', display_name: '贝妮拉·坦格利安', terms: ['贝妮拉', '贝拉', 'Baela'] },
-  { id: 'jacaerys_velaryon', display_name: '杰卡里斯·瓦列利安', terms: ['杰卡里斯', '杰斯'] },
-  { id: 'ulf_white', display_name: '乌尔夫·怀特', terms: ['乌尔夫'] },
-  { id: 'hugh_hammer', display_name: '休·锤', terms: ['休·锤'] },
-  { id: 'alys_rivers', display_name: '亚莉·河文', terms: ['亚莉·河文', '亚莉'] },
-];
+const charactersLib = require('../lib/characters');
 
 function parseArgs(argv) {
   const opts = { videoId: null, dryRun: false, append: false };
@@ -64,11 +47,27 @@ function collectSceneText(scene) {
   return parts.join('\n');
 }
 
-function inferCharacters(scene) {
+function buildCharacterTerms(characterDb) {
+  return (characterDb?.characters || []).map(character => {
+    const names = [
+      character.display_name_zh,
+      character.canonical_name,
+      ...(Array.isArray(character.aliases) ? character.aliases : []),
+    ].filter(Boolean);
+    const personalNames = names.map(name => String(name).split(/[·・\s_-]+/)[0]);
+    return {
+      id: character.character_id,
+      display_name: character.display_name_zh || character.canonical_name || character.character_id,
+      terms: [...new Set([...names, ...personalNames].filter(term => String(term).length >= 2))],
+    };
+  }).filter(entry => entry.id && entry.terms.length > 0);
+}
+
+function inferCharacters(scene, characterTerms) {
   const text = collectSceneText(scene);
   const found = [];
   const seen = new Set();
-  for (const entry of CHARACTER_TERMS) {
+  for (const entry of characterTerms) {
     if (entry.terms.some(term => text.includes(term)) && !seen.has(entry.id)) {
       seen.add(entry.id);
       found.push({
@@ -104,12 +103,16 @@ function main() {
   const kbPath = kbPaths.sceneKb(opts.videoId);
   if (!fs.existsSync(kbPath)) throw new Error(`KB not found: ${kbPath}`);
   const kb = JSON.parse(fs.readFileSync(kbPath, 'utf8'));
+  const showId = kb.show_id;
+  if (!showId) throw new Error(`KB has no show_id: ${kbPath}`);
+  const characterTerms = buildCharacterTerms(charactersLib.loadCharacterDb(showId));
+  if (characterTerms.length === 0) throw new Error(`Character DB is empty for show: ${showId}`);
   const changes = [];
 
   for (const scene of kb.scenes || []) {
     const existing = Array.isArray(scene.characters) ? scene.characters : [];
     if (!opts.append && existing.length > 0) continue;
-    const inferred = inferCharacters(scene);
+    const inferred = inferCharacters(scene, characterTerms);
     if (inferred.length === 0) continue;
     scene.characters = mergeCharacters(existing, inferred);
     changes.push({

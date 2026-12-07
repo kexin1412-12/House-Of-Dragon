@@ -47,8 +47,8 @@ function characterTerms(character) {
     character.canonical_name,
     ...(Array.isArray(character.aliases) ? character.aliases : []),
   ].filter(Boolean);
-  // Only derive the given/personal name. Shared surnames such as “坦格利安” are
-  // family/lore mentions and must not resolve to every member of that house.
+  // Only derive the given/personal name. Shared family names are lore-level
+  // mentions and must not resolve to every character in the same family.
   const personalNames = [character.display_name_zh, character.canonical_name, ...(character.aliases || [])]
     .filter(Boolean)
     .map(value => String(value).split(/[\s·・._-]+/)[0]);

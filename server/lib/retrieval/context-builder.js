@@ -25,4 +25,16 @@ function buildContext(rankedChunks, { quotas = DEFAULT_QUOTAS, total = 8 } = {})
   return out;
 }
 
-module.exports = { buildContext, DEFAULT_QUOTAS };
+const countByType = list => (list || []).reduce((out, c) => {
+  const type = (c && c.knowledge_type) || 'other';
+  out[type] = (out[type] || 0) + 1;
+  return out;
+}, {});
+module.exports = {
+  DEFAULT_QUOTAS,
+  // Per-type counts in vs out are what make a quota cut visible; bodies are not needed.
+  buildContext: require('../trace').traceStage('RETRIEVER', 'buildContext', buildContext, {
+    input: (ranked, options = {}) => ({ candidates: (ranked || []).length, total: options.total ?? 8, quotas: options.quotas || DEFAULT_QUOTAS, byType: countByType(ranked) }),
+    output: result => ({ selected: result.length, byType: countByType(result), ids: result.map(c => c && c.id) }),
+  }),
+};

@@ -3,10 +3,11 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const kbPaths = require('../lib/kb-paths');
+const { loadShowProfile } = require('../prompts/prompt-compiler');
 
 const SERVER_DIR = path.join(__dirname, '..');
-const OUTPUT_PATH = path.join(SERVER_DIR, 'kb', 'locations', 'house-of-the-dragon.json');
-const KNOWLEDGE_PATH = path.join(SERVER_DIR, 'references', 'hbo-official-locations.knowledge.json');
+const SUPPORTED_SHOW_ID = 'house-of-the-dragon';
 const OFFICIAL_ROOT = 'https://hotd-interactive-map.micro.hbo.com/';
 const OFFICIAL_MAP_PAGE = 'https://www.hbo.com/house-of-the-dragon/map-of-westeros';
 
@@ -109,9 +110,10 @@ const SUPPLEMENTAL_LOCATIONS = [
 ];
 
 function parseArgs(argv) {
-  const out = { source: null, pageHtml: null };
+  const out = { showId: null, source: null, pageHtml: null };
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === '--source') out.source = argv[++i];
+    if (argv[i] === '--show') out.showId = argv[++i];
+    else if (argv[i] === '--source') out.source = argv[++i];
     else if (argv[i] === '--page-html') out.pageHtml = argv[++i];
   }
   return out;
@@ -218,11 +220,11 @@ function normalizeOfficialLocation(raw) {
   };
 }
 
-function makeKnowledgePoint(location, byId) {
+function makeKnowledgePoint(location, byId, showTitle) {
   const parent = location.parent_location_id ? byId.get(location.parent_location_id) : null;
   const fallback = parent
     ? `${location.display_name_zh}是${parent.display_name_zh}下的${location.kind}地点，HBO 官方地图将其列为可识别子地点。`
-    : `${location.display_name_zh}是《龙之家族》地点资料中的${location.kind}地点。`;
+    : `${location.display_name_zh}是《${showTitle}》地点资料中的${location.kind}地点。`;
   return {
     title: `${location.display_name_zh}${location.canonical_name ? `（${location.canonical_name}）` : ''}`,
     type: 'official_location',
@@ -239,6 +241,14 @@ function makeKnowledgePoint(location, byId) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
+  if (!args.showId) throw new Error('--show <show_id> is required; there is no global show default');
+  if (args.showId !== SUPPORTED_SHOW_ID) {
+    throw new Error(`This source adapter supports only ${SUPPORTED_SHOW_ID}; add a dedicated location adapter for ${args.showId}`);
+  }
+  const profile = loadShowProfile(args.showId);
+  const showTitle = profile.titles?.localized?.['zh-CN'] || profile.titles?.primary || args.showId;
+  const outputPath = kbPaths.locations(args.showId);
+  const knowledgePath = path.join(SERVER_DIR, 'references', `${args.showId}.official-locations.knowledge.json`);
   let pageHtml = args.pageHtml ? fs.readFileSync(path.resolve(args.pageHtml), 'utf8') : null;
   let bundle;
   let bundleUrl = null;
@@ -271,7 +281,7 @@ async function main() {
   const sourceHash = crypto.createHash('sha256').update(bundle).digest('hex');
   const db = {
     _schema_version: 1,
-    show_id: 'house-of-the-dragon',
+    show_id: args.showId,
     source: {
       publisher: 'HBO',
       official_map_page: OFFICIAL_MAP_PAGE,
@@ -295,16 +305,16 @@ async function main() {
     generated_at: syncedAt,
     knowledge_points: locations
       .filter(location => location.canonical_name || location.source_class !== 'hbo_official_map')
-      .map(location => makeKnowledgePoint(location, byId)),
+      .map(location => makeKnowledgePoint(location, byId, showTitle)),
   };
 
-  fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
-  fs.writeFileSync(OUTPUT_PATH, `${JSON.stringify(db, null, 2)}\n`, 'utf8');
-  fs.writeFileSync(KNOWLEDGE_PATH, `${JSON.stringify(knowledge, null, 2)}\n`, 'utf8');
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+  fs.writeFileSync(outputPath, `${JSON.stringify(db, null, 2)}\n`, 'utf8');
+  fs.writeFileSync(knowledgePath, `${JSON.stringify(knowledge, null, 2)}\n`, 'utf8');
   console.log(`Official locations=${officialLocations.length}`);
   console.log(`Supplemental locations=${SUPPLEMENTAL_LOCATIONS.length}`);
-  console.log(`Wrote ${OUTPUT_PATH}`);
-  console.log(`Wrote ${KNOWLEDGE_PATH}`);
+  console.log(`Wrote ${outputPath}`);
+  console.log(`Wrote ${knowledgePath}`);
 }
 
 main().catch(error => {

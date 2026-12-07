@@ -12,6 +12,8 @@ test('chunkLore emits timeless lore_card from S01E01', () => {
   assert.strictEqual(c.available_from_time, null);
   assert.ok(c.content.includes('月亮茶'));
   assert.deepStrictEqual(c.character_ids, ['rhaenyra']);
+  assert.strictEqual(c.canon_layer, 'community');
+  assert.strictEqual(c.authority_class, 'community');
 });
 
 test('chunkRecap keeps only tagged points', () => {
@@ -23,4 +25,5 @@ test('chunkRecap keeps only tagged points', () => {
   assert.strictEqual(chunks.length, 1);
   assert.strictEqual(chunks[0].knowledge_type, 'external_knowledge');
   assert.strictEqual(chunks[0].available_from_episode, 'S01E03');
+  assert.strictEqual(chunks[0].canon_layer, 'screen_canon');
 });

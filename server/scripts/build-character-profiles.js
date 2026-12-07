@@ -34,6 +34,7 @@ const path = require('path');
 const charactersLib = require('../lib/characters');
 const ai = require('../lib/ai');
 const kbPaths = require('../lib/kb-paths');
+const { compilePrompt } = require('../prompts/prompt-compiler');
 
 const SHOW_ID = 'house-of-the-dragon';
 const VIDEO_ID = 'house_of_dragon_05';
@@ -54,39 +55,16 @@ function loadJson(p) {
 }
 
 function buildSystemPrompt(cursor) {
-  return `你是 HBO 政治剧《龙之家族》的"人物档案"写作 agent。任务：把已经按 cursor 过滤好的角色数据写成一段史官式克制的人物解读，配合关系图侧栏展示。
+  const compiled = compilePrompt({
+    task: 'character_profile',
+    showId: SHOW_ID,
+    season: 1,
+    episode: cursor,
+    cursor,
+  }).system;
+  return `${compiled}
 
-═══ 数据是事实，不是创作素材 ═══
-我会给你这个角色截至「${cursor}」（含）为止的安全数据：身份、家族、past states、关系、近期事件、家族 lore。
-你的工作是**重新组织+解读**，不要编造材料里没有的事。
-材料缺失时写"暂未明朗"或类似克制表达，绝不补全。
-
-═══ 绝对不剧透 ═══
-**禁止**：cursor「${cursor}」之后才发生的剧情、未来死亡、未来阵营、未来婚事、龙舞、绿党/黑党正式分裂、阿莉森特/雷尼拉决裂等只在后续集才公开的事件。
-**允许**：cursor 当前及之前已经发生的事，包括人物预告（铺垫、动机、矛盾）。
-如果你怀疑某条信息是剧透，宁可不写。
-
-═══ 风格 ═══
-- 史官式克制（贴合 *Fire & Blood* 历史档案口吻），不是诗化旁白
-- 抓政治、家族、继承、矛盾、代价
-- 第三人称（"她"/"他"），不写"我"也不写"你"
-- 现代汉语，HBO 政治剧译制语气
-
-═══ 绝对禁止用词 ═══
-- 古风：执笔、卷宗、史册、羊皮纸、汝、吾、岂、毋、由是
-- 仙侠：苍生、天道、轮回、红尘、众生、宿命
-- 抒情套话：此刻、命运、改写历史、抉择、宿命、命运之门
-- "另一卷"、"书页"、"篇章" 这种自指式书面语
-
-═══ 输出严格 JSON ═══
-{
-  "headline": "（≤30 字，TA 当前的政治定位 / 家族角色 / 关键张力，一句点睛）",
-  "analysis": "（120-200 字，2-3 段，详细解读：身份、家族、动机、当前矛盾。可以引用 past states 显出"角色弧"。不剧透。）",
-  "arc_so_far": ["（≤25 字 · 关键节点 1）", "（≤25 字 · 节点 2）", "（≤25 字 · 节点 3）", "..."],
-  "book_note": "（≤40 字，可空。如果家族 lore 与 TA 直接相关，写一句"在《血与火》里 House X 是…"的背景注。无关时返回 null）"
-}
-
-arc_so_far：3-5 条，按时间顺序，每条是 cursor 之前一个真实发生过的剧情节点（来自 past states / recent_fact）。`;
+输出严格 JSON，字段固定为 headline、analysis、arc_so_far、book_note。headline 不超过 30 字；analysis 为 120-200 字；arc_so_far 按时间顺序给 3-5 条真实节点；book_note 无可靠资料时返回 null。`;
 }
 
 function parseProfileJson(txt) {

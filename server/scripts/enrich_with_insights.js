@@ -19,6 +19,7 @@ require('dotenv').config({ override: true });
 const fs = require('fs');
 const path = require('path');
 const kbPaths = require('../lib/kb-paths');
+const { compilePrompt } = require('../prompts/prompt-compiler');
 
 const DEFAULT_MODEL = process.env.OPENAI_MODEL || 'gpt-4o-mini';
 
@@ -62,23 +63,7 @@ adding scene.interpretations[] to each annotated scene.
 `);
 }
 
-const SYSTEM_PROMPT = `你是影视镜头解读 Agent。
 
-你会收到两类信息：
-A. reference_insights：从一段影视解说视频提炼出的分析观点。它们只是"参考分析角度/范式"，不能直接照搬，更不能当作 target_scene 的事实。
-B. target_scene：原片当前片段的事实（plot.fact、shot、characters、subtitles、narrative 等）。这才是事实来源。
-
-任务：
-1. 参考 reference_insights 的分析方法（如"低角度强化压迫感"、"空镜延长情绪余韵"），而不是复制原句。
-2. 对 target_scene 生成 1-3 条新影视解读。
-3. 优先从镜头语言、人物动机、情绪节奏、伏笔暗示、导演手法中选择最相关的角度。
-4. 如果 reference_insights 没有任何能套用的分析方法，宁可少出（甚至 0 条），不要强行套用。
-5. 不要编造 target_scene 字段里没有的画面/台词/情节。
-6. 不要剧透 target_scene 之后的剧情；只解读当前片段呈现出的内容。
-7. analysis 必须基于 target_scene 的具体细节（提到 shot.framing / characters[].emotion / plot.fact 之类的真实字段）。
-8. reference_used 写"参考了哪类分析角度"，例如"低角度→权力压迫"或"空镜→情绪延长"，不要直接引用 reference_insights 原文。
-
-只输出严格 JSON，不要 Markdown，不要解释。`;
 
 const RESPONSE_SCHEMA = {
   type: 'object',
@@ -132,7 +117,7 @@ function trimInsightsForPrompt(knowledgePoints) {
   }));
 }
 
-async function generateForScene(client, model, scene, insights) {
+async function generateForScene(client, model, scene, insights, systemPrompt) {
   const userPrompt = `reference_insights（参考分析方法，不是事实）：
 ${JSON.stringify(insights, null, 2)}
 
@@ -149,7 +134,7 @@ ${JSON.stringify(buildSceneContext(scene), null, 2)}
       json_schema: { name: 'scene_interpretations', strict: true, schema: RESPONSE_SCHEMA },
     },
     messages: [
-      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'system', content: systemPrompt },
       { role: 'user', content: userPrompt },
     ],
   });
@@ -197,6 +182,10 @@ async function main() {
   console.log(`Loaded insights: ${knowledgePoints.length} knowledge points (${path.basename(opts.insights)})`);
 
   const trimmedInsights = trimInsightsForPrompt(knowledgePoints);
+  const systemPrompt = compilePrompt({
+    task: 'scene_interpretation', showId: kb.show_id || opts.videoId,
+    season: kb.season, episode: kb.episode, cursor: kb.episode,
+  }).system;
 
   let scenes = kb.scenes;
   if (opts.sceneId) {
@@ -225,7 +214,7 @@ async function main() {
     const t0 = Date.now();
     process.stdout.write(`  ${scene.scene_id}  `);
     try {
-      const result = await generateForScene(client, opts.model, scene, trimmedInsights);
+      const result = await generateForScene(client, opts.model, scene, trimmedInsights, systemPrompt);
       scene.interpretations = result.interpretations || [];
       generated += scene.interpretations.length;
       done++;

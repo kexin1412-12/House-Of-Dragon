@@ -21,6 +21,7 @@ require('dotenv').config({ override: true });
 const fs = require('fs');
 const path = require('path');
 const kbPaths = require('../lib/kb-paths');
+const { compilePrompt } = require('../prompts/prompt-compiler');
 
 const DEFAULT_MODEL = process.env.OPENAI_MODEL || 'gpt-4o-mini';
 const FETCH_DELAY_MS = 400; // 对 Fandom 礼貌一点
@@ -134,21 +135,7 @@ function cleanWikitext(wt) {
   return t;
 }
 
-const EXTRACT_SYSTEM = `你是影视世界观 lore 提炼 Agent。
-
-输入是一段 wiki 条目（角色/家族/地点/物件/概念），会同时包含：
-- 世界观/地理/历史/家族关系/象征物件/设定（✅ 我们要的）
-- 剧集里的具体剧情事件、角色死亡、最终结局、某一集发生的事（❌ 一律丢弃，视为剧透）
-
-任务：
-1. 只提取 pre-story 性质的世界观/家族/地理/物件/风俗/象征类知识点。
-2. 如果一段描述同时混着"设定 + 剧情事件"，只保留设定部分，改写。
-3. 不要出现具体集数、具体事件、谁死了、谁杀了谁、结局走向、某阵营获胜。
-4. 不要编造 wiki 里没说的。
-5. 不要直接大段复制 wiki，要改写成中文短句。
-6. summary 要写得对一个刚开始看剧的观众有用（解释这是什么、为什么重要）。
-
-只输出严格 JSON，不要 Markdown，不要解释。`;
+const EXTRACT_SYSTEM = compilePrompt({ task: 'lore_extraction' }).system;
 
 const RESPONSE_SCHEMA = {
   type: 'object',

@@ -2,6 +2,8 @@ const path = require('path');
 const fs = require('fs');
 const kbPaths = require('../kb-paths');
 const { filterEligible } = require('./temporal-filter');
+const { loadShowProfile } = require('../../prompts/prompt-compiler');
+const { resolveSourcePolicy, filterBySourcePolicy, inferCanonLayer } = require('../source-registry');
 const { rankLexical } = require('./lexical');
 const { rankDense, embedQuery } = require('./vector-store');
 const { rrf } = require('./fusion');
@@ -9,15 +11,17 @@ const { rerank } = require('./rerank');
 const { buildContext } = require('./context-builder');
 const { matchQueryCharacters, inferKnowledgeTypes } = require('./query-entities');
 
-let VECTOR_CACHE = null;
+let VECTOR_CACHE = new Map();
 let QUERY_EMBED_CACHE = new Map();
 let CHARACTER_CACHE = new Map();
 
 function defaultLoadChunks(showId) {
-  if (VECTOR_CACHE) return VECTOR_CACHE;
-  const fp = kbPaths.vectors(showId || 'house-of-the-dragon');
-  VECTOR_CACHE = fs.existsSync(fp) ? JSON.parse(fs.readFileSync(fp, 'utf8')) : [];
-  return VECTOR_CACHE;
+  if (!showId) return [];
+  if (VECTOR_CACHE.has(showId)) return VECTOR_CACHE.get(showId);
+  const fp = kbPaths.vectors(showId);
+  const chunks = fs.existsSync(fp) ? JSON.parse(fs.readFileSync(fp, 'utf8')) : [];
+  VECTOR_CACHE.set(showId, chunks);
+  return chunks;
 }
 
 function defaultEmbedClient() {
@@ -27,8 +31,9 @@ function defaultEmbedClient() {
 }
 
 function defaultLoadCharacterDb(showId) {
+  if (!showId) return { characters: [] };
   if (CHARACTER_CACHE.has(showId)) return CHARACTER_CACHE.get(showId);
-  const fp = kbPaths.charactersDb(showId || 'house-of-the-dragon');
+  const fp = kbPaths.charactersDb(showId);
   const db = fs.existsSync(fp) ? JSON.parse(fs.readFileSync(fp, 'utf8')) : { characters: [] };
   CHARACTER_CACHE.set(showId, db);
   return db;
@@ -90,11 +95,13 @@ async function retrieve(params = {}) {
   const showId = cursor && cursor.show_id;
   const loadChunks = _deps.loadChunks || defaultLoadChunks;
   const loadCharacterDb = _deps.loadCharacterDb || defaultLoadCharacterDb;
+  const profileLoader = _deps.loadShowProfile || loadShowProfile;
   const embedClient = _deps.embedClient !== undefined ? _deps.embedClient : defaultEmbedClient();
   const embedCache = _deps.embedCache || QUERY_EMBED_CACHE;
 
   const all = loadChunks(showId);
-  let eligible = filterEligible(all, cursor);
+  const effectiveSourcePolicy = resolveSourcePolicy(profileLoader(showId));
+  let eligible = filterBySourcePolicy(filterEligible(all, cursor), effectiveSourcePolicy);
   if (excludeIds && excludeIds.size) {
     eligible = eligible.filter(c => !excludeIds.has(c.id));
   }
@@ -139,10 +146,22 @@ async function retrieve(params = {}) {
   };
   const reranked = rerank(rankedIds.map(id => byId.get(id)).filter(Boolean), cursorCtx);
   const raw = buildContext(reranked, { total: k });
-  return raw.map(({ id, knowledge_type, content, scene_id, available_from_episode, source_type, confidence, character_ids }) =>
-    ({ id, knowledge_type, content, scene_id, available_from_episode, source_type, confidence, character_ids }));
+  return raw.map(chunk => ({
+    id: chunk.id,
+    knowledge_type: chunk.knowledge_type,
+    content: chunk.content,
+    scene_id: chunk.scene_id,
+    available_from_episode: chunk.available_from_episode,
+    source_type: chunk.source_type,
+    canon_layer: inferCanonLayer(chunk),
+    source_id: chunk.source_id || null,
+    authority_class: chunk.authority_class || null,
+    source_url: chunk.source_url || null,
+    confidence: chunk.confidence,
+    character_ids: chunk.character_ids,
+  }));
 }
 
-function clearCache() { VECTOR_CACHE = null; QUERY_EMBED_CACHE = new Map(); CHARACTER_CACHE = new Map(); }
+function clearCache() { VECTOR_CACHE = new Map(); QUERY_EMBED_CACHE = new Map(); CHARACTER_CACHE = new Map(); }
 
-module.exports = { retrieve, clearCache, normalizeCharacterIds, rankStructured };
+module.exports = { retrieve: require('../trace').traceFunction('RETRIEVER', retrieve), clearCache, normalizeCharacterIds, rankStructured };

@@ -2,7 +2,7 @@
 // the portrait images it references into client/public, so the Vercel build
 // can render the graph without a running backend.
 //
-//   node server/scripts/build-graph-snapshots.js
+//   node server/scripts/build-graph-snapshots.js --show house-of-the-dragon
 //
 // Re-run whenever character DB or portraits change. Output is a single
 // client/public/relationship-graph/_family-tree.json (replaces the old
@@ -12,8 +12,9 @@ const fs = require('fs');
 const path = require('path');
 const charactersLib = require('../lib/characters');
 const kbPaths = require('../lib/kb-paths');
+const { loadShowProfile } = require('../prompts/prompt-compiler');
 
-const SHOW_ID = 'house-of-the-dragon';
+const SUPPORTED_SHOW_ID = 'house-of-the-dragon';
 // End-of-S1 cursor. The demo video is a full-season recap so we want the
 // final state surfaced (Joffrey/Rhea/Aemma already dead, Rhaenyra played by
 // the adult actor, etc.). lookupCharacter() deliberately returns
@@ -525,8 +526,17 @@ function buildCharEvents(videoId, db, eligibleIds, conflictEdges) {
 }
 
 function main() {
+  const showArgIndex = process.argv.indexOf('--show');
+  const showId = showArgIndex >= 0 ? process.argv[showArgIndex + 1] : null;
+  if (!showId) throw new Error('--show <show_id> is required; there is no global show default');
+  if (showId !== SUPPORTED_SHOW_ID) {
+    throw new Error(`No relationship-graph layout adapter exists for ${showId}`);
+  }
+  const showProfile = loadShowProfile(showId);
+  const showTitleZh = showProfile.titles?.localized?.['zh-CN'] || showProfile.titles?.primary || showId;
+  const showTitleEn = showProfile.titles?.primary || showId;
   fs.mkdirSync(SNAPSHOT_DIR, { recursive: true });
-  const db = charactersLib.loadCharacterDb(SHOW_ID);
+  const db = charactersLib.loadCharacterDb(showId);
   let focusFiles = 0;
   let eventFiles = 0;
   const treeSummaries = [];
@@ -545,11 +555,11 @@ function main() {
     );
 
     const out = {
-      show_id: SHOW_ID,
+      show_id: showId,
       video_id: config.videoId,
       cursor_used: config.cursor,
-      title_zh: '《龙之家族》',
-      title_en: 'HOUSE OF THE DRAGON',
+      title_zh: `《${showTitleZh}》`,
+      title_en: showTitleEn.toUpperCase(),
       subtitle_zh: config.subtitleZh,
       subtitle_en: config.subtitleEn,
       characters,

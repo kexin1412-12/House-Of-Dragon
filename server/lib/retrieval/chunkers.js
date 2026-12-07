@@ -29,6 +29,7 @@ function makeChunk({ kb, id, knowledge_type, content, retrieval_text, scene_id, 
     available_from_episode: episode, available_from_time: time,
     character_ids: character_ids || [], location_ids: [], symbol_ids: [],
     source_type: 'scene_kb', canonicality: 'episode_verified',
+    canon_layer: 'screen_canon', authority_class: 'screen_content',
     confidence: 0.9, spoiler_level: 0,
     embedding_model: null, schema_version: 1,
     // Hash the embedded text (retrieval_text), so re-embed triggers when it changes.
@@ -167,6 +168,7 @@ function charChunk({ meta, id, knowledge_type, content, episode, character_ids, 
     available_from_episode: episode, available_from_time: null,
     character_ids, location_ids: [], symbol_ids: [],
     source_type: 'character_kb', canonicality: 'episode_verified',
+    canon_layer: 'screen_canon', authority_class: 'screen_content',
     confidence: confidence == null ? 0.85 : confidence, spoiler_level: 0,
     embedding_model: null, schema_version: 1,
     content_hash: hashContent(retrieval_text || content), embedding: null,
@@ -209,7 +211,8 @@ function chunkCharacters(charDb, meta) {
   return out;
 }
 
-function genericChunk({ meta, id, knowledge_type, content, episode, character_ids, source_type, confidence }) {
+function genericChunk({ meta, id, knowledge_type, content, episode, character_ids, source_type, confidence,
+  canon_layer, authority_class, source_id, source_url }) {
   return {
     id, knowledge_type, content, retrieval_text: content,
     show_id: meta.show_id, video_id: meta.video_id, season: meta.season,
@@ -217,6 +220,7 @@ function genericChunk({ meta, id, knowledge_type, content, episode, character_id
     available_from_episode: episode, available_from_time: null,
     character_ids: character_ids || [], location_ids: [], symbol_ids: [],
     source_type, canonicality: source_type === 'wiki' ? 'lore' : 'recap',
+    canon_layer, authority_class, source_id: source_id || null, source_url: source_url || null,
     confidence: confidence == null ? 0.6 : confidence, spoiler_level: 0,
     embedding_model: null, schema_version: 1,
     content_hash: hashContent(content), embedding: null,
@@ -231,6 +235,10 @@ function chunkLore(knowledgeJson, meta) {
     out.push(genericChunk({
       meta, id: `${meta.show_id}:lore:${i}`, knowledge_type: 'lore_card', content,
       episode: 'S01E01', character_ids: kp.related_characters || [], source_type: 'wiki',
+      canon_layer: kp.canon_layer || 'community',
+      authority_class: kp.authority_class || 'community',
+      source_id: kp.source_id,
+      source_url: kp.source_url,
       confidence: typeof kp.confidence === 'number' ? kp.confidence : (kp.importance || 0.6),
     }));
   }
@@ -246,6 +254,10 @@ function chunkRecap(taggedPoints, meta) {
     out.push(genericChunk({
       meta, id: `${meta.show_id}:recap:${i}`, knowledge_type: 'external_knowledge', content,
       episode: p.available_from_episode, character_ids: p.related_characters || p.related_character || [], source_type: 'recap',
+      canon_layer: p.canon_layer || 'screen_canon',
+      authority_class: p.authority_class || 'screen_content',
+      source_id: p.source_id,
+      source_url: p.source_url,
       confidence: typeof p.confidence === 'number' ? p.confidence : 0.55,
     }));
   }

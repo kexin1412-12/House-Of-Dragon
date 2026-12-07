@@ -47,4 +47,11 @@ function rerank(chunks, ctx = {}) {
     .map(x => x.c);
 }
 
-module.exports = { rerank, contextScore, scoreChunk: contextScore };
+module.exports = {
+  contextScore, scoreChunk: contextScore,
+  // Records the id order before and after so the reordering can be diffed without chunk bodies.
+  rerank: require('../trace').traceStage('RETRIEVER', 'rerank', rerank, {
+    input: (chunks, ctx = {}) => ({ candidates: (chunks || []).length, order: (chunks || []).slice(0, 40).map(c => c && c.id), ctx }),
+    output: result => ({ ranked: result.length, order: result.slice(0, 40).map(c => c && c.id) }),
+  }),
+};

@@ -27,6 +27,7 @@ const fs = require('fs');
 const path = require('path');
 const ai = require('../lib/ai');
 const kbPaths = require('../lib/kb-paths');
+const { compilePrompt, loadShowProfile } = require('../prompts/prompt-compiler');
 
 function parseArgs(argv) {
   const args = argv.slice(2);
@@ -171,44 +172,7 @@ const SUGGESTION_SCHEMA = {
   },
 };
 
-const OFFICIAL_CANON_SOURCES = [
-  {
-    name: 'HBO House of the Dragon Interactive Guide',
-    url: 'https://hotd-interactive-map.micro.hbo.com/',
-    priority: 'official',
-    use_for: [
-      'canonical_name',
-      'title_en',
-      'house',
-      'family',
-      'faction',
-      'map_context',
-      'dragon_entries',
-    ],
-  },
-];
-
-const SYSTEM_PROMPT = `你是 HBO 剧集《House of the Dragon》/《Game of Thrones》的角色考据员。
-你会拿到：
-1. 主角色字典里某个角色的当前条目（display_name / short_identity / state_timeline 等）
-2. 该角色在一集（episode）里的若干出镜画面
-3. 当前剧集编号（如 S01E05）
-
-任务：
-- 基于画面 + 你对该剧的常识，**校对**这条角色条目，找出不准确、过时、或缺失的地方
-- 严格按 episode_scope 给出建议（不要写未来集数才发生的事，避免剧透）
-- 每条建议明确：field_path（用 JSON path）、change_type（replace / append / add_state_timeline_entry）、current_value、suggested_value、reason、confidence
-
-铁律：
-1. 只在你 80%+ 确信时给建议；不确定就放进 confirmed_correct_fields 或干脆不动
-2. confidence < 0.6 的不要返回
-3. **不要剧透未来**：如果某个改动需要未来剧情才合理，标 episode_scope 为更晚的集数并明确说明
-4. 中文翻译要符合常见汉化（参考 weibo / 维基百科中文版命名）
-5. 只输出严格 JSON，符合给定 schema
-
-如果当前条目都已正确，返回空 suggestions 数组 + 把对的字段名列在 confirmed_correct_fields 里。`;
-
-async function reviewCharacter({ characterEntry, frames, episode, allCharacters }) {
+async function reviewCharacter({ characterEntry, frames, episode, allCharacters, systemPrompt, canonSources }) {
   // 给 Gemini 一份"其他角色的简短列表"作为同剧上下文（防止它把姓名搞混）
   const otherChars = allCharacters
     .filter(c => c.character_id !== characterEntry.character_id)
@@ -232,7 +196,7 @@ ${JSON.stringify(otherChars, null, 2)}
 
 Official canon sources to prefer when checking canonical English names, titles, houses, factions, maps, and dragons:
 \`\`\`json
-${JSON.stringify(OFFICIAL_CANON_SOURCES, null, 2)}
+${JSON.stringify(canonSources, null, 2)}
 \`\`\`
 
 下面附了 ${frames.length} 张该角色在本集的出镜帧（按场景时间顺序）。请结合画面与你对该剧的常识，给出对这条条目的校对建议（严格按 schema 输出 JSON）。`;
@@ -244,7 +208,7 @@ ${JSON.stringify(OFFICIAL_CANON_SOURCES, null, 2)}
 
   const { data, provider, model } = await ai.generateStructured({
     task: 'vision',
-    system: SYSTEM_PROMPT,
+    system: systemPrompt,
     messages: [{ role: 'user', content }],
     schema: SUGGESTION_SCHEMA,
     schemaName: 'character_review',
@@ -326,6 +290,21 @@ async function main() {
     process.exit(1);
   }
 
+  const showProfile = loadShowProfile(showId);
+  const prompt = compilePrompt({
+    task: 'character_review',
+    showId,
+    season: kb.season,
+    episode,
+    cursor: episode,
+    showProfile,
+  });
+  const canonSources = (showProfile.trusted_sources || []).map(source => ({
+    ...source,
+    priority: source.priority || 'official',
+    use_for: source.use_for || source.scope || [],
+  }));
+
   if (!ai.isAvailable('vision')) {
     console.error(`✗ vision task has no available provider — set GEMINI_API_KEY or OPENAI_API_KEY`);
     process.exit(1);
@@ -334,6 +313,7 @@ async function main() {
   const framesDir = path.join(serverDir, 'kb', 'frames', opts.videoId);
   console.log(`[init] video_id=${opts.videoId}  episode=${episode}  show=${showId}`);
   console.log(`[init] vision provider:`, ai.describe().vision.active);
+  console.log(`[init] prompt=${prompt.metadata.fingerprint} profile=${prompt.metadata.profile_version || 'generic'}`);
 
   const byChar = collectAppearances(kb, framesDir);
   if (byChar.size === 0) {
@@ -364,6 +344,8 @@ async function main() {
         frames,
         episode,
         allCharacters: showDb.characters,
+        systemPrompt: prompt.system,
+        canonSources,
       });
       const sCount = (review.review?.suggestions || []).length;
       console.log(`${sCount} suggestion(s)`);
@@ -383,7 +365,7 @@ async function main() {
     show_id: showId,
     generated_at: new Date().toISOString(),
     generated_by: `enrich_characters.js (${ai.describe().vision.active.provider}/${ai.describe().vision.active.model})`,
-    official_canon_sources: OFFICIAL_CANON_SOURCES,
+    official_canon_sources: canonSources,
     reviews: allReviews,
     apply_thresholds: { replace: 0.85, add_state_timeline_entry: 0.7 },
   };

@@ -15,6 +15,7 @@
 require('dotenv').config({ override: true });
 const fs = require('fs');
 const path = require('path');
+const { compilePrompt } = require('../prompts/prompt-compiler');
 
 const DEFAULT_MODEL = process.env.OPENAI_MODEL || 'gpt-4o-mini';
 const DEFAULT_CHUNK_SECONDS = 90;
@@ -111,27 +112,7 @@ function chunkSubtitles(items, chunkSeconds) {
   }));
 }
 
-const EXTRACT_SYSTEM = `你是影视解说内容精炼 Agent。
-输入是一段 B站影视解析视频字幕，里面混着寒暄/废话/重复表达/纯剧情复述，以及真正有价值的导演/镜头/伏笔/人物分析。
-
-只提取以下高价值内容：
-1. 镜头语言：构图、景别、运镜、光线、色彩、剪辑、音乐、空镜、特写、视角变化。
-2. 伏笔暗示：提前出现但后面才有意义的细节、象征物、重复出现的画面、台词呼应。
-3. 人物动机：角色为什么这样做、为什么沉默、为什么撒谎、为什么转变态度。
-4. 情绪节奏：紧张感、压迫感、悲伤感、反转感、高潮前铺垫。
-5. 导演手法：信息隐藏、视角限制、节奏控制、镜头对比、声画关系。
-6. 世界观背景（标 lore）：设定、家族、历史、物件解释。
-7. 观众容易错过的细节：理解后会显著提升观看体验的点。
-
-过滤：
-- 删寒暄、关注点赞、广告、口头禅。
-- 删纯剧情复述（除非它在为某个分析观点服务）。
-- 不要编字幕里没说的内容。
-- 不要直接复制字幕大段，要改写成短句。
-- 观点不明确则 confidence 偏低。
-- 每个观点尽量保留依据。
-
-只输出严格 JSON，不要 Markdown，不要解释。`;
+const EXTRACT_SYSTEM = compilePrompt({ task: 'subtitle_essence_extract' }).system;
 
 function extractUserPrompt(chunk, idx) {
   return `chunk_index: ${idx}
@@ -166,17 +147,7 @@ ${chunk.text}
 }`;
 }
 
-const MERGE_SYSTEM = `你是影视知识库整理 Agent。
-输入是从同一条解说视频逐段提取出的分析点，会有重复/相近/低质量项。
-
-任务：
-1. 合并重复观点（同一个 shot/foreshadow/角色动机的多次出现，归并成一个更完整的 knowledge point）。
-2. 删除空泛、没有依据、过度泛化的项。
-3. 保留细节丰富的、能直接服务"AI 观影解读侧栏"的项。
-4. 改写成产品知识库表达，不要直接复制原字幕。
-5. kid 从 kp_001 起按顺序编号。
-
-只输出严格 JSON，不要 Markdown，不要解释。`;
+const MERGE_SYSTEM = compilePrompt({ task: 'subtitle_essence_merge' }).system;
 
 function mergeUserPrompt(items) {
   return `逐段结果：

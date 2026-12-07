@@ -83,4 +83,11 @@ function rankLexical(chunks, { query = '', nameKeys = [], k1 = 1.2, b = 0.75 } =
     .map(s => s.id);
 }
 
-module.exports = { bigrams, lexicalTokens, normalizeName, rankLexical };
+module.exports = {
+  bigrams, lexicalTokens, normalizeName,
+  // Span records pool size and resulting ranking only — the candidate pool itself is far too large.
+  rankLexical: require('../trace').traceStage('RETRIEVER', 'rankLexical', rankLexical, {
+    input: (chunks, options = {}) => ({ pool: (chunks || []).length, query: options.query, nameKeys: options.nameKeys, k1: options.k1 ?? 1.2, b: options.b ?? 0.75 }),
+    output: result => ({ matched: result.length, top: result.slice(0, 40) }),
+  }),
+};

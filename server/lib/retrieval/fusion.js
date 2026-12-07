@@ -16,4 +16,12 @@ function rrf(rankedLists, k = 60) {
     .sort((a, b) => b.score - a.score);
 }
 
-module.exports = { rrf };
+module.exports = {
+  // Each channel's length and weight explain the fused order; the id lists themselves are cheap.
+  rrf: require('../trace').traceStage('RETRIEVER', 'rrf', rrf, {
+    input: (rankedLists, k = 60) => ({ k, channels: (rankedLists || []).map(item => Array.isArray(item)
+      ? { ids: item.length, weight: 1 }
+      : { ids: ((item && item.ids) || []).length, weight: Number(item && item.weight) || 1 }) }),
+    output: result => ({ fused: result.length, top: result.slice(0, 40) }),
+  }),
+};

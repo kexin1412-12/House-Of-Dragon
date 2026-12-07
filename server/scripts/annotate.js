@@ -25,6 +25,7 @@ require('dotenv').config({ override: true });
 const fs = require('fs');
 const path = require('path');
 const kbPaths = require('../lib/kb-paths');
+const { compilePrompt } = require('../prompts/prompt-compiler');
 
 function parseArgs(argv) {
   const args = argv.slice(2);
@@ -81,21 +82,6 @@ function imageToDataUrl(imgPath) {
   const mime = /\.png$/i.test(imgPath) ? 'image/png' : 'image/jpeg';
   return `data:${mime};base64,${data.toString('base64')}`;
 }
-
-const SYSTEM_PROMPT = `你是视频场景标注员。你会收到一部短片的全部关键帧（每个场景一张），按时间顺序排列。为每个场景生成结构化标注。
-
-规则：
-1. 你可以看到全片（包括未来场景）——这是故意的，因为 KB 需要完整知识才能支持"伏笔回扣"功能。
-2. \`setup_hint\` 字段严格不剧透——只能说"注意这个细节"类的话，**绝不**解释它未来如何回扣、也不提 payoff 场景。
-3. \`is_setup_for\` / \`is_payoff_of\` 可以准确填写 scene_id，是内部元数据，不会直接展示给用户。
-4. 没有伏笔特征的场景，\`setup_hint\` 填 null，\`is_setup_for\` / \`is_payoff_of\` 填 空数组。
-5. \`plot.fact\` 是客观画面描述（一句话），\`plot.reading\` 是叙事层解读（一句话）。
-6. \`narrative.importance\` 和 \`shot.importance\` 都是 0.0-1.0 的浮点数，反映该场景在整部短片叙事 / 镜头语言上的权重。
-7. \`narrative.phase\` 必须是：setup / rising / development / turning / climax / resolution 之一。
-8. 如果画面里没有可辨认的人物（纯环境、纯道具、抽象），\`characters\` 填空数组。
-9. \`tags\` 是 3-6 个中文短标签。
-
-为**所有**场景返回完整标注，按给定 schema。`;
 
 const RESPONSE_SCHEMA = {
   type: 'object',
@@ -201,7 +187,15 @@ async function main() {
   }
 
   const kb = JSON.parse(fs.readFileSync(kbPath, 'utf8'));
+  const prompt = compilePrompt({
+    task: 'scene_annotation',
+    showId: kb.show_id || opts.videoId,
+    season: kb.season,
+    episode: kb.episode,
+    cursor: kb.episode,
+  });
   console.log(`\n[1/3] Loaded KB: ${kb.scenes.length} scenes from ${path.basename(kbPath)}`);
+  console.log(`       Prompt: ${prompt.metadata.fingerprint} (${prompt.metadata.profile_version || 'generic profile'})`);
 
   // Use explicit --srt if given, else auto-detect uploads/<video_id>.srt
   // (that's where transcribe.js writes to).
@@ -267,7 +261,7 @@ async function main() {
     max_tokens: 4000,
     temperature: 0.3,
     messages: [
-      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'system', content: prompt.system },
       { role: 'user', content: userContent },
     ],
     response_format: {
