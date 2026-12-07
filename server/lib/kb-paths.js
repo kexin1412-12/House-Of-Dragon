@@ -10,6 +10,7 @@ const stanceKb      = (videoId) => path.join(videoDir(videoId), 'stance.json');
 const storylineKb   = (videoId) => path.join(videoDir(videoId), 'storyline.json');
 const sceneSymbols  = (videoId) => path.join(videoDir(videoId), 'symbols.json');
 const dialogueRiffs = (videoId) => path.join(videoDir(videoId), 'dialogue_riffs.json');
+const narrativeKb   = (videoId) => path.join(videoDir(videoId), 'narrative.json');
 
 const charactersDb  = (showId) => path.join(KB, 'characters', `${showId}.json`);
 const roleplayDb    = (showId) => path.join(KB, 'characters', `${showId}.roleplay.json`);
@@ -48,7 +49,7 @@ function _enumerate(root, basename) {
 const eachVideoFile = (basename) => _enumerate(path.join(KB, 'videos'), basename);
 
 module.exports = {
-  KB_ROOT: KB, videoDir, sceneKb, stanceKb, storylineKb, sceneSymbols, dialogueRiffs,
+  KB_ROOT: KB, videoDir, sceneKb, stanceKb, storylineKb, sceneSymbols, dialogueRiffs, narrativeKb,
   charactersDb, roleplayDb, dragonRefsDir, faceRefsDir, symbolsDict, locations,
   loreCardsDir, showDialogueRiffsDir, seasonsDir, vectors,
   showsDir, showDir, showProfile, sourceRegistry, showSeasonDir, seasonState,

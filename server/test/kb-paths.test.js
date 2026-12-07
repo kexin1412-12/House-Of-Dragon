@@ -42,3 +42,7 @@ test('eachVideoFile enumerates existing per-episode files by basename', () => {
   const none = kb._enumerate(path.join(tmp, 'missing'), 'stance.json');
   assert.deepStrictEqual(none, []);
 });
+
+test('narrativeKb lives in the per-episode directory', () => {
+  assert.ok(kb.narrativeKb('house_of_dragon_05').endsWith(path.join('videos', 'house_of_dragon_05', 'narrative.json')));
+});

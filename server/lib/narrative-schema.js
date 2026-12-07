@@ -277,3 +277,112 @@ module.exports = {
   assertRelation,
   assertState,
 };
+
+// ---------------------------------------------------------------------------
+// Narrative layer contract (per-episode narrative.json)
+// Reveal time shape: { episode: 'S01E05', t: <seconds> }; t may be null only
+// for a truth reveal in a later episode (treated as second 0 of that episode).
+// ---------------------------------------------------------------------------
+const { epToNum } = require('./retrieval/temporal-filter');
+
+const NARRATIVE_ENUMS = Object.freeze({
+  CLAIM_TYPE: Object.freeze(['observed', 'stated', 'inferred', 'world_rule']),
+  LINK_TYPE: Object.freeze(['causes', 'possibly_causes', 'follows', 'setup_payoff', 'contradicts']),
+  BELIEF_ATTITUDE: Object.freeze(['knows', 'believes', 'suspects', 'denies', 'unknown']),
+  BELIEF_VIA: Object.freeze(['saw', 'told', 'overheard', 'inferred']),
+  QUESTION_STATUS: Object.freeze(['open', 'conflicting', 'answered']),
+  RECORD_SOURCE: Object.freeze(['legacy', 'model', 'human']),
+  PARTICIPANT_ROLE: Object.freeze(['actor', 'target', 'witness']),
+  VALENCE: Object.freeze(['positive', 'negative', 'complex']),
+  EVIDENCE_PRECISION: Object.freeze(['exact', 'approx']),
+});
+
+const LINK_SIGNATURES = Object.freeze({
+  causes: Object.freeze(['event', 'event']),
+  possibly_causes: Object.freeze(['event', 'event']),
+  follows: Object.freeze(['event', 'event']),
+  setup_payoff: Object.freeze(['event', 'event']),
+  contradicts: Object.freeze(['claim', 'claim']),
+});
+
+// a <= b on (episode, t). Unparseable episodes never compare as <= (fail closed).
+function revealLte(a, b) {
+  const ea = epToNum(a && a.episode);
+  const eb = epToNum(b && b.episode);
+  if (ea == null || eb == null) return false;
+  if (ea !== eb) return ea < eb;
+  return (a.t == null ? 0 : a.t) <= (b.t == null ? 0 : b.t);
+}
+
+const EXTRACTION_EVIDENCE_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['scene_id', 'start', 'end', 'quote', 'precision'],
+  properties: {
+    scene_id: { type: 'string' },
+    start: { type: 'number' },
+    end: { type: 'number' },
+    quote: { type: 'string' },
+    precision: { type: 'string', enum: [...NARRATIVE_ENUMS.EVIDENCE_PRECISION] },
+  },
+};
+
+const EXTRACTION_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['claims', 'beliefs', 'questions'],
+  properties: {
+    title: { type: 'string' },
+    summary: { type: 'string' },
+    claims: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['type', 'statement', 'speaker_id', 'evidence', 'unconfirmed'],
+        properties: {
+          type: { type: 'string', enum: [...NARRATIVE_ENUMS.CLAIM_TYPE] },
+          statement: { type: 'string' },
+          speaker_id: { type: ['string', 'null'] },
+          evidence: { type: 'array', items: EXTRACTION_EVIDENCE_SCHEMA },
+          unconfirmed: { type: ['boolean', 'null'] },
+        },
+      },
+    },
+    beliefs: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['character_id', 'claim_index', 'attitude', 'via', 'evidence'],
+        properties: {
+          character_id: { type: 'string' },
+          claim_index: { type: 'integer', minimum: 0 },
+          attitude: { type: 'string', enum: [...NARRATIVE_ENUMS.BELIEF_ATTITUDE] },
+          via: { type: 'string', enum: [...NARRATIVE_ENUMS.BELIEF_VIA] },
+          evidence: { type: 'array', items: EXTRACTION_EVIDENCE_SCHEMA },
+        },
+      },
+    },
+    questions: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['question', 'status', 'evidence_claim_indexes'],
+        properties: {
+          question: { type: 'string' },
+          status: { type: 'string', enum: [...NARRATIVE_ENUMS.QUESTION_STATUS] },
+          evidence_claim_indexes: { type: 'array', items: { type: 'integer', minimum: 0 } },
+        },
+      },
+    },
+  },
+};
+
+Object.assign(module.exports, {
+  NARRATIVE_ENUMS,
+  LINK_SIGNATURES,
+  revealLte,
+  EXTRACTION_SCHEMA,
+});

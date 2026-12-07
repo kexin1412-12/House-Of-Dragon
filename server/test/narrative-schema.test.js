@@ -87,3 +87,23 @@ test('validators reject confidence and status outside the review contract', () =
   assert.throws(() => assertEvent({ show_id: 'show', confidence: 1.2, status: 'approved', evidence_refs: [] }), /confidence/);
   assert.throws(() => assertState({ show_id: 'show', confidence: 0.5, status: 'auto', evidence_refs: [] }), /status/);
 });
+
+const narrative = require('../lib/narrative-schema');
+
+test('revealLte compares episode then second, null t counts as 0', () => {
+  const { revealLte } = narrative;
+  assert.equal(revealLte({ episode: 'S01E05', t: 10 }, { episode: 'S01E05', t: 10 }), true);
+  assert.equal(revealLte({ episode: 'S01E05', t: 11 }, { episode: 'S01E05', t: 10 }), false);
+  assert.equal(revealLte({ episode: 'S01E04', t: 3000 }, { episode: 'S01E05', t: 0 }), true);
+  assert.equal(revealLte({ episode: 'S01E08', t: null }, { episode: 'S01E05', t: 3500 }), false);
+});
+
+test('narrative contract constants and extraction schema', () => {
+  assert.deepEqual(narrative.LINK_SIGNATURES.contradicts, ['claim', 'claim']);
+  assert.deepEqual(narrative.LINK_SIGNATURES.causes, ['event', 'event']);
+  assert.deepEqual(narrative.NARRATIVE_ENUMS.CLAIM_TYPE, ['observed', 'stated', 'inferred', 'world_rule']);
+  assert.deepEqual(narrative.NARRATIVE_ENUMS.PARTICIPANT_ROLE, ['actor', 'target', 'witness']);
+  assert.deepEqual(narrative.NARRATIVE_ENUMS.EVIDENCE_PRECISION, ['exact', 'approx']);
+  assert.deepEqual(narrative.EXTRACTION_SCHEMA.required, ['claims', 'beliefs', 'questions']);
+  assert.equal(narrative.EXTRACTION_SCHEMA.additionalProperties, false);
+});
