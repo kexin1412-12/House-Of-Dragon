@@ -204,3 +204,34 @@ test('R5 claim with empty or missing about_event_ids is an error', () => {
   d = makeDoc(); delete d.claims[0].about_event_ids;
   assert.ok(hasMsg(d, 'cl_001:', /about_event_ids must be an array/));
 });
+
+// ---- final review fixes (C1, I5)
+test('C1 link revealed_at must not precede the end of any link evidence', () => {
+  const d = makeDoc();
+  d.links[0].evidence = [{ kind: 'knowledge_base', scene_id: 's1', start: 100, end: 200, quote: null, precision: 'exact' },
+    { kind: 'knowledge_base', scene_id: 's3', start: 300, end: 400, quote: null, precision: 'exact' }];
+  assert.ok(hasMsg(d, 'ln_001:', /earlier than evidence\[1\] end 400/));
+  d.links[0].revealed_at.t = 400;
+  assert.deepEqual(run(d).errors, []);
+});
+test('I5 question timeline: from >= evidence claim reveal', () => {
+  const d = makeDoc(); d.questions[0].status_timeline[1].evidence_claim_ids = ['cl_002']; d.questions[0].status_timeline[1].from = R(305);
+  assert.ok(hasMsg(d, 'q_001:', /status_timeline\[1\]\.from .* earlier than evidence claim "cl_002"/));
+  d.questions[0].status_timeline[1].from = R(310);
+  assert.deepEqual(run(d).errors, []);
+});
+test('I5 question timeline: from >= every related event reveal', () => {
+  const d = makeDoc(); d.questions[0].related_event_ids = ['ev_001', 'ev_002'];
+  assert.ok(hasMsg(d, 'q_001:', /status_timeline\[0\]\.from .* earlier than related event "ev_002"/));
+});
+test('I5 question timeline must be non-decreasing', () => {
+  const d = makeDoc(); d.questions[0].status_timeline = [
+    { from: R(350), status: 'open', evidence_claim_ids: [] },
+    { from: R(200), status: 'answered', evidence_claim_ids: ['cl_001'] }];
+  assert.ok(hasMsg(d, 'q_001:', /status_timeline\[1\]\.from .* earlier than the previous timeline entry/));
+});
+test('I5 belief revealed_at must not precede its claim', () => {
+  const d = makeDoc(); d.claims[0].revealed_at = R(130); d.claims[0].truth_revealed_at = R(130);
+  // belief at 125 with evidence 115-125 is otherwise valid
+  assert.ok(hasMsg(d, 'bf_001:', /earlier than its claim "cl_001"/));
+});

@@ -139,7 +139,7 @@
           "role": "actor"
         }
       ],
-      "summary": "开场即定调：这集没人是干净的。",
+      "summary": "开场杀妻",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
@@ -362,7 +362,7 @@
           "role": "actor"
         }
       ],
-      "summary": "亚莉森的立场从这一刻开始动摇。",
+      "summary": "父女诀别",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
@@ -466,7 +466,7 @@
           "role": "actor"
         }
       ],
-      "summary": "两个棋子试图在棋盘上找到自己的空间。",
+      "summary": "潮汐堡谈判",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
@@ -753,7 +753,7 @@
           "role": "actor"
         }
       ],
-      "summary": "骑士的浪漫幻想撞上公主的政治现实，裂痕不可逆转。",
+      "summary": "骑士求私奔",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
@@ -823,7 +823,7 @@
           "role": "actor"
         }
       ],
-      "summary": "亚莉森获得了关键把柄。",
+      "summary": "亚莉森审问骑士",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
@@ -1118,7 +1118,7 @@
           "role": "actor"
         }
       ],
-      "summary": "无声宣战，阵营从此划定。",
+      "summary": "绿裙登场",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
@@ -1223,7 +1223,7 @@
           "role": "actor"
         }
       ],
-      "summary": "韦赛里斯目睹一切，无力阻止。",
+      "summary": "戴蒙搅局",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
@@ -1298,7 +1298,7 @@
           "role": "actor"
         }
       ],
-      "summary": "婚宴变屠场，莱诺崩溃。",
+      "summary": "婚宴血案",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
@@ -1382,7 +1382,7 @@
           "role": "actor"
         }
       ],
-      "summary": "一切才刚刚开始——本集是钩子的起点，不是终点。",
+      "summary": "血色婚礼",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
@@ -1446,7 +1446,7 @@
           "role": "actor"
         }
       ],
-      "summary": "拥王者的起点——从此骑士不再效忠公主，而是效忠王后。",
+      "summary": "神木林自杀",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
@@ -1473,44 +1473,65 @@
     {
       "id": "ln_001",
       "type": "setup_payoff",
-      "from": "ev_001",
-      "to": "ev_003",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 368.827
-      },
-      "evidence": []
-    },
-    {
-      "id": "ln_002",
-      "type": "setup_payoff",
       "from": "ev_002",
       "to": "ev_003",
       "status": "approved",
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 368.827
+        "t": 561.603
       },
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s80",
+          "start": 316.024,
+          "end": 321.238,
+          "quote": "稍后'手'徽再次出现——确认任命已稳定到日常出入",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s120",
+          "start": 559.851,
+          "end": 561.603,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
     },
     {
-      "id": "ln_003",
+      "id": "ln_002",
       "type": "setup_payoff",
-      "from": "ev_003",
-      "to": "ev_002",
+      "from": "ev_001",
+      "to": "ev_003",
       "status": "approved",
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 368.827
+        "t": 594.177
       },
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s10",
+          "start": 42.167,
+          "end": 47.256,
+          "quote": "旧神鱼梁木流血泪——同一意象的宗教互文版本",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s130",
+          "start": 590.548,
+          "end": 594.177,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
     },
     {
-      "id": "ln_004",
+      "id": "ln_003",
       "type": "setup_payoff",
       "from": "ev_003",
       "to": "ev_004",
@@ -1518,103 +1539,209 @@
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 1071.988
+        "t": 1152.61
       },
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s146",
+          "start": 692.567,
+          "end": 697.322,
+          "quote": "海滩协议——雷妮拉接受'政治婚姻+各自生活'的心理基础",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s231",
+          "start": 1148.522,
+          "end": 1152.61,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ln_004",
+      "type": "setup_payoff",
+      "from": "ev_003",
+      "to": "ev_005",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2078.118
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s121",
+          "start": 561.603,
+          "end": 563.938,
+          "quote": "铁王座直接割伤——病体的字面来源",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s349",
+          "start": 2072.237,
+          "end": 2078.118,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
     },
     {
       "id": "ln_005",
       "type": "setup_payoff",
-      "from": "ev_003",
+      "from": "ev_004",
       "to": "ev_005",
       "status": "approved",
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 1416.999
+        "t": 2296.836
       },
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s238",
+          "start": 1197.154,
+          "end": 1215.798,
+          "quote": "婚宴上蕾妮丝的注视——本集注视线高潮",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s385",
+          "start": 2293.249,
+          "end": 2296.836,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
     },
     {
       "id": "ln_006",
       "type": "setup_payoff",
-      "from": "ev_004",
-      "to": "ev_005",
+      "from": "ev_003",
+      "to": "ev_007",
       "status": "approved",
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 1416.999
+        "t": 2563.936
       },
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s109",
+          "start": 507.924,
+          "end": 511.72,
+          "quote": "阿莉森特海塔尔绿登场——奥托被赶走的直接政治反弹,女儿替父亲宣战",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s454",
+          "start": 2556.262,
+          "end": 2563.936,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
     },
     {
       "id": "ln_007",
       "type": "setup_payoff",
-      "from": "ev_003",
+      "from": "ev_005",
       "to": "ev_007",
       "status": "approved",
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 2547.253
+        "t": 2563.936
       },
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s385",
+          "start": 2293.249,
+          "end": 2296.836,
+          "quote": "阿莉森特绿衣入场——本帧诊断书后的第一个并发症",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s454",
+          "start": 2556.262,
+          "end": 2563.936,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
     },
     {
       "id": "ln_008",
       "type": "setup_payoff",
-      "from": "ev_005",
-      "to": "ev_007",
+      "from": "ev_001",
+      "to": "ev_009",
       "status": "approved",
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 2547.253
+        "t": 3316.939
       },
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s10",
+          "start": 42.167,
+          "end": 47.256,
+          "quote": "婚宴上克里斯顿杀乔弗里溅出的血——本镜预言的第一次显性兑现",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s661",
+          "start": 3307.513,
+          "end": 3316.939,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
     },
     {
       "id": "ln_009",
       "type": "setup_payoff",
-      "from": "ev_001",
-      "to": "ev_009",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 3306.47
-      },
-      "evidence": []
-    },
-    {
-      "id": "ln_010",
-      "type": "setup_payoff",
-      "from": "ev_003",
-      "to": "ev_009",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 3306.47
-      },
-      "evidence": []
-    },
-    {
-      "id": "ln_011",
-      "type": "setup_payoff",
       "from": "ev_004",
       "to": "ev_009",
       "status": "approved",
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3306.47
+        "t": 3316.939
       },
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s231",
+          "start": 1148.522,
+          "end": 1152.61,
+          "quote": "克里斯顿杀乔弗里——这一协议在数小时内被打碎",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s661",
+          "start": 3307.513,
+          "end": 3316.939,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
     },
     {
-      "id": "ln_012",
+      "id": "ln_010",
       "type": "setup_payoff",
       "from": "ev_005",
       "to": "ev_009",
@@ -1622,12 +1749,29 @@
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3306.47
+        "t": 3316.939
       },
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s385",
+          "start": 2293.249,
+          "end": 2296.836,
+          "quote": "克里斯顿杀乔弗里——诊断书的暴力兑现",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s661",
+          "start": 3307.513,
+          "end": 3316.939,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
     },
     {
-      "id": "ln_013",
+      "id": "ln_011",
       "type": "setup_payoff",
       "from": "ev_007",
       "to": "ev_009",
@@ -1635,25 +1779,59 @@
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3306.47
+        "t": 3316.939
       },
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s454",
+          "start": 2556.262,
+          "end": 2563.936,
+          "quote": "克里斯顿杀乔弗里——绿衣身后的男性怒火第一次溢出",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s661",
+          "start": 3307.513,
+          "end": 3316.939,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
     },
     {
-      "id": "ln_014",
+      "id": "ln_012",
       "type": "setup_payoff",
-      "from": "ev_001",
-      "to": "ev_010",
+      "from": "ev_003",
+      "to": "ev_009",
       "status": "approved",
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3365.07
+        "t": 3319.65
       },
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s130",
+          "start": 590.548,
+          "end": 594.177,
+          "quote": "婚礼混乱（wedding_chaos）峰值——血泊与混乱中草草完成婚事",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s663",
+          "start": 3318.607,
+          "end": 3319.65,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
     },
     {
-      "id": "ln_015",
+      "id": "ln_013",
       "type": "setup_payoff",
       "from": "ev_003",
       "to": "ev_010",
@@ -1661,12 +1839,29 @@
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3365.07
+        "t": 3372.619
       },
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s192",
+          "start": 916.582,
+          "end": 926.259,
+          "quote": "婚礼草草完成——亲口提议的婚事最终被血涂改",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s680",
+          "start": 3367.99,
+          "end": 3372.619,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
     },
     {
-      "id": "ln_016",
+      "id": "ln_014",
       "type": "setup_payoff",
       "from": "ev_004",
       "to": "ev_010",
@@ -1674,12 +1869,29 @@
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3365.07
+        "t": 3372.619
       },
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s231",
+          "start": 1148.522,
+          "end": 1152.61,
+          "quote": "婚礼在血泊中草草完成——协议从此变成空文",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s680",
+          "start": 3367.99,
+          "end": 3372.619,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
     },
     {
-      "id": "ln_017",
+      "id": "ln_015",
       "type": "setup_payoff",
       "from": "ev_007",
       "to": "ev_010",
@@ -1687,12 +1899,29 @@
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3365.07
+        "t": 3372.619
       },
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s454",
+          "start": 2556.262,
+          "end": 2563.936,
+          "quote": "婚礼在血泊中草草完成——本帧政治宣战的当晚回响",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s680",
+          "start": 3367.99,
+          "end": 3372.619,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
     },
     {
-      "id": "ln_018",
+      "id": "ln_016",
       "type": "setup_payoff",
       "from": "ev_009",
       "to": "ev_010",
@@ -1700,9 +1929,56 @@
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3365.07
+        "t": 3372.619
       },
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s661",
+          "start": 3307.513,
+          "end": 3316.939,
+          "quote": "婚礼在血泊中草草完成——本帧暴力的当晚最终结果",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s680",
+          "start": 3367.99,
+          "end": 3372.619,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ln_017",
+      "type": "setup_payoff",
+      "from": "ev_001",
+      "to": "ev_010",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3409.948
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s10",
+          "start": 42.167,
+          "end": 47.256,
+          "quote": "婚礼后空厅的老鼠——血与腐败的闭环",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s685",
+          "start": 3405.193,
+          "end": 3409.948,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
     }
   ],
   "beliefs": [],
@@ -1718,9 +1994,9 @@
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 42.167
+        "t": 290
       },
-      "triggered_by_event_id": "ev_001",
+      "triggered_by_event_id": "ev_002",
       "evidence": []
     },
     {

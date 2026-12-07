@@ -193,6 +193,14 @@ function validateNarrative(doc, { sceneKb, charDb } = {}) {
     }
     checkNotBeforeEvidence(l);
     checkEvidence(l, null);
+    // a link connects two moments; it may only open once every cited scene has fully aired
+    if (isObj(l.revealed_at) && isNum(l.revealed_at.t) && epToNum(doc.episode) != null) {
+      for (const [i, ev] of (Array.isArray(l.evidence) ? l.evidence : []).entries()) {
+        if (isObj(ev) && isNum(ev.end) && !revealLte({ episode: doc.episode, t: ev.end }, l.revealed_at)) {
+          err(l.id, `revealed_at ${fmt(l.revealed_at)} is earlier than evidence[${i}] end ${ev.end}`);
+        }
+      }
+    }
   }
 
   // ---- beliefs
@@ -210,6 +218,11 @@ function validateNarrative(doc, { sceneKb, charDb } = {}) {
     }
     checkEvidence(b, allowed, `from_event_id ${b.from_event_id}`);
     checkNotBeforeEvidence(b);
+    const bc = claimById.get(b.claim_id);
+    if (bc && isObj(b.revealed_at) && isObj(bc.revealed_at) && isNum(bc.revealed_at.t)
+        && !revealLte(bc.revealed_at, b.revealed_at)) {
+      err(b.id, `revealed_at ${fmt(b.revealed_at)} is earlier than its claim "${b.claim_id}" (${fmt(bc.revealed_at)})`);
+    }
   }
 
   // ---- questions
@@ -220,13 +233,32 @@ function validateNarrative(doc, { sceneKb, charDb } = {}) {
     }
     checkEvidence(q, null);
     if (!Array.isArray(q.status_timeline) || !q.status_timeline.length) err(q.id, 'status_timeline is empty');
+    const relatedEvents = (Array.isArray(q.related_event_ids) ? q.related_event_ids : [])
+      .map(id => eventById.get(id)).filter(e => e && isObj(e.revealed_at) && isNum(e.revealed_at.t));
+    let prevFrom = null;
     for (const [i, s] of (Array.isArray(q.status_timeline) ? q.status_timeline : []).entries()) {
       if (!isObj(s)) { err(q.id, `status_timeline[${i}] is not an object`); continue; }
-      checkEnum(q.id, `status_timeline[${i}].status`, s.status, E.QUESTION_STATUS);
-      checkRevealT(q.id, `status_timeline[${i}].from`, s.from);
-      for (const id of arr(q.id, `status_timeline[${i}].evidence_claim_ids`, s.evidence_claim_ids, false)) {
-        if (!claimById.has(id)) err(q.id, `status_timeline[${i}] references unknown claim "${id}"`);
+      const tag = `status_timeline[${i}]`;
+      checkEnum(q.id, `${tag}.status`, s.status, E.QUESTION_STATUS);
+      checkRevealT(q.id, `${tag}.from`, s.from);
+      const fromOk = isObj(s.from) && isNum(s.from.t) && epToNum(s.from.episode) != null;
+      for (const id of arr(q.id, `${tag}.evidence_claim_ids`, s.evidence_claim_ids, false)) {
+        const c = claimById.get(id);
+        if (!c) { err(q.id, `${tag} references unknown claim "${id}"`); continue; }
+        if (fromOk && isObj(c.revealed_at) && isNum(c.revealed_at.t) && !revealLte(c.revealed_at, s.from)) {
+          err(q.id, `${tag}.from ${fmt(s.from)} is earlier than evidence claim "${id}" (${fmt(c.revealed_at)})`);
+        }
       }
+      if (!fromOk) continue;
+      for (const e of relatedEvents) {
+        if (!revealLte(e.revealed_at, s.from)) {
+          err(q.id, `${tag}.from ${fmt(s.from)} is earlier than related event "${e.id}" (${fmt(e.revealed_at)})`);
+        }
+      }
+      if (prevFrom && !revealLte(prevFrom, s.from)) {
+        err(q.id, `${tag}.from ${fmt(s.from)} is earlier than the previous timeline entry (${fmt(prevFrom)})`);
+      }
+      prevFrom = s.from;
     }
   }
 

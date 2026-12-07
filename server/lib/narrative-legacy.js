@@ -1,6 +1,5 @@
 // Pure migration of the legacy S1E5 KB (storyline / stance / character states / foreshadow)
 // into the narrative layer. No model calls, no I/O.
-const { revealLte } = require('./narrative-schema');
 
 const pad = (prefix, n) => `${prefix}_${String(n).padStart(3, '0')}`;
 const arr = (v) => (Array.isArray(v) ? v : []);
@@ -49,7 +48,9 @@ function buildLegacyNarrative({ sceneKb, storyline, stance, charDb }) {
   for (const n of arr(storyline && storyline.nodes)) {
     const list = scenes.filter(s => s.start_time < n.end_time && s.end_time > n.start_time);
     if (!list.length) throw new Error(`storyline node ${n.node_id} overlaps no scene`);
-    makeDraft(list, { summary: n.summary, quote: n.title, refs: { storyline_node_id: n.node_id } });
+    // The node title is a short label of what is on screen; n.summary / n.impact are
+    // interpretive taglines that can describe the event's later outcome.
+    makeDraft(list, { summary: n.title, quote: n.title, refs: { storyline_node_id: n.node_id } });
   }
 
   // 2. stance triggers
@@ -107,38 +108,74 @@ function buildLegacyNarrative({ sceneKb, storyline, stance, charDb }) {
   });
   const eventOfScene = (sceneId) => events.find(e => e.scene_ids.includes(sceneId)) || null;
 
-  // 4. setup_payoff links
-  const linkKeys = new Set();
-  const rawLinks = [];
+  // 4. setup_payoff links. Legacy events are long (up to ~19 min), so a link opens only once a
+  // concrete (setup scene, payoff scene) pair has fully aired: per pair max(setup end, payoff end),
+  // per link the minimum over its pairs. Pairs whose setup scene starts after the payoff scene
+  // point backward in time and are dropped. The winning pair's two scenes are the link evidence.
+  const sceneEv = (sc, quote) => ({
+    kind: 'knowledge_base', scene_id: sc.scene_id, start: sc.start_time, end: sc.end_time,
+    quote: quote == null ? null : quote, precision: 'exact',
+  });
+  const linkByKey = new Map();
   for (const s of scenes) {
     const fromEv = eventOfScene(s.scene_id);
     if (!fromEv) continue;
     for (const f of arr(s.foreshadow && s.foreshadow.is_setup_for)) {
-      const toEv = f && eventOfScene(f.target_scene);
+      const target = f && sceneById.get(f.target_scene);
+      const toEv = target && eventOfScene(target.scene_id);
       if (!toEv || toEv.id === fromEv.id) continue;
+      if (s.start_time > target.start_time) continue;
+      const t = Math.max(s.end_time, target.end_time);
       const key = `${fromEv.id}>${toEv.id}`;
-      if (linkKeys.has(key)) continue;
-      linkKeys.add(key);
-      const later = revealLte(fromEv.revealed_at, toEv.revealed_at) ? toEv.revealed_at : fromEv.revealed_at;
-      rawLinks.push({ from: fromEv.id, to: toEv.id, revealed_at: { ...later } });
+      const prev = linkByKey.get(key);
+      if (prev && prev.t <= t) continue;
+      linkByKey.set(key, {
+        from: fromEv.id, to: toEv.id, t,
+        evidence: [sceneEv(s, typeof f.what === 'string' && f.what ? f.what : null), sceneEv(target, null)],
+      });
     }
   }
-  rawLinks.sort((a, b) => a.revealed_at.t - b.revealed_at.t || a.from.localeCompare(b.from) || a.to.localeCompare(b.to));
+  const rawLinks = [...linkByKey.values()];
+  rawLinks.sort((a, b) => a.t - b.t || a.from.localeCompare(b.from) || a.to.localeCompare(b.to));
   const links = rawLinks.map((l, i) => ({
     id: pad('ln', i + 1), type: 'setup_payoff', from: l.from, to: l.to,
-    status: 'approved', source: 'legacy', revealed_at: l.revealed_at, evidence: [],
+    status: 'approved', source: 'legacy', revealed_at: reveal(l.t), evidence: l.evidence,
   }));
 
-  // 5. overlays
-  rawOverlays.sort((a, b) => a.scene.start_time - b.scene.start_time
+  // 5. overlays. Normally an overlay opens at its trigger scene's start, inside the storyline /
+  // stance event that contains it. A trigger scene covered by no storyline/stance event (only by
+  // the lone-scene event made in step 3, e.g. the S1E5 cold-open blood shot for Rhea's death) is
+  // a teaser, not the moment the change is shown. Such an overlay is anchored to the first
+  // storyline/stance event starting at or after the trigger scene, and opens at that event's
+  // earliest stance trigger timestamp (the moment the viewer is asked about what was just shown),
+  // or at the event end when it has no stance trigger. Never earlier than the trigger scene start.
+  const stanceTime = new Map(arr(stance && stance.triggers).map(t => [t.trigger_id, t.timestamp]));
+  const anchored = (e) => e.legacy_refs.storyline_node_id || e.legacy_refs.stance_trigger_ids;
+  const placeOverlay = (o) => {
+    const sc = o.scene;
+    const covered = events.some(e => anchored(e) && e.scene_ids.includes(sc.scene_id));
+    if (!covered) {
+      const host = events.filter(e => anchored(e) && e.start >= sc.start_time)
+        .sort((a, b) => a.start - b.start || a.id.localeCompare(b.id))[0];
+      if (host) {
+        const ts = arr(host.legacy_refs.stance_trigger_ids).map(id => stanceTime.get(id))
+          .filter(t => typeof t === 'number' && t >= host.start);
+        const t = ts.length ? Math.min(...ts) : host.end;
+        return { t: Math.max(sc.start_time, t), eventId: host.id };
+      }
+    }
+    return { t: sc.start_time, eventId: eventOfScene(sc.scene_id).id };
+  };
+  const placed = rawOverlays.map(o => ({ ...o, ...placeOverlay(o) }));
+  placed.sort((a, b) => a.t - b.t
     || a.character_id.localeCompare(b.character_id) || a.state_index - b.state_index);
-  const character_overlays = rawOverlays.map((o, i) => ({
+  const character_overlays = placed.map((o, i) => ({
     id: pad('ov', i + 1),
     ref: { character_id: o.character_id, state_index: o.state_index },
     status: 'approved',
     source: 'legacy',
-    revealed_at: reveal(o.scene.start_time),
-    triggered_by_event_id: eventOfScene(o.scene.scene_id).id,
+    revealed_at: reveal(o.t),
+    triggered_by_event_id: o.eventId,
     evidence: [],
   }));
 
