@@ -110,3 +110,44 @@ test('null revealed_at.t is not treated as baseline', () => {
   doc.events[0].revealed_at.t = null;
   assert.deepEqual(getNarrativeAt('v1', cur(0), { doc }).events, []);
 });
+
+test('question hides future timeline and unrevealed claim ids', () => {
+  const doc = makeDoc();
+  doc.questions[0].related_event_ids = ['ev_001', 'ev_002'];
+  doc.questions[0].status_timeline[0].evidence_claim_ids = ['cl_late'];
+  doc.claims.push(base('cl_late', 500, { type: 'stated', statement: 'z', speaker_id: null, about_event_ids: [], truth: 'true', truth_revealed_at: R(500) }));
+  const q = getNarrativeAt('v1', cur(200), { doc }).questions[0];
+  assert.equal(q.status, 'open');
+  assert.ok(!JSON.stringify(q).includes('"from":{"episode":"S01E05","t":350}'));
+  assert.equal(q.status_timeline.length, 1);
+  assert.ok(!JSON.stringify(q).includes('cl_001'));
+  assert.ok(!JSON.stringify(q).includes('cl_late'));
+  assert.deepEqual(q.related_event_ids, ['ev_001']);
+});
+
+test('evidence and legacy_refs gated by reached time', () => {
+  const doc = makeDoc();
+  const ev = (st, en) => ({ kind: 'subtitle', source_id: 'v1', scene_id: null, start_time: st, end_time: en, quote: 'q' + en });
+  doc.events[0].evidence = [ev(100, 140), ev(150, 190)];
+  doc.events[0].legacy_refs = ['beat_x'];
+  doc.claims[1].evidence = [ev(160, 165), ev(170, 300)];
+  const mid = getNarrativeAt('v1', cur(145), { doc });
+  assert.deepEqual(mid.events[0].evidence.map(x => x.end_time), [140]);
+  assert.equal(mid.events[0].legacy_refs, null);
+  const late = getNarrativeAt('v1', cur(250), { doc });
+  assert.equal(late.events[0].evidence.length, 2);
+  assert.deepEqual(late.events[0].legacy_refs, ['beat_x']);
+  assert.deepEqual(late.claims.find(c => c.id === 'cl_002').evidence.map(x => x.end_time), [165]);
+  assert.equal(doc.events[0].evidence.length, 2);
+});
+
+test('null-t reveal point reached only for strictly earlier episode', () => {
+  const doc = makeDoc();
+  doc.claims[2].truth_revealed_at = { episode: 'S01E05', t: null };
+  const truth = (c) => getNarrativeAt('v1', c, { doc }).claims.find(x => x.id === 'cl_003').truth;
+  assert.equal(truth(cur(3500)), 'unknown');
+  doc.claims[2].truth_revealed_at = { episode: 'S01E04', t: null };
+  assert.equal(truth(cur(3500)), 'false');
+  doc.events[1].story_order_revealed_at = { episode: 'S01E05', t: null };
+  assert.equal(getNarrativeAt('v1', cur(3500), { doc }).events.find(e => e.id === 'ev_002').story_order, null);
+});

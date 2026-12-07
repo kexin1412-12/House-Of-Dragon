@@ -1,7 +1,7 @@
 // Cursor-gated reader for the per-episode narrative layer (spoiler-safe).
 const fs = require('fs');
 const kbPaths = require('./kb-paths');
-const { isEligible } = require('./retrieval/temporal-filter');
+const { isEligible, epToNum } = require('./retrieval/temporal-filter');
 const { revealLte } = require('./narrative-schema');
 
 const cache = new Map();
@@ -26,7 +26,22 @@ function getNarrativeAt(videoId, cursor, opts = {}) {
   if (typeof cursor.cursorTime !== 'number') return out;
 
   const now = { episode: cursor.episode, t: cursor.cursorTime };
-  const reached = (p) => !!p && revealLte(p, now);
+  const reached = (p) => {
+    if (!p) return false;
+    // null t = unknown moment: only safe once the whole episode is behind the cursor.
+    if (p.t == null) {
+      const a = epToNum(p.episode);
+      const b = epToNum(now.episode);
+      return a != null && b != null && a < b;
+    }
+    return revealLte(p, now);
+  };
+  // Keep only evidence entries whose end (or start) is already reached.
+  const evidenceAt = (list, episode) => (Array.isArray(list) ? list : []).filter((ev) => {
+    if (!ev) return false;
+    const t = ev.end_time ?? ev.end ?? ev.start_time ?? ev.start;
+    return typeof t === 'number' && reached({ episode, t });
+  });
 
   const visible = (r) => {
     if (!r || r.status === 'rejected') return false;
@@ -47,6 +62,8 @@ function getNarrativeAt(videoId, cursor, opts = {}) {
     const orderOut = reached(e.story_order_revealed_at);
     return {
       ...e,
+      evidence: evidenceAt(e.evidence, ep),
+      legacy_refs: summaryOut ? e.legacy_refs : null,
       summary: summaryOut ? e.summary : null,
       story_order: orderOut ? e.story_order : null,
     };
@@ -54,7 +71,7 @@ function getNarrativeAt(videoId, cursor, opts = {}) {
   const eventIds = new Set(events.map(e => e.id));
 
   const claims = (doc.claims || []).filter(visible).map(c => (
-    reached(c.truth_revealed_at) ? c : { ...c, truth: 'unknown' }
+    ({ ...c, evidence: evidenceAt(c.evidence, c.revealed_at.episode), truth: reached(c.truth_revealed_at) ? c.truth : 'unknown' })
   ));
   const claimIds = new Set(claims.map(c => c.id));
 
@@ -65,12 +82,19 @@ function getNarrativeAt(videoId, cursor, opts = {}) {
   const questions = [];
   for (const q of doc.questions || []) {
     if (!q || q.status === 'rejected') continue;
-    let last = null;
-    for (const s of q.status_timeline || []) {
-      if (s && s.from && typeof s.from.t === 'number' && reached(s.from)) last = s;
-    }
+    const timeline = (q.status_timeline || []).filter(
+      s => s && s.from && typeof s.from.t === 'number' && reached(s.from));
+    const last = timeline[timeline.length - 1];
     if (!last) continue;
-    questions.push({ ...q, status: last.status, evidence_claim_ids: last.evidence_claim_ids || [] });
+    const onlyClaims = (ids) => (ids || []).filter(id => claimIds.has(id));
+    questions.push({
+      ...q,
+      status: last.status,
+      evidence: evidenceAt(q.evidence, last.from.episode),
+      evidence_claim_ids: onlyClaims(last.evidence_claim_ids),
+      related_event_ids: (q.related_event_ids || []).filter(id => eventIds.has(id)),
+      status_timeline: timeline.map(s => ({ ...s, evidence_claim_ids: onlyClaims(s.evidence_claim_ids) })),
+    });
   }
 
   const overlays = (doc.character_overlays || []).filter(visible);
