@@ -47,6 +47,28 @@ function proposeGapEvents(sceneKb, events, { maxSeconds = 120 } = {}) {
   return out;
 }
 
+// Long events (legacy storyline nodes run up to ~19 min) are extracted in windows of
+// consecutive scenes spanning <= maxSeconds, so the model only sees material up to the end of
+// the window and claims anchor near what they describe. A single scene longer than maxSeconds is
+// its own window. Windows keep the parent id / participants (claims stay about the parent event).
+function splitEventWindows(event, sceneKb, { maxSeconds = 120 } = {}) {
+  const scenes = eventScenes(event, sceneKb).filter(s => isNum(s.start_time) && isNum(s.end_time));
+  if (!scenes.length || !(isNum(event.start) && isNum(event.end)) || event.end - event.start <= maxSeconds) return [event];
+  const out = [];
+  let cur = null;
+  for (const s of scenes) {
+    if (cur && s.end_time - cur.start <= maxSeconds) {
+      cur.scene_ids.push(s.scene_id);
+      cur.end = s.end_time;
+      continue;
+    }
+    if (cur) out.push(cur);
+    cur = { id: event.id, scene_ids: [s.scene_id], start: s.start_time, end: s.end_time, participants: event.participants };
+  }
+  out.push(cur);
+  return out;
+}
+
 const clock = (t) => {
   const s = Math.max(0, Math.floor(t));
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -151,6 +173,11 @@ function acceptExtraction(raw, { event, castIds, nextId, episode, scenes = [], s
     return out;
   };
 
+  // observed / stated / inferred claims are shown to viewers unreviewed: every evidence entry
+  // must carry a quote that matched a subtitle cue (cited scene, else window) or a substring of
+  // the cited scene's plot.fact. A bare scene reference does not ground them; world_rule may.
+  const QUOTE_REQUIRED = new Set(['observed', 'stated', 'inferred']);
+
   const claims = [];
   const claimIdByIndex = new Map();
   asArr(data.claims).forEach((c, i) => {
@@ -163,6 +190,9 @@ function acceptExtraction(raw, { event, castIds, nextId, episode, scenes = [], s
     if (speaker != null && !cast.has(speaker)) return dropped.push(`${tag}: speaker "${speaker}" not in cast`);
     const evidence = anchorAll(c.evidence, `${tag} (${c.type})`);
     if (!evidence) return undefined;
+    if (QUOTE_REQUIRED.has(c.type) && evidence.some(e => e.quote == null)) {
+      return dropped.push(`${tag} (${c.type}): evidence has no matching quote (subtitle cue or scene fact)`);
+    }
     const id = nextId('cl');
     claimIdByIndex.set(i, id);
     claims.push({
@@ -223,4 +253,4 @@ function extractionSystemPrompt({ showId, episode }) {
   return compilePrompt({ task: 'narrative_extraction', showId, episode, seasonState: null }).system;
 }
 
-module.exports = { proposeGapEvents, buildExtractionInput, acceptExtraction, extractionSystemPrompt };
+module.exports = { proposeGapEvents, splitEventWindows, buildExtractionInput, acceptExtraction, extractionSystemPrompt };

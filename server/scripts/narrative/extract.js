@@ -14,7 +14,7 @@ const { parseSrt } = require('../../lib/srt');
 const { EXTRACTION_SCHEMA } = require('../../lib/narrative-schema');
 const { validateNarrative } = require('../../lib/narrative-validate');
 const {
-  proposeGapEvents, buildExtractionInput, acceptExtraction, extractionSystemPrompt,
+  proposeGapEvents, splitEventWindows, buildExtractionInput, acceptExtraction, extractionSystemPrompt,
 } = require('../../lib/narrative-extract');
 
 const PRIOR_CLAIMS_LIMIT = 40;
@@ -128,37 +128,48 @@ async function main() {
   const prior = [];
 
   for (const event of ordered) {
+    // prior-claims rule is per parent event (windows of one event never see each other's claims)
     const priorClaims = prior
       .filter(p => p.event_start < event.start && p.revealed_t <= event.start)
       .slice(-PRIOR_CLAIMS_LIMIT);
-    const { user, castIds } = buildExtractionInput({ event, sceneKb, srtLines, charDb, priorClaims });
-    let raw;
-    try {
-      raw = await callModel(ai, { system, user }, { refresh, stats });
-    } catch (err) {
-      stats.failedEvents.push(`${event.id}: ${err.message}`);
-      console.error(`${event.id}: giving up (${err.message})`);
-      continue;
-    }
-    if (gapIds.has(event.id)) {
-      const title = typeof raw?.title === 'string' ? raw.title.trim() : '';
-      const summary = typeof raw?.summary === 'string' ? raw.summary.trim() : '';
-      if (!summary) {
-        out.dropped.push(`${event.id}: gap event dropped, model gave no summary`);
+    // events longer than 120 s are extracted window by window (claims stay about the parent);
+    // gap events are <= 120 s (or one scene) by construction, so they are a single window
+    const windows = splitEventWindows(event, sceneKb);
+    const isGap = gapIds.has(event.id);
+    const newClaims = [];
+    for (const [wi, win] of windows.entries()) {
+      const label = windows.length > 1 ? `${event.id}#${wi + 1}/${windows.length}` : event.id;
+      const { user, castIds } = buildExtractionInput({ event: win, sceneKb, srtLines, charDb, priorClaims });
+      let raw;
+      try {
+        raw = await callModel(ai, { system, user }, { refresh, stats });
+      } catch (err) {
+        stats.failedEvents.push(`${label}: ${err.message}`);
+        console.error(`${label}: giving up (${err.message})`);
+        if (isGap) break;
         continue;
       }
-      event.title = title || null;
-      event.summary = summary;
-      keptGaps.push(event);
+      if (isGap) {
+        const title = typeof raw?.title === 'string' ? raw.title.trim() : '';
+        const summary = typeof raw?.summary === 'string' ? raw.summary.trim() : '';
+        if (!summary) {
+          out.dropped.push(`${event.id}: gap event dropped, model gave no summary`);
+          break;
+        }
+        event.title = title || null;
+        event.summary = summary;
+        keptGaps.push(event);
+      }
+      const scenes = win.scene_ids.map(id => sceneById.get(id)).filter(Boolean);
+      const res = acceptExtraction(raw, { event: win, castIds, nextId, episode: doc.episode, scenes, srtLines });
+      out.claims.push(...res.claims);
+      out.beliefs.push(...res.beliefs);
+      out.questions.push(...res.questions);
+      out.dropped.push(...res.dropped.map(d => `${label} ${d}`));
+      newClaims.push(...res.claims);
+      console.log(`${label} [${win.start}-${win.end}] claims ${res.claims.length}, beliefs ${res.beliefs.length}, questions ${res.questions.length}, dropped ${res.dropped.length}`);
     }
-    const scenes = event.scene_ids.map(id => sceneById.get(id)).filter(Boolean);
-    const res = acceptExtraction(raw, { event, castIds, nextId, episode: doc.episode, scenes, srtLines });
-    out.claims.push(...res.claims);
-    out.beliefs.push(...res.beliefs);
-    out.questions.push(...res.questions);
-    out.dropped.push(...res.dropped.map(d => `${event.id} ${d}`));
-    for (const c of res.claims) prior.push({ statement: c.statement, event_start: event.start, revealed_t: c.revealed_at.t });
-    console.log(`${event.id} [${event.start}-${event.end}] claims ${res.claims.length}, beliefs ${res.beliefs.length}, questions ${res.questions.length}, dropped ${res.dropped.length}`);
+    for (const c of newClaims) prior.push({ statement: c.statement, event_start: event.start, revealed_t: c.revealed_at.t });
   }
 
   doc.events.push(...keptGaps);

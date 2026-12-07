@@ -106,7 +106,7 @@ test('acceptExtraction: drops ungrounded entries, keeps the rest as proposed mod
   const event = { id: 'ev_020', scene_ids: ['s1', 's2'], start: 300, end: 400 };
   const raw = {
     claims: [
-      { type: 'observed', statement: 'kept', speaker_id: null, evidence: [ev('s2', 360, 362)], unconfirmed: null },
+      { type: 'observed', statement: 'kept', speaker_id: null, evidence: [ev('s2', 360, 362, 'kept line here')], unconfirmed: null },
       { type: 'observed', statement: 'outside', speaker_id: null, evidence: [ev('s9', 500, 510)], unconfirmed: null },
       { type: 'inferred', statement: 'no evidence', speaker_id: null, evidence: [], unconfirmed: true },
     ],
@@ -117,7 +117,8 @@ test('acceptExtraction: drops ungrounded entries, keeps the rest as proposed mod
     ],
     questions: [{ question: 'why?', status: 'open', evidence_claim_indexes: [0, 1, 2, 7] }],
   };
-  const out = acceptExtraction(raw, { event, castIds: ['a'], nextId: counter(), episode: 'S01E05' });
+  const srtLines = [{ start: 360, end: 362, text: 'Kept line here.' }];
+  const out = acceptExtraction(raw, { event, castIds: ['a'], nextId: counter(), episode: 'S01E05', srtLines });
   assert.equal(out.claims.length, 1);
   assert.equal(out.beliefs.length, 1);
   assert.equal(out.questions.length, 1);
@@ -213,9 +214,9 @@ test('extraction system prompt carries no season-wide (later-episode) arc or gro
 
 test('R11: inferred claims and beliefs reveal at the latest evidence, observed at the earliest', () => {
   const event = { id: 'ev_030', scene_ids: ['s1', 's2'], start: 300, end: 400 };
-  const scenes = [{ scene_id: 's1', start_time: 300, end_time: 320, plot: { fact: 'x' } },
-    { scene_id: 's2', start_time: 380, end_time: 400, plot: { fact: 'y' } }];
-  const evid = [ev('s1', 300, 310), ev('s2', 380, 390)];
+  const scenes = [{ scene_id: 's1', start_time: 300, end_time: 320, plot: { fact: 'alpha scene' } },
+    { scene_id: 's2', start_time: 380, end_time: 400, plot: { fact: 'beta scene' } }];
+  const evid = [ev('s1', 300, 310, 'alpha scene'), ev('s2', 380, 390, 'beta scene')];
   const raw = {
     claims: [
       { type: 'inferred', statement: 'inf', speaker_id: null, evidence: evid, unconfirmed: true },
@@ -248,4 +249,71 @@ test('subtitle anchoring prefers a matching cue inside the cited scene', () => {
   assert.equal(out.claims[0].evidence[0].scene_id, 's2');
   assert.equal(out.claims[0].revealed_at.t, 360);
   assert.equal(out.claims[1].evidence[0].start, 305);
+});
+
+// ---- final review fix I4: quote grounding + <=120s extraction windows
+const { splitEventWindows } = require('../lib/narrative-extract');
+
+test('I4 observed/stated/inferred claims need a quote matching a cue or the cited scene fact', () => {
+  const event = { id: 'ev_040', scene_ids: ['s1', 's2'], start: 300, end: 400 };
+  const scenes = [{ scene_id: 's1', start_time: 300, end_time: 350, plot: { fact: '奥托在雨中与女儿告别' } },
+    { scene_id: 's2', start_time: 350, end_time: 400, plot: { fact: '国王独坐窗前' } }];
+  const srtLines = [{ start: 360, end: 362, text: 'You will be queen.' }];
+  const raw = {
+    claims: [
+      { type: 'observed', statement: 'fact quote', speaker_id: null, evidence: [ev('s1', 300, 310, '在雨中与女儿告别')], unconfirmed: null },
+      { type: 'stated', statement: 'cue quote', speaker_id: null, evidence: [ev('s2', 360, 362, 'you will be queen')], unconfirmed: null },
+      { type: 'observed', statement: 'no quote', speaker_id: null, evidence: [ev('s1', 300, 310, null)], unconfirmed: null },
+      { type: 'inferred', statement: 'made-up quote', speaker_id: null, evidence: [ev('s2', 350, 360, '国王已经病入膏肓')], unconfirmed: true },
+      { type: 'inferred', statement: 'one of two ungrounded', speaker_id: null,
+        evidence: [ev('s1', 300, 310, '与女儿告别'), ev('s2', 350, 360, 'xx')], unconfirmed: true },
+      { type: 'world_rule', statement: 'rule', speaker_id: null, evidence: [ev('s2', 350, 360, null)], unconfirmed: null },
+    ],
+    beliefs: [], questions: [],
+  };
+  const out = acceptExtraction(raw, { event, castIds: [], nextId: counter(), episode: 'S01E05', scenes, srtLines });
+  assert.deepEqual(out.claims.map(c => c.statement), ['fact quote', 'cue quote', 'rule']);
+  assert.equal(out.claims[0].evidence[0].quote, '在雨中与女儿告别');
+  assert.equal(out.claims[1].evidence[0].kind, 'subtitle');
+  assert.equal(out.claims[2].evidence[0].quote, null); // world_rule keeps scene-level evidence
+  for (const tag of ['claim[2]', 'claim[3]', 'claim[4]']) {
+    assert.ok(out.dropped.some(d => d.startsWith(tag) && d.includes('no matching quote')), tag);
+  }
+});
+
+test('I4 splitEventWindows: <=120s windows of consecutive scenes, same parent id', () => {
+  const sceneKb = { scenes: [
+    scene('s1', 0, 50, ['a']), scene('s2', 50, 100, ['a']), scene('s3', 100, 130, ['b']),
+    scene('s4', 130, 400, ['b']), scene('s5', 400, 420, ['c']), scene('s9', 420, 500, ['z']),
+  ] };
+  const event = { id: 'ev_050', scene_ids: ['s1', 's2', 's3', 's4', 's5'], start: 0, end: 420, participants: [{ character_id: 'a', role: 'actor' }] };
+  const wins = splitEventWindows(event, sceneKb);
+  assert.deepEqual(wins.map(w => w.scene_ids), [['s1', 's2'], ['s3'], ['s4'], ['s5']]);
+  assert.deepEqual(wins.map(w => [w.start, w.end]), [[0, 100], [100, 130], [130, 400], [400, 420]]);
+  for (const w of wins) {
+    assert.equal(w.id, 'ev_050');
+    assert.deepEqual(w.participants, event.participants);
+    assert.ok(w.end - w.start <= 120 || w.scene_ids.length === 1);
+  }
+  const short = { id: 'ev_051', scene_ids: ['s1', 's2'], start: 0, end: 100, participants: [] };
+  assert.deepEqual(splitEventWindows(short, sceneKb), [short]);
+});
+
+test('I4 claims extracted in a window stay about the parent event and anchor inside the window', () => {
+  const sceneKb = { scenes: [
+    { scene_id: 's1', start_time: 0, end_time: 100, plot: { fact: '甲在城门口等待' }, characters: [] },
+    { scene_id: 's2', start_time: 100, end_time: 200, plot: { fact: '乙骑马离开城门' }, characters: [] },
+  ] };
+  const parent = { id: 'ev_060', scene_ids: ['s1', 's2'], start: 0, end: 200, participants: [] };
+  const [w1, w2] = splitEventWindows(parent, sceneKb);
+  const raw = { claims: [
+    { type: 'observed', statement: 'in window', speaker_id: null, evidence: [ev('s2', 100, 110, '骑马离开城门')], unconfirmed: null },
+    { type: 'observed', statement: 'other window', speaker_id: null, evidence: [ev('s1', 0, 10, '在城门口等待')], unconfirmed: null },
+  ], beliefs: [], questions: [{ question: 'where?', status: 'open', evidence_claim_indexes: [0] }] };
+  const out = acceptExtraction(raw, { event: w2, castIds: [], nextId: counter(), episode: 'S01E05', scenes: sceneKb.scenes });
+  assert.deepEqual(out.claims.map(c => c.statement), ['in window']);
+  assert.deepEqual(out.claims[0].about_event_ids, ['ev_060']);
+  assert.equal(out.claims[0].revealed_at.t, 100);
+  assert.deepEqual(out.questions[0].status_timeline[0].from, { episode: 'S01E05', t: 200 });
+  assert.equal(w1.end, 100);
 });
