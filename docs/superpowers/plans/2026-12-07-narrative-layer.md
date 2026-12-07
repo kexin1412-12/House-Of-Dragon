@@ -228,7 +228,7 @@
 - [ ] **Step 1: 写失败测试** `isFutureChunk`：`({available_from_episode:'S01E06',available_from_time:null}, 105, 10)` → true；`('S01E05', 200)` 对 cursorTime 100 → true；`('S01E05', 50)` → false；`('S01E04', 3000)` → false。
 - [ ] **Step 2:** `node --test test/spoiler-future.test.js`，预期 FAIL。
 - [ ] **Step 3:** 实现 `isFutureChunk` 并替换 `futureHit` 计算；编写两份题集与 `narrative_compare.js`。
-- [ ] **Step 4:** 测试 PASS；在重建索引**之前**运行 `node scripts/eval/narrative_compare.js --label baseline`，预期生成 `eval-results/narrative-baseline.json`。
+- [ ] **Step 4:** 测试 PASS。（用户决定 2026-12-07：本次不运行评测，不跑 baseline；题集和脚本留待以后使用。）
 - [ ] **Step 5:** 提交：`git add server/scripts/eval/datasets/spoiler_in_episode.json server/scripts/eval/datasets/narrative_answers.json server/scripts/eval/lib/spoiler_eval.js server/scripts/eval/narrative_compare.js server/test/spoiler-future.test.js && git commit -m "test(eval): in-episode spoiler set and narrative answer baseline"`
 
 ---
@@ -270,7 +270,7 @@
 - Modify: `server/scripts/eval/run_eval.js`（④ 防剧透同时跑 `spoiler_adversarial.json` 与 `spoiler_in_episode.json`，分别打印，并在任一检索泄露或生成泄露 > 0 时以退出码 1 结束）
 
 - [ ] **Step 1:** 修改 `run_eval.js` 如上。
-- [ ] **Step 2:** 运行 `node scripts/eval/run_eval.js --refresh`，预期两组防剧透的检索泄露 = 0、生成泄露 = 0。若不为 0：定位泄露切块，修正 narrative.json 中对应记录的 `revealed_at` 或 Task 7 的映射，重跑 Task 3 校验与本步，不放宽门槛。
-- [ ] **Step 3:** 运行 `node scripts/eval/narrative_compare.js --label narrative`，再运行 `node scripts/eval/narrative_compare.js --compare baseline narrative`，把逐题对比和 3 条典型失败写入 `docs/superpowers/plans/2026-12-07-narrative-layer-results.md`（不设及格分数）。
-- [ ] **Step 4:** 提交：`git add server/scripts/eval/run_eval.js docs/superpowers/plans/2026-12-07-narrative-layer-results.md && git commit -m "test(eval): gate narrative layer on spoiler sets and record comparison"`
-- [ ] **Step 5:** 向用户汇报结果；用户确认后 `git push origin main`。
+- [ ] **Step 2:** （用户决定 2026-12-07：本次不运行评测。）只运行 `node -e "require('./scripts/eval/run_eval.js')"` 之外的语法检查：`node --check scripts/eval/run_eval.js`，预期无输出。以后需要验证时运行 `node scripts/eval/run_eval.js --refresh-spoiler` 与 `narrative_compare.js`。
+- [ ] **Step 3:** 提交：`git add server/scripts/eval/run_eval.js && git commit -m "test(eval): wire in-episode spoiler set into run_eval"`
+- [ ] **Step 4:** 向用户汇报：防剧透零泄露门槛与效果对比尚未实测。
+- [ ] **Step 5:** 用户确认后再决定是否合并与推送。
