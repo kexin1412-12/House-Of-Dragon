@@ -85,3 +85,19 @@ test('build script gathers narrative chunks via a testable helper', () => {
   assert.equal(typeof gatherNarrativeChunks, 'function');
   assert.deepEqual(gatherNarrativeChunks('nonexistent_video', null), []);
 });
+
+test('same-episode null-t truth yields no :truth chunk; numeric t does', () => {
+  const mk = (tr) => ({ ...doc, events: [], claims: [{ ...doc.claims[1], truth_revealed_at: tr }] });
+  assert.ok(!chunkNarrative(mk({ episode: 'S01E05', t: null }), sceneKb, charDb).some(c => c.id.endsWith(':truth')));
+  const withT = chunkNarrative(mk({ episode: 'S01E05', t: 300 }), sceneKb, charDb).find(c => c.id.endsWith(':truth'));
+  assert.equal(withT.available_from_time, 300);
+});
+
+test('records without numeric time produce no chunks', () => {
+  const d = {
+    ...doc,
+    events: [{ ...doc.events[0], end: undefined }],
+    claims: [{ ...doc.claims[1], revealed_at: { episode: 'S01E05' } }],
+  };
+  assert.deepEqual(chunkNarrative(d, sceneKb, charDb), []);
+});

@@ -291,18 +291,18 @@ function chunkNarrative(doc, sceneKb, charDb) {
   };
 
   for (const ev of doc.events || []) {
-    if (ev.status === 'rejected' || !ev.summary) continue;
+    if (ev.status === 'rejected' || !ev.summary || typeof ev.end !== 'number') continue;
     finish(makeChunk({
       kb, id: `${kb.video_id}:narr:${ev.id}`, knowledge_type: 'narrative_event',
       content: ev.summary, scene_id: (ev.scene_ids || [])[0] || null,
       episode: ev.revealed_at?.episode || doc.episode,
-      time: typeof ev.end === 'number' ? ev.end : ev.revealed_at?.t,
+      time: ev.end,
       character_ids: (ev.participants || []).map(p => p.character_id).filter(Boolean),
     }), ev);
   }
 
   for (const cl of doc.claims || []) {
-    if (cl.status === 'rejected' || !cl.statement) continue;
+    if (cl.status === 'rejected' || !cl.statement || typeof cl.revealed_at?.t !== 'number') continue;
     const prefix = cl.type === 'stated'
       ? `${names.get(cl.speaker_id) || cl.speaker_id || '有人'}说：`
       : (CLAIM_PREFIX[cl.type] || '');
@@ -312,7 +312,11 @@ function chunkNarrative(doc, sceneKb, charDb) {
       episode: cl.revealed_at?.episode || doc.episode, time: cl.revealed_at?.t,
     }), cl);
     const label = TRUTH_LABEL[cl.truth];
-    if (label && cl.truth_revealed_at) {
+    const tr = cl.truth_revealed_at;
+    const claimEp = cl.revealed_at.episode || doc.episode;
+    // null t = "revealed in that episode, time unknown": only safe when strictly later than the claim's episode
+    const truthOk = tr && (typeof tr.t === 'number' || epToNum(tr.episode) > epToNum(claimEp));
+    if (label && truthOk) {
       finish(makeChunk({
         ...common, id: `${kb.video_id}:narr:${cl.id}:truth`,
         content: `${prefix}${cl.statement}（后来揭示：该说法${label}）`,
