@@ -22,6 +22,19 @@ const showDialogueRiffsDir = () => path.join(KB, 'dialogue_riffs');
 const seasonsDir    = () => path.join(KB, 'episodes');
 const vectors       = (showId) => path.join(KB, 'retrieval', `${showId}.vectors.json`);
 
+// New show-scoped configuration tree. Legacy character/episode paths above stay
+// intact so existing readers and generated assets continue to work.
+const showsDir      = () => path.join(KB, 'shows');
+const showDir       = (showId) => path.join(showsDir(), showId);
+const showProfile   = (showId) => path.join(showDir(showId), 'show-profile.json');
+const sourceRegistry = (showId) => path.join(showDir(showId), 'sources', 'source-registry.json');
+const showSeasonDir = (showId, season) => path.join(
+  showDir(showId),
+  'seasons',
+  `S${String(season).padStart(2, '0')}`,
+);
+const seasonState   = (showId, season) => path.join(showSeasonDir(showId, season), 'season-state.json');
+
 // Enumerate <root>/<sub>/<basename> for every subdir that has it. Exported base for testing.
 function _enumerate(root, basename) {
   if (!fs.existsSync(root)) return [];
@@ -37,5 +50,7 @@ const eachVideoFile = (basename) => _enumerate(path.join(KB, 'videos'), basename
 module.exports = {
   KB_ROOT: KB, videoDir, sceneKb, stanceKb, storylineKb, sceneSymbols, dialogueRiffs,
   charactersDb, roleplayDb, dragonRefsDir, faceRefsDir, symbolsDict, locations,
-  loreCardsDir, showDialogueRiffsDir, seasonsDir, vectors, eachVideoFile, _enumerate,
+  loreCardsDir, showDialogueRiffsDir, seasonsDir, vectors,
+  showsDir, showDir, showProfile, sourceRegistry, showSeasonDir, seasonState,
+  eachVideoFile, _enumerate,
 };

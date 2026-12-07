@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "modules": [
+    {
+      "id": "group_dynamics",
+      "description": "Tracks membership, alliances, opposition and balance among persistent groups.",
+      "signals": ["political_drama", "war", "gang_crime", "ensemble_competition", "faction_competition"],
+      "ontology": {
+        "entity_types": ["group"],
+        "relation_types": ["membership", "alliance", "opposition", "loyalty"],
+        "state_dimensions": ["affiliation", "group_influence"],
+        "event_types": ["group_change", "alliance_change"]
+      }
+    },
+    {
+      "id": "investigation",
+      "description": "Tracks cases, clues, testimony, suspects, contradictions and changing hypotheses.",
+      "signals": ["mystery", "crime", "detective", "procedural", "investigation", "whodunit"],
+      "ontology": {
+        "entity_types": ["case", "clue", "testimony", "hypothesis"],
+        "relation_types": ["suspects", "supports", "contradicts", "explains"],
+        "state_dimensions": ["suspicion", "alibi_status", "clue_status", "case_status"],
+        "event_types": ["clue_discovered", "testimony_given", "alibi_broken", "case_reopened"]
+      }
+    },
+    {
+      "id": "romance_progression",
+      "description": "Tracks relationship stages, trust, commitment, separation and misunderstanding.",
+      "signals": ["romance", "relationship_drama", "melodrama", "romantic_comedy"],
+      "ontology": {
+        "entity_types": [],
+        "relation_types": ["romantic_interest", "commitment", "separation"],
+        "state_dimensions": ["intimacy", "trust", "relationship_stage", "misunderstanding"],
+        "event_types": ["confession", "commitment_change", "separation", "reconciliation"]
+      }
+    },
+    {
+      "id": "workplace",
+      "description": "Tracks organizations, roles, reporting lines, projects and career movement.",
+      "signals": ["workplace", "business", "legal", "industry_drama", "office_comedy"],
+      "ontology": {
+        "entity_types": ["organization", "team", "project", "role"],
+        "relation_types": ["reports_to", "colleague", "competitor", "assigned_to"],
+        "state_dimensions": ["job_title", "employment_status", "project_status", "career_goal"],
+        "event_types": ["hired", "promoted", "fired", "project_change"]
+      }
+    },
+    {
+      "id": "medical",
+      "description": "Tracks patients, conditions, diagnoses, treatments, risks and ethical decisions.",
+      "signals": ["medical", "hospital", "clinical_procedural"],
+      "ontology": {
+        "entity_types": ["patient_case", "condition", "treatment"],
+        "relation_types": ["diagnoses", "treats", "contraindicates"],
+        "state_dimensions": ["clinical_status", "diagnosis_status", "treatment_status", "risk_level"],
+        "event_types": ["diagnosis_made", "treatment_started", "condition_changed"]
+      }
+    },
+    {
+      "id": "survival",
+      "description": "Tracks threats, resources, locations, teams and survival constraints.",
+      "signals": ["survival", "disaster", "post_apocalyptic", "adventure"],
+      "ontology": {
+        "entity_types": ["threat", "resource", "safe_zone"],
+        "relation_types": ["threatens", "protects", "controls_resource"],
+        "state_dimensions": ["resource_level", "threat_level", "safety_status", "injury_status"],
+        "event_types": ["resource_gained", "resource_lost", "threat_escalated", "relocation"]
+      }
+    },
+    {
+      "id": "supernatural_rules",
+      "description": "Tracks supernatural entities, abilities, constraints, costs and rule consistency.",
+      "signals": ["fantasy", "supernatural", "science_fiction", "magic_system"],
+      "ontology": {
+        "entity_types": ["ability", "supernatural_entity", "rule", "artifact"],
+        "relation_types": ["possesses_ability", "bound_to", "counteracts"],
+        "state_dimensions": ["ability_status", "power_cost", "rule_condition"],
+        "event_types": ["ability_revealed", "ability_used", "rule_broken"]
+      }
+    },
+    {
+      "id": "comedy_context",
+      "description": "Tracks callbacks, running jokes, social embarrassment and setup/payoff without inventing plot state.",
+      "signals": ["comedy", "sitcom", "office_comedy", "satire"],
+      "ontology": {
+        "entity_types": ["running_gag"],
+        "relation_types": ["callback_to"],
+        "state_dimensions": ["social_tension"],
+        "event_types": ["comic_setup", "comic_payoff"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "state_version": "hotd-s01-v1",
+  "show_id": "house-of-the-dragon",
+  "season": 1,
+  "label": "第一季",
+  "inherits_show_profile": "hotd-v2",
+  "legacy_timeline_source": "kb/episodes/house-of-the-dragon.season-1.json",
+  "narrative_arcs": [
+    {
+      "id": "succession",
+      "label": "继承秩序形成",
+      "episode_range": [1, 3]
+    },
+    {
+      "id": "rupture",
+      "label": "婚姻与信任破裂",
+      "episode_range": [4, 5]
+    },
+    {
+      "id": "rift",
+      "label": "时间跳跃后的家族裂痕",
+      "episode_range": [6, 8]
+    },
+    {
+      "id": "war",
+      "label": "继承争议转为战争",
+      "episode_range": [9, 10]
+    }
+  ],
+  "groups": [
+    {
+      "id": "black",
+      "label": "雷妮拉阵营"
+    },
+    {
+      "id": "green",
+      "label": "阿莉森特与伊耿阵营"
+    },
+    {
+      "id": "neutral",
+      "label": "中立或尚未公开站队"
+    }
+  ],
+  "ontology_delta": {
+    "status": "approved",
+    "reviewed_by": "migration",
+    "version": "hotd-s01-ontology-v1",
+    "add": {
+      "entity_types": [],
+      "relation_types": [],
+      "state_dimensions": [],
+      "event_types": []
+    },
+    "remove": {
+      "entity_types": [],
+      "relation_types": [],
+      "state_dimensions": [],
+      "event_types": []
+    },
+    "modules": {
+      "group_dynamics": {
+        "enabled": true,
+        "active_group_ids": ["black", "green", "neutral"]
+      }
+    }
+  },
+  "relation_focus": [
+    "继承竞争",
+    "婚姻联盟",
+    "亲属关系",
+    "政治效忠",
+    "龙与骑手"
+  ],
+  "state_focus": [
+    "当前头衔",
+    "政治身份",
+    "阵营归属",
+    "公开目标",
+    "生存状态"
+  ],
+  "change_review_policy": {
+    "automatic_confidence_threshold": 0.9,
+    "manual_review_required_for": [
+      "death",
+      "identity_reveal",
+      "marriage",
+      "succession_claim",
+      "faction_change"
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "profile_version": "hotd-v2",
+  "show_id": "house-of-the-dragon",
+  "protagonist_id": "rhaenyra_targaryen",
+  "character_card": {
+    "default_labels": ["当前身份", "阵营", "与主角关系", "最近事件"],
+    "protagonist_labels": ["当前身份", "阵营", "立场", "最近事件"]
+  },
+  "prompt_overlay": "prompt-overlay.md",
+  "voice_profile": "voice-profile.json",
+  "asset_imports": "asset-imports.json",
+  "titles": {
+    "primary": "House of the Dragon",
+    "localized": {
+      "zh-CN": "龙之家族"
+    }
+  },
+  "genres": [
+    "奇幻",
+    "政治剧",
+    "家族史诗"
+  ],
+  "narrative_focus": [
+    "继承制度与政治合法性",
+    "家族、婚姻与血缘关系",
+    "公开立场与私人动机的差异",
+    "联盟、敌对与效忠关系的变化",
+    "巨龙、头衔、仪式和空间中的权力象征"
+  ],
+  "style": {
+    "language": "现代中文",
+    "tone": [
+      "冷静",
+      "克制",
+      "政治化",
+      "具体"
+    ],
+    "avoid": [
+      "网文式煽情",
+      "仙侠和古风套话",
+      "宿命论修辞",
+      "没有证据的身份与动机判断"
+    ]
+  },
+  "ontology": {
+    "version": "hotd-ontology-v1",
+    "entity_types": [
+      "character",
+      "house",
+      "faction",
+      "dragon",
+      "location",
+      "title",
+      "artifact"
+    ],
+    "relation_types": [
+      "kinship",
+      "marriage",
+      "alliance",
+      "rivalry",
+      "loyalty",
+      "command",
+      "succession_claim",
+      "dragon_rider"
+    ],
+    "state_dimensions": [
+      "identity",
+      "title",
+      "political_role",
+      "affiliation",
+      "goal",
+      "belief",
+      "emotion",
+      "alive_status"
+    ],
+    "event_types": [
+      "succession",
+      "marriage",
+      "appointment",
+      "betrayal",
+      "alliance_change",
+      "death",
+      "battle",
+      "reveal"
+    ],
+    "modules": {
+      "group_dynamics": {
+        "enabled": true,
+        "membership_dimension": "affiliation",
+        "supports_competitive_balance": true
+      },
+      "investigation": { "enabled": false },
+      "romance_progression": { "enabled": false }
+    }
+  },
+  "ontology_policy": {
+    "dynamic_by_season": true,
+    "require_human_approval": true,
+    "agent_can_propose": true,
+    "agent_can_apply": false
+  },
+  "spoiler_policy": {
+    "mode": "episode_cursor",
+    "fail_closed": true,
+    "high_risk_changes": [
+      "death",
+      "identity_reveal",
+      "marriage",
+      "succession_claim",
+      "faction_change"
+    ]
+  },
+  "knowledge_sources": {
+    "official_only": true,
+    "default_canon_layers": ["screen_canon", "production_canon"],
+    "canon_layers": {
+      "screen_canon": { "enabled": true, "required": true },
+      "production_canon": { "enabled": true, "required": false },
+      "source_canon": { "enabled": false, "required": false, "forbidden": true },
+      "community": { "enabled": false, "required": false, "forbidden": true }
+    },
+    "allowed_authority_classes": [
+      "screen_content",
+      "official_show_site",
+      "official_network",
+      "official_studio",
+      "official_publisher"
+    ]
+  },
+  "trusted_sources": [
+    {
+      "name": "HBO House of the Dragon Interactive Guide",
+      "url": "https://hotd-interactive-map.micro.hbo.com/",
+      "scope": [
+        "canonical_name",
+        "title",
+        "house",
+        "family",
+        "faction",
+        "location",
+        "dragon"
+      ]
+    }
+  ]
+}

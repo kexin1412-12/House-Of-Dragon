@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "show_id": "house-of-the-dragon",
+  "face_references": {
+    "wikipedia_api": "https://en.wikipedia.org/w/api.php",
+    "fandom_api": "https://gameofthrones.fandom.com/api.php",
+    "wikipedia_page_overrides": {
+      "Matt Smith": "Matt Smith (actor)",
+      "Ewan Mitchell": "Ewan Mitchell (actor)",
+      "John Macmillan": "John Macmillan (actor)"
+    },
+    "fandom_pages": {
+      "viserys_targaryen:default": "Viserys_I_Targaryen",
+      "rhaenyra_targaryen:adult": "Rhaenyra_Targaryen",
+      "daemon_targaryen:default": "Daemon_Targaryen",
+      "alicent_hightower:adult": "Alicent_Hightower",
+      "otto_hightower": "Otto_Hightower",
+      "corlys_velaryon": "Corlys_Velaryon",
+      "rhaenys_targaryen": "Rhaenys_Targaryen",
+      "criston_cole": "Criston_Cole",
+      "harwin_strong": "Harwin_Strong",
+      "larys_strong": "Larys_Strong",
+      "lyonel_strong": "Lyonel_Strong",
+      "mysaria": "Mysaria",
+      "aegon_targaryen_ii": "Aegon_II_Targaryen",
+      "aemond_targaryen": "Aemond_Targaryen",
+      "helaena_targaryen": "Helaena_Targaryen",
+      "laenor_velaryon": "Laenor_Velaryon",
+      "rhea_royce": "Rhea_Royce",
+      "joffrey_lonmouth": "Joffrey_Lonmouth"
+    }
+  },
+  "entity_images": {
+    "api": "https://gameofthrones.fandom.com/api.php",
+    "output_directory": "kb/characters/dragon_refs",
+    "entities": [
+      { "id": "caraxes", "page": "Caraxes" },
+      { "id": "syrax", "page": "Syrax" },
+      { "id": "vhagar", "page": "Vhagar" },
+      { "id": "meleys", "page": "Meleys" },
+      { "id": "sunfyre", "page": "Sunfyre" },
+      { "id": "dreamfyre", "page": "Dreamfyre" },
+      { "id": "seasmoke", "page": "Seasmoke" }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "show_id": "house-of-the-dragon",
+  "sources": [
+    {
+      "source_id": "uploaded-screen-content",
+      "publisher": "user-provided licensed media",
+      "authority_class": "screen_content",
+      "canon_layer": "screen_canon",
+      "verification_status": "trusted_input",
+      "required": true,
+      "allowed_uses": ["subtitle_facts", "visual_evidence", "audio_evidence", "episode_timeline"],
+      "forbidden_uses": ["future_episode_leakage"]
+    },
+    {
+      "source_id": "hbo-hotd-interactive-guide",
+      "url": "https://hotd-interactive-map.micro.hbo.com/",
+      "publisher": "HBO",
+      "authority_class": "official_network",
+      "canon_layer": "production_canon",
+      "verification_status": "approved",
+      "required": false,
+      "allowed_uses": ["canonical_name", "title", "house", "family", "location", "dragon"],
+      "forbidden_uses": ["override_screen_canon", "future_episode_leakage"]
+    }
+  ]
+}

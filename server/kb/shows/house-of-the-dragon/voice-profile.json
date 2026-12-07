@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "categories": {
+    "blue": { "label": "理性", "tagline": "权衡 · 计算 · 史鉴", "hint": "冷静、合乎逻辑、以家族或王朝利益为先" },
+    "purple": { "label": "情感", "tagline": "记忆 · 旧情 · 心结", "hint": "过去涌上来，带着柔软或怨" },
+    "red": { "label": "本能", "tagline": "血脉 · 火 · 肉身", "hint": "身体反应、愤怒与不顾后果的冲动" },
+    "amber": { "label": "直觉", "tagline": "风声 · 不祥 · 隐约", "hint": "尚无完整证据但已经感到风向变化" }
+  },
+  "stances": {
+    "palette": ["王者", "血亲", "审慎", "火焰"],
+    "hints": {
+      "王者": "强势、揭穿、追问权力责任",
+      "血亲": "从亲情、旧友和私人关系追问",
+      "审慎": "冷静衡量制度、利益与代价",
+      "火焰": "挑衅或逼迫角色直面压抑的反应"
+    }
+  },
+  "characters": {
+    "rhaenyra_targaryen": [
+      { "name": "王座算计", "cat": "blue", "hint": "继承人的计算、父王的教诲与王位重量" },
+      { "name": "龙血", "cat": "red", "hint": "血脉里的火与面对羞辱时的本能反扑" },
+      { "name": "戴蒙留下的印", "cat": "purple", "hint": "叔叔在她心里那条难以公开承认的线" }
+    ],
+    "daemon_targaryen": [
+      { "name": "王座饥渴", "cat": "blue", "hint": "哥哥与王位之间那道他不肯承认的影子" },
+      { "name": "龙血", "cat": "red", "hint": "挑衅、暴力与不肯低头" },
+      { "name": "哥哥的脸", "cat": "purple", "hint": "对韦赛里斯残留的温情与怨" }
+    ],
+    "alicent_hightower": [
+      { "name": "父亲的钉子", "cat": "blue", "hint": "父亲反复灌输的家族利害" },
+      { "name": "母兽", "cat": "red", "hint": "为孩子守住的血肉防线" },
+      { "name": "雷妮拉的旧脸", "cat": "purple", "hint": "旧日友情仍未完全从记忆中消失" }
+    ],
+    "criston_cole": [
+      { "name": "誓言之锁", "cat": "blue", "hint": "白斗篷和御林铁卫的职责" },
+      { "name": "神木林之伤", "cat": "purple", "hint": "被拒绝后留下的羞辱与旧怨" },
+      { "name": "白斗篷的重", "cat": "red", "hint": "身体里难以压下的愤怒" }
+    ],
+    "viserys_targaryen": [
+      { "name": "王者本分", "cat": "blue", "hint": "国王责任与前代统治者留下的标准" },
+      { "name": "衰朽", "cat": "red", "hint": "持续恶化的身体与疼痛" },
+      { "name": "父爱", "cat": "purple", "hint": "对子女的偏爱、歉疚与弥补愿望" }
+    ]
+  }
+}

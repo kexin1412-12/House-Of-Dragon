@@ -21,6 +21,13 @@ test('show-level builders keep existing locations', () => {
   assert.ok(kb.vectors('show').endsWith(path.join('kb', 'retrieval', 'show.vectors.json')));
 });
 
+test('show configuration builders use kb/shows/<show>/ hierarchy', () => {
+  assert.ok(kb.showProfile('show').endsWith(path.join('kb', 'shows', 'show', 'show-profile.json')));
+  assert.ok(kb.seasonState('show', 2).endsWith(
+    path.join('kb', 'shows', 'show', 'seasons', 'S02', 'season-state.json'),
+  ));
+});
+
 test('eachVideoFile enumerates existing per-episode files by basename', () => {
   // point KB_ROOT-independent: build a temp videos tree and monkey-check via real KB is fragile,
   // so assert against the real kb/videos once present is NOT done here; use a temp dir instead.

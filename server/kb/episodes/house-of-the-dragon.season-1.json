@@ -18,13 +18,20 @@
     { "id": "war",        "label_zh": "血龙狂舞", "ep_range": [9, 10], "subtitle_zh": "绿党宫变 → 战火点燃" }
   ],
 
-  "factions": [
+  "groups": [
     { "id": "black",   "label_zh": "雷妮拉派 (黑党)", "color_hint": "#7f1d1d" },
     { "id": "green",   "label_zh": "阿莉森特派 (绿党)", "color_hint": "#14532d" },
     { "id": "neutral", "label_zh": "中立 / 王座", "color_hint": "#475569" }
   ],
 
-  "faction_membership": {
+  "group_dynamics": {
+    "enabled": true,
+    "competitive_groups": ["black", "green"],
+    "dominance_margin": 10,
+    "balanced_label_zh": "黑绿双方势均力敌 / 形势胶着"
+  },
+
+  "group_membership": {
     "rhaenyra_targaryen": "black",
     "daemon_targaryen":   "black",
     "corlys_velaryon":    "black",

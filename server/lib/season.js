@@ -4,8 +4,8 @@
  *
  * 核心责任：
  *   1) spoiler-safe filter：cursor < ep 的集只暴露 locked 占位，不下发 synopsis/key_events
- *   2) faction state 计算：把 relationships timeline 在某个 cursor 下的 intensity_delta
- *      按 faction_membership 聚合成 0-100 的对比强度
+ *   2) optional group state：only when the show's ontology enables group_dynamics,
+ *      aggregate relationship changes into configured group comparison scores
  *   3) episode events enrich：如果某集有 video_id，叠加 KB 里的 plot.fact / 高价值 narrative
  *   4) causal_links spoiler filter：from 或 to 在 cursor 之后 → 整条 mask
  */
@@ -14,6 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const charactersLib = require('./characters');
 const kbPaths = require('./kb-paths');
+const { loadShowProfile, loadSeasonState, resolveEffectiveOntology } = require('../prompts/prompt-compiler');
 
 const SEASONS_DIR = kbPaths.seasonsDir();
 
@@ -120,41 +121,45 @@ function applyCausalSpoilerMask(links, cursor) {
 }
 
 /**
- * 给一集 + cursor 计算阵营势力强度（0-100，相对值）。
+ * Compute optional group-dynamics scores for a show and cursor.
  *
  * 算法：
  *   - 拉取 character DB 的 relationships，过滤到 cursor active 的条目
- *   - 对每条 active 关系：把 intensity_delta（-3..+3）按 source 的 faction 归类
- *     · faction = black/green：+intensity_delta 计入该派
- *     · 跨派关系（如 alicent_hightower → rhaenyra_targaryen 是 -3）：
- *       负向计入 source 派的"凝聚力"分数（敌意把己方拉紧）
- *   - 同时统计每派死亡人数（alive=false 的成员）扣分
+ * Group ids, membership, labels, comparison membership and dominance threshold
+ * are supplied by the selected show's configuration. Shows without the module
+ * return no group state.
  *   - 归一化到 0-100，主要展示"哪边更壮"
  *
  * 没有 character DB 时返回 null。
  */
-function computeFactionState(showId, cursor, factionMembership) {
+function computeGroupState(showId, cursor, groupMembership, groupDefinitions = [], options = {}) {
   const db = (() => {
     try { return charactersLib.loadCharacterDb(showId); } catch { return null; }
   })();
   if (!db || !cursor) return null;
 
-  const score = { black: 0, green: 0, neutral: 0 };
-  const memberCount = { black: 0, green: 0, neutral: 0 };
-  const deaths = { black: 0, green: 0, neutral: 0 };
+  const configuredIds = groupDefinitions.map(item => item && item.id).filter(Boolean);
+  const membershipIds = Object.values(groupMembership || {}).filter(Boolean);
+  const groupIds = [...new Set([...configuredIds, ...membershipIds])];
+  if (groupIds.length === 0) return null;
+
+  const score = Object.fromEntries(groupIds.map(id => [id, 0]));
+  const memberCount = Object.fromEntries(groupIds.map(id => [id, 0]));
+  const deaths = Object.fromEntries(groupIds.map(id => [id, 0]));
+  const definitionsById = new Map(groupDefinitions.map(item => [item.id, item]));
 
   // 成员 baseline：每个活着的成员给己方 +10 分
-  for (const [charId, faction] of Object.entries(factionMembership || {})) {
-    if (!score.hasOwnProperty(faction)) continue;
+  for (const [charId, groupId] of Object.entries(groupMembership || {})) {
+    if (!score.hasOwnProperty(groupId)) continue;
     const card = charactersLib.lookupCharacter(db, charId, cursor);
     if (!card) continue;
     if (card.current && card.current.alive === false) {
-      deaths[faction] += 1;
-      score[faction] -= 10; // 死亡扣分
+      deaths[groupId] += 1;
+      score[groupId] -= 10; // death penalty
       continue;
     }
-    memberCount[faction] += 1;
-    score[faction] += 10;
+    memberCount[groupId] += 1;
+    score[groupId] += 10;
   }
 
   // 关系动量：active relationships 的 intensity_delta 按 source 的派归
@@ -163,32 +168,59 @@ function computeFactionState(showId, cursor, factionMembership) {
     if (!active) continue;
     const delta = typeof active.intensity_delta === 'number' ? active.intensity_delta : 0;
     if (delta === 0) continue;
-    const sourceFaction = factionMembership[rel.source];
-    if (!sourceFaction || !score.hasOwnProperty(sourceFaction)) continue;
+    const sourceGroup = groupMembership[rel.source];
+    if (!sourceGroup || !score.hasOwnProperty(sourceGroup)) continue;
     if (delta > 0) {
-      score[sourceFaction] += delta * 2; // 友好/盟友关系是凝聚力
+      score[sourceGroup] += delta * 2; // positive active ties increase cohesion
     } else {
-      // 敌意：黑党对绿党的敌意 = 黑党凝聚力，反过来同理
-      score[sourceFaction] += Math.abs(delta);
+      // Hostility can also increase cohesion inside the source entity's group.
+      score[sourceGroup] += Math.abs(delta);
     }
   }
 
-  // 归一化到 0-100：取 black + green 总和为基线
-  const sum = Math.max(1, score.black + score.green);
-  const blackPct = Math.round((score.black / sum) * 100);
-  const greenPct = 100 - blackPct;
+  const requestedCompetitive = options.competitive_groups || options.competitive_factions;
+  const configuredCompetitive = Array.isArray(requestedCompetitive)
+    ? requestedCompetitive.filter(id => Object.hasOwn(score, id))
+    : [];
+  const competitiveIds = configuredCompetitive.length > 0
+    ? configuredCompetitive
+    : groupIds.filter(id => definitionsById.get(id)?.include_in_balance !== false);
+  const comparedIds = competitiveIds.length > 0 ? competitiveIds : groupIds;
+  const positiveScores = Object.fromEntries(comparedIds.map(id => [id, Math.max(0, score[id])]));
+  const total = Object.values(positiveScores).reduce((sum, value) => sum + value, 0);
+  const percentages = {};
+  let assigned = 0;
+  comparedIds.forEach((id, index) => {
+    const value = total > 0
+      ? (index === comparedIds.length - 1 ? 100 - assigned : Math.round((positiveScores[id] / total) * 100))
+      : (index === comparedIds.length - 1 ? 100 - assigned : Math.floor(100 / comparedIds.length));
+    percentages[id] = value;
+    assigned += value;
+  });
+
+  const ranking = comparedIds.slice().sort((a, b) => percentages[b] - percentages[a]);
+  const leaderId = ranking[0] || null;
+  const runnerUpId = ranking[1] || null;
+  const margin = leaderId && runnerUpId ? percentages[leaderId] - percentages[runnerUpId] : 100;
+  const dominanceMargin = Number.isFinite(options.dominance_margin) ? options.dominance_margin : 10;
+  const labelFor = id => definitionsById.get(id)?.label_zh || definitionsById.get(id)?.label || id;
+  const note = leaderId && (comparedIds.length === 1 || margin > dominanceMargin)
+    ? `${labelFor(leaderId)}明显占优`
+    : (options.balanced_label_zh || '各方势均力敌 / 形势胶着');
 
   return {
-    black: blackPct,
-    green: greenPct,
+    ...percentages,
+    leader_id: leaderId,
+    compared_group_ids: comparedIds,
+    // Temporary response compatibility for existing clients.
+    compared_faction_ids: comparedIds,
     raw: { score, memberCount, deaths },
-    note: blackPct > greenPct + 10
-      ? '黑党明显占优'
-      : greenPct > blackPct + 10
-        ? '绿党明显占优'
-        : '势均力敌 / 形势胶着',
+    note,
   };
 }
+
+// Backward-compatible export for callers that still use the old political-drama name.
+const computeFactionState = computeGroupState;
 
 /**
  * 用 KB 的 plot.fact + 高价值 narrative 来 enrich 季元数据里写的 key_events。
@@ -306,7 +338,7 @@ function enrichEpisodeFromKB(ep, kb) {
  * @param {string|null} cursor   — 'S01E0N' 形式；null = 全 spoiler 屏蔽（只显示骨架）
  * @returns {object|null} 形如 {
  *   show_id, season, season_label,
- *   factions, episodes:[{ep_num, title, tag, synopsis, key_events, factions:{black,green,note}, locked}],
+ *   groups_def, episodes:[{ep_num, title, synopsis, group_state, locked}],
  *   causal_links: [{from_episode, to_episode, kind, label}],
  *   cursor_used,
  *   has_character_db,
@@ -315,23 +347,41 @@ function enrichEpisodeFromKB(ep, kb) {
 function getSeasonTimeline(showId, season, cursor) {
   const meta = loadSeason(showId, season);
   if (!meta) return null;
+  const effectiveOntology = resolveEffectiveOntology(
+    loadShowProfile(showId),
+    loadSeasonState(showId, season),
+  );
 
   const cursorNum = epToNum(cursor);
   const epsMasked = applyEpisodeSpoilerMask(meta.episodes || [], cursor);
 
-  // 对每个 unlocked 集：计算 faction state、enrich KB
+  // Enrich unlocked episodes and compute optional ontology-enabled group state.
   const epsEnriched = epsMasked.map(ep => {
     if (ep.locked) {
-      return { ...ep, factions: null };
+      return { ...ep, group_state: null, factions: null };
     }
     let enriched = ep;
     if (ep.video_id) {
       const kb = loadKBSafe(ep.video_id);
       enriched = enrichEpisodeFromKB(ep, kb);
     }
-    // faction state 是"在这一集结束时"的快照
-    const factionState = computeFactionState(showId, ep.episode, meta.faction_membership || {});
-    return { ...enriched, factions: factionState };
+    // Group state is a snapshot at the end of this episode.
+    const groupDefinitions = meta.groups || meta.factions || [];
+    const groupMembership = meta.group_membership || meta.faction_membership || {};
+    const groupOptions = {
+      ...(effectiveOntology.modules?.group_dynamics || {}),
+      ...(meta.group_dynamics || meta.faction_state || {}),
+    };
+    const groupModuleEnabled = groupOptions.enabled === true && groupDefinitions.length > 0;
+    const groupState = groupModuleEnabled
+      ? computeGroupState(showId, ep.episode, groupMembership, groupDefinitions, groupOptions)
+      : null;
+    return {
+      ...enriched,
+      group_state: groupState,
+      // Temporary API compatibility for the existing relationship-graph UI.
+      factions: groupState,
+    };
   });
 
   const causalMasked = applyCausalSpoilerMask(meta.causal_links || [], cursor);
@@ -341,11 +391,13 @@ function getSeasonTimeline(showId, season, cursor) {
     show_id: showId,
     season,
     season_label: meta.season_label_zh || `Season ${season}`,
-    factions_def: meta.factions || [],
+    groups_def: meta.groups || meta.factions || [],
+    factions_def: meta.groups || meta.factions || [],
     arcs: arcsMasked,
     episodes: epsEnriched,
     causal_links: causalMasked,
     cursor_used: cursor || null,
+    ontology_version: effectiveOntology.version,
     has_character_db: !!charactersLib.loadCharacterDb && !!(() => {
       try { return charactersLib.loadCharacterDb(showId); } catch { return null; }
     })(),
@@ -355,6 +407,7 @@ function getSeasonTimeline(showId, season, cursor) {
 module.exports = {
   loadSeason,
   getSeasonTimeline,
+  computeGroupState,
   computeFactionState,
   epToNum,
 };
