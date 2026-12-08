@@ -1151,7 +1151,10 @@ function register(app) {
     const lastBeat = doneBeats[doneBeats.length - 1];
     if (lastBeat) push(`刚才“${lastBeat.title.replace(/[“”"]/g, '')}”这一段是什么意思？`, 'beat');
 
-    const onNow = (raw && onScreenAt(raw, cursorTime)) || [];
+    // Scenes without per-second evidence (the older shot-level format) fall back to the scene's
+    // own cast: those scenes are short, so the cast is what is on screen around now.
+    const timedCast = raw ? onScreenAt(raw, cursorTime) : [];
+    const onNow = timedCast || ((raw && raw.characters) || []).map(c => (c && c.id) || c).filter(x => typeof x === 'string');
     const lead = onNow.map(shortName).filter(Boolean)[0];
     if (lead) push(`${lead}现在在想什么？`, 'character');
     if (onNow.length >= 2) {
