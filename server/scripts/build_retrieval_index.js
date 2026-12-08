@@ -71,10 +71,10 @@ async function main() {
 
   const { merged, added, updated, deleted } = syncIndex(existing, fresh);
 
-  const { createOpenAIClient } = require('../lib/ai/openai-client');
-  const client = createOpenAIClient();
+  const client = require('../lib/retrieval/embed-client').createEmbedClient();
   const embedBatchFn = async (texts) => {
-    const response = await client.embeddings.create({ model: EMBEDDING_MODEL, input: texts });
+    if (!client) throw new Error('GEMINI_API_KEY is not set');
+    const response = await client.embeddings.create({ model: EMBEDDING_MODEL, input: texts, taskType: 'RETRIEVAL_DOCUMENT' });
     return response.data.sort((a, b) => a.index - b.index).map(item => item.embedding);
   };
   // Chunk text and timing are worth shipping even when the embedding API is unavailable: dense

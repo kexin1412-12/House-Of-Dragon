@@ -25,9 +25,9 @@ function defaultLoadChunks(showId) {
 }
 
 function defaultEmbedClient() {
-  if (!process.env.OPENAI_API_KEY || process.env.RETRIEVAL_DENSE === 'off') return null;
-  // Route through the project's proxy-aware client (honors OPENAI_PROXY_URL).
-  try { const { createOpenAIClient } = require('../ai/openai-client'); return createOpenAIClient(); } catch { return null; }
+  if (process.env.RETRIEVAL_DENSE === 'off') return null;
+  // Gemini embeddings; null (no key) means lexical + structured retrieval only.
+  try { return require('./embed-client').createEmbedClient(); } catch { return null; }
 }
 
 function defaultLoadCharacterDb(showId) {

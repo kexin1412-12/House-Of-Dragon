@@ -25,5 +25,5 @@ test('embedQuery uses injected client and caches', async () => {
   assert.deepStrictEqual(a, [1, 2, 3]);
   assert.deepStrictEqual(b, [1, 2, 3]);
   assert.strictEqual(calls, 1); // second call served from cache
-  assert.strictEqual(EMBEDDING_MODEL, 'text-embedding-3-small');
+  assert.strictEqual(EMBEDDING_MODEL, 'gemini-embedding-001');
 });

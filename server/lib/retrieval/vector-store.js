@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 
-const EMBEDDING_MODEL = 'text-embedding-3-small';
+// Index and query must share one model; see embed-client.js.
+const EMBEDDING_MODEL = process.env.RETRIEVAL_EMBED_MODEL || 'gemini-embedding-001';
 
 function cosine(a, b) {
   let dot = 0, na = 0, nb = 0;
@@ -20,7 +21,7 @@ function rankDense(chunks, queryEmbedding) {
 async function embedQuery(text, { client, cache } = {}) {
   const key = EMBEDDING_MODEL + ':' + crypto.createHash('sha1').update(String(text)).digest('hex');
   if (cache && cache.has(key)) return cache.get(key);
-  const resp = await client.embeddings.create({ model: EMBEDDING_MODEL, input: String(text) });
+  const resp = await client.embeddings.create({ model: EMBEDDING_MODEL, input: String(text), taskType: 'RETRIEVAL_QUERY' });
   const vec = resp.data[0].embedding;
   if (cache) cache.set(key, vec);
   return vec;
@@ -28,7 +29,7 @@ async function embedQuery(text, { client, cache } = {}) {
 
 module.exports = {
   cosine, embedQuery, EMBEDDING_MODEL,
-  // The query embedding is 1536 floats; only its dimensionality is worth recording.
+  // The query embedding is a long float array; only its dimensionality is worth recording.
   rankDense: require('../trace').traceStage('RETRIEVER', 'rankDense', rankDense, {
     input: (chunks, queryEmbedding) => ({
       pool: (chunks || []).length,

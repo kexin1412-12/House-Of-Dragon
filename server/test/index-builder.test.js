@@ -1,10 +1,11 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { syncIndex, embedMissing } = require('../lib/retrieval/index-builder');
+const { EMBEDDING_MODEL } = require('../lib/retrieval/vector-store');
 
 test('syncIndex adds/updates/keeps/deletes by id+hash', () => {
   const existing = [
-    { id: 'keep', content_hash: 'h1', embedding: [1] },
+    { id: 'keep', content_hash: 'h1', embedding: [1], embedding_model: EMBEDDING_MODEL },
     { id: 'change', content_hash: 'old', embedding: [2] },
     { id: 'gone', content_hash: 'h3', embedding: [3] },
   ];
@@ -21,11 +22,18 @@ test('syncIndex adds/updates/keeps/deletes by id+hash', () => {
   assert.strictEqual(merged.find(c => c.id === 'change').embedding, null); // dropped for re-embed
 });
 
+test('syncIndex drops a vector made by another embedding model', () => {
+  const existing = [{ id: 'old', content_hash: 'h1', embedding: [1], embedding_model: 'text-embedding-3-small' }];
+  const { merged, updated } = syncIndex(existing, [{ id: 'old', content_hash: 'h1', embedding: null }]);
+  assert.strictEqual(merged[0].embedding, null); // unchanged text, but the vector is not comparable
+  assert.deepStrictEqual(updated, []);
+});
+
 test('embedMissing only fills null embeddings', async () => {
   const chunks = [{ id: 'a', content: 'x', embedding: null }, { id: 'b', content: 'y', embedding: [9] }];
   const out = await embedMissing(chunks, { embedFn: async () => [1, 1] });
   assert.deepStrictEqual(out.find(c => c.id === 'a').embedding, [1, 1]);
-  assert.strictEqual(out.find(c => c.id === 'a').embedding_model, 'text-embedding-3-small');
+  assert.strictEqual(out.find(c => c.id === 'a').embedding_model, EMBEDDING_MODEL);
   assert.deepStrictEqual(out.find(c => c.id === 'b').embedding, [9]); // untouched
 });
 

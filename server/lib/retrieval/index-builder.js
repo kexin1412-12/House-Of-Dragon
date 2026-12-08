@@ -9,7 +9,11 @@ function syncIndex(existing, freshChunks) {
     const prev = existingById.get(fresh.id);
     if (!prev) { added.push(fresh.id); merged.push(fresh); continue; }
     if (prev.content_hash === fresh.content_hash) {
-      merged.push({ ...fresh, embedding: prev.embedding, embedding_model: prev.embedding_model }); // reuse
+      // A vector from another model is not comparable with the current one: drop it so it is rebuilt.
+      const sameModel = prev.embedding != null && prev.embedding_model === EMBEDDING_MODEL;
+      merged.push(sameModel
+        ? { ...fresh, embedding: prev.embedding, embedding_model: prev.embedding_model } // reuse
+        : { ...fresh, embedding: null });
     } else {
       updated.push(fresh.id);
       merged.push({ ...fresh, embedding: null }); // force re-embed
