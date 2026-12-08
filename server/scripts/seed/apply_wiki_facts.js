@@ -6,6 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const kbPaths = require('../../lib/kb-paths');
+const characterTime = require('../../lib/character-time');
 
 function main() {
   const showId = process.argv[2];
@@ -39,10 +40,17 @@ function main() {
     if (!byId.has(id)) { errors.push(`${where}: unknown character {${id}}`); return m; }
     return shortName(id);
   }));
+  const scenesByEpisode = characterTime.loadScenesByEpisode();
   const clean = (entry, where) => {
     checkSrc(where, entry.src);
-    const { src, ...rest } = entry;
+    const { src, scene, t, ...rest } = entry;
     const out = { ...rest, source_refs: src };
+    if (scene) {
+      const row = (scenesByEpisode.get(entry.from) || new Map()).get(scene);
+      if (!row) errors.push(`${where}: scene ${scene} is not in the ${entry.from} scene KB`);
+      else { out.triggered_by_scene_id = scene; out.triggered_at_time = row.start; out.time_precision = 'scene'; }
+    }
+    if (Number.isFinite(t)) out.triggered_at_time = t;
     for (const k of ['summary_zh', 'safe_summary_zh', 'political_role_zh']) if (k in out) out[k] = fill(out[k], where);
     return out;
   };
@@ -71,6 +79,8 @@ function main() {
     });
   }
 
+  characterTime.normalizeDb(db, scenesByEpisode);
+  errors.push(...characterTime.validateCodes(db));
   if (errors.length) { for (const e of errors) console.error('ERROR ' + e); process.exit(1); }
   console.log(`characters +${added}, states set for ${Object.keys(facts.states || {}).length}, relationships ${before} -> ${db.relationships.length}`);
   if (dry) { console.log('dry run: nothing written'); return; }

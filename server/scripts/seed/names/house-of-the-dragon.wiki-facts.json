@@ -3,7 +3,8 @@
     "Objective facts about dragons and about people who are not developed in the episode KBs, checked against Wikipedia's show pages on 2026-12-08 (the Fandom wiki and awoiaf refused automated reads).",
     "Every entry carries the episode where the show makes it true; 'to' is inclusive, as elsewhere in the character DB. {id} in a summary is replaced by that character's display name when applied.",
     "Entries marked src:[\"scene\"] or [\"subtitle\"] come from this project's own S01E05 scene evidence or subtitles, not from the wiki.",
-    "Applied by scripts/seed/apply_wiki_facts.js; re-running is safe."
+    "Applied by scripts/seed/apply_wiki_facts.js; re-running is safe.",
+    "Entries may carry: end_reason (a code from kb/dictionaries/character-codes.json), status (dragon states: wounded / wild / unknown; the rest is derived), scene (a scene id of that episode's KB) or t (seconds into the episode). Summaries describe the fact only; when and why it ends is carried by the fields."
   ],
   "sources": {
     "CH": "https://en.wikipedia.org/wiki/List_of_House_of_the_Dragon_characters",
@@ -144,7 +145,8 @@
         "safe_summary_zh": "深翡翠色的古老巨龙，现存最年长、体型最大。",
         "src": [
           "CH"
-        ]
+        ],
+        "status": "unknown"
       },
       {
         "from": "S01E06",
@@ -152,11 +154,12 @@
         "title_zh": "巨龙",
         "political_role_zh": "{laena_velaryon}的坐骑",
         "alive": true,
-        "safe_summary_zh": "{laena_velaryon}的坐骑。她难产时命瓦格哈尔以龙焰了结自己，此后瓦格哈尔无人骑乘。",
+        "safe_summary_zh": "{laena_velaryon}骑乘瓦格哈尔。她难产时命瓦格哈尔以龙焰了结自己。",
         "src": [
           "E106",
           "S1"
-        ]
+        ],
+        "end_reason": "rider_died"
       },
       {
         "from": "S01E07",
@@ -164,7 +167,7 @@
         "title_zh": "巨龙",
         "political_role_zh": "{aemond_targaryen}的坐骑",
         "alive": true,
-        "safe_summary_zh": "{laena_velaryon}葬礼当夜被{aemond_targaryen}驯服，成为他的坐骑。",
+        "safe_summary_zh": "在{laena_velaryon}的葬礼之夜被{aemond_targaryen}驯服。",
         "src": [
           "E107"
         ]
@@ -189,7 +192,7 @@
         "title_zh": "已死的巨龙",
         "political_role_zh": null,
         "alive": false,
-        "safe_summary_zh": "鸦栖堡一战被瓦格哈尔咬断脖颈，与{rhaenys_targaryen}一同战死；头颅随后被运到君临游街。",
+        "safe_summary_zh": "鸦栖堡一战被瓦格哈尔咬断脖颈，与{rhaenys_targaryen}一同战死；头颅被运到君临游街。",
         "src": [
           "E204",
           "E205"
@@ -218,7 +221,8 @@
         "src": [
           "E204",
           "E205"
-        ]
+        ],
+        "status": "wounded"
       }
     ],
     "dreamfyre": [
@@ -245,7 +249,8 @@
         "src": [
           "E103",
           "CH"
-        ]
+        ],
+        "end_reason": "rider_left"
       },
       {
         "from": "S01E08",
@@ -253,7 +258,7 @@
         "title_zh": "无主的巨龙",
         "political_role_zh": "无人骑乘",
         "alive": true,
-        "safe_summary_zh": "{laenor_velaryon}不在之后无人骑乘。",
+        "safe_summary_zh": "{laenor_velaryon}不在，海烟无人骑乘。",
         "src": [
           "E107",
           "E202"
@@ -265,7 +270,7 @@
         "title_zh": "巨龙",
         "political_role_zh": "{addam_of_hull}的坐骑",
         "alive": true,
-        "safe_summary_zh": "烧死了试图驯服它的史蒂芬·达克林爵士，随后自己选中{addam_of_hull}。",
+        "safe_summary_zh": "烧死了试图驯服它的史蒂芬·达克林爵士，自己选中{addam_of_hull}。",
         "src": [
           "E206",
           "E207"
@@ -279,7 +284,7 @@
         "title_zh": "无主的巨龙",
         "political_role_zh": "无人骑乘，栖于龙石岛",
         "alive": true,
-        "safe_summary_zh": "青铜色的巨龙，人称“青铜之怒”，现存第二大；老国王杰赫里斯一世死后一直无人骑乘。",
+        "safe_summary_zh": "青铜色的巨龙，人称“青铜之怒”，现存第二大；老国王杰赫里斯一世死后无人骑乘。",
         "src": [
           "CH",
           "E205"
@@ -304,7 +309,7 @@
         "title_zh": "无主的巨龙",
         "political_role_zh": "无人骑乘，栖于龙石岛",
         "alive": true,
-        "safe_summary_zh": "银色的母龙，曾是亚莉珊王后的坐骑，此后无人骑乘。",
+        "safe_summary_zh": "银色的母龙，曾是亚莉珊王后的坐骑，现无人骑乘。",
         "src": [
           "CH",
           "E205"
@@ -349,7 +354,8 @@
           "E206",
           "E207",
           "E208"
-        ]
+        ],
+        "status": "wild"
       }
     ],
     "guest_corlys_brother": [
@@ -509,11 +515,12 @@
           "to": "S01E06",
           "relation_zh": "龙骑士",
           "relation_en": "dragon-rider",
-          "summary_zh": "{laena_velaryon}是瓦格哈尔的骑手，直到她在本集去世。",
+          "summary_zh": "{laena_velaryon}骑乘瓦格哈尔。",
           "src": [
             "E106",
             "S1"
-          ]
+          ],
+          "end_reason": "rider_died"
         }
       ]
     },
@@ -547,7 +554,8 @@
             "CH",
             "E109",
             "E204"
-          ]
+          ],
+          "end_reason": "dragon_died"
         }
       ]
     },
@@ -564,7 +572,8 @@
           "src": [
             "E103",
             "E107"
-          ]
+          ],
+          "end_reason": "rider_left"
         }
       ]
     },
@@ -808,7 +817,9 @@
           "summary_zh": "{daemon_targaryen}说要飞去鹰巢城，亲自向简妮夫人呈请符石城的继承。",
           "src": [
             "subtitle"
-          ]
+          ],
+          "end_reason": "scene_only",
+          "t": 2912
         }
       ]
     },
@@ -842,7 +853,9 @@
           "summary_zh": "为{rhaenyra_targaryen}与{laenor_velaryon}主持婚礼宣誓。",
           "src": [
             "scene"
-          ]
+          ],
+          "scene": "s035",
+          "end_reason": "scene_only"
         }
       ]
     },
@@ -858,7 +871,9 @@
           "summary_zh": "为{rhaenyra_targaryen}与{laenor_velaryon}主持婚礼宣誓。",
           "src": [
             "scene"
-          ]
+          ],
+          "scene": "s035",
+          "end_reason": "scene_only"
         }
       ]
     },
@@ -874,7 +889,9 @@
           "summary_zh": "随{jason_lannister}一同出席婚宴的兰尼斯特家族成员。",
           "src": [
             "scene"
-          ]
+          ],
+          "scene": "s021",
+          "end_reason": "scene_only"
         }
       ]
     },
@@ -890,7 +907,9 @@
           "summary_zh": "婚礼期间在{viserys_targaryen}身边护卫的御林铁卫。",
           "src": [
             "scene"
-          ]
+          ],
+          "scene": "s020",
+          "end_reason": "scene_only"
         }
       ]
     },
@@ -906,7 +925,9 @@
           "summary_zh": "渡海途中在战船上服侍{viserys_targaryen}。",
           "src": [
             "scene"
-          ]
+          ],
+          "scene": "s005",
+          "end_reason": "scene_only"
         }
       ]
     },
@@ -922,7 +943,9 @@
           "summary_zh": "在寝宫服侍{viserys_targaryen}。",
           "src": [
             "scene"
-          ]
+          ],
+          "scene": "s019",
+          "end_reason": "scene_only"
         }
       ]
     },
@@ -938,7 +961,9 @@
           "summary_zh": "高潮城迎接王室一行的瓦列利安家族侍从。",
           "src": [
             "scene"
-          ]
+          ],
+          "scene": "s008",
+          "end_reason": "scene_only"
         }
       ]
     },
@@ -954,7 +979,9 @@
           "summary_zh": "替{alicent_hightower}传召{criston_cole}。",
           "src": [
             "scene"
-          ]
+          ],
+          "scene": "s017",
+          "end_reason": "scene_only"
         }
       ]
     },
@@ -970,7 +997,9 @@
           "summary_zh": "把{criston_cole}带去见{alicent_hightower}。",
           "src": [
             "scene"
-          ]
+          ],
+          "scene": "s017",
+          "end_reason": "scene_only"
         }
       ]
     },
@@ -986,7 +1015,9 @@
           "summary_zh": "在王后宫中服侍{alicent_hightower}的乳母。",
           "src": [
             "scene"
-          ]
+          ],
+          "scene": "s018",
+          "end_reason": "scene_only"
         }
       ]
     },
@@ -1002,7 +1033,9 @@
           "summary_zh": "在王后宫中服侍{alicent_hightower}的侍女。",
           "src": [
             "scene"
-          ]
+          ],
+          "scene": "s018",
+          "end_reason": "scene_only"
         }
       ]
     },
@@ -1018,7 +1051,9 @@
           "summary_zh": "乳母在王后宫中照看这个婴儿。",
           "src": [
             "scene"
-          ]
+          ],
+          "scene": "s018",
+          "end_reason": "scene_only"
         }
       ]
     },
@@ -1034,7 +1069,9 @@
           "summary_zh": "出席{viserys_targaryen}为婚礼举办的欢迎宴。",
           "src": [
             "scene"
-          ]
+          ],
+          "scene": "s030",
+          "end_reason": "scene_only"
         }
       ]
     },
@@ -1050,7 +1087,9 @@
           "summary_zh": "出席{viserys_targaryen}为婚礼举办的欢迎宴。",
           "src": [
             "scene"
-          ]
+          ],
+          "scene": "s030",
+          "end_reason": "scene_only"
         }
       ]
     },
@@ -1103,7 +1142,8 @@
           "src": [
             "E110",
             "CH"
-          ]
+          ],
+          "end_reason": "rider_died"
         }
       ]
     },

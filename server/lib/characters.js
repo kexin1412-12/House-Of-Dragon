@@ -14,6 +14,8 @@ const fs = require('fs');
 const path = require('path');
 const kbPaths = require('./kb-paths');
 
+const characterTime = require('./character-time');
+
 function loadCharacterDb(showId) {
   const p = kbPaths.charactersDb(showId);
   if (!fs.existsSync(p)) throw new Error(`Character DB not found: ${p}`);
@@ -127,6 +129,9 @@ function lookupCharacter(db, characterId, cursor, cursorTime) {
       title: state.title_zh || state.title_en || null,
       political_role: state.political_role_zh || null,
       alive: state.alive !== false,
+      status: state.status || (state.alive === false ? 'dead' : 'alive'),
+      rider_id: state.rider_id || null,
+      since: state.start || null,
       summary: state.safe_summary_zh || null,
     } : null,
     history_count: pastStates.length,
@@ -159,8 +164,15 @@ function lookupRelationships(db, characterId, cursor, cursorTime) {
     const candidate = {
       with: otherId,
       direction,
-      relation: ended && label ? `${label}（已结束）` : label,
+      // the wording comes from the code dictionary, not from the data
+      relation: label ? characterTime.relationLabel(label, { ended, end: active.end, endReason: active.end_reason }) : label,
+      relation_label: label,
+      type: active.type || null,
+      status: ended ? 'ended' : 'active',
       ended,
+      since: active.start || null,
+      until: ended ? (active.end || null) : null,
+      end_reason: ended ? (active.end_reason || null) : null,
       relation_kind: active.relation_kind || null,
       intensity_delta: typeof active.intensity_delta === 'number' ? active.intensity_delta : null,
       summary: active.summary_zh || null,

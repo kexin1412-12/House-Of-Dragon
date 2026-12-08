@@ -58,7 +58,21 @@
           "title_zh": "七大王国之王",
           "political_role_zh": "王朝维系者，介于平衡各家族之间",
           "alive": true,
-          "safe_summary_zh": "坦格利安王朝第五任国王，老国王杰赫里斯指定的继承人，被期待维系王朝百年和平。"
+          "safe_summary_zh": "坦格利安王朝第五任国王，老国王杰赫里斯指定的继承人，被期待维系王朝百年和平。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E08",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E08",
@@ -67,9 +81,17 @@
           "title_en": null,
           "political_role_zh": null,
           "alive": false,
-          "safe_summary_zh": "S01E08 在病榻上逝世；他临终前最后一句话被阿莉森误读为指定阿伊耿继位，绿党据此政变。",
+          "safe_summary_zh": "在病榻上逝世；他临终前最后一句话被阿莉森误读为指定阿伊耿继位，绿党据此政变。",
           "triggered_by_change": "death",
-          "evidence_zh": "韦赛里斯长期被麻风症折磨，剧中他在Driftmark争端裁决后病情加剧，于S01E08临终床畔留下'梦中之子'的遗言，被阿莉森特误听为指定 Aegon —— 这一帧后绿党加速准备政变。"
+          "evidence_zh": "韦赛里斯长期被麻风症折磨，剧中他在Driftmark争端裁决后病情加剧，于S01E08临终床畔留下'梦中之子'的遗言，被阿莉森特误听为指定 Aegon —— 这一帧后绿党加速准备政变。",
+          "status": "dead",
+          "start": {
+            "episode": "S01E08",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "aliases": [
@@ -231,7 +253,21 @@
           "title_zh": "公主",
           "political_role_zh": "国王韦赛里斯的独女，并未被视为继承人",
           "alive": true,
-          "safe_summary_zh": "韦赛里斯之女，钟爱骑龙，对宫廷礼制感到束缚。"
+          "safe_summary_zh": "韦赛里斯之女，钟爱骑龙，对宫廷礼制感到束缚。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E02",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E02",
@@ -240,7 +276,21 @@
           "title_zh": "龙石岛公主，铁王座继承人",
           "political_role_zh": "王朝继承人，承受家族期待与传统男权的双重压力",
           "alive": true,
-          "safe_summary_zh": "被父王册封为铁王座继承人，但其地位受到挑战，并被要求履行政治联姻的责任。"
+          "safe_summary_zh": "被父王册封为铁王座继承人，但其地位受到挑战，并被要求履行政治联姻的责任。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E02",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 3462.3,
+            "scene": "s035",
+            "precision": "second"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E05",
@@ -254,7 +304,21 @@
           "triggered_by_change": "title_added",
           "evidence_zh": "s680 deep_reading：婚礼在血泊中草草完成……仪式被压到能压的最短——但还是必须做完。",
           "triggered_at_time": 3462.3,
-          "triggered_by_legacy_scene_id": "s680"
+          "triggered_by_legacy_scene_id": "s680",
+          "status": "alive",
+          "start": {
+            "episode": "S01E05",
+            "t": 3462.3,
+            "scene": "s035",
+            "precision": "second"
+          },
+          "end": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S03E01",
@@ -263,7 +327,15 @@
           "title_zh": "黑党女王，铁王座宣称者",
           "political_role_zh": "雷妮拉派核心，试图夺取君临并亲自介入喉道战局",
           "alive": true,
-          "safe_summary_zh": "S03E01 中制定夺取君临的计划，并在喉道危机中坚持亲自参战。"
+          "safe_summary_zh": "制定夺取君临的计划，并在喉道危机中坚持亲自参战。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "motivations_timeline": [
@@ -684,7 +756,21 @@
           "title_zh": "都城卫戍司令 / 王子",
           "political_role_zh": "国王之弟，性情野且具威胁性，被部分朝臣视为危险因素",
           "alive": true,
-          "safe_summary_zh": "韦赛里斯的弟弟，被一度认为可能继承王位，但行事张扬好战。"
+          "safe_summary_zh": "韦赛里斯的弟弟，被一度认为可能继承王位，但行事张扬好战。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E01",
@@ -693,7 +779,21 @@
           "title_zh": "王子",
           "political_role_zh": "国王之弟；被剥夺都城卫戍指挥权后转而经营龙石岛",
           "alive": true,
-          "safe_summary_zh": "公开发言激怒国王后被解除军职。性格难以约束，行动常出乎宫廷预期。"
+          "safe_summary_zh": "公开发言激怒国王后被解除军职。性格难以约束，行动常出乎宫廷预期。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S03E01",
@@ -702,7 +802,15 @@
           "title_zh": "亲王，雷妮拉的王夫",
           "political_role_zh": "黑党军事支柱，在河间地战线推进战事",
           "alive": true,
-          "safe_summary_zh": "S03E01 中继续河间地战事，并以武力确认敌军动向。"
+          "safe_summary_zh": "继续河间地战事，并以武力确认敌军动向。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -932,7 +1040,21 @@
           "title_zh": "宫廷侍女 / 王之手之女",
           "political_role_zh": "海塔尔家族在朝中的延伸；与雷妮拉自幼相识",
           "alive": true,
-          "safe_summary_zh": "御前首相奥托之女，与雷妮拉公主同龄、关系亲密。"
+          "safe_summary_zh": "御前首相奥托之女，与雷妮拉公主同龄、关系亲密。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E02",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E02",
@@ -941,7 +1063,21 @@
           "title_zh": "王后 / 维斯特洛王后",
           "political_role_zh": "海塔尔家族在朝中的政治支点；其子嗣对继承格局形成新变量",
           "alive": true,
-          "safe_summary_zh": "成为韦赛里斯第二任王后；其家族希望从中获取更深的政治影响力。"
+          "safe_summary_zh": "成为韦赛里斯第二任王后；其家族希望从中获取更深的政治影响力。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E02",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 2557,
+            "scene": "s025",
+            "precision": "second"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E05",
@@ -955,7 +1091,21 @@
           "triggered_by_change": "political_realignment",
           "evidence_zh": "s454 deep_reading：阿莉森特此前一直依附韦赛里斯—雷妮拉的'国王—继承人'轴线……今晚她决意用最公开的仪式当众告别这个轴线，把自己重新归入'我父亲奥托被赶走的那个家族'一侧——绿党由此诞生。",
           "triggered_at_time": 2557,
-          "triggered_by_legacy_scene_id": "s454"
+          "triggered_by_legacy_scene_id": "s454",
+          "status": "alive",
+          "start": {
+            "episode": "S01E05",
+            "t": 2557,
+            "scene": "s025",
+            "precision": "second"
+          },
+          "end": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S03E01",
@@ -964,7 +1114,15 @@
           "title_zh": "太后",
           "political_role_zh": "绿党宫廷核心人物之一，战争局势中的母亲与政治参与者",
           "alive": true,
-          "safe_summary_zh": "S03E01 中与海拉娜等人处在绿党宫廷线中，面对战争后果与家族压力。"
+          "safe_summary_zh": "与海拉娜等人处在绿党宫廷线中，面对战争后果与家族压力。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "motivations_timeline": [
@@ -1139,7 +1297,21 @@
           "title_zh": "御前首相",
           "political_role_zh": "国王最重要的政务顾问；同时通过其女向王座施加家族影响",
           "alive": true,
-          "safe_summary_zh": "韦赛里斯朝的御前首相，主张以制度而非武力对抗戴蒙的威胁。"
+          "safe_summary_zh": "韦赛里斯朝的御前首相，主张以制度而非武力对抗戴蒙的威胁。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 362.3,
+            "scene": "s006",
+            "precision": "second"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E05",
@@ -1153,7 +1325,15 @@
           "triggered_by_change": "title_revoked",
           "evidence_zh": "s109 deep_reading：韦赛里斯因奥托如实禀报雷妮拉与戴蒙夜游烟柳之事，反将奥托革职。",
           "triggered_at_time": 362.3,
-          "triggered_by_legacy_scene_id": "s109"
+          "triggered_by_legacy_scene_id": "s109",
+          "status": "alive",
+          "start": {
+            "episode": "S01E05",
+            "t": 362.3,
+            "scene": "s006",
+            "precision": "second"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -1245,7 +1425,21 @@
           "title_zh": "潮汐之主",
           "political_role_zh": "维斯特洛最富有的航海家族族长；自封「海蛇」",
           "alive": true,
-          "safe_summary_zh": "瓦列利安家族族长，绰号海蛇，财富与航海经验无人能及。"
+          "safe_summary_zh": "瓦列利安家族族长，绰号海蛇，财富与航海经验无人能及。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S03E01",
@@ -1254,7 +1448,15 @@
           "title_zh": "潮汐之主，黑党海军统帅",
           "political_role_zh": "以瓦列利安舰队支撑雷妮拉阵营，喉道海战核心人物",
           "alive": true,
-          "safe_summary_zh": "S03E01 中指挥舰队进入喉道并遭遇伏击。"
+          "safe_summary_zh": "指挥舰队进入喉道并遭遇伏击。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -1509,7 +1711,15 @@
           "title_zh": "公主",
           "political_role_zh": "曾被认为是杰赫里斯一世的最合理继承人，被议会跳过；现为科利斯·瓦列利安之妻",
           "alive": true,
-          "safe_summary_zh": "曾经的王位最有力竞争者，被大议会以性别理由排除。嫁给科利斯·瓦列利安。"
+          "safe_summary_zh": "曾经的王位最有力竞争者，被大议会以性别理由排除。嫁给科利斯·瓦列利安。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "aliases": [
@@ -1651,7 +1861,21 @@
           "title_zh": "御林铁卫骑士",
           "political_role_zh": "御林铁卫；与雷妮拉公主关系破裂",
           "alive": true,
-          "safe_summary_zh": "出身寒微的杰出比武骑士，被雷妮拉钦点入御林铁卫。"
+          "safe_summary_zh": "出身寒微的杰出比武骑士，被雷妮拉钦点入御林铁卫。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 3307.5,
+            "scene": "s034",
+            "precision": "second"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E05",
@@ -1665,7 +1889,21 @@
           "triggered_by_change": "moral_breakdown",
           "evidence_zh": "s661 deep_reading：御林铁卫在王室婚宴上当众杀人，礼法系统在仪式中心被碾过……克里斯顿本人也在这一帧黑化完成。",
           "triggered_at_time": 3307.5,
-          "triggered_by_legacy_scene_id": "s661"
+          "triggered_by_legacy_scene_id": "s661",
+          "status": "alive",
+          "start": {
+            "episode": "S01E05",
+            "t": 3307.5,
+            "scene": "s034",
+            "precision": "second"
+          },
+          "end": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S03E01",
@@ -1674,7 +1912,15 @@
           "title_zh": "御林铁卫队长，绿党军职核心",
           "political_role_zh": "绿党军事指挥者，开始面对自己参与制造的战争后果",
           "alive": true,
-          "safe_summary_zh": "S03E01 中承受战争疲惫与指挥责任，不再只是由欲望和怨恨推动。"
+          "safe_summary_zh": "承受战争疲惫与指挥责任，不再只是由欲望和怨恨推动。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "motivations_timeline": [
@@ -1837,7 +2083,21 @@
           "title_zh": "都城卫戍司令",
           "political_role_zh": "莱昂诺·斯壮长子；都城金袍卫指挥官；以蛮力闻名",
           "alive": true,
-          "safe_summary_zh": "御前首相之子，七国最强壮的男人之一，绰号「碎骨人」。"
+          "safe_summary_zh": "御前首相之子，七国最强壮的男人之一，绰号「碎骨人」。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "unknown"
         }
       ],
       "names": {
@@ -1994,7 +2254,21 @@
           "title_zh": "斯壮家次子",
           "political_role_zh": "御前首相莱昂诺的次子",
           "alive": true,
-          "safe_summary_zh": "莱昂诺·斯壮的次子，瘸腿，沉默寡言，善于经营暗中关系。"
+          "safe_summary_zh": "莱昂诺·斯壮的次子，瘸腿，沉默寡言，善于经营暗中关系。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S03E01",
@@ -2003,7 +2277,15 @@
           "title_zh": "拉里斯·斯壮",
           "political_role_zh": "绿党阴影中的筹码管理者，与伊耿形成逃亡依存关系",
           "alive": true,
-          "safe_summary_zh": "S03E01 中与伊耿处于逃亡线，掌握信息与安排，也把伊耿视为未来政治筹码。"
+          "safe_summary_zh": "与伊耿处于逃亡线，掌握信息与安排，也把伊耿视为未来政治筹码。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -2201,7 +2483,21 @@
           "title_zh": "司法大臣",
           "political_role_zh": "赫伦堡领主；以法律和理性顾问国王",
           "alive": true,
-          "safe_summary_zh": "赫伦堡的莱昂诺·斯壮公爵，以学识与公正见长，曾任国王法律顾问。"
+          "safe_summary_zh": "赫伦堡的莱昂诺·斯壮公爵，以学识与公正见长，曾任国王法律顾问。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E04",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "unknown"
         }
       ],
       "names": {
@@ -2297,7 +2593,21 @@
           "title_zh": "情报掮客",
           "political_role_zh": "戴蒙的旧情人，君临情报网的幕后主使",
           "alive": true,
-          "safe_summary_zh": "戴蒙的旧情人，君临情报网的幕后主使。"
+          "safe_summary_zh": "戴蒙的旧情人，君临情报网的幕后主使。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S03E01",
@@ -2306,7 +2616,15 @@
           "title_zh": "白虫，雷妮拉的信息顾问",
           "political_role_zh": "雷妮拉身边的信息网络与现实判断来源，代表平民情报和宫廷外部视角",
           "alive": true,
-          "safe_summary_zh": "S03E01 中与雷妮拉同处龙石岛封闭空间，功能上补足信息、安抚和现实判断。"
+          "safe_summary_zh": "与雷妮拉同处龙石岛封闭空间，功能上补足信息、安抚和现实判断。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -2443,7 +2761,21 @@
           "title_zh": "王子",
           "political_role_zh": "韦赛里斯与阿莉森的长子；母系希望他成为继承人",
           "alive": true,
-          "safe_summary_zh": "韦赛里斯与阿莉森之长子，年少放荡，对继承王位无兴趣。"
+          "safe_summary_zh": "韦赛里斯与阿莉森之长子，年少放荡，对继承王位无兴趣。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E05",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S03E01",
@@ -2452,7 +2784,15 @@
           "title_zh": "绿党国王，行踪不明",
           "political_role_zh": "绿党名义上的王权核心，但本集处于失踪与被搜寻状态",
           "alive": true,
-          "safe_summary_zh": "S03E01 中以信使身份隐藏行踪，被守卫识破后成为绿党追查焦点。"
+          "safe_summary_zh": "以信使身份隐藏行踪，被守卫识破后成为绿党追查焦点。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -2596,7 +2936,21 @@
           "title_zh": "王子",
           "political_role_zh": "韦赛里斯与阿莉森的次子；自小被嘲未驯龙，性格冷峻",
           "alive": true,
-          "safe_summary_zh": "阿莉森次子，性格内敛冷峻，与兄姐不同极有抱负。"
+          "safe_summary_zh": "阿莉森次子，性格内敛冷峻，与兄姐不同极有抱负。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E07",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S03E01",
@@ -2605,7 +2959,15 @@
           "title_zh": "摄政王子，瓦格哈尔骑手",
           "political_role_zh": "绿党实际军事威慑，围绕伊耿失踪与瓦格哈尔行动制造压力",
           "alive": true,
-          "safe_summary_zh": "S03E01 中围绕伊耿失踪展开追查，其龙瓦格哈尔成为众人等待或畏惧的力量。"
+          "safe_summary_zh": "围绕伊耿失踪展开追查，其龙瓦格哈尔成为众人等待或畏惧的力量。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -2742,7 +3104,21 @@
           "title_zh": "公主",
           "political_role_zh": "韦赛里斯与阿莉森之女；性格疏离，痴迷昆虫",
           "alive": true,
-          "safe_summary_zh": "阿莉森之女，性情温和却疏离世事，对昆虫有特别兴趣。"
+          "safe_summary_zh": "阿莉森之女，性情温和却疏离世事，对昆虫有特别兴趣。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S03E01",
@@ -2751,7 +3127,15 @@
           "title_zh": "王后",
           "political_role_zh": "绿党宫廷中的象征性人物，常以预感和疏离感回应局势",
           "alive": true,
-          "safe_summary_zh": "S03E01 中处于绿党宫廷线，与阿莉森共同承受战争阴影。"
+          "safe_summary_zh": "处于绿党宫廷线，与阿莉森共同承受战争阴影。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -2839,7 +3223,16 @@
           "source_refs": [
             "CH",
             "E101"
-          ]
+          ],
+          "rider_id": "daemon_targaryen",
+          "status": "bonded",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -2926,7 +3319,16 @@
           "source_refs": [
             "CH",
             "E101"
-          ]
+          ],
+          "rider_id": "rhaenyra_targaryen",
+          "status": "bonded",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -2979,9 +3381,23 @@
           "political_role_zh": "现存最年长、最大的龙",
           "alive": true,
           "safe_summary_zh": "深翡翠色的古老巨龙，现存最年长、体型最大。",
+          "status": "unknown",
           "source_refs": [
             "CH"
-          ]
+          ],
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E06",
@@ -2989,11 +3405,26 @@
           "title_zh": "巨龙",
           "political_role_zh": "兰娜尔的坐骑",
           "alive": true,
-          "safe_summary_zh": "兰娜尔的坐骑。她难产时命瓦格哈尔以龙焰了结自己，此后瓦格哈尔无人骑乘。",
+          "safe_summary_zh": "兰娜尔骑乘瓦格哈尔。她难产时命瓦格哈尔以龙焰了结自己。",
+          "end_reason": "rider_died",
           "source_refs": [
             "E106",
             "S1"
-          ]
+          ],
+          "rider_id": "laena_velaryon",
+          "status": "bonded",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          }
         },
         {
           "from": "S01E07",
@@ -3001,10 +3432,19 @@
           "title_zh": "巨龙",
           "political_role_zh": "艾蒙德的坐骑",
           "alive": true,
-          "safe_summary_zh": "兰娜尔葬礼当夜被艾蒙德驯服，成为他的坐骑。",
+          "safe_summary_zh": "在兰娜尔的葬礼之夜被艾蒙德驯服。",
           "source_refs": [
             "E107"
-          ]
+          ],
+          "rider_id": "aemond_targaryen",
+          "status": "bonded",
+          "start": {
+            "episode": "S01E07",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -3069,7 +3509,22 @@
           "source_refs": [
             "CH",
             "E109"
-          ]
+          ],
+          "rider_id": "rhaenys_targaryen",
+          "status": "bonded",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S02E04",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S02E04",
@@ -3077,11 +3532,19 @@
           "title_zh": "已死的巨龙",
           "political_role_zh": null,
           "alive": false,
-          "safe_summary_zh": "鸦栖堡一战被瓦格哈尔咬断脖颈，与雷妮丝一同战死；头颅随后被运到君临游街。",
+          "safe_summary_zh": "鸦栖堡一战被瓦格哈尔咬断脖颈，与雷妮丝一同战死；头颅被运到君临游街。",
           "source_refs": [
             "E204",
             "E205"
-          ]
+          ],
+          "status": "dead",
+          "start": {
+            "episode": "S02E04",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -3165,7 +3628,22 @@
           "safe_summary_zh": "金色的龙，伊耿二世的坐骑。",
           "source_refs": [
             "CH"
-          ]
+          ],
+          "rider_id": "aegon_targaryen_ii",
+          "status": "bonded",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S02E04",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S02E04",
@@ -3174,10 +3652,19 @@
           "political_role_zh": "伊耿二世的坐骑",
           "alive": true,
           "safe_summary_zh": "鸦栖堡一战先被梅丽亚斯撕咬，又被瓦格哈尔的龙焰波及，重伤未死。",
+          "status": "wounded",
           "source_refs": [
             "E204",
             "E205"
-          ]
+          ],
+          "rider_id": "aegon_targaryen_ii",
+          "start": {
+            "episode": "S02E04",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -3284,7 +3771,16 @@
           "safe_summary_zh": "浅蓝色的龙，与海拉娜结契，但很少被骑乘。",
           "source_refs": [
             "CH"
-          ]
+          ],
+          "rider_id": "helaena_targaryen",
+          "status": "bonded",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -3325,10 +3821,25 @@
           "political_role_zh": "兰尼诺的坐骑",
           "alive": true,
           "safe_summary_zh": "银灰色的龙，兰尼诺的坐骑。",
+          "end_reason": "rider_left",
           "source_refs": [
             "E103",
             "CH"
-          ]
+          ],
+          "rider_id": "laenor_velaryon",
+          "status": "bonded",
+          "start": {
+            "episode": "S01E03",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E07",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          }
         },
         {
           "from": "S01E08",
@@ -3336,11 +3847,25 @@
           "title_zh": "无主的巨龙",
           "political_role_zh": "无人骑乘",
           "alive": true,
-          "safe_summary_zh": "兰尼诺不在之后无人骑乘。",
+          "safe_summary_zh": "兰尼诺不在，海烟无人骑乘。",
           "source_refs": [
             "E107",
             "E202"
-          ]
+          ],
+          "status": "riderless",
+          "start": {
+            "episode": "S01E08",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S02E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S02E06",
@@ -3348,11 +3873,20 @@
           "title_zh": "巨龙",
           "political_role_zh": "亚当的坐骑",
           "alive": true,
-          "safe_summary_zh": "烧死了试图驯服它的史蒂芬·达克林爵士，随后自己选中亚当。",
+          "safe_summary_zh": "烧死了试图驯服它的史蒂芬·达克林爵士，自己选中亚当。",
           "source_refs": [
             "E206",
             "E207"
-          ]
+          ],
+          "rider_id": "addam_of_hull",
+          "status": "bonded",
+          "start": {
+            "episode": "S02E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -3412,7 +3946,21 @@
           "to": "S01E04",
           "title_zh": "潮头岛继承人",
           "alive": true,
-          "safe_summary_zh": "瓦列利安家族继承人，与情人乔佛里·隆莫斯维持秘密关系。"
+          "safe_summary_zh": "瓦列利安家族继承人，与情人乔佛里·隆莫斯维持秘密关系。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 3462.3,
+            "scene": "s035",
+            "precision": "second"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E05",
@@ -3426,7 +3974,15 @@
           "triggered_by_change": "title_added",
           "evidence_zh": "s680 deep_reading：雷妮拉与莱诺在已沾血的宴厅一侧完成割手交血礼。",
           "triggered_at_time": 3462.3,
-          "triggered_by_legacy_scene_id": "s680"
+          "triggered_by_legacy_scene_id": "s680",
+          "status": "alive",
+          "start": {
+            "episode": "S01E05",
+            "t": 3462.3,
+            "scene": "s035",
+            "precision": "second"
+          },
+          "end": null
         }
       ],
       "aliases": [
@@ -3577,7 +4133,21 @@
           "to": "S01E04",
           "title_zh": "兰尼诺的情人",
           "alive": true,
-          "safe_summary_zh": "兰尼诺·瓦列利安的恋人；只在私下被承认。"
+          "safe_summary_zh": "兰尼诺·瓦列利安的恋人；只在私下被承认。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 3337,
+            "scene": "s034",
+            "precision": "second"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E05",
@@ -3586,12 +4156,20 @@
           "title_en": null,
           "political_role_zh": null,
           "alive": false,
-          "safe_summary_zh": "S01E05 婚宴上被克里斯顿·科尔当众殴打致死。",
+          "safe_summary_zh": "婚宴上被克里斯顿·科尔当众殴打致死。",
           "triggered_by_scene_id": "s034",
           "triggered_by_change": "death",
           "evidence_zh": "s661 deep_reading：克里斯顿·科尔失控以拳/铠甲反复击打乔弗里·朗茅斯。",
           "triggered_at_time": 3337,
-          "triggered_by_legacy_scene_id": "s661"
+          "triggered_by_legacy_scene_id": "s661",
+          "status": "dead",
+          "start": {
+            "episode": "S01E05",
+            "t": 3337,
+            "scene": "s034",
+            "precision": "second"
+          },
+          "end": null
         }
       ],
       "aliases": [
@@ -3722,7 +4300,21 @@
           "to": "S01E04",
           "title_zh": "符文谷夫人",
           "alive": true,
-          "safe_summary_zh": "戴蒙的合法妻子，被戴蒙长期冷落。"
+          "safe_summary_zh": "戴蒙的合法妻子，被戴蒙长期冷落。",
+          "status": "alive",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 290.1,
+            "scene": "s004",
+            "precision": "second"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E05",
@@ -3731,12 +4323,20 @@
           "title_en": null,
           "political_role_zh": null,
           "alive": false,
-          "safe_summary_zh": "S01E05 冷开场被戴蒙以伪装坠马的方式杀害；蒙太奇拍法让暴行被遮蔽但已成既成事实。",
+          "safe_summary_zh": "冷开场被戴蒙以伪装坠马的方式杀害；蒙太奇拍法让暴行被遮蔽但已成既成事实。",
           "triggered_by_scene_id": "s004",
           "triggered_by_change": "death",
           "evidence_zh": "s10 deep_reading：HBO 用蒙太奇取代正面拍杀戮……戴蒙刚杀了瑞亚……血已经出来了。",
           "triggered_at_time": 290.1,
-          "triggered_by_legacy_scene_id": "s10"
+          "triggered_by_legacy_scene_id": "s10",
+          "status": "dead",
+          "start": {
+            "episode": "S01E05",
+            "t": 290.1,
+            "scene": "s004",
+            "precision": "second"
+          },
+          "end": null
         }
       ],
       "aliases": [
@@ -3896,7 +4496,15 @@
           "title_zh": "王子",
           "political_role_zh": "雷妮拉阵营的继承人之一，喉道战役中试图保护母亲并投入空战",
           "alive": true,
-          "safe_summary_zh": "雷妮拉的长子，骑乘沃马克斯。在 S03E01 中阻止雷妮拉亲征，又在喉道海战中参战。"
+          "safe_summary_zh": "雷妮拉的长子，骑乘沃马克斯。阻止雷妮拉亲征，又在喉道海战中参战。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -4048,7 +4656,15 @@
           "title_zh": "坦格利安贵女",
           "political_role_zh": "雷妮拉阵营的年轻龙骑士，喉道海战的空中力量",
           "alive": true,
-          "safe_summary_zh": "戴蒙的女儿，骑乘月舞。在 S03E01 喉道海战中支援科利斯舰队。"
+          "safe_summary_zh": "戴蒙的女儿，骑乘月舞。在喉道海战中支援科利斯舰队。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -4139,7 +4755,15 @@
           "title_zh": "坦格利安贵女",
           "political_role_zh": "雷妮拉阵营的年轻成员，正在建立自己的龙骑士身份",
           "alive": true,
-          "safe_summary_zh": "戴蒙的女儿。S03E01 中在雾谷尝试驯服偷羊贼，并在后段参与海战。"
+          "safe_summary_zh": "戴蒙的女儿。在雾谷尝试驯服偷羊贼，并在后段参与海战。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -4254,7 +4878,15 @@
           "title_zh": "水手",
           "political_role_zh": "科利斯舰队中的年轻成员，靠近瓦列利安权力核心",
           "alive": true,
-          "safe_summary_zh": "在 S03E01 与科利斯同船，见证喉道伏击并参与舰队应战。"
+          "safe_summary_zh": "与科利斯同船，见证喉道伏击并参与舰队应战。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -4339,7 +4971,15 @@
           "title_zh": "水手",
           "political_role_zh": "科利斯舰队中的成员，与科利斯存在更深的家族线索",
           "alive": true,
-          "safe_summary_zh": "在 S03E01 与科利斯共饮并交谈，处在瓦列利安舰队叙事线中。"
+          "safe_summary_zh": "与科利斯共饮并交谈，处在瓦列利安舰队叙事线中。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -4505,7 +5145,15 @@
           "title_zh": "龙种",
           "political_role_zh": "雷妮拉阵营的新晋龙骑士，对身份和奖赏有强烈诉求",
           "alive": true,
-          "safe_summary_zh": "S03E01 中反复谈及自己的出身、龙血与巨龙，把龙视为越过贵族秩序的权力凭证。"
+          "safe_summary_zh": "反复谈及自己的出身、龙血与巨龙，把龙视为越过贵族秩序的权力凭证。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -4648,7 +5296,15 @@
           "title_zh": "龙种",
           "political_role_zh": "雷妮拉阵营的新晋龙骑士，与乌尔夫一同行动",
           "alive": true,
-          "safe_summary_zh": "S03E01 中与乌尔夫等人讨论命令、封赏和是否等待瓦格哈尔。"
+          "safe_summary_zh": "与乌尔夫等人讨论命令、封赏和是否等待瓦格哈尔。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -4783,7 +5439,15 @@
           "title_zh": "女巫般的河间地女人",
           "political_role_zh": "以预言和警告影响战局边缘人物",
           "alive": true,
-          "safe_summary_zh": "S03E01 中突然出现在佣兵面前，警告他们已经错过战争。"
+          "safe_summary_zh": "突然出现在佣兵面前，警告他们已经错过战争。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -4859,7 +5523,16 @@
           "title_en": "Dragon",
           "political_role_zh": "杰卡里斯的坐骑，黑党空中战力",
           "alive": true,
-          "safe_summary_zh": "杰卡里斯骑乘的巨龙，在喉道海战中遭遇重创。"
+          "safe_summary_zh": "杰卡里斯骑乘的巨龙，在喉道海战中遭遇重创。",
+          "rider_id": "jacaerys_velaryon",
+          "status": "bonded",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -4905,7 +5578,22 @@
             "CH",
             "E202",
             "E203"
-          ]
+          ],
+          "rider_id": "baela_targaryen",
+          "status": "bonded",
+          "start": {
+            "episode": "S02E02",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S03E01",
@@ -4914,7 +5602,16 @@
           "title_en": "Dragon",
           "political_role_zh": "贝妮拉的坐骑，黑党空中战力",
           "alive": true,
-          "safe_summary_zh": "贝妮拉骑乘的巨龙，在喉道海战中多次俯冲攻击敌舰。"
+          "safe_summary_zh": "贝妮拉骑乘的巨龙，在喉道海战中多次俯冲攻击敌舰。",
+          "rider_id": "baela_targaryen",
+          "status": "bonded",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -4956,11 +5653,25 @@
           "political_role_zh": "无人骑乘，出没于谷地",
           "alive": true,
           "safe_summary_zh": "泥褐色的野龙，在谷地出没、以羊为食，没有骑手；雷妮亚在追踪它。",
+          "status": "wild",
           "source_refs": [
             "E206",
             "E207",
             "E208"
-          ]
+          ],
+          "start": {
+            "episode": "S02E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S03E01",
@@ -4969,7 +5680,15 @@
           "title_en": "Wild dragon",
           "political_role_zh": "雷妮亚试图驯服的巨龙",
           "alive": true,
-          "safe_summary_zh": "S03E01 中被雷妮亚尝试驯服，仍保留明显野性。"
+          "safe_summary_zh": "被雷妮亚尝试驯服，仍保留明显野性。",
+          "status": "wild",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -5022,7 +5741,15 @@
           "title_zh": "兰尼斯特贵族",
           "political_role_zh": "绿党阵营的宫廷与军事联络人物，在海战中被迫面对真实战场",
           "alive": true,
-          "safe_summary_zh": "S03E01 中从宫廷权力网络进入喉道战局，身份从官员被重新放到战场压力下检验。"
+          "safe_summary_zh": "从宫廷权力网络进入喉道战局，身份从官员被重新放到战场压力下检验。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -5120,7 +5847,15 @@
           "title_zh": "三女儿王国舰队指挥者",
           "political_role_zh": "三女儿王国进攻视点，与科利斯构成外来进攻者和本土海域专家的对照",
           "alive": true,
-          "safe_summary_zh": "S03E01 中率三女儿王国舰队进入喉道，主动攻击瓦列利安舰队。"
+          "safe_summary_zh": "率三女儿王国舰队进入喉道，主动攻击瓦列利安舰队。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -5203,7 +5938,15 @@
           "title_zh": "海塔尔骑士",
           "political_role_zh": "绿党军政线中的观察者，连接阿莉森、科尔与海塔尔家族利益",
           "alive": true,
-          "safe_summary_zh": "S03E01 中处在海塔尔军营与绿党军事线，常承担现实提醒和道德质询功能。"
+          "safe_summary_zh": "处在海塔尔军营与绿党军事线，常承担现实提醒和道德质询功能。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -5312,7 +6055,15 @@
           "title_zh": "海塔尔领主",
           "political_role_zh": "河湾地海塔尔军队的统领，更接近地方军事贵族而非君临宫廷人物",
           "alive": true,
-          "safe_summary_zh": "S03E01 中作为海塔尔军队的新军事视点进入故事，强调秩序、身份和军纪。"
+          "safe_summary_zh": "作为海塔尔军队的新军事视点进入故事，强调秩序、身份和军纪。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -5456,7 +6207,15 @@
           "title_zh": "奔流城公爵",
           "political_role_zh": "以礼制和合法性约束戴蒙暴力的河间地年轻最高领主",
           "alive": true,
-          "safe_summary_zh": "S03E01 河间地线中，年轻但握有政治合法性，用领主身份制衡戴蒙。"
+          "safe_summary_zh": "河间地线中，年轻但握有政治合法性，用领主身份制衡戴蒙。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -5569,7 +6328,15 @@
           "title_zh": "北境领主",
           "political_role_zh": "北境冬狼军的粗粝战争视点，代表主动赴死的北境战争信念",
           "alive": true,
-          "safe_summary_zh": "S03E01 河间地与北境军线中，以冬狼军领袖身份进入战局。"
+          "safe_summary_zh": "河间地与北境军线中，以冬狼军领袖身份进入战局。",
+          "status": "alive",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "names": {
@@ -6542,7 +7309,21 @@
           "safe_summary_zh": "科利斯的弟弟，曾随兄长在石阶列岛作战。",
           "source_refs": [
             "E103"
-          ]
+          ],
+          "status": "alive",
+          "start": {
+            "episode": "S01E03",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E08",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E08",
@@ -6553,7 +7334,15 @@
           "safe_summary_zh": "请求继承潮头岛，并当众称雷妮拉的儿子是私生子，被戴蒙斩首。",
           "source_refs": [
             "E108"
-          ]
+          ],
+          "status": "dead",
+          "start": {
+            "episode": "S01E08",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "first_seen": {
@@ -6715,7 +7504,15 @@
           "source_refs": [
             "E101",
             "S1"
-          ]
+          ],
+          "status": "dead",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "first_seen": null,
@@ -6748,7 +7545,15 @@
           "source_refs": [
             "CH",
             "subtitle"
-          ]
+          ],
+          "status": "alive",
+          "start": {
+            "episode": "S01E05",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "first_seen": null,
@@ -6789,11 +7594,25 @@
           "title_zh": "无主的巨龙",
           "political_role_zh": "无人骑乘，栖于龙石岛",
           "alive": true,
-          "safe_summary_zh": "青铜色的巨龙，人称“青铜之怒”，现存第二大；老国王杰赫里斯一世死后一直无人骑乘。",
+          "safe_summary_zh": "青铜色的巨龙，人称“青铜之怒”，现存第二大；老国王杰赫里斯一世死后无人骑乘。",
           "source_refs": [
             "CH",
             "E205"
-          ]
+          ],
+          "status": "riderless",
+          "start": {
+            "episode": "S02E05",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S02E07",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S02E07",
@@ -6804,7 +7623,16 @@
           "safe_summary_zh": "在“血腥播种”中被休驯服。",
           "source_refs": [
             "E207"
-          ]
+          ],
+          "rider_id": "hugh_hammer",
+          "status": "bonded",
+          "start": {
+            "episode": "S02E07",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "character_id": "vermithor",
@@ -6826,11 +7654,25 @@
           "title_zh": "无主的巨龙",
           "political_role_zh": "无人骑乘，栖于龙石岛",
           "alive": true,
-          "safe_summary_zh": "银色的母龙，曾是亚莉珊王后的坐骑，此后无人骑乘。",
+          "safe_summary_zh": "银色的母龙，曾是亚莉珊王后的坐骑，现无人骑乘。",
           "source_refs": [
             "CH",
             "E205"
-          ]
+          ],
+          "status": "riderless",
+          "start": {
+            "episode": "S02E05",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S02E07",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S02E07",
@@ -6841,7 +7683,16 @@
           "safe_summary_zh": "在“血腥播种”中被乌尔夫驯服。",
           "source_refs": [
             "E207"
-          ]
+          ],
+          "rider_id": "ulf_white",
+          "status": "bonded",
+          "start": {
+            "episode": "S02E07",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "character_id": "silverwing",
@@ -6867,7 +7718,15 @@
           "source_refs": [
             "CH",
             "S1"
-          ]
+          ],
+          "status": "alive",
+          "start": {
+            "episode": "S01E03",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "character_id": "mentioned_hobert_hightower",
@@ -6899,7 +7758,21 @@
           "source_refs": [
             "E106",
             "CH"
-          ]
+          ],
+          "status": "alive",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E10",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E10",
@@ -6910,7 +7783,15 @@
           "safe_summary_zh": "骑阿拉克斯出使途中，在破船湾上空被艾蒙德和瓦格哈尔追上，连人带龙被杀。",
           "source_refs": [
             "E110"
-          ]
+          ],
+          "status": "dead",
+          "start": {
+            "episode": "S01E10",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "character_id": "lucerys_velaryon",
@@ -6936,7 +7817,15 @@
           "source_refs": [
             "E110",
             "CH"
-          ]
+          ],
+          "status": "dead",
+          "start": {
+            "episode": "S01E10",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ],
       "character_id": "arrax",
@@ -6960,7 +7849,15 @@
           "relation_zh": "父女",
           "relation_en": "daughter-of",
           "summary_zh": "韦赛里斯是雷妮拉的父亲。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "parent_child",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -6975,7 +7872,15 @@
           "relation_en": "uncle-niece",
           "summary_zh": "戴蒙是雷妮拉的叔叔。两人之间存在超越正常血亲的张力。",
           "relation_zh_original": "叔侄",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "uncle_nibling",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -6989,7 +7894,21 @@
           "relation_zh": "好友",
           "relation_en": "close-friend",
           "summary_zh": "自幼相伴的密友，能彼此倾诉宫廷压力。",
-          "relation_kind": "friend"
+          "relation_kind": "friend",
+          "type": "friend",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E05",
@@ -6998,7 +7917,15 @@
           "relation_en": "estranged",
           "summary_zh": "因身份与立场变化关系出现裂痕。",
           "relation_zh_original": "关系疏离",
-          "relation_kind": "enemy"
+          "relation_kind": "enemy",
+          "type": "estranged",
+          "start": {
+            "episode": "S01E05",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7013,7 +7940,21 @@
           "relation_en": "court-attendant",
           "summary_zh": "阿莉森奉父命陪伴国王舒缓哀痛。",
           "relation_zh_original": "国王与侍女",
-          "relation_kind": "ally"
+          "relation_kind": "ally",
+          "type": "service",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E02",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E02",
@@ -7021,7 +7962,21 @@
           "relation_zh": "夫妻",
           "relation_en": "spouse",
           "summary_zh": "阿莉森成为韦赛里斯的第二任王后。",
-          "relation_kind": "marriage"
+          "relation_kind": "marriage",
+          "type": "spouse",
+          "start": {
+            "episode": "S01E02",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 2557,
+            "scene": "s025",
+            "precision": "second"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E05",
@@ -7036,7 +7991,15 @@
           "evidence_zh": "s454 deep_reading：阿莉森特此前一直依附韦赛里斯—雷妮拉的'国王—继承人'轴线……今晚她决意用最公开的仪式当众告别这个轴线。",
           "relation_zh_original": "夫妻（政治分立）",
           "triggered_at_time": 2557,
-          "triggered_by_legacy_scene_id": "s454"
+          "triggered_by_legacy_scene_id": "s454",
+          "type": "spouse",
+          "start": {
+            "episode": "S01E05",
+            "t": 2557,
+            "scene": "s025",
+            "precision": "second"
+          },
+          "end": null
         }
       ]
     },
@@ -7050,7 +8013,15 @@
           "relation_zh": "父女",
           "relation_en": "daughter-of",
           "summary_zh": "阿莉森是奥托·海塔尔的女儿。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "parent_child",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7064,7 +8035,15 @@
           "relation_zh": "兄弟",
           "relation_en": "brother",
           "summary_zh": "韦赛里斯（兄）与戴蒙（弟）；老国王杰赫里斯之孙。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "sibling",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7079,7 +8058,15 @@
           "relation_en": "political-rival",
           "summary_zh": "戴蒙视奥托为弱化王权的宫廷文官代表；奥托则视戴蒙为最大威胁。",
           "relation_zh_original": "政治对立",
-          "relation_kind": "enemy"
+          "relation_kind": "enemy",
+          "type": "rival",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7093,7 +8080,15 @@
           "relation_zh": "夫妻",
           "relation_en": "spouse",
           "summary_zh": "潮汐之主与\"未当上的女王\"——海军势力与坦格利安血脉的联姻。",
-          "relation_kind": "marriage"
+          "relation_kind": "marriage",
+          "type": "spouse",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7107,7 +8102,21 @@
           "relation_zh": "表亲",
           "relation_en": "cousin",
           "summary_zh": "本应继承王位的人。先王大议会上韦赛里斯被选中，雷妮丝被跳过。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "cousin",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 569,
+            "scene": "s008",
+            "precision": "second"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E05",
@@ -7122,7 +8131,15 @@
           "evidence_zh": "s123 deep_reading：婚事谈得再漂亮，这家人不会真的承认你这一支的优越性。",
           "relation_zh_original": "表亲（被踢出体系的人对体系受益者的冷审视）",
           "triggered_at_time": 569,
-          "triggered_by_legacy_scene_id": "s123"
+          "triggered_by_legacy_scene_id": "s123",
+          "type": "cousin",
+          "start": {
+            "episode": "S01E05",
+            "t": 569,
+            "scene": "s008",
+            "precision": "second"
+          },
+          "end": null
         }
       ]
     },
@@ -7136,7 +8153,15 @@
           "relation_zh": "表姑侄",
           "relation_en": "aunt-niece",
           "summary_zh": "同样的\"被跳过\"是雷妮拉的镜子——雷妮丝是同盟，也是警示。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "uncle_nibling",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7150,7 +8175,21 @@
           "relation_zh": "政治盟友",
           "relation_en": "political-ally",
           "summary_zh": "通过子嗣联姻把瓦列利安家族绑在雷妮拉一方。",
-          "relation_kind": "ally"
+          "relation_kind": "ally",
+          "type": "ally",
+          "start": {
+            "episode": "S01E07",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E10",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E10",
@@ -7158,7 +8197,15 @@
           "relation_zh": "关系紧张",
           "relation_en": "strained",
           "summary_zh": "失子之痛 + 战略分歧让同盟出现裂痕。",
-          "relation_kind": "ally"
+          "relation_kind": "ally",
+          "type": "estranged",
+          "start": {
+            "episode": "S01E10",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7172,7 +8219,15 @@
           "relation_zh": "政治盟友",
           "relation_en": "political-ally",
           "summary_zh": "阶梯列岛之战的并肩者；后又因联姻成姻亲。",
-          "relation_kind": "ally"
+          "relation_kind": "ally",
+          "type": "ally",
+          "start": {
+            "episode": "S01E02",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7186,7 +8241,15 @@
           "relation_zh": "表亲",
           "relation_en": "cousin",
           "summary_zh": "同代坦格利安，对宫廷政治都看得透。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "cousin",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7200,7 +8263,15 @@
           "relation_zh": "父子",
           "relation_en": "father-son",
           "summary_zh": "哈尔温是河铭城公爵 Lyonel 的长子与继承人。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "parent_child",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7214,7 +8285,21 @@
           "relation_zh": "父子",
           "relation_en": "father-son",
           "summary_zh": "拉里斯是河铭城公爵的次子。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "parent_child",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "unknown"
         }
       ]
     },
@@ -7228,7 +8313,15 @@
           "relation_zh": "兄弟",
           "relation_en": "siblings",
           "summary_zh": "\"折骨\"哈尔温与\"瘸子\"拉里斯——气质截然相反的两兄弟。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "sibling",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7242,7 +8335,21 @@
           "relation_zh": "私情",
           "relation_en": "lover",
           "summary_zh": "雷妮拉三个儿子的生父（公开身份是公主与驸马劳琳诺的孩子）。",
-          "relation_kind": "secret"
+          "relation_kind": "secret",
+          "type": "lover",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "unknown"
         }
       ]
     },
@@ -7256,7 +8363,15 @@
           "relation_zh": "政治附庸",
           "relation_en": "covert-ally",
           "summary_zh": "靠为王后做\"脏活\"上位——耳目、纵火、刺杀。",
-          "relation_kind": "ally"
+          "relation_kind": "ally",
+          "type": "ally",
+          "start": {
+            "episode": "S01E07",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7270,7 +8385,15 @@
           "relation_zh": "情人",
           "relation_en": "lover",
           "summary_zh": "戴蒙最早的情妇与心腹耳目；后亦成下层人脉网络的入口。",
-          "relation_kind": "secret"
+          "relation_kind": "secret",
+          "type": "lover",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7285,7 +8408,21 @@
           "relation_en": "protector",
           "summary_zh": "雷妮拉亲选的白袍护卫，曾因好感生情。",
           "relation_zh_original": "卫士与公主",
-          "relation_kind": "friend"
+          "relation_kind": "friend",
+          "type": "guard",
+          "start": {
+            "episode": "S01E02",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 1678.9,
+            "scene": "s015",
+            "precision": "second"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E05",
@@ -7296,7 +8433,21 @@
           "relation_kind": "enemy",
           "triggered_by_scene_id": "s015",
           "triggered_at_time": 1678.9,
-          "summary_zh_original": "私情破裂后倒向阿莉森一方，自此对她抱有近乎扭曲的恨意。"
+          "summary_zh_original": "私情破裂后倒向阿莉森一方，自此对她抱有近乎扭曲的恨意。",
+          "type": "rival",
+          "start": {
+            "episode": "S01E05",
+            "t": 1678.9,
+            "scene": "s015",
+            "precision": "second"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 3307.5,
+            "scene": "s034",
+            "precision": "second"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E05",
@@ -7311,7 +8462,15 @@
           "evidence_zh": "s661 deep_reading：克里斯顿在前段（雷妮拉拒绝与他私奔）+ s509 戴蒙耳语 + s454 阿莉森特绿衣登场……三重压力下，选择把私人羞愤投射到乔弗里身上。",
           "relation_zh_original": "守护者→失意者→敌对",
           "triggered_at_time": 3307.5,
-          "triggered_by_legacy_scene_id": "s661"
+          "triggered_by_legacy_scene_id": "s661",
+          "type": "rival",
+          "start": {
+            "episode": "S01E05",
+            "t": 3307.5,
+            "scene": "s034",
+            "precision": "second"
+          },
+          "end": null
         }
       ]
     },
@@ -7325,7 +8484,21 @@
           "relation_zh": "政治盟友",
           "relation_en": "political-ally",
           "summary_zh": "王后的私人护卫与心腹，\"绿党\"军中执剑人。",
-          "relation_kind": "ally"
+          "relation_kind": "ally",
+          "type": "ally",
+          "start": {
+            "episode": "S01E05",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 3482,
+            "scene": "s035",
+            "precision": "second"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E05",
@@ -7340,7 +8513,15 @@
           "evidence_zh": "s661 deep_reading：克里斯顿本人也在这一帧黑化完成，后续他对绿党的忠诚都是从这摊血开始计算的。",
           "relation_zh_original": "政治盟友（绿党雏形）",
           "triggered_at_time": 3482,
-          "triggered_by_legacy_scene_id": "s661"
+          "triggered_by_legacy_scene_id": "s661",
+          "type": "ally",
+          "start": {
+            "episode": "S01E05",
+            "t": 3482,
+            "scene": "s035",
+            "precision": "second"
+          },
+          "end": null
         }
       ]
     },
@@ -7354,7 +8535,15 @@
           "relation_zh": "母子",
           "relation_en": "mother-son",
           "summary_zh": "王后阿莉森的长子，\"绿党\"立场上的王位候选。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "parent_child",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7368,7 +8557,15 @@
           "relation_zh": "父子",
           "relation_en": "father-son",
           "summary_zh": "韦赛里斯的长子，但父亲从未真正想立他为继承人。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "parent_child",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7382,7 +8579,21 @@
           "relation_zh": "母子",
           "relation_en": "mother-son",
           "summary_zh": "王后的次子，少年时即失一目并夺得瓦格哈尔。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "parent_child",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S03E01",
@@ -7390,7 +8601,15 @@
           "relation_zh": "母子 / 权力恐惧",
           "relation_en": "mother-son-power-fear",
           "relation_kind": "blood",
-          "summary_zh": "阿莉森面对艾蒙德时混杂亲情、恐惧、厌恶与政治判断。"
+          "summary_zh": "阿莉森面对艾蒙德时混杂亲情、恐惧、厌恶与政治判断。",
+          "type": "parent_child",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7404,7 +8623,15 @@
           "relation_zh": "父子",
           "relation_en": "father-son",
           "summary_zh": "韦赛里斯的次子。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "parent_child",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7418,7 +8645,15 @@
           "relation_zh": "母女",
           "relation_en": "mother-daughter",
           "summary_zh": "王后唯一的女儿；性情温和，常说出像预言一样的怪话。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "parent_child",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7432,7 +8667,15 @@
           "relation_zh": "父女",
           "relation_en": "father-daughter",
           "summary_zh": "韦赛里斯的小女儿。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "parent_child",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7446,7 +8689,15 @@
           "relation_zh": "兄弟",
           "relation_en": "siblings",
           "summary_zh": "同母兄弟。年少时哥哥经常嘲弄艾蒙德没有龙。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "sibling",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7460,7 +8711,21 @@
           "relation_zh": "兄妹",
           "relation_en": "siblings",
           "summary_zh": "同母兄妹。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "sibling",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E08",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E08",
@@ -7468,7 +8733,15 @@
           "relation_zh": "夫妻",
           "relation_en": "spouse",
           "summary_zh": "为延续坦格利安血统由阿莉森安排的政治联姻。",
-          "relation_kind": "marriage"
+          "relation_kind": "marriage",
+          "type": "spouse",
+          "start": {
+            "episode": "S01E08",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7482,7 +8755,15 @@
           "relation_zh": "兄妹",
           "relation_en": "siblings",
           "summary_zh": "同母兄妹。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "sibling",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7496,7 +8777,21 @@
           "relation_zh": "同父异母",
           "relation_en": "half-siblings",
           "summary_zh": "同一个父亲；雷妮拉是嫡长女继承人，伊耿是男性长子。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "half_sibling",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E08",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E08",
@@ -7504,7 +8799,15 @@
           "relation_zh": "王位之争",
           "relation_en": "rival",
           "summary_zh": "继承权之争公开化；\"绿党\"与\"黑党\"分裂的核心冲突。",
-          "relation_kind": "enemy"
+          "relation_kind": "enemy",
+          "type": "rival",
+          "start": {
+            "episode": "S01E08",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7518,7 +8821,21 @@
           "relation_zh": "同父异母",
           "relation_en": "half-siblings",
           "summary_zh": "同一个父亲。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "half_sibling",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E07",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E07",
@@ -7526,7 +8843,15 @@
           "relation_zh": "政治对立",
           "relation_en": "political-rival",
           "summary_zh": "驯龙夺目事件后裂痕公开；他成为\"绿党\"阵营最锋利的剑。",
-          "relation_kind": "enemy"
+          "relation_kind": "enemy",
+          "type": "rival",
+          "start": {
+            "episode": "S01E07",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7540,7 +8865,15 @@
           "relation_zh": "同父异母",
           "relation_en": "half-siblings",
           "summary_zh": "同一个父亲。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "half_sibling",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7553,7 +8886,16 @@
           "to": null,
           "relation_zh": "龙骑士",
           "relation_en": "dragon-rider",
-          "summary_zh": "aegon_targaryen_ii 与 sunfyre 之间的龙骑士血誓。"
+          "summary_zh": "aegon_targaryen_ii 与 sunfyre 之间的龙骑士血誓。",
+          "type": "rider",
+          "relation_kind": "bond",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7566,7 +8908,16 @@
           "to": null,
           "relation_zh": "龙骑士",
           "relation_en": "dragon-rider",
-          "summary_zh": "helaena_targaryen 与 dreamfyre 之间的龙骑士血誓。"
+          "summary_zh": "helaena_targaryen 与 dreamfyre 之间的龙骑士血誓。",
+          "type": "rider",
+          "relation_kind": "bond",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7586,7 +8937,15 @@
           "triggered_by_change": "relation_inverted",
           "evidence_zh": "s109 deep_reading：韦赛里斯因奥托如实禀报……反将奥托革职……'国王之手'被悄无声息地从权力中心抹掉。",
           "triggered_at_time": 362.3,
-          "triggered_by_legacy_scene_id": "s109"
+          "triggered_by_legacy_scene_id": "s109",
+          "type": "estranged",
+          "start": {
+            "episode": "S01E05",
+            "t": 362.3,
+            "scene": "s006",
+            "precision": "second"
+          },
+          "end": null
         }
       ]
     },
@@ -7607,7 +8966,15 @@
           "evidence_zh": "s146 deep_reading：他选择用药代替对话，雷妮拉接过药代替解释，两人都用沉默确认彼此的不信任。",
           "relation_zh_original": "父女（信任崩塌）",
           "triggered_at_time": 692,
-          "triggered_by_legacy_scene_id": "s146"
+          "triggered_by_legacy_scene_id": "s146",
+          "type": "parent_child",
+          "start": {
+            "episode": "S01E05",
+            "t": 692,
+            "scene": "s009",
+            "precision": "second"
+          },
+          "end": null
         }
       ]
     },
@@ -7628,7 +8995,21 @@
           "evidence_zh": "s231 deep_reading：'perform our duty / each of us dines as we see fit' 是他们自己写出的协议：履行职责，但口味由我自己来定。",
           "relation_zh_original": "政治婚约（君子协定：履行职责、各自情人各自留）",
           "triggered_at_time": 1148,
-          "triggered_by_legacy_scene_id": "s231"
+          "triggered_by_legacy_scene_id": "s231",
+          "type": "spouse",
+          "start": {
+            "episode": "S01E05",
+            "t": 1148,
+            "scene": "s012",
+            "precision": "second"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 3462.3,
+            "scene": "s035",
+            "precision": "second"
+          },
+          "end_reason": "superseded"
         },
         {
           "from": "S01E05",
@@ -7643,7 +9024,15 @@
           "evidence_zh": "s680 deep_reading：海滩协议——本帧让其当晚作废……婚礼在血泊中草草完成。",
           "relation_zh_original": "夫妻（政治婚姻，开局即被血涂改）",
           "triggered_at_time": 3462.3,
-          "triggered_by_legacy_scene_id": "s680"
+          "triggered_by_legacy_scene_id": "s680",
+          "type": "spouse",
+          "start": {
+            "episode": "S01E05",
+            "t": 3462.3,
+            "scene": "s035",
+            "precision": "second"
+          },
+          "end": null
         }
       ]
     },
@@ -7664,7 +9053,15 @@
           "evidence_zh": "s454 deep_reading：色码、迟到、独行，三个仪式层面的动作叠加……'绿党'诞生的视觉签字时刻。",
           "relation_zh_original": "公开政敌",
           "triggered_at_time": 2557,
-          "triggered_by_legacy_scene_id": "s454"
+          "triggered_by_legacy_scene_id": "s454",
+          "type": "rival",
+          "start": {
+            "episode": "S01E05",
+            "t": 2557,
+            "scene": "s025",
+            "precision": "second"
+          },
+          "end": null
         }
       ]
     },
@@ -7685,7 +9082,15 @@
           "evidence_zh": "s509 deep_reading：在所有人能看到的地方说所有人都听不到的话……她在那一刻接受了'戴蒙永远在场'。",
           "relation_zh_original": "叔侄（私人频道无人能进）",
           "triggered_at_time": 3224,
-          "triggered_by_legacy_scene_id": "s509"
+          "triggered_by_legacy_scene_id": "s509",
+          "type": "uncle_nibling",
+          "start": {
+            "episode": "S01E05",
+            "t": 3224,
+            "scene": "s033",
+            "precision": "second"
+          },
+          "end": null
         }
       ]
     },
@@ -7706,7 +9111,15 @@
           "evidence_zh": "s550 deep_reading：你来了我不能拦，但我不为你正名。",
           "relation_zh_original": "兄弟（官方不予承认）",
           "triggered_at_time": 2421.8,
-          "triggered_by_legacy_scene_id": "s550"
+          "triggered_by_legacy_scene_id": "s550",
+          "type": "sibling",
+          "start": {
+            "episode": "S01E05",
+            "t": 2421.8,
+            "scene": "s024",
+            "precision": "second"
+          },
+          "end": null
         }
       ]
     },
@@ -7727,7 +9140,15 @@
           "evidence_zh": "s661 deep_reading：御林铁卫在王室婚礼上将人当众打死。",
           "relation_zh_original": "凶手—被害者",
           "triggered_at_time": 3337,
-          "triggered_by_legacy_scene_id": "s661"
+          "triggered_by_legacy_scene_id": "s661",
+          "type": "killed",
+          "start": {
+            "episode": "S01E05",
+            "t": 3337,
+            "scene": "s034",
+            "precision": "second"
+          },
+          "end": null
         }
       ]
     },
@@ -7748,7 +9169,15 @@
           "evidence_zh": "s661 deep_reading：乔弗里之死也直接把 s231 海滩协议（政治婚姻+各自情人）在数小时内写废：莱诺这一侧的'各自为政'当晚就报销。",
           "relation_zh_original": "杀其情人者",
           "triggered_at_time": 3337,
-          "triggered_by_legacy_scene_id": "s661"
+          "triggered_by_legacy_scene_id": "s661",
+          "type": "killed",
+          "start": {
+            "episode": "S01E05",
+            "t": 3337,
+            "scene": "s034",
+            "precision": "second"
+          },
+          "end": null
         }
       ]
     },
@@ -7769,7 +9198,15 @@
           "evidence_zh": "s10 deep_reading：HBO 用蒙太奇取代正面拍杀戮……戴蒙刚杀了瑞亚……血已经出来了。",
           "relation_zh_original": "杀妻者",
           "triggered_at_time": 290.1,
-          "triggered_by_legacy_scene_id": "s10"
+          "triggered_by_legacy_scene_id": "s10",
+          "type": "killed",
+          "start": {
+            "episode": "S01E05",
+            "t": 290.1,
+            "scene": "s004",
+            "precision": "second"
+          },
+          "end": null
         }
       ]
     },
@@ -7783,7 +9220,15 @@
           "relation_zh": "母子",
           "relation_en": "mother-son",
           "summary_zh": "杰卡里斯是雷妮拉的长子，也是她在战争中的继承人与保护者。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "parent_child",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7797,7 +9242,15 @@
           "relation_zh": "盟友 / 继女",
           "relation_en": "stepmother-stepdaughter",
           "summary_zh": "贝妮拉站在雷妮拉阵营，并以龙骑士身份参战。",
-          "relation_kind": "ally"
+          "relation_kind": "ally",
+          "type": "step_family",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7811,7 +9264,15 @@
           "relation_zh": "盟友 / 继女",
           "relation_en": "stepmother-stepdaughter",
           "summary_zh": "雷妮亚站在雷妮拉阵营，并试图建立自己的龙骑士身份。",
-          "relation_kind": "ally"
+          "relation_kind": "ally",
+          "type": "step_family",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7825,7 +9286,15 @@
           "relation_zh": "父女",
           "relation_en": "father-daughter",
           "summary_zh": "贝妮拉是戴蒙的女儿。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "parent_child",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7839,7 +9308,15 @@
           "relation_zh": "父女",
           "relation_en": "father-daughter",
           "summary_zh": "雷妮亚是戴蒙的女儿。",
-          "relation_kind": "blood"
+          "relation_kind": "blood",
+          "type": "parent_child",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7853,7 +9330,15 @@
           "relation_zh": "舰队上下级",
           "relation_en": "fleet-command",
           "summary_zh": "亚当在科利斯舰队中行动，与科利斯同处喉道战局。",
-          "relation_kind": "ally"
+          "relation_kind": "ally",
+          "type": "command",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7867,7 +9352,15 @@
           "relation_zh": "舰队上下级",
           "relation_en": "fleet-command",
           "summary_zh": "亚林与科利斯共处瓦列利安舰队线，关系里带有未明说的家族张力。",
-          "relation_kind": "ally"
+          "relation_kind": "ally",
+          "type": "command",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7881,7 +9374,15 @@
           "relation_zh": "驯服中的龙骑关系",
           "relation_en": "would-be-dragonrider",
           "summary_zh": "雷妮亚正在尝试驯服偷羊贼。",
-          "relation_kind": "ally"
+          "relation_kind": "ally",
+          "type": "would_be_rider",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7895,7 +9396,15 @@
           "relation_zh": "龙骑士与坐骑",
           "relation_en": "dragonrider-dragon",
           "summary_zh": "沃马克斯是杰卡里斯的龙。",
-          "relation_kind": "ally"
+          "relation_kind": "ally",
+          "type": "rider",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7908,8 +9417,16 @@
           "to": null,
           "relation_zh": "龙种同伴",
           "relation_en": "dragonseed-companions",
-          "summary_zh": "乌尔夫与休同为平民出身的龙种，在本集多次一同行动。",
-          "relation_kind": "ally"
+          "summary_zh": "乌尔夫与休同为平民出身的龙种，多次一同行动。",
+          "relation_kind": "ally",
+          "type": "companion",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7923,7 +9440,15 @@
           "relation_zh": "神秘牵引",
           "relation_en": "mystic-influence",
           "summary_zh": "亚莉·河文的出现与警告让绿党和龙骑行动带上神秘色彩。",
-          "relation_kind": "secret"
+          "relation_kind": "secret",
+          "type": "other",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7937,7 +9462,15 @@
           "relation_zh": "女王与情报顾问",
           "relation_en": "queen-advisor",
           "relation_kind": "ally",
-          "summary_zh": "米莎莉娅为雷妮拉提供信息、平民网络和现实判断。"
+          "summary_zh": "米莎莉娅为雷妮拉提供信息、平民网络和现实判断。",
+          "type": "advisor",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7951,7 +9484,15 @@
           "relation_zh": "逃亡依存",
           "relation_en": "fugitive-dependency",
           "relation_kind": "secret",
-          "summary_zh": "伊耿需要拉里斯安排逃亡，拉里斯需要伊耿作为未来政治筹码。"
+          "summary_zh": "伊耿需要拉里斯安排逃亡，拉里斯需要伊耿作为未来政治筹码。",
+          "type": "other",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7965,7 +9506,15 @@
           "relation_zh": "军中同僚",
           "relation_en": "military-companions",
           "relation_kind": "ally",
-          "summary_zh": "格韦恩在科尔身边承担观察者、现实提醒者和海塔尔利益代表功能。"
+          "summary_zh": "格韦恩在科尔身边承担观察者、现实提醒者和海塔尔利益代表功能。",
+          "type": "companion",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7979,7 +9528,15 @@
           "relation_zh": "海塔尔家族同盟",
           "relation_en": "hightower-kin",
           "relation_kind": "blood",
-          "summary_zh": "二人同属海塔尔家族，但奥蒙德更接近地方军事贵族。"
+          "summary_zh": "二人同属海塔尔家族，但奥蒙德更接近地方军事贵族。",
+          "type": "kin",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -7993,7 +9550,15 @@
           "relation_zh": "暴力与合法性的拉扯",
           "relation_en": "violence-vs-legitimacy",
           "relation_kind": "ally",
-          "summary_zh": "奥斯卡虽年轻，却以河间地合法性约束戴蒙的暴力。"
+          "summary_zh": "奥斯卡虽年轻，却以河间地合法性约束戴蒙的暴力。",
+          "type": "rival",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8007,7 +9572,15 @@
           "relation_zh": "战场同盟",
           "relation_en": "battlefield-allies",
           "relation_kind": "ally",
-          "summary_zh": "罗德里克代表北境冬狼军的主动赴死信念，与戴蒙河间地战线相连。"
+          "summary_zh": "罗德里克代表北境冬狼军的主动赴死信念，与戴蒙河间地战线相连。",
+          "type": "ally",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8021,7 +9594,15 @@
           "relation_zh": "海战对手",
           "relation_en": "naval-rivals",
           "relation_kind": "enemy",
-          "summary_zh": "沙拉科率外来舰队进攻，科利斯凭本土海域经验反制。"
+          "summary_zh": "沙拉科率外来舰队进攻，科利斯凭本土海域经验反制。",
+          "type": "rival",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8035,7 +9616,15 @@
           "relation_zh": "绿党与三女儿王国合作线",
           "relation_en": "green-triarchy-contact",
           "relation_kind": "ally",
-          "summary_zh": "泰兰作为绿党代表被卷入三女儿王国舰队与喉道战局。"
+          "summary_zh": "泰兰作为绿党代表被卷入三女儿王国舰队与喉道战局。",
+          "type": "ally",
+          "start": {
+            "episode": "S03E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8052,7 +9641,16 @@
           "source_refs": [
             "CH",
             "E101"
-          ]
+          ],
+          "type": "rider",
+          "relation_kind": "bond",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8069,7 +9667,16 @@
           "source_refs": [
             "CH",
             "E101"
-          ]
+          ],
+          "type": "rider",
+          "relation_kind": "bond",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8082,11 +9689,26 @@
           "to": "S01E06",
           "relation_zh": "龙骑士",
           "relation_en": "dragon-rider",
-          "summary_zh": "兰娜尔是瓦格哈尔的骑手，直到她在本集去世。",
+          "summary_zh": "兰娜尔骑乘瓦格哈尔。",
+          "end_reason": "rider_died",
           "source_refs": [
             "E106",
             "S1"
-          ]
+          ],
+          "type": "rider",
+          "relation_kind": "bond",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          }
         }
       ]
     },
@@ -8102,7 +9724,16 @@
           "summary_zh": "兰娜尔葬礼当夜，艾蒙德驯服了无主的瓦格哈尔。",
           "source_refs": [
             "E107"
-          ]
+          ],
+          "type": "rider",
+          "relation_kind": "bond",
+          "start": {
+            "episode": "S01E07",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8116,11 +9747,26 @@
           "relation_zh": "龙骑士",
           "relation_en": "dragon-rider",
           "summary_zh": "雷妮丝骑乘“红女王”梅丽亚斯。",
+          "end_reason": "dragon_died",
           "source_refs": [
             "CH",
             "E109",
             "E204"
-          ]
+          ],
+          "type": "rider",
+          "relation_kind": "bond",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S02E04",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          }
         }
       ]
     },
@@ -8134,10 +9780,25 @@
           "relation_zh": "龙骑士",
           "relation_en": "dragon-rider",
           "summary_zh": "兰尼诺骑乘海烟。",
+          "end_reason": "rider_left",
           "source_refs": [
             "E103",
             "E107"
-          ]
+          ],
+          "type": "rider",
+          "relation_kind": "bond",
+          "start": {
+            "episode": "S01E03",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E07",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          }
         }
       ]
     },
@@ -8154,7 +9815,16 @@
           "source_refs": [
             "E206",
             "E207"
-          ]
+          ],
+          "type": "rider",
+          "relation_kind": "bond",
+          "start": {
+            "episode": "S02E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8170,7 +9840,16 @@
           "summary_zh": "休在“血腥播种”中驯服沃米索尔。",
           "source_refs": [
             "E207"
-          ]
+          ],
+          "type": "rider",
+          "relation_kind": "bond",
+          "start": {
+            "episode": "S02E07",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8186,7 +9865,16 @@
           "summary_zh": "乌尔夫在“血腥播种”中驯服银翼。",
           "source_refs": [
             "E207"
-          ]
+          ],
+          "type": "rider",
+          "relation_kind": "bond",
+          "start": {
+            "episode": "S02E07",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8203,7 +9891,16 @@
           "source_refs": [
             "CH",
             "E202"
-          ]
+          ],
+          "type": "rider",
+          "relation_kind": "bond",
+          "start": {
+            "episode": "S02E02",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8220,7 +9917,15 @@
           "summary_zh": "鸦栖堡一战，瓦格哈尔咬断了梅丽亚斯的脖颈。",
           "source_refs": [
             "E204"
-          ]
+          ],
+          "type": "killed",
+          "start": {
+            "episode": "S02E04",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8238,7 +9943,15 @@
           "source_refs": [
             "E103",
             "E108"
-          ]
+          ],
+          "type": "sibling",
+          "start": {
+            "episode": "S01E03",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8256,7 +9969,15 @@
           "source_refs": [
             "E103",
             "E108"
-          ]
+          ],
+          "type": "uncle_nibling",
+          "start": {
+            "episode": "S01E03",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8274,7 +9995,15 @@
           "source_refs": [
             "E103",
             "E108"
-          ]
+          ],
+          "type": "uncle_nibling",
+          "start": {
+            "episode": "S01E03",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8291,7 +10020,15 @@
           "summary_zh": "魏蒙德当众称雷妮拉的儿子是私生子，戴蒙当场将他斩首。",
           "source_refs": [
             "E108"
-          ]
+          ],
+          "type": "executed",
+          "start": {
+            "episode": "S01E08",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8310,7 +10047,15 @@
             "S1",
             "CH",
             "E101"
-          ]
+          ],
+          "type": "grandparent",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8328,7 +10073,15 @@
           "source_refs": [
             "S1",
             "CH"
-          ]
+          ],
+          "type": "grandparent",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8347,7 +10100,15 @@
             "S1",
             "CH",
             "E101"
-          ]
+          ],
+          "type": "grandparent",
+          "start": {
+            "episode": "S01E01",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8365,7 +10126,15 @@
           "source_refs": [
             "E203",
             "CH"
-          ]
+          ],
+          "type": "ally",
+          "start": {
+            "episode": "S02E03",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8379,9 +10148,25 @@
           "relation_zh": "打算向其呈请",
           "relation_en": "petitioner",
           "summary_zh": "戴蒙说要飞去鹰巢城，亲自向简妮夫人呈请符石城的继承。",
+          "end_reason": "scene_only",
           "source_refs": [
             "subtitle"
-          ]
+          ],
+          "triggered_at_time": 2912,
+          "type": "petitioner",
+          "relation_kind": "service",
+          "start": {
+            "episode": "S01E05",
+            "t": 2912,
+            "scene": "s029",
+            "precision": "second"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 2927.713,
+            "scene": "s029",
+            "precision": "scene"
+          }
         }
       ]
     },
@@ -8399,7 +10184,15 @@
           "source_refs": [
             "CH",
             "subtitle"
-          ]
+          ],
+          "type": "spouse",
+          "start": {
+            "episode": "S01E05",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8413,9 +10206,27 @@
           "relation_zh": "主持婚礼",
           "relation_en": "officiant",
           "summary_zh": "为雷妮拉与兰尼诺主持婚礼宣誓。",
+          "end_reason": "scene_only",
           "source_refs": [
             "scene"
-          ]
+          ],
+          "triggered_by_scene_id": "s035",
+          "triggered_at_time": 3397.413,
+          "time_precision": "scene",
+          "type": "officiant",
+          "relation_kind": "service",
+          "start": {
+            "episode": "S01E05",
+            "t": 3397.413,
+            "scene": "s035",
+            "precision": "scene"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 3494.513,
+            "scene": "s035",
+            "precision": "scene"
+          }
         }
       ]
     },
@@ -8429,9 +10240,27 @@
           "relation_zh": "主持婚礼",
           "relation_en": "officiant",
           "summary_zh": "为雷妮拉与兰尼诺主持婚礼宣誓。",
+          "end_reason": "scene_only",
           "source_refs": [
             "scene"
-          ]
+          ],
+          "triggered_by_scene_id": "s035",
+          "triggered_at_time": 3397.413,
+          "time_precision": "scene",
+          "type": "officiant",
+          "relation_kind": "service",
+          "start": {
+            "episode": "S01E05",
+            "t": 3397.413,
+            "scene": "s035",
+            "precision": "scene"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 3494.513,
+            "scene": "s035",
+            "precision": "scene"
+          }
         }
       ]
     },
@@ -8445,9 +10274,27 @@
           "relation_zh": "同族随行",
           "relation_en": "kin",
           "summary_zh": "随杰森一同出席婚宴的兰尼斯特家族成员。",
+          "end_reason": "scene_only",
           "source_refs": [
             "scene"
-          ]
+          ],
+          "triggered_by_scene_id": "s021",
+          "triggered_at_time": 2203.213,
+          "time_precision": "scene",
+          "type": "kin",
+          "relation_kind": "blood",
+          "start": {
+            "episode": "S01E05",
+            "t": 2203.213,
+            "scene": "s021",
+            "precision": "scene"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 2288.713,
+            "scene": "s021",
+            "precision": "scene"
+          }
         }
       ]
     },
@@ -8461,9 +10308,27 @@
           "relation_zh": "护卫",
           "relation_en": "guards",
           "summary_zh": "婚礼期间在韦赛里斯一世身边护卫的御林铁卫。",
+          "end_reason": "scene_only",
           "source_refs": [
             "scene"
-          ]
+          ],
+          "triggered_by_scene_id": "s020",
+          "triggered_at_time": 2161.813,
+          "time_precision": "scene",
+          "type": "guard",
+          "relation_kind": "service",
+          "start": {
+            "episode": "S01E05",
+            "t": 2161.813,
+            "scene": "s020",
+            "precision": "scene"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 2203.213,
+            "scene": "s020",
+            "precision": "scene"
+          }
         }
       ]
     },
@@ -8477,9 +10342,27 @@
           "relation_zh": "侍从",
           "relation_en": "attendant",
           "summary_zh": "渡海途中在战船上服侍韦赛里斯一世。",
+          "end_reason": "scene_only",
           "source_refs": [
             "scene"
-          ]
+          ],
+          "triggered_by_scene_id": "s005",
+          "triggered_at_time": 290.146,
+          "time_precision": "scene",
+          "type": "service",
+          "relation_kind": "service",
+          "start": {
+            "episode": "S01E05",
+            "t": 290.146,
+            "scene": "s005",
+            "precision": "scene"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 347.946,
+            "scene": "s005",
+            "precision": "scene"
+          }
         }
       ]
     },
@@ -8493,9 +10376,27 @@
           "relation_zh": "侍从",
           "relation_en": "attendant",
           "summary_zh": "在寝宫服侍韦赛里斯一世。",
+          "end_reason": "scene_only",
           "source_refs": [
             "scene"
-          ]
+          ],
+          "triggered_by_scene_id": "s019",
+          "triggered_at_time": 1979.813,
+          "time_precision": "scene",
+          "type": "service",
+          "relation_kind": "service",
+          "start": {
+            "episode": "S01E05",
+            "t": 1979.813,
+            "scene": "s019",
+            "precision": "scene"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 2161.813,
+            "scene": "s019",
+            "precision": "scene"
+          }
         }
       ]
     },
@@ -8509,9 +10410,27 @@
           "relation_zh": "侍从",
           "relation_en": "attendant",
           "summary_zh": "高潮城迎接王室一行的瓦列利安家族侍从。",
+          "end_reason": "scene_only",
           "source_refs": [
             "scene"
-          ]
+          ],
+          "triggered_by_scene_id": "s008",
+          "triggered_at_time": 522.731,
+          "time_precision": "scene",
+          "type": "service",
+          "relation_kind": "service",
+          "start": {
+            "episode": "S01E05",
+            "t": 522.731,
+            "scene": "s008",
+            "precision": "scene"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 590.231,
+            "scene": "s008",
+            "precision": "scene"
+          }
         }
       ]
     },
@@ -8525,9 +10444,27 @@
           "relation_zh": "传令",
           "relation_en": "messenger",
           "summary_zh": "替阿莉森传召克里斯顿。",
+          "end_reason": "scene_only",
           "source_refs": [
             "scene"
-          ]
+          ],
+          "triggered_by_scene_id": "s017",
+          "triggered_at_time": 1708.813,
+          "time_precision": "scene",
+          "type": "messenger",
+          "relation_kind": "service",
+          "start": {
+            "episode": "S01E05",
+            "t": 1708.813,
+            "scene": "s017",
+            "precision": "scene"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 1732.813,
+            "scene": "s017",
+            "precision": "scene"
+          }
         }
       ]
     },
@@ -8541,9 +10478,27 @@
           "relation_zh": "传召",
           "relation_en": "summons",
           "summary_zh": "把克里斯顿带去见阿莉森。",
+          "end_reason": "scene_only",
           "source_refs": [
             "scene"
-          ]
+          ],
+          "triggered_by_scene_id": "s017",
+          "triggered_at_time": 1708.813,
+          "time_precision": "scene",
+          "type": "messenger",
+          "relation_kind": "service",
+          "start": {
+            "episode": "S01E05",
+            "t": 1708.813,
+            "scene": "s017",
+            "precision": "scene"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 1732.813,
+            "scene": "s017",
+            "precision": "scene"
+          }
         }
       ]
     },
@@ -8557,9 +10512,27 @@
           "relation_zh": "侍奉",
           "relation_en": "serves",
           "summary_zh": "在王后宫中服侍阿莉森的乳母。",
+          "end_reason": "scene_only",
           "source_refs": [
             "scene"
-          ]
+          ],
+          "triggered_by_scene_id": "s018",
+          "triggered_at_time": 1732.813,
+          "time_precision": "scene",
+          "type": "service",
+          "relation_kind": "service",
+          "start": {
+            "episode": "S01E05",
+            "t": 1732.813,
+            "scene": "s018",
+            "precision": "scene"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 1979.813,
+            "scene": "s018",
+            "precision": "scene"
+          }
         }
       ]
     },
@@ -8573,9 +10546,27 @@
           "relation_zh": "侍奉",
           "relation_en": "serves",
           "summary_zh": "在王后宫中服侍阿莉森的侍女。",
+          "end_reason": "scene_only",
           "source_refs": [
             "scene"
-          ]
+          ],
+          "triggered_by_scene_id": "s018",
+          "triggered_at_time": 1732.813,
+          "time_precision": "scene",
+          "type": "service",
+          "relation_kind": "service",
+          "start": {
+            "episode": "S01E05",
+            "t": 1732.813,
+            "scene": "s018",
+            "precision": "scene"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 1979.813,
+            "scene": "s018",
+            "precision": "scene"
+          }
         }
       ]
     },
@@ -8589,9 +10580,27 @@
           "relation_zh": "照看",
           "relation_en": "nurses",
           "summary_zh": "乳母在王后宫中照看这个婴儿。",
+          "end_reason": "scene_only",
           "source_refs": [
             "scene"
-          ]
+          ],
+          "triggered_by_scene_id": "s018",
+          "triggered_at_time": 1732.813,
+          "time_precision": "scene",
+          "type": "service",
+          "relation_kind": "service",
+          "start": {
+            "episode": "S01E05",
+            "t": 1732.813,
+            "scene": "s018",
+            "precision": "scene"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 1979.813,
+            "scene": "s018",
+            "precision": "scene"
+          }
         }
       ]
     },
@@ -8605,9 +10614,27 @@
           "relation_zh": "婚宴宾客",
           "relation_en": "guest",
           "summary_zh": "出席韦赛里斯一世为婚礼举办的欢迎宴。",
+          "end_reason": "scene_only",
           "source_refs": [
             "scene"
-          ]
+          ],
+          "triggered_by_scene_id": "s030",
+          "triggered_at_time": 2927.713,
+          "time_precision": "scene",
+          "type": "guest",
+          "relation_kind": "service",
+          "start": {
+            "episode": "S01E05",
+            "t": 2927.713,
+            "scene": "s030",
+            "precision": "scene"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 2979.713,
+            "scene": "s030",
+            "precision": "scene"
+          }
         }
       ]
     },
@@ -8621,9 +10648,27 @@
           "relation_zh": "婚宴宾客",
           "relation_en": "guest",
           "summary_zh": "出席韦赛里斯一世为婚礼举办的欢迎宴。",
+          "end_reason": "scene_only",
           "source_refs": [
             "scene"
-          ]
+          ],
+          "triggered_by_scene_id": "s030",
+          "triggered_at_time": 2927.713,
+          "time_precision": "scene",
+          "type": "guest",
+          "relation_kind": "service",
+          "start": {
+            "episode": "S01E05",
+            "t": 2927.713,
+            "scene": "s030",
+            "precision": "scene"
+          },
+          "end": {
+            "episode": "S01E05",
+            "t": 2979.713,
+            "scene": "s030",
+            "precision": "scene"
+          }
         }
       ]
     },
@@ -8641,7 +10686,15 @@
           "source_refs": [
             "E106",
             "CH"
-          ]
+          ],
+          "type": "parent_child",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8659,7 +10712,15 @@
           "source_refs": [
             "E106",
             "CH"
-          ]
+          ],
+          "type": "sibling",
+          "start": {
+            "episode": "S01E06",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8673,10 +10734,25 @@
           "relation_zh": "龙骑士",
           "relation_en": "dragon-rider",
           "summary_zh": "路斯里斯骑乘阿拉克斯。",
+          "end_reason": "rider_died",
           "source_refs": [
             "E110",
             "CH"
-          ]
+          ],
+          "type": "rider",
+          "relation_kind": "bond",
+          "start": {
+            "episode": "S01E10",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": {
+            "episode": "S01E10",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          }
         }
       ]
     },
@@ -8693,7 +10769,15 @@
           "relation_kind": "enemy",
           "source_refs": [
             "E110"
-          ]
+          ],
+          "type": "killed",
+          "start": {
+            "episode": "S01E10",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8710,7 +10794,15 @@
           "relation_kind": "enemy",
           "source_refs": [
             "E110"
-          ]
+          ],
+          "type": "killed",
+          "start": {
+            "episode": "S01E10",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8728,7 +10820,15 @@
           "source_refs": [
             "CH",
             "S1"
-          ]
+          ],
+          "type": "sibling",
+          "start": {
+            "episode": "S01E03",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     },
@@ -8746,7 +10846,15 @@
           "source_refs": [
             "E105",
             "CH"
-          ]
+          ],
+          "type": "uncle_nibling",
+          "start": {
+            "episode": "S01E03",
+            "t": null,
+            "scene": null,
+            "precision": "episode"
+          },
+          "end": null
         }
       ]
     }

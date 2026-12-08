@@ -164,14 +164,47 @@ test('a relation with an end and no later phase reads as past, not as the presen
   const db = {
     characters: [{ character_id: 'rider_a' }, { character_id: 'rider_b' }, { character_id: 'dragon' }],
     relationships: [
-      { source: 'rider_a', target: 'dragon', timeline: [{ from: 'S01E06', to: 'S01E06', relation_zh: '龙骑士' }] },
+      { source: 'rider_a', target: 'dragon', timeline: [{ from: 'S01E06', to: 'S01E06', relation_zh: '龙骑士', relation_en: 'dragon-rider', end_reason: 'rider_died' }] },
       { source: 'rider_b', target: 'dragon', timeline: [{ from: 'S01E07', to: null, relation_zh: '龙骑士' }] },
     ],
   };
+  require('../lib/character-time').normalizeDb(db, new Map());
   const at = (ep) => Object.fromEntries(require('../lib/characters').lookupRelationships(db, 'dragon', ep).map(r => [r.with, r]));
   assert.strictEqual(at('S01E06').rider_a.relation, '龙骑士');
   assert.strictEqual(at('S01E06').rider_b, undefined);
-  assert.strictEqual(at('S01E07').rider_a.relation, '龙骑士（已结束）');
-  assert.strictEqual(at('S01E07').rider_a.ended, true);
+  const past = at('S01E07').rider_a;
+  assert.strictEqual(past.status, 'ended');
+  assert.strictEqual(past.end_reason, 'rider_died');
+  assert.deepStrictEqual(past.until, { episode: 'S01E06', t: null, scene: null, precision: 'episode' });
+  assert.strictEqual(past.relation_label, '龙骑士');
+  assert.strictEqual(past.relation, '龙骑士 · 已结束（S01E06，骑手死亡）'); // generated from the codes
+  assert.strictEqual(at('S01E07').rider_b.status, 'active');
   assert.strictEqual(at('S01E07').rider_b.relation, '龙骑士');
+});
+
+test('the stored character DB is normalised and uses only dictionary codes', () => {
+  const fs = require('fs');
+  const kbPaths = require('../lib/kb-paths');
+  const T = require('../lib/character-time');
+  const stored = JSON.parse(fs.readFileSync(kbPaths.charactersDb('house-of-the-dragon'), 'utf8'));
+  assert.deepStrictEqual(T.validateCodes(stored), []);
+  const again = T.normalizeDb(JSON.parse(JSON.stringify(stored)), T.loadScenesByEpisode());
+  assert.deepStrictEqual(again, stored); // running the normaliser again changes nothing
+});
+
+test('time points: a phase ends where the next begins; a scene time is only scene-precise', () => {
+  const T = require('../lib/character-time');
+  const scenes = new Map([['S01E05', new Map([['s004', { start: 280, end: 300 }], ['s018', { start: 1000, end: 1100 }]])]]);
+  const phases = [
+    { from: 'S01E01', to: 'S01E04' },
+    { from: 'S01E05', to: null, triggered_at_time: 290.1, triggered_by_scene_id: 's004' },
+  ];
+  T.stampTimeline(phases, scenes);
+  assert.deepStrictEqual(phases[0].end, { episode: 'S01E05', t: 290.1, scene: 's004', precision: 'second' });
+  assert.strictEqual(phases[0].end_reason, 'superseded');
+  assert.strictEqual(phases[1].end, null);
+  const errand = [{ from: 'S01E05', to: 'S01E05', triggered_at_time: 1000, triggered_by_scene_id: 's018', time_precision: 'scene', end_reason: 'scene_only' }];
+  T.stampTimeline(errand, scenes);
+  assert.deepStrictEqual(errand[0].start, { episode: 'S01E05', t: 1000, scene: 's018', precision: 'scene' });
+  assert.deepStrictEqual(errand[0].end, { episode: 'S01E05', t: 1100, scene: 's018', precision: 'scene' });
 });

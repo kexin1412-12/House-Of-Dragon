@@ -1,0 +1,254 @@
+{
+  "_notes": [
+    "人物库里所有状态、关系、时间精度用的代码表。数据里只存代码，界面和给模型的文字都从这里生成。",
+    "新增代码先加在这里；规范化脚本和测试会拒绝字典里没有的代码。"
+  ],
+  "precision": {
+    "second": {
+      "zh": "精确到秒",
+      "en": "to the second"
+    },
+    "scene": {
+      "zh": "精确到场",
+      "en": "to the scene"
+    },
+    "episode": {
+      "zh": "只到集",
+      "en": "episode only"
+    }
+  },
+  "state_status": {
+    "alive": {
+      "zh": "在世",
+      "en": "alive"
+    },
+    "dead": {
+      "zh": "已故",
+      "en": "dead"
+    },
+    "bonded": {
+      "zh": "有骑手",
+      "en": "has a rider"
+    },
+    "riderless": {
+      "zh": "无主",
+      "en": "riderless"
+    },
+    "wild": {
+      "zh": "野龙",
+      "en": "wild"
+    },
+    "wounded": {
+      "zh": "重伤",
+      "en": "wounded"
+    },
+    "unknown": {
+      "zh": "骑手未记录",
+      "en": "rider not recorded"
+    }
+  },
+  "relation_status": {
+    "active": {
+      "zh": "有效",
+      "en": "active"
+    },
+    "ended": {
+      "zh": "已结束",
+      "en": "ended"
+    }
+  },
+  "end_reason": {
+    "superseded": {
+      "zh": "进入下一阶段",
+      "en": "next phase began"
+    },
+    "rider_died": {
+      "zh": "骑手死亡",
+      "en": "rider died"
+    },
+    "dragon_died": {
+      "zh": "龙死亡",
+      "en": "dragon died"
+    },
+    "rider_left": {
+      "zh": "骑手离开",
+      "en": "rider left"
+    },
+    "claimed": {
+      "zh": "被他人驯服",
+      "en": "claimed by another"
+    },
+    "died": {
+      "zh": "死亡",
+      "en": "died"
+    },
+    "executed": {
+      "zh": "被处决",
+      "en": "executed"
+    },
+    "wounded": {
+      "zh": "负伤",
+      "en": "wounded"
+    },
+    "scene_only": {
+      "zh": "仅限该场戏",
+      "en": "that scene only"
+    },
+    "unknown": {
+      "zh": "原因未记录",
+      "en": "not recorded"
+    }
+  },
+  "relation_kind": {
+    "blood": {
+      "zh": "血缘",
+      "en": "blood"
+    },
+    "marriage": {
+      "zh": "婚姻",
+      "en": "marriage"
+    },
+    "ally": {
+      "zh": "同盟",
+      "en": "alliance"
+    },
+    "friend": {
+      "zh": "友谊",
+      "en": "friendship"
+    },
+    "enemy": {
+      "zh": "敌对",
+      "en": "enmity"
+    },
+    "secret": {
+      "zh": "隐秘",
+      "en": "secret"
+    },
+    "bond": {
+      "zh": "龙与骑手",
+      "en": "dragon bond"
+    },
+    "service": {
+      "zh": "侍奉与职务",
+      "en": "service"
+    },
+    "other": {
+      "zh": "其他",
+      "en": "other"
+    }
+  },
+  "relation_type": {
+    "parent_child": {
+      "zh": "亲子",
+      "kind": "blood"
+    },
+    "sibling": {
+      "zh": "兄弟姐妹",
+      "kind": "blood"
+    },
+    "half_sibling": {
+      "zh": "同父异母",
+      "kind": "blood"
+    },
+    "grandparent": {
+      "zh": "祖孙",
+      "kind": "blood"
+    },
+    "uncle_nibling": {
+      "zh": "叔伯姑与侄",
+      "kind": "blood"
+    },
+    "cousin": {
+      "zh": "表亲",
+      "kind": "blood"
+    },
+    "step_family": {
+      "zh": "继亲",
+      "kind": "blood"
+    },
+    "kin": {
+      "zh": "同族",
+      "kind": "blood"
+    },
+    "spouse": {
+      "zh": "夫妻",
+      "kind": "marriage"
+    },
+    "lover": {
+      "zh": "情人",
+      "kind": "secret"
+    },
+    "friend": {
+      "zh": "朋友",
+      "kind": "friend"
+    },
+    "ally": {
+      "zh": "盟友",
+      "kind": "ally"
+    },
+    "companion": {
+      "zh": "同伴",
+      "kind": "ally"
+    },
+    "rival": {
+      "zh": "对手",
+      "kind": "enemy"
+    },
+    "estranged": {
+      "zh": "疏远",
+      "kind": "enemy"
+    },
+    "killed": {
+      "zh": "杀死",
+      "kind": "enemy"
+    },
+    "executed": {
+      "zh": "处决",
+      "kind": "enemy"
+    },
+    "rider": {
+      "zh": "龙骑士",
+      "kind": "bond"
+    },
+    "would_be_rider": {
+      "zh": "试图驯服",
+      "kind": "bond"
+    },
+    "service": {
+      "zh": "侍奉",
+      "kind": "service"
+    },
+    "guard": {
+      "zh": "护卫",
+      "kind": "service"
+    },
+    "officiant": {
+      "zh": "主持仪式",
+      "kind": "service"
+    },
+    "messenger": {
+      "zh": "传令",
+      "kind": "service"
+    },
+    "guest": {
+      "zh": "宾客",
+      "kind": "service"
+    },
+    "petitioner": {
+      "zh": "呈请",
+      "kind": "service"
+    },
+    "command": {
+      "zh": "上下级",
+      "kind": "service"
+    },
+    "advisor": {
+      "zh": "顾问",
+      "kind": "service"
+    },
+    "other": {
+      "zh": "其他",
+      "kind": "other"
+    }
+  }
+}
