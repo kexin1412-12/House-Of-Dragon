@@ -317,26 +317,18 @@ function pickPortraitUrl(characterId, actorVersion) {
 //   [{ character_id, name, also_known_as: [text], called: [{ by, term }] }]
 function nameSheet(db, ids, cursor, cursorTime) {
   if (!db || !cursor) return [];
-  const epNum = (ep) => {
-    const m = /S(\d+)E(\d+)/i.exec(ep || '');
-    return m ? Number(m[1]) * 100 + Number(m[2]) : null;
-  };
-  const cur = epNum(cursor);
-  if (cur == null) return [];
-  const aired = (at) => {
-    const e = epNum(at && at.episode);
-    if (e == null) return false;
-    if (e !== cur) return e < cur;
-    return Number.isFinite(cursorTime) && Number(at.t) <= cursorTime;
-  };
+  const { holdsAt } = require('./names/temporal');
+  const at = { episode: cursor, t: Number.isFinite(cursorTime) ? cursorTime : -1 };
+  // a name counts from the line that first uses it until a plot event closes it
+  const live = (x) => x.first_at && holdsAt({ from: x.first_at, until: x.valid_until || null }, at);
   const nameOf = (id) => (findCharacter(db, id) || {}).display_name_zh || id;
   const out = [];
   for (const id of new Set(ids || [])) {
     const c = findCharacter(db, id);
     if (!c) continue;
-    const aka = ((c.names && c.names.also_known_as) || []).filter(x => aired(x.first_at)).map(x => x.text);
+    const aka = ((c.names && c.names.also_known_as) || []).filter(live).map(x => x.text);
     const called = (db.address_terms || [])
-      .filter(a => a.to === id && aired(a.first_at))
+      .filter(a => a.to === id && live(a))
       .map(a => ({ by: nameOf(a.from), term: a.term }));
     if (!aka.length && !called.length) continue;
     out.push({ character_id: id, name: c.display_name_zh, also_known_as: aka, called });
@@ -344,8 +336,27 @@ function nameSheet(db, ids, cursor, cursorTime) {
   return out;
 }
 
+// The derived name index for a character DB (rebuilt when the DB object changes).
+const NAME_INDEX = new WeakMap();
+function nameIndex(db) {
+  if (!db) return null;
+  if (!NAME_INDEX.has(db)) NAME_INDEX.set(db, require('./names/temporal').buildNameIndex(db));
+  return NAME_INDEX.get(db);
+}
+
+// Who `term` means at the cursor, given who speaks and who is present (lib/names/temporal.js).
+function resolveName(db, term, { cursor, cursorTime, speaker, present } = {}) {
+  const index = nameIndex(db);
+  if (!index) return { status: 'unknown', candidates: [], entries: [] };
+  return require('./names/temporal').resolveName(index, term, {
+    at: cursor ? { episode: cursor, t: Number.isFinite(cursorTime) ? cursorTime : 0 } : null, speaker, present,
+  });
+}
+
 module.exports = {
   nameSheet,
+  nameIndex,
+  resolveName,
   loadCharacterDb,
   loadRoleplayProfiles,
   lookupRoleplayProfile,

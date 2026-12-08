@@ -37,7 +37,7 @@ function findOnScreen(sceneKb, quote, t, window = 8) {
 }
 
 // Returns { items, errors }: every entry resolved to its evidence, or an error line.
-function verifyNames(doc, { cues, sceneKb, characterIds }) {
+function verifyNames(doc, { cues, sceneKb, characterIds, shortNames = null }) {
   const errors = [];
   const locate = (e, label, mustContain) => {
     if (e.source === 'on_screen_text') {
@@ -70,7 +70,16 @@ function verifyNames(doc, { cues, sceneKb, characterIds }) {
     const label = `also_known_as ${e.id} "${e.text}"`;
     if (!known(e.id, label)) continue;
     const ev = locate(e, label, e.text);
-    if (ev) aka.push({ id: e.id, text: e.text, kind: e.kind, evidence: ev });
+    if (!ev) continue;
+    // a term that carries the person's own name (科利斯大人) first counts from its EARLIEST
+    // subtitle, which may be before the cited line; generic terms keep the cited time
+    const short = String((doc.standard && doc.standard[e.id] && doc.standard[e.id].zh) || '').split('·')[0];
+    const nameBearing = ev.source === 'subtitle' && (e.kind === '全名' || e.kind === '外号' || (shortNames && shortNames.get(e.id) && e.text.includes(shortNames.get(e.id))) || (short && e.text.includes(short)));
+    if (nameBearing) {
+      const first = cues.findIndex(c => norm(c.text).includes(norm(e.text)));
+      if (first >= 0 && cues[first].start < ev.t) ev.first_t = r3(cues[first].start);
+    }
+    aka.push({ id: e.id, text: e.text, kind: e.kind, singular: !!e.singular, evidence: ev });
   }
   const address = [];
   for (const e of doc.address || []) {
@@ -83,9 +92,9 @@ function verifyNames(doc, { cues, sceneKb, characterIds }) {
 }
 
 // Merges verified items into the character DB (mutates). Idempotent.
-function applyNames(db, verified, { episode }) {
+function applyNames(db, verified, { episode, recorded = null }) {
   const byId = new Map(db.characters.map(c => [c.character_id, c]));
-  const at = (ev) => ({ episode, t: ev.t });
+  const at = (ev) => ({ episode, t: Number.isFinite(ev.first_t) ? ev.first_t : ev.t });
   const namesOf = (c) => {
     c.names = c.names || { transliterations: [], also_known_as: [] };
     c.names.transliterations = c.names.transliterations || [];
@@ -120,7 +129,12 @@ function applyNames(db, verified, { episode }) {
   for (const a of verified.aka) {
     const n = namesOf(byId.get(a.id));
     if (n.also_known_as.some(x => x.text === a.text)) continue;
-    n.also_known_as.push({ text: a.text, kind: a.kind, source: a.evidence.source, first_at: at(a.evidence), quote: a.evidence.quote });
+    n.also_known_as.push({
+      text: a.text, kind: a.kind, ...(a.singular ? { singular: true } : {}), source: a.evidence.source,
+      // first_at / valid_until: the span of the broadcast over which the name holds.
+      // recorded: when and from which file this fact entered the DB (the second timeline).
+      first_at: at(a.evidence), valid_until: null, quote: a.evidence.quote, recorded,
+    });
   }
   for (const c of db.characters) {
     if (!c.names) continue;
@@ -134,7 +148,7 @@ function applyNames(db, verified, { episode }) {
   db.address_terms = db.address_terms || [];
   for (const a of verified.address) {
     if (db.address_terms.some(x => x.from === a.from && x.to === a.to && x.term === a.term)) continue;
-    db.address_terms.push({ from: a.from, to: a.to, term: a.term, kind: a.kind, first_at: at(a.evidence), quote: a.evidence.quote });
+    db.address_terms.push({ from: a.from, to: a.to, term: a.term, kind: a.kind, first_at: at(a.evidence), valid_until: null, quote: a.evidence.quote, recorded });
   }
   db.address_terms.sort((x, y) => String(x.first_at.episode).localeCompare(String(y.first_at.episode)) || x.first_at.t - y.first_at.t);
 }

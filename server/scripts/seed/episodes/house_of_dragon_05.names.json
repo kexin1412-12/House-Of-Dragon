@@ -53,7 +53,7 @@
     { "id": "criston_cole", "text": "誓忠守卫者", "kind": "职位", "quote": "你继续担任我的誓忠守卫者", "t": 1608 },
 
     { "id": "lyonel_strong", "text": "莱昂诺大人", "kind": "尊称", "quote": "恭喜了,莱昂诺大人", "t": 847 },
-    { "id": "lyonel_strong", "text": "国王之手", "kind": "职位", "quote": "担任国王之手一职", "t": 849 },
+    { "id": "lyonel_strong", "text": "国王之手", "kind": "职位", "singular": true, "quote": "担任国王之手一职", "t": 849 },
 
     { "id": "larys_strong", "text": "拉里斯大人", "kind": "尊称", "quote": "拉里斯大人", "t": 603 },
     { "id": "larys_strong", "text": "弯足", "kind": "外号", "source": "on_screen_text", "quote": "拉里斯·斯壮，弯足，莱昂诺的次子", "t": 605 },

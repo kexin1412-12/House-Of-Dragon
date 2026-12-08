@@ -18,6 +18,7 @@ const kbPaths = require('../../lib/kb-paths');
 const { applyBeats } = require('../../lib/seed/beats');
 const { parseSrt } = require('../../lib/srt');
 const { verifyNames, applyNames, applyWebNames, transliterationMap, normalizeNames } = require('../../lib/seed/names');
+const { closeByEvents, buildNameIndex, indexReport, scanSubtitles } = require('../../lib/names/temporal');
 
 const SERVER = path.join(__dirname, '..', '..');
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -141,14 +142,23 @@ function stepChars(ctx) {
     const cues = parseSrt(fs.readFileSync(path.resolve(SERVER, cfg.srt), 'utf8'));
     const verified = verifyNames(readJson(namesPath), {
       cues, sceneKb: readJson(ctx.out('scene.json')), characterIds: new Set(db.characters.map(c => c.character_id)),
+      shortNames: new Map(db.characters.map(c => [c.character_id, String(c.display_name_zh || '').split('·')[0]])),
     });
     if (verified.errors.length) throw new Error(`names file has entries that are not in the subtitles:\n  ${verified.errors.join('\n  ')}`);
-    applyNames(db, verified, { episode: cfg.episode });
+    applyNames(db, verified, { episode: cfg.episode, recorded: { source: path.basename(namesPath), date: new Date().toISOString().slice(0, 10) } });
     // names collected from the web for the whole show (matching only, never shown)
     const webPath = path.join(SERVER, 'scripts', 'seed', 'names', `${cfg.show_id}.web.json`);
     const web = fs.existsSync(webPath) ? applyWebNames(db, readJson(webPath)) : null;
     if (web) writeJson(path.join(ctx.work, 'review', 'web-names-rejected.json'), web.rejected);
     report.web_names = web ? { kept: web.kept, rejected: web.rejected.length } : null;
+    // plot events of this episode close the names they end (nothing is deleted)
+    const eventsPath = path.join(SERVER, 'scripts', 'seed', 'names', `${cfg.show_id}.verified-events.json`);
+    const checked = fs.existsSync(eventsPath) ? readJson(eventsPath).events.filter(e => e.episode === cfg.episode) : [];
+    report.closures = closeByEvents(db, { episode: cfg.episode, verified: checked });
+    // the index is derived; a spelling owned by two characters is a data error
+    const idx = indexReport(buildNameIndex(db));
+    report.index = { hard_collisions: idx.hard, contextual: idx.contextual.length };
+    if (idx.hard.length) throw new Error(`name index: spellings shared by two characters:\n  ${idx.hard.map(h => `${h.term} → ${h.characters.join(', ')}`).join('\n  ')}`);
     const fixed = normalizeNames(db, transliterationMap(db));
     report.names = { standard: verified.standard.length, also_known_as: verified.aka.length, address: verified.address.length, db_strings_normalized: fixed };
   }
@@ -157,6 +167,7 @@ function stepChars(ctx) {
   writeJson(path.join(ctx.work, 'review', 'promotion-characters.json'), report);
   console.log(`chars: +${report.added.length} characters, aliases on ${report.aliases.length}, ${report.triggers.length} triggers re-anchored, ${report.dropped_triggers.length} dropped; ${renamed} draft files re-keyed`
     + (report.names ? `; names: ${report.names.standard} standard, ${report.names.also_known_as} other names, ${report.names.address} address terms, ${report.names.db_strings_normalized} DB strings normalized` : '')
+    + (report.closures ? `; closed by plot events ${report.closures.length}` : '')
     + (report.web_names ? `; web names kept ${report.web_names.kept}, rejected ${report.web_names.rejected}` : ''));
 }
 
@@ -299,14 +310,34 @@ function stepWrite(ctx) {
   console.log(`write: ${normalized} strings normalized to standard names; ${files.length} files → ${path.relative(SERVER, dir)}; ${frames / 2} keyframes × 2 locations; ${moved} riffs moved out of the show-level file`);
 }
 
+// ------------------------------------------------------------------ scan
+// This episode's subtitles against the name index, as of each line: what is known, what is
+// new (candidates for the names file), what conflicts, which web nicknames were said on air.
+function stepScan(ctx) {
+  const { cfg } = ctx;
+  const db = readJson(kbPaths.charactersDb(cfg.show_id));
+  const sceneKb = readJson(kbPaths.sceneKb(cfg.video_id));
+  const cues = parseSrt(fs.readFileSync(path.resolve(SERVER, cfg.srt), 'utf8'));
+  const speakerByCue = new Map();
+  for (const s of sceneKb.scenes) for (const d of s.key_dialogue || []) if (d.speaker_id) speakerByCue.set(d.srt_index, d.speaker_id);
+  const sceneOf = (t, i) => {
+    const s = sceneKb.scenes.find(x => x.start_time <= t && t < x.end_time);
+    const present = s ? s.characters.filter(c => (c.on_screen || []).some(([a, b]) => a - 30 <= t && t <= b + 30)).map(c => c.id) : [];
+    return { present, speaker: speakerByCue.get(i) || null };
+  };
+  const res = scanSubtitles(buildNameIndex(db), cues, { episode: cfg.episode, sceneOf });
+  writeJson(path.join(ctx.work, 'review', 'names-scan.json'), res);
+  console.log(`scan: ${res.known} mentions resolved, ${res.unknown.length} unknown terms, ${res.conflict.length} unresolved in context, ${res.awakened.length} web nicknames said on air`);
+}
+
 function main() {
   const args = process.argv.slice(2);
   const i = args.indexOf('--step');
   const step = i >= 0 ? args[i + 1] : null;
   const config = args.find((a, k) => !a.startsWith('--') && k !== i + 1);
-  const steps = { chars: stepChars, carry: stepCarry, write: stepWrite };
+  const steps = { chars: stepChars, carry: stepCarry, write: stepWrite, scan: stepScan };
   if (!config || !steps[step]) {
-    console.error('usage: node scripts/seed/promote.js <episode-config.json> --step chars|carry|write');
+    console.error('usage: node scripts/seed/promote.js <episode-config.json> --step chars|carry|write|scan');
     process.exit(1);
   }
   steps[step](load(config));

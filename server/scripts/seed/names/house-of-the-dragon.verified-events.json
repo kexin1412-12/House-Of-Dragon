@@ -1,0 +1,19 @@
+{
+  "_notes": [
+    "关闭称呼所依据的剧情事件，在维基上核对过的记录。只收页面原文明确写到的内容。",
+    "S01E05 的 Fandom 剧集页拒绝访问（HTTP 402），以下全部来自英文维基百科该集条目。"
+  ],
+  "show_id": "house-of-the-dragon",
+  "checked_at": "2026-12-08",
+  "events": [
+    { "episode": "S01E05", "kind": "death", "character_ids": ["rhea_royce"], "source_url": "https://en.wikipedia.org/wiki/We_Light_the_Way", "source_quote": "Daemon murders his estranged wife, Lady Rhea Royce, framing her death as a hunting accident." },
+    { "episode": "S01E05", "kind": "death", "character_ids": ["joffrey_lonmouth"], "source_url": "https://en.wikipedia.org/wiki/We_Light_the_Way", "source_quote": "Criston, taking this as blackmail, is enraged and beats Joffrey to death, bringing the feast to a disastrous and devastating end." },
+    { "episode": "S01E05", "kind": "marriage", "character_ids": ["rhaenyra_targaryen", "laenor_velaryon"], "source_url": "https://en.wikipedia.org/wiki/We_Light_the_Way", "source_quote": "Rhaenyra and Laenor are hastily wed in a private ceremony the same night." },
+    { "episode": "S01E05", "kind": "handover", "character_ids": ["otto_hightower"], "source_url": "https://en.wikipedia.org/wiki/We_Light_the_Way", "source_quote": "Before leaving the city after his dismissal, Otto warns Alicent that if Rhaenyra ascends the throne" },
+    { "episode": "S01E05", "kind": "note", "character_ids": [], "source_url": "https://en.wikipedia.org/wiki/We_Light_the_Way", "source_quote": "due to the 10-year time jump between this and the succeeding episode" }
+  ],
+  "not_confirmed": [
+    "莱昂诺·斯壮接任国王之手：该页只写“Larys Strong, the son of Viserys's new Hand”，没有点名莱昂诺；本库依据的是本集字幕“我想不出有谁比你更适合 / 担任国王之手一职”。",
+    "奥托被解职发生在哪一集：该页只把解职当作已发生的事。"
+  ]
+}
