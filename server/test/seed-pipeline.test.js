@@ -359,3 +359,22 @@ test('visual roles: reveal time waits for the line that explains it; bad refs ar
   assert.equal(sc.visual_evidence[0].object_key, 'green_dress');
   assert.deepEqual(ti.map(i => i.kind).sort(), ['track_bad_ref', 'track_single_appearance']);
 });
+
+const { applyBeats } = require('../lib/seed/beats');
+test('beats tile every story scene, snap to its edges, and reject a list that does not fit', () => {
+  const kb = () => ({ scenes: [
+    { scene_id: 's001', scene_type: 'title_sequence', start_time: 0, end_time: 104.5, characters: [] },
+    { scene_id: 's002', scene_type: 'story', start_time: 104.5, end_time: 290.146, characters: [
+      { id: 'rhea', on_screen: [[114, 250]] }, { id: 'daemon', on_screen: [[163, 250]] }] },
+  ] });
+  const doc = { source: 'claude_authored', beats: [
+    { start: 180, end: 290, title: 'b', summary: 'y' }, { start: 105, end: 180, title: 'a', summary: 'x' }] };
+  const a = kb();
+  assert.equal(applyBeats(a, doc), 2);
+  assert.deepEqual(a.scenes[1].beats.map(b => [b.beat_id, b.start_time, b.end_time, b.character_ids]),
+    [['s002.b1', 104.5, 180, ['rhea', 'daemon']], ['s002.b2', 180, 290.146, ['rhea', 'daemon']]]);
+  assert.equal(a.scenes[0].beats, undefined);
+  assert.throws(() => applyBeats(kb(), { beats: [{ start: 105, end: 170, title: 'a', summary: 'x' }, { start: 180, end: 290, title: 'b', summary: 'y' }] }), /gap or overlap/);
+  assert.throws(() => applyBeats(kb(), { beats: [{ start: 105, end: 200, title: 'a', summary: 'x' }] }), /last beat ends/);
+  assert.throws(() => applyBeats(kb(), { beats: [...doc.beats, { start: 500, end: 600, title: 'z', summary: 'z' }] }), /fits no story scene/);
+});

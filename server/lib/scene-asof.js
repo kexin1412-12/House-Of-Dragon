@@ -27,9 +27,14 @@ function sceneAsOf(scene, t) {
     const { role, ...bare } = v;
     return bare;
   });
+  // beats that have finished tell what has happened so far; the beat in progress adds only
+  // what has been seen since it began
+  const doneBeats = (scene.beats || []).filter(b => b.end_time <= t);
+  const beatStart = doneBeats.length ? doneBeats[doneBeats.length - 1].end_time : scene.start_time;
   const fact = [
     scene.location ? `地点：${scene.location}。` : '',
-    ...visual.slice(-4).map(v => v.description),
+    ...doneBeats.map(b => b.summary),
+    ...(scene.beats ? visual.filter(v => v.t >= beatStart) : visual).slice(-4).map(v => v.description),
   ].filter(Boolean).join(' ');
   return {
     ...scene,
@@ -52,6 +57,7 @@ function sceneAsOf(scene, t) {
     visual_evidence: visual,
     knowledge_cues: upTo(scene.knowledge_cues, 't'),
     symbols: symbolsAsOf(scene.symbols, t),
+    ...(scene.beats ? { beats: doneBeats } : {}),
   };
 }
 

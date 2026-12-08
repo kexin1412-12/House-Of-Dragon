@@ -99,6 +99,23 @@ function chunkScenes(kb) {
         character_ids: characterIds,
       }));
     }
+    // Plot-level scenes carry beats: each becomes a fact chunk that opens when the beat ends,
+    // so a five-minute scene is retrievable turn by turn instead of only after it finishes.
+    for (const beat of scene.beats || []) {
+      const lines = (scene.subtitles || [])
+        .filter(c => c && c.start >= beat.start_time && c.start < beat.end_time)
+        .map(c => String(c.text || '').replace(/\n/g, ' ')).filter(Boolean);
+      const content = [`${scene.scene_id}·${beat.title}：${beat.summary}`, lines.length ? `台词：${lines.join(' ')}` : null]
+        .filter(Boolean).join('\n');
+      out.push(makeChunk({
+        kb, id: `${kb.video_id}:scene:${scene.scene_id}:${beat.beat_id}:fact`,
+        knowledge_type: 'scene_fact', content,
+        // match on who and where only: the scene's tags describe the whole scene
+        retrieval_text: [content, ...(beat.character_ids || []), typeof scene.location === 'string' ? scene.location : ''].filter(Boolean).join(' '),
+        scene_id: scene.scene_id, episode, time: beat.end_time,
+        character_ids: (beat.character_ids && beat.character_ids.length) ? beat.character_ids : characterIds,
+      }));
+    }
     const tap = scene.tapestry_meta_reading;
     if (tap && typeof tap === 'object') {
       const content = Object.values(tap).filter(v => typeof v === 'string').join('\n');
@@ -125,7 +142,8 @@ function chunkScenes(kb) {
     const facts = [];
     for (const scene of group) {
       if (scene.plot?.fact) facts.push(`${scene.scene_id}：${scene.plot.fact}`);
-      const subtitles = (scene.subtitles || []).map(s => s?.text).filter(Boolean);
+      // scenes with beats already carry their dialogue in the beat chunks
+      const subtitles = scene.beats && scene.beats.length ? [] : (scene.subtitles || []).map(s => s?.text).filter(Boolean);
       if (subtitles.length) facts.push(`${scene.scene_id}台词：${subtitles.join(' ')}`);
     }
     if (facts.length) {

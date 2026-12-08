@@ -530,7 +530,21 @@
         "s27",
         "s28"
       ],
-      "symbols": []
+      "symbols": [],
+      "beats": [
+        {
+          "beat_id": "s003.b1",
+          "start_time": 104.5,
+          "end_time": 133,
+          "title": "猎前寒暄",
+          "summary": "瑞亚带着弓箭骑马出猎，对堂兄说今天要猎鹿，谢绝了他同行的提议，独自离开。",
+          "character_ids": [
+            "rhea_royce",
+            "gerold_royce"
+          ],
+          "source": "claude_authored"
+        }
+      ]
     },
     {
       "scene_id": "s004",
@@ -1293,6 +1307,56 @@
           "evidence_t": 227.018,
           "legacy_scene_id": "s51"
         }
+      ],
+      "beats": [
+        {
+          "beat_id": "s004.b1",
+          "start_time": 133,
+          "end_time": 180,
+          "title": "独行入隘口",
+          "summary": "瑞亚独自骑马进入狭窄的岩石隘口，一个戴兜帽的人站在小径中央。",
+          "character_ids": [
+            "rhea_royce",
+            "daemon_targaryen"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s004.b2",
+          "start_time": 180,
+          "end_time": 232,
+          "title": "言语交锋",
+          "summary": "瑞亚认出来人是丈夫戴蒙，嘲讽两人从未圆房、他被兄长为了一个小姑娘抛在一边，又质问他是不是要让“那个孩子”垮台；戴蒙几乎不答话，伸手靠近她的白马。",
+          "character_ids": [
+            "rhea_royce",
+            "daemon_targaryen"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s004.b3",
+          "start_time": 232,
+          "end_time": 268,
+          "title": "惊马坠地",
+          "summary": "白马受惊人立，瑞亚摔落在地后躺着不动；戴蒙走近，踩住她的前臂。",
+          "character_ids": [
+            "rhea_royce",
+            "daemon_targaryen"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s004.b4",
+          "start_time": 268,
+          "end_time": 290.146,
+          "title": "“懦夫”与石块",
+          "summary": "戴蒙一度转身要走，瑞亚骂他做事从来有始无终、是个懦夫；戴蒙回过身，手里握着一块边缘锋利的石头。",
+          "character_ids": [
+            "rhea_royce",
+            "daemon_targaryen"
+          ],
+          "source": "claude_authored"
+        }
       ]
     },
     {
@@ -1705,6 +1769,36 @@
           "evidence_t": 316.024,
           "legacy_scene_id": "s80",
           "source": "legacy_scene_hotspot"
+        }
+      ],
+      "beats": [
+        {
+          "beat_id": "s005.b1",
+          "start_time": 290.146,
+          "end_time": 330,
+          "title": "病王渡海",
+          "summary": "坦格利安战船破浪而行，韦赛里斯伏在船栏上呕吐，莱昂诺递上布巾。",
+          "character_ids": [
+            "viserys_targaryen",
+            "lyonel_strong",
+            "guest_warship_attendant",
+            "rhaenyra_targaryen",
+            "criston_cole"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s005.b2",
+          "start_time": 330,
+          "end_time": 347.946,
+          "title": "船头望岸",
+          "summary": "雷妮拉与克里斯顿站在船头，雾中的城堡已在眼前。",
+          "character_ids": [
+            "viserys_targaryen",
+            "rhaenyra_targaryen",
+            "criston_cole"
+          ],
+          "source": "claude_authored"
         }
       ]
     },
@@ -2241,7 +2335,57 @@
         "s106",
         "s107"
       ],
-      "symbols": []
+      "symbols": [],
+      "beats": [
+        {
+          "beat_id": "s006.b1",
+          "start_time": 347.946,
+          "end_time": 378,
+          "title": "雨中挽留",
+          "summary": "奥托披着斗篷在雨中备马，阿莉森特追出来，说不想看到他走。",
+          "character_ids": [
+            "otto_hightower",
+            "alicent_hightower"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s006.b2",
+          "start_time": 378,
+          "end_time": 416,
+          "title": "互相责怪",
+          "summary": "奥托说离开是国王的决定；阿莉森特说自己信了雷妮拉的清白誓言，责怪父亲一心想把伊耿推上继承人的位置才落到这一步。",
+          "character_ids": [
+            "otto_hightower",
+            "alicent_hightower"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s006.b3",
+          "start_time": 416,
+          "end_time": 462,
+          "title": "奥托的警告",
+          "summary": "奥托断言国王活不长，雷妮拉一旦继位必起战争、为保王位会杀死阿莉森特的孩子，要她在扶伊耿继位和依附雷妮拉求生之间做选择。",
+          "character_ids": [
+            "otto_hightower",
+            "alicent_hightower"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s006.b4",
+          "start_time": 462,
+          "end_time": 504.846,
+          "title": "拥别",
+          "summary": "奥托把女儿紧紧抱住后离去，阿莉森特独自站在高大的城门洞下。",
+          "character_ids": [
+            "otto_hightower",
+            "alicent_hightower"
+          ],
+          "source": "claude_authored"
+        }
+      ]
     },
     {
       "scene_id": "s007",
@@ -2473,6 +2617,20 @@
           "evidence_t": 507.924,
           "legacy_scene_id": "s109",
           "source": "legacy_scene_hotspot"
+        }
+      ],
+      "beats": [
+        {
+          "beat_id": "s007.b1",
+          "start_time": 504.846,
+          "end_time": 522.731,
+          "title": "车队沿堤而行",
+          "summary": "王室马车在骑兵护卫下沿海岸堤道驶向岛上的城堡，车里的韦赛里斯仍在擦嘴。",
+          "character_ids": [
+            "viserys_targaryen",
+            "rhaenyra_targaryen"
+          ],
+          "source": "claude_authored"
         }
       ]
     },
@@ -3101,6 +3259,40 @@
           "evidence_t": 569.903,
           "legacy_scene_id": "s123",
           "source": "legacy_scene_hotspot"
+        }
+      ],
+      "beats": [
+        {
+          "beat_id": "s008.b1",
+          "start_time": 522.731,
+          "end_time": 553,
+          "title": "抵达庭院",
+          "summary": "国王一行抵达高潮城，莱诺与乔弗里正在院中比剑。",
+          "character_ids": [
+            "viserys_targaryen",
+            "lyonel_strong",
+            "laenor_velaryon",
+            "joffrey_lonmouth",
+            "rhaenyra_targaryen"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s008.b2",
+          "start_time": 553,
+          "end_time": 590.231,
+          "title": "无人迎驾",
+          "summary": "莱昂诺质问科利斯为何不在门口恭候圣驾；兰娜尔出面说父亲远行刚到家，已在九壁堂等候，韦赛里斯压下不快，命众人直接过去。",
+          "character_ids": [
+            "viserys_targaryen",
+            "lyonel_strong",
+            "laenor_velaryon",
+            "joffrey_lonmouth",
+            "rhaenyra_targaryen",
+            "laena_velaryon",
+            "guest_velaryon_attendant"
+          ],
+          "source": "claude_authored"
         }
       ]
     },
@@ -3809,6 +4001,56 @@
           "legacy_scene_id": "s146",
           "source": "legacy_scene_hotspot"
         }
+      ],
+      "beats": [
+        {
+          "beat_id": "s009.b1",
+          "start_time": 590.231,
+          "end_time": 622,
+          "title": "锦葵之喻",
+          "summary": "拉里斯在鱼梁木旁向阿莉森特搭话，指着一丛原产布拉佛斯的锦葵说，它严格来说不该在这里盛开。",
+          "character_ids": [
+            "alicent_hightower",
+            "larys_strong"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s009.b2",
+          "start_time": 622,
+          "end_time": 672,
+          "title": "自荐为盟友",
+          "summary": "拉里斯说奥托离开得不公，自称靠观察感知身边之事，问王后是否需要一个盟友；阿莉森特说自己不缺盟友，要他有话直说。",
+          "character_ids": [
+            "alicent_hightower",
+            "larys_strong"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s009.b3",
+          "start_time": 672,
+          "end_time": 712,
+          "title": "那杯茶",
+          "summary": "拉里斯说雷妮拉“最近身体不适”，透露奥托被解职当晚，大学士奉国王之命亲自往公主卧房送了一杯茶；阿莉森特听后神色凝重。",
+          "character_ids": [
+            "alicent_hightower",
+            "larys_strong"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s009.b4",
+          "start_time": 712,
+          "end_time": 746.231,
+          "title": "假意认错",
+          "summary": "听说雷妮拉已随国王去了潮头岛，拉里斯说自己肯定是弄错了，却又补上一句“还以为公主病得很重”。",
+          "character_ids": [
+            "alicent_hightower",
+            "larys_strong"
+          ],
+          "source": "claude_authored"
+        }
       ]
     },
     {
@@ -4256,7 +4498,38 @@
         "s159",
         "s160"
       ],
-      "symbols": []
+      "symbols": [],
+      "beats": [
+        {
+          "beat_id": "s010.b1",
+          "start_time": 746.231,
+          "end_time": 774,
+          "title": "门前分开",
+          "summary": "国王穿过火把照亮的石廊；卫兵在九壁堂门口拦下雷妮拉，兰娜尔拉着她去看早膳。",
+          "character_ids": [
+            "viserys_targaryen",
+            "lyonel_strong",
+            "rhaenyra_targaryen",
+            "laena_velaryon"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s010.b2",
+          "start_time": 774,
+          "end_time": 802.093,
+          "title": "走向浮木王座",
+          "summary": "韦赛里斯走进烛火环绕的大厅，科利斯坐在尽头的浮木王座上。",
+          "character_ids": [
+            "viserys_targaryen",
+            "lyonel_strong",
+            "rhaenyra_targaryen",
+            "laena_velaryon",
+            "corlys_velaryon"
+          ],
+          "source": "claude_authored"
+        }
+      ]
     },
     {
       "scene_id": "s011",
@@ -5590,6 +5863,78 @@
           "legacy_scene_id": "s195",
           "source": "legacy_scene_hotspot"
         }
+      ],
+      "beats": [
+        {
+          "beat_id": "s011.b1",
+          "start_time": 802.093,
+          "end_time": 876,
+          "title": "见礼与寒暄",
+          "summary": "科利斯屈膝迎驾；蕾妮丝问候时，韦赛里斯遮住自己的手，只说身体很好；科利斯恭喜莱昂诺出任国王之手。",
+          "character_ids": [
+            "viserys_targaryen",
+            "corlys_velaryon",
+            "rhaenys_targaryen",
+            "lyonel_strong"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s011.b2",
+          "start_time": 876,
+          "end_time": 912,
+          "title": "瑞亚的死讯",
+          "summary": "科利斯告知戴蒙的妻子瑞亚打猎时坠马身亡，并说以她远近闻名的骑术，这是“最令人意想不到的死法”。",
+          "character_ids": [
+            "viserys_targaryen",
+            "corlys_velaryon",
+            "rhaenys_targaryen",
+            "lyonel_strong"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s011.b3",
+          "start_time": 912,
+          "end_time": 952,
+          "title": "国王求亲",
+          "summary": "韦赛里斯提出让莱诺与雷妮拉成婚，联合两大家族；科利斯称不胜荣幸，但要先问清一些细节。",
+          "character_ids": [
+            "viserys_targaryen",
+            "corlys_velaryon",
+            "rhaenys_targaryen",
+            "lyonel_strong"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s011.b4",
+          "start_time": 952,
+          "end_time": 1010,
+          "title": "继承与姓氏之争",
+          "summary": "韦赛里斯保证两人的头生子不论男女都将继承铁王座；科利斯追问孩子是否随父姓，韦赛里斯反问是不是要让坦格利安王朝在雷妮拉手上断代，并谢绝了递来的座椅。",
+          "character_ids": [
+            "viserys_targaryen",
+            "corlys_velaryon",
+            "rhaenys_targaryen",
+            "lyonel_strong"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s011.b5",
+          "start_time": 1010,
+          "end_time": 1072.113,
+          "title": "姓氏的让步",
+          "summary": "韦赛里斯提出折中：孩子出生时姓瓦列利安，登上铁王座时必须改姓坦格利安；科利斯称这是公平的让步，婚事就此敲定。",
+          "character_ids": [
+            "viserys_targaryen",
+            "corlys_velaryon",
+            "rhaenys_targaryen",
+            "lyonel_strong"
+          ],
+          "source": "claude_authored"
+        }
       ]
     },
     {
@@ -6009,6 +6354,32 @@
           },
           "evidence_t": 1097.013,
           "legacy_scene_id": "s227"
+        }
+      ],
+      "beats": [
+        {
+          "beat_id": "s012.b1",
+          "start_time": 1072.113,
+          "end_time": 1120,
+          "title": "鸭肉与鹅肉",
+          "summary": "雷妮拉说知道莱诺不喜欢这桩婚事，用“比起鹅肉更喜欢烤鸭”点破这只是口味的问题。",
+          "character_ids": [
+            "rhaenyra_targaryen",
+            "laenor_velaryon"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s012.b2",
+          "start_time": 1120,
+          "end_time": 1152.913,
+          "title": "各吃各的",
+          "summary": "雷妮拉提议两人履行对各自父亲和王国的责任，之后“各吃各的”；莱诺听完露出笑容。",
+          "character_ids": [
+            "rhaenyra_targaryen",
+            "laenor_velaryon"
+          ],
+          "source": "claude_authored"
         }
       ]
     },
@@ -6560,6 +6931,44 @@
           "legacy_scene_id": "s238",
           "source": "legacy_scene_hotspot"
         }
+      ],
+      "beats": [
+        {
+          "beat_id": "s013.b1",
+          "start_time": 1152.913,
+          "end_time": 1200,
+          "title": "是否逼得太紧",
+          "summary": "科利斯问自己是不是把国王逼得太狠；蕾妮丝说国王冒着风暴亲自来求亲本就有失身份，又说莱诺正和雷妮拉在海边散步。",
+          "character_ids": [
+            "corlys_velaryon",
+            "rhaenys_targaryen"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s013.b2",
+          "start_time": 1200,
+          "end_time": 1233,
+          "title": "儿子的处境",
+          "summary": "蕾妮丝提醒丈夫莱诺的本性不会因成婚而改变，并警告：嫡出的王子伊耿降生后，雷妮拉的继承人之位必然动摇，刀剑会指向她、她的丈夫和他们的孩子。",
+          "character_ids": [
+            "corlys_velaryon",
+            "rhaenys_targaryen"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s013.b3",
+          "start_time": 1233,
+          "end_time": 1278.113,
+          "title": "“你该是女王”",
+          "summary": "科利斯说瓦列利安掌握着海军和半数的龙，谁敢撼动雷妮拉都会死无葬身之地；他要的是公道——妻子本该是七大王国的女王。蕾妮丝说自己早已放下。",
+          "character_ids": [
+            "corlys_velaryon",
+            "rhaenys_targaryen"
+          ],
+          "source": "claude_authored"
+        }
       ]
     },
     {
@@ -7016,7 +7425,33 @@
         "s255",
         "s256"
       ],
-      "symbols": []
+      "symbols": [],
+      "beats": [
+        {
+          "beat_id": "s014.b1",
+          "start_time": 1278.113,
+          "end_time": 1319,
+          "title": "拿婚约开玩笑",
+          "summary": "乔弗里说自己一直怕莱诺终有一天要娶妻，又拿“我是鸭肉还是鹅肉”打趣，畅想莱诺成为王夫之后的比武和盛宴。",
+          "character_ids": [
+            "laenor_velaryon",
+            "joffrey_lonmouth"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s014.b2",
+          "start_time": 1319,
+          "end_time": 1359.013,
+          "title": "“她也有情人”",
+          "summary": "两人在沙丘草丛里亲热；乔弗里说雷妮拉的宽容超出了预期，因为她自己也有情人。",
+          "character_ids": [
+            "laenor_velaryon",
+            "joffrey_lonmouth"
+          ],
+          "source": "claude_authored"
+        }
+      ]
     },
     {
       "scene_id": "s015",
@@ -7790,6 +8225,68 @@
           "evidence_t": 1611.61,
           "legacy_scene_id": "s289"
         }
+      ],
+      "beats": [
+        {
+          "beat_id": "s015.b1",
+          "start_time": 1359.013,
+          "end_time": 1445,
+          "title": "清晨的甲板",
+          "summary": "克里斯顿找到雷妮拉，说相识多年，知道她一直憎恶被父亲安排婚事，如今这一天来了——莱诺是别人替她选的。",
+          "character_ids": [
+            "rhaenyra_targaryen",
+            "criston_cole"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s015.b2",
+          "start_time": 1445,
+          "end_time": 1510,
+          "title": "私奔的提议",
+          "summary": "克里斯顿讲起自己见过开往厄斯索斯的船，请她抛下继承权跟他走，到那里嫁给他，“为了爱情结合，而不是为了王位”。",
+          "character_ids": [
+            "rhaenyra_targaryen",
+            "criston_cole"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s015.b3",
+          "start_time": 1510,
+          "end_time": 1565,
+          "title": "“我就是王权”",
+          "summary": "雷妮拉拒绝了：她就是王权，不会为了一船橘子背上万世骂名，嫁给名门贵公子是她的职责。",
+          "character_ids": [
+            "rhaenyra_targaryen",
+            "criston_cole"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s015.b4",
+          "start_time": 1565,
+          "end_time": 1612,
+          "title": "留在身边的提议",
+          "summary": "雷妮拉说成婚不意味着两人结束，她和莱诺已互相许可各寻所爱，希望克里斯顿继续做她的誓忠守卫者；克里斯顿反问，是不是要他当她的奸夫。",
+          "character_ids": [
+            "rhaenyra_targaryen",
+            "criston_cole"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s015.b5",
+          "start_time": 1612,
+          "end_time": 1678.913,
+          "title": "白斗篷的崩塌",
+          "summary": "克里斯顿说自己打破了御林铁卫的誓言，亵渎了名下唯一拥有的白斗篷，本想靠成婚挽回；雷妮拉只回答铁王座重于她个人、重于家族里的任何人。",
+          "character_ids": [
+            "rhaenyra_targaryen",
+            "criston_cole"
+          ],
+          "source": "claude_authored"
+        }
       ]
     },
     {
@@ -8082,7 +8579,22 @@
         "s303",
         "s304"
       ],
-      "symbols": []
+      "symbols": [],
+      "beats": [
+        {
+          "beat_id": "s016.b1",
+          "start_time": 1678.913,
+          "end_time": 1708.813,
+          "title": "病王回宫",
+          "summary": "船抵君临，阿莉森特在高处看着病重的韦赛里斯被人扶下车，侍从急召梅罗斯并叫人备好水蛭。",
+          "character_ids": [
+            "alicent_hightower",
+            "viserys_targaryen",
+            "lyonel_strong"
+          ],
+          "source": "claude_authored"
+        }
+      ]
     },
     {
       "scene_id": "s017",
@@ -8346,6 +8858,20 @@
           "expressive_function": "通过白斗篷从纯洁到沾血的视觉变化，外化了克里斯顿从荣誉骑士到绝望施暴者的心理崩溃过程，展现了权力游戏对底层个体的异化。",
           "bbox": null,
           "source": "kb_analysis"
+        }
+      ],
+      "beats": [
+        {
+          "beat_id": "s017.b1",
+          "start_time": 1708.813,
+          "end_time": 1732.813,
+          "title": "不是公主，是王后",
+          "summary": "侍者在石梯上叫住克里斯顿说他被召见；他以为是公主，侍者说召见他的是王后。",
+          "character_ids": [
+            "criston_cole",
+            "guest_red_keep_messenger"
+          ],
+          "source": "claude_authored"
         }
       ]
     },
@@ -9149,6 +9675,71 @@
           "evidence_t": 1922.254,
           "legacy_scene_id": "s332"
         }
+      ],
+      "beats": [
+        {
+          "beat_id": "s018.b1",
+          "start_time": 1732.813,
+          "end_time": 1760,
+          "title": "屏退左右",
+          "summary": "阿莉森特把怀里的婴儿交给乳母，侍女从外面关上门，屋里只剩她和克里斯顿。",
+          "character_ids": [
+            "alicent_hightower",
+            "criston_cole",
+            "guest_queen_house_nurse",
+            "guest_queen_house_maid",
+            "guest_queen_house_baby"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s018.b2",
+          "start_time": 1760,
+          "end_time": 1811,
+          "title": "敏感的问题",
+          "summary": "王后说有件关乎雷妮拉公主的敏感之事要问，请他坐下；克里斯顿解下佩剑靠在一旁，空手落座。",
+          "character_ids": [
+            "alicent_hightower",
+            "criston_cole"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s018.b3",
+          "start_time": 1811,
+          "end_time": 1861,
+          "title": "欲言又止的试探",
+          "summary": "阿莉森特提起戴蒙回来那晚的传言，说年少冲动难免犯错，却始终没有说出是哪件事、当事人是谁。",
+          "character_ids": [
+            "alicent_hightower",
+            "criston_cole"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s018.b4",
+          "start_time": 1861,
+          "end_time": 1935,
+          "title": "错位的认罪",
+          "summary": "克里斯顿以为事情已经败露，承认“那宗罪是我犯下的”，说自己受了公主引诱、违背了誓言，只求王后不要阉割折磨他，直接处死。",
+          "character_ids": [
+            "alicent_hightower",
+            "criston_cole"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s018.b5",
+          "start_time": 1935,
+          "end_time": 1979.813,
+          "title": "“你可以退下了”",
+          "summary": "阿莉森特只谢了他的坦诚，让他退下；克里斯顿取剑鞠躬离开，王后独自站在屋里。",
+          "character_ids": [
+            "alicent_hightower",
+            "criston_cole"
+          ],
+          "source": "claude_authored"
+        }
       ]
     },
     {
@@ -9866,6 +10457,59 @@
           "legacy_scene_id": "s349",
           "source": "legacy_scene_hotspot"
         }
+      ],
+      "beats": [
+        {
+          "beat_id": "s019.b1",
+          "start_time": 1979.813,
+          "end_time": 2030,
+          "title": "水蛭还是新药",
+          "summary": "年轻学士欧维尔说自己配了一种新的草药膏贴，大学士梅罗斯坚持用水蛭；莱昂诺接过一瓶助眠药。",
+          "character_ids": [
+            "viserys_targaryen",
+            "lyonel_strong",
+            "maester_orwyle",
+            "grand_maester_mellos",
+            "guest_bedchamber_servant"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s019.b2",
+          "start_time": 2030,
+          "end_time": 2060,
+          "title": "“王后呢”",
+          "summary": "韦赛里斯问王后在哪里，被告知她在忙别的事；他自己举瓶服下了药。",
+          "character_ids": [
+            "viserys_targaryen",
+            "lyonel_strong"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s019.b3",
+          "start_time": 2060,
+          "end_time": 2110,
+          "title": "身后名",
+          "summary": "韦赛里斯问莱昂诺自己会不会被后人铭记为好国王——没打过仗、没征服过土地，编不成一首传唱百年的歌谣；莱昂诺说安稳度过一生更好。",
+          "character_ids": [
+            "viserys_targaryen",
+            "lyonel_strong"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s019.b4",
+          "start_time": 2110,
+          "end_time": 2161.813,
+          "title": "渴望被考验",
+          "summary": "韦赛里斯说自己其实盼望经受考验，或许那样会练出不同的心性；随后又说“或许还是不知道为好”，在烟雾中睡去。",
+          "character_ids": [
+            "viserys_targaryen",
+            "lyonel_strong"
+          ],
+          "source": "claude_authored"
+        }
       ]
     },
     {
@@ -10062,7 +10706,18 @@
         "s360",
         "s361"
       ],
-      "symbols": []
+      "symbols": [],
+      "beats": [
+        {
+          "beat_id": "s020.b1",
+          "start_time": 2161.813,
+          "end_time": 2203.213,
+          "title": "龙与舰队",
+          "summary": "两条龙掠过海面，舰队驶入港口，画外宣告国王宣布王室婚礼的庆祝活动开始。",
+          "character_ids": [],
+          "source": "claude_authored"
+        }
+      ]
     },
     {
       "scene_id": "s021",
@@ -10612,6 +11267,37 @@
           "legacy_scene_id": "s381",
           "source": "legacy_scene_hotspot"
         }
+      ],
+      "beats": [
+        {
+          "beat_id": "s021.b1",
+          "start_time": 2203.213,
+          "end_time": 2232,
+          "title": "家族入场",
+          "summary": "兰尼斯特家族与海塔尔家族依次被通报入场。",
+          "character_ids": [
+            "guest_kingsguard_captain",
+            "jason_lannister",
+            "guest_lannister_kin",
+            "guest_alicent_uncle",
+            "viserys_targaryen",
+            "rhaenyra_targaryen"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s021.b2",
+          "start_time": 2232,
+          "end_time": 2288.713,
+          "title": "杰森的道贺",
+          "summary": "杰森·兰尼斯特向国王道贺；韦赛里斯说女儿是未来的女王，这场婚礼要载入史册。杰森问起还没到场的王后，开了句“女人永远赶不上战场”的玩笑。",
+          "character_ids": [
+            "jason_lannister",
+            "viserys_targaryen",
+            "rhaenyra_targaryen"
+          ],
+          "source": "claude_authored"
+        }
       ]
     },
     {
@@ -10978,6 +11664,21 @@
           "evidence_t": 2293.249,
           "legacy_scene_id": "s385",
           "source": "legacy_scene_hotspot"
+        }
+      ],
+      "beats": [
+        {
+          "beat_id": "s022.b1",
+          "start_time": 2288.713,
+          "end_time": 2326.613,
+          "title": "杰洛的悼念",
+          "summary": "杰洛爵士道贺之后提起瑞亚夫人过世，试探王室能否为罗伊斯家族做些什么。",
+          "character_ids": [
+            "gerold_royce",
+            "viserys_targaryen",
+            "rhaenyra_targaryen"
+          ],
+          "source": "claude_authored"
         }
       ]
     },
@@ -11598,7 +12299,43 @@
         "s415",
         "s416"
       ],
-      "symbols": []
+      "symbols": [],
+      "beats": [
+        {
+          "beat_id": "s023.b1",
+          "start_time": 2326.613,
+          "end_time": 2380,
+          "title": "瓦列利安入场",
+          "summary": "科利斯、蕾妮丝和莱诺入场，通报称莱诺为“未来的王夫”，两侧宾客起立鼓掌。",
+          "character_ids": [
+            "corlys_velaryon",
+            "rhaenys_targaryen",
+            "laenor_velaryon",
+            "rhaenyra_targaryen",
+            "viserys_targaryen",
+            "criston_cole"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s023.b2",
+          "start_time": 2380,
+          "end_time": 2421.813,
+          "title": "未婚夫妻相见",
+          "summary": "雷妮拉与莱诺互称“我的未婚夫”“我的未婚妻”，莱诺托起她的手亲吻。",
+          "character_ids": [
+            "corlys_velaryon",
+            "rhaenys_targaryen",
+            "laenor_velaryon",
+            "rhaenyra_targaryen",
+            "viserys_targaryen",
+            "criston_cole",
+            "joffrey_lonmouth",
+            "jason_lannister"
+          ],
+          "source": "claude_authored"
+        }
+      ]
     },
     {
       "scene_id": "s024",
@@ -12252,6 +12989,44 @@
           "evidence_t": 2489.529,
           "legacy_scene_id": "s435"
         }
+      ],
+      "beats": [
+        {
+          "beat_id": "s024.b1",
+          "start_time": 2421.813,
+          "end_time": 2468,
+          "title": "戴蒙入场",
+          "summary": "大门敞开，戴蒙独自穿过大厅走向前方入座。",
+          "character_ids": [
+            "daemon_targaryen",
+            "viserys_targaryen",
+            "rhaenyra_targaryen",
+            "laenor_velaryon",
+            "lyonel_strong"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s024.b2",
+          "start_time": 2468,
+          "end_time": 2507.613,
+          "title": "国王致辞",
+          "summary": "韦赛里斯请众人不要拘束、与他同庆，称瓦列利安是王国渊源最久、最有力的同盟。",
+          "character_ids": [
+            "daemon_targaryen",
+            "viserys_targaryen",
+            "rhaenyra_targaryen",
+            "laenor_velaryon",
+            "criston_cole",
+            "corlys_velaryon",
+            "rhaenys_targaryen",
+            "guest_corlys_brother",
+            "harwin_strong",
+            "larys_strong",
+            "lyonel_strong"
+          ],
+          "source": "claude_authored"
+        }
       ]
     },
     {
@@ -12811,6 +13586,49 @@
           },
           "evidence_t": 2538.745,
           "legacy_scene_id": "s451"
+        }
+      ],
+      "beats": [
+        {
+          "beat_id": "s025.b1",
+          "start_time": 2507.613,
+          "end_time": 2548,
+          "title": "打断致辞",
+          "summary": "国王的话说到一半，阿莉森特身穿深绿色长裙出现在门口，沿中央通道走来，宾客纷纷起身；有人低声说国王一定会不悦。",
+          "character_ids": [
+            "alicent_hightower",
+            "viserys_targaryen",
+            "harwin_strong",
+            "larys_strong"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s025.b2",
+          "start_time": 2548,
+          "end_time": 2562,
+          "title": "绿色的含义",
+          "summary": "拉里斯问哈尔温：旧镇召集封臣开战时，参天塔上的灯火是什么颜色？哈尔温答：“绿色吗？”",
+          "character_ids": [
+            "alicent_hightower",
+            "harwin_strong",
+            "larys_strong"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s025.b3",
+          "start_time": 2562,
+          "end_time": 2588.713,
+          "title": "“恭喜了，继女”",
+          "summary": "阿莉森特当众向雷妮拉道贺，称她为继女，与国王贴面致意后在他身旁落座。",
+          "character_ids": [
+            "alicent_hightower",
+            "viserys_targaryen",
+            "rhaenyra_targaryen",
+            "laenor_velaryon"
+          ],
+          "source": "claude_authored"
         }
       ]
     },
@@ -13955,6 +14773,65 @@
           "evidence_t": 2649.188,
           "legacy_scene_id": "s477"
         }
+      ],
+      "beats": [
+        {
+          "beat_id": "s026.b1",
+          "start_time": 2588.713,
+          "end_time": 2630,
+          "title": "接回致辞",
+          "summary": "韦赛里斯问自己刚才说到哪了，接着说希望两大家族的联合开启维斯特洛的第二个龙族时代。",
+          "character_ids": [
+            "viserys_targaryen",
+            "alicent_hightower",
+            "rhaenyra_targaryen",
+            "laenor_velaryon",
+            "daemon_targaryen",
+            "corlys_velaryon",
+            "rhaenys_targaryen",
+            "lyonel_strong"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s026.b2",
+          "start_time": 2630,
+          "end_time": 2676,
+          "title": "宣布婚礼",
+          "summary": "国王宣布七天的比武和盛宴之后举行王室婚礼，称雷妮拉是他的继承人、众人未来的女王，将与潮头岛的继承人莱诺结合；宾客鼓掌。",
+          "character_ids": [
+            "viserys_targaryen",
+            "alicent_hightower",
+            "rhaenyra_targaryen",
+            "laenor_velaryon",
+            "daemon_targaryen",
+            "criston_cole",
+            "joffrey_lonmouth",
+            "corlys_velaryon",
+            "rhaenys_targaryen"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s026.b3",
+          "start_time": 2676,
+          "end_time": 2793.913,
+          "title": "首舞",
+          "summary": "鼓声响起，雷妮拉与莱诺走进舞池领舞，她说跳舞“跟格斗没什么区别”；克里斯顿站在石柱旁看着。",
+          "character_ids": [
+            "viserys_targaryen",
+            "alicent_hightower",
+            "rhaenyra_targaryen",
+            "laenor_velaryon",
+            "daemon_targaryen",
+            "criston_cole",
+            "joffrey_lonmouth",
+            "corlys_velaryon",
+            "rhaenys_targaryen",
+            "guest_alicent_uncle"
+          ],
+          "source": "claude_authored"
+        }
       ]
     },
     {
@@ -14227,7 +15104,21 @@
         "s522",
         "s523"
       ],
-      "symbols": []
+      "symbols": [],
+      "beats": [
+        {
+          "beat_id": "s027.b1",
+          "start_time": 2793.913,
+          "end_time": 2813.213,
+          "title": "旧镇的表态",
+          "summary": "阿莉森特的海塔尔伯父说，没了父亲庇护她依旧傲然挺立，并保证“旧镇永远支持您”。",
+          "character_ids": [
+            "alicent_hightower",
+            "guest_alicent_uncle"
+          ],
+          "source": "claude_authored"
+        }
+      ]
     },
     {
       "scene_id": "s028",
@@ -14597,6 +15488,25 @@
           },
           "evidence_t": 2813.978,
           "legacy_scene_id": "s524"
+        }
+      ],
+      "beats": [
+        {
+          "beat_id": "s028.b1",
+          "start_time": 2813.213,
+          "end_time": 2836.413,
+          "title": "逼近高桌",
+          "summary": "舞会继续，戴蒙独坐高桌；杰洛·罗伊斯从席间起身，逆着跳舞的人群向他走去。",
+          "character_ids": [
+            "rhaenyra_targaryen",
+            "laenor_velaryon",
+            "alicent_hightower",
+            "daemon_targaryen",
+            "viserys_targaryen",
+            "criston_cole",
+            "gerold_royce"
+          ],
+          "source": "claude_authored"
         }
       ]
     },
@@ -15142,7 +16052,47 @@
         "s541",
         "s542"
       ],
-      "symbols": []
+      "symbols": [],
+      "beats": [
+        {
+          "beat_id": "s029.b1",
+          "start_time": 2836.413,
+          "end_time": 2866,
+          "title": "自报家门",
+          "summary": "杰洛对戴蒙说，在谷地人人都要为犯下的罪行付出代价，哪怕是坦格利安家的人；他自称符石城的杰洛·罗伊斯，瑞亚的堂哥。",
+          "character_ids": [
+            "daemon_targaryen",
+            "gerold_royce",
+            "viserys_targaryen"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s029.b2",
+          "start_time": 2866,
+          "end_time": 2889,
+          "title": "“那不是意外”",
+          "summary": "戴蒙说痛失爱妻是悲惨的意外；杰洛当面说他比谁都清楚那不是意外，自己就是在指责他。戴蒙反斥：在君临，诽谤他人也要付出代价。",
+          "character_ids": [
+            "daemon_targaryen",
+            "gerold_royce",
+            "viserys_targaryen"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s029.b3",
+          "start_time": 2889,
+          "end_time": 2927.713,
+          "title": "索要符石城",
+          "summary": "戴蒙说自己和瑞亚没有继承人，作为丈夫，她的一切如今都归他，并打算在侄女大婚后飞去鹰巢城，亲自向简妮夫人请愿。",
+          "character_ids": [
+            "daemon_targaryen",
+            "gerold_royce"
+          ],
+          "source": "claude_authored"
+        }
+      ]
     },
     {
       "scene_id": "s030",
@@ -15524,6 +16474,25 @@
           "also_at": [
             2965.296
           ]
+        }
+      ],
+      "beats": [
+        {
+          "beat_id": "s030.b1",
+          "start_time": 2927.713,
+          "end_time": 2979.713,
+          "title": "宴饮与观察",
+          "summary": "宴会进行中，宾客在长桌间饮酒跳舞，戴蒙独坐观察，韦赛里斯注视着大厅。",
+          "character_ids": [
+            "daemon_targaryen",
+            "viserys_targaryen",
+            "rhaenyra_targaryen",
+            "laenor_velaryon",
+            "joffrey_lonmouth",
+            "guest_wedding_guest_woman",
+            "guest_wedding_guest_man"
+          ],
+          "source": "claude_authored"
         }
       ]
     },
@@ -16072,7 +17041,38 @@
         "s563",
         "s564"
       ],
-      "symbols": []
+      "symbols": [],
+      "beats": [
+        {
+          "beat_id": "s031.b1",
+          "start_time": 2979.713,
+          "end_time": 3001,
+          "title": "戴蒙邀舞",
+          "summary": "戴蒙与一名女子共舞；对方为他妻子的死致哀，他说不必，妻子从来对他不好。",
+          "character_ids": [
+            "daemon_targaryen",
+            "guest_wedding_guest_woman",
+            "viserys_targaryen"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s031.b2",
+          "start_time": 3001,
+          "end_time": 3046.713,
+          "title": "认出情人",
+          "summary": "乔弗里告诉莱诺，雷妮拉的情人就是她的誓忠守卫者克里斯顿，并说这是好事：她知道你的秘密，现在你也知道了她的。",
+          "character_ids": [
+            "daemon_targaryen",
+            "guest_wedding_guest_woman",
+            "laenor_velaryon",
+            "joffrey_lonmouth",
+            "criston_cole",
+            "rhaenyra_targaryen"
+          ],
+          "source": "claude_authored"
+        }
+      ]
     },
     {
       "scene_id": "s032",
@@ -16630,7 +17630,41 @@
         "s592",
         "s593"
       ],
-      "symbols": []
+      "symbols": [],
+      "beats": [
+        {
+          "beat_id": "s032.b1",
+          "start_time": 3046.713,
+          "end_time": 3094,
+          "title": "搭话",
+          "summary": "乔弗里走到值守的克里斯顿身旁，夸公主和莱诺是金童玉女，自报姓名，人称“热吻骑士”。",
+          "character_ids": [
+            "criston_cole",
+            "joffrey_lonmouth",
+            "rhaenyra_targaryen",
+            "viserys_targaryen",
+            "alicent_hightower"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s032.b2",
+          "start_time": 3094,
+          "end_time": 3131.713,
+          "title": "守秘的提议",
+          "summary": "乔弗里说莱诺是他珍爱的人，公主也是克里斯顿珍爱的人，提议两人互相发誓保护他们、保守他们的秘密；克里斯顿的手攥紧了剑柄。",
+          "character_ids": [
+            "criston_cole",
+            "joffrey_lonmouth",
+            "rhaenyra_targaryen",
+            "viserys_targaryen",
+            "alicent_hightower",
+            "corlys_velaryon",
+            "harwin_strong"
+          ],
+          "source": "claude_authored"
+        }
+      ]
     },
     {
       "scene_id": "s033",
@@ -17221,6 +18255,39 @@
           "evidence_t": 3182.221,
           "legacy_scene_id": "s611",
           "source": "legacy_scene_hotspot"
+        }
+      ],
+      "beats": [
+        {
+          "beat_id": "s033.b1",
+          "start_time": 3131.713,
+          "end_time": 3184,
+          "title": "截舞",
+          "summary": "人群欢舞，戴蒙搭上哈尔温的肩，把雷妮拉从他手中接了过去。",
+          "character_ids": [
+            "rhaenyra_targaryen",
+            "daemon_targaryen",
+            "harwin_strong",
+            "laenor_velaryon",
+            "joffrey_lonmouth",
+            "corlys_velaryon",
+            "rhaenys_targaryen",
+            "viserys_targaryen",
+            "alicent_hightower"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s033.b2",
+          "start_time": 3184,
+          "end_time": 3229.713,
+          "title": "“那就娶我”",
+          "summary": "戴蒙说莱诺会让她无聊到死；雷妮拉反将一军：那就从她父亲的御林铁卫中杀出一条血路，带她去龙石岛，娶她为妻。",
+          "character_ids": [
+            "rhaenyra_targaryen",
+            "daemon_targaryen"
+          ],
+          "source": "claude_authored"
         }
       ]
     },
@@ -18242,6 +19309,73 @@
           "evidence_t": 3318.607,
           "legacy_scene_id": "s663"
         }
+      ],
+      "beats": [
+        {
+          "beat_id": "s034.b1",
+          "start_time": 3229.713,
+          "end_time": 3262,
+          "title": "高桌起身",
+          "summary": "韦赛里斯看见戴蒙与雷妮拉在舞池中过分亲近，他和阿莉森特先后起身；大厅另一头突然乱了起来，雷妮拉四处找莱诺。",
+          "character_ids": [
+            "viserys_targaryen",
+            "alicent_hightower",
+            "daemon_targaryen",
+            "rhaenyra_targaryen",
+            "corlys_velaryon",
+            "rhaenys_targaryen",
+            "laenor_velaryon"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s034.b2",
+          "start_time": 3262,
+          "end_time": 3340,
+          "title": "当众施暴",
+          "summary": "克里斯顿把乔弗里按在地上一拳拳殴打，莱诺想冲过去阻止，雷妮拉被人架离人群，韦赛里斯咳出血来；乔弗里被打得血肉模糊，不再动弹。",
+          "character_ids": [
+            "viserys_targaryen",
+            "alicent_hightower",
+            "rhaenyra_targaryen",
+            "corlys_velaryon",
+            "criston_cole",
+            "joffrey_lonmouth",
+            "laenor_velaryon",
+            "guest_wedding_guest_woman",
+            "harwin_strong"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s034.b3",
+          "start_time": 3340,
+          "end_time": 3378,
+          "title": "血泊旁",
+          "summary": "大厅安静下来，莱诺伏在乔弗里的尸体旁，桌椅被推到两侧，满地打翻的杯盘。",
+          "character_ids": [
+            "viserys_targaryen",
+            "rhaenyra_targaryen",
+            "corlys_velaryon",
+            "criston_cole",
+            "joffrey_lonmouth",
+            "laenor_velaryon"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s034.b4",
+          "start_time": 3378,
+          "end_time": 3397.413,
+          "title": "仪式开场",
+          "summary": "教士的声音响起：“七神的爱是神圣永恒的”——婚礼当晚就在这座大厅里举行。",
+          "character_ids": [
+            "viserys_targaryen",
+            "joffrey_lonmouth",
+            "laenor_velaryon"
+          ],
+          "source": "claude_authored"
+        }
       ]
     },
     {
@@ -18863,6 +19997,51 @@
           "bbox": null,
           "source": "kb_analysis"
         }
+      ],
+      "beats": [
+        {
+          "beat_id": "s035.b1",
+          "start_time": 3397.413,
+          "end_time": 3423,
+          "title": "鱼梁木下",
+          "summary": "雨夜里，克里斯顿走到鱼梁木前，依次念出七神之名，把佩剑平放在草地上。",
+          "character_ids": [
+            "criston_cole",
+            "rhaenyra_targaryen",
+            "viserys_targaryen"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s035.b2",
+          "start_time": 3423,
+          "end_time": 3477,
+          "title": "血泊中的誓言",
+          "summary": "雷妮拉与莱诺在大厅里互道“我是你的，你是我的”，被宣布结为夫妻；与此同时，克里斯顿把匕首压在自己的掌心。",
+          "character_ids": [
+            "criston_cole",
+            "rhaenyra_targaryen",
+            "laenor_velaryon",
+            "viserys_targaryen",
+            "guest_wedding_septon"
+          ],
+          "source": "claude_authored"
+        },
+        {
+          "beat_id": "s035.b3",
+          "start_time": 3477,
+          "end_time": 3494.513,
+          "title": "“克里斯顿爵士”",
+          "summary": "一个声音叫住了他——阿莉森特身穿绿裙，站在夜色里。",
+          "character_ids": [
+            "criston_cole",
+            "alicent_hightower",
+            "rhaenyra_targaryen",
+            "laenor_velaryon",
+            "viserys_targaryen"
+          ],
+          "source": "claude_authored"
+        }
       ]
     },
     {
@@ -19095,6 +20274,22 @@
           "expressive_function": "作为一种强烈的隐喻蒙太奇，打破了王室联姻的虚假繁荣，揭示了韦赛里斯统治末期无法掩盖的衰败、失控与潜伏的危机。",
           "bbox": null,
           "source": "kb_analysis"
+        }
+      ],
+      "beats": [
+        {
+          "beat_id": "s036.b1",
+          "start_time": 3494.513,
+          "end_time": 3509.613,
+          "title": "国王倒地",
+          "summary": "仪式刚结束，韦赛里斯没有任何支撑地直挺挺栽倒；一只老鼠爬过地上的血迹。",
+          "character_ids": [
+            "viserys_targaryen",
+            "alicent_hightower",
+            "rhaenyra_targaryen",
+            "laenor_velaryon"
+          ],
+          "source": "claude_authored"
         }
       ]
     },

@@ -72,3 +72,18 @@ test('symbol windows open at the evidence second and change key per window', () 
   assert.equal(symbolWindowAt(s, 170).key, 's004@idle');
   assert.equal(symbolWindowAt(s, 262).key, 's004@260');
 });
+
+test('with beats, the mid-scene fact is the finished beats plus what has been seen since', () => {
+  const s = scene();
+  s.beats = [
+    { beat_id: 's004.b1', start_time: 133, end_time: 180, title: '独行入隘口', summary: '瑞亚独自骑马进入隘口。' },
+    { beat_id: 's004.b2', start_time: 180, end_time: 232, title: '言语交锋', summary: '瑞亚嘲讽戴蒙。' },
+    { beat_id: 's004.b3', start_time: 232, end_time: 290, title: '惊马坠地', summary: '瑞亚坠地。' },
+  ];
+  const v = sceneAsOf(s, 200);
+  assert.deepEqual(v.beats.map(b => b.beat_id), ['s004.b1']);
+  assert.ok(v.plot.fact.includes('瑞亚独自骑马进入隘口。'));
+  assert.ok(v.plot.fact.includes('戴蒙穿兜帽斗篷'), 'seen since the current beat began');
+  assert.ok(!v.plot.fact.includes('狭窄岩石隘口'), 'evidence of finished beats is replaced by their summary');
+  assert.ok(!v.plot.fact.includes('嘲讽') && !v.plot.fact.includes('坠地'));
+});

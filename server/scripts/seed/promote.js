@@ -15,6 +15,7 @@
 const path = require('path');
 const fs = require('fs');
 const kbPaths = require('../../lib/kb-paths');
+const { applyBeats } = require('../../lib/seed/beats');
 
 const SERVER = path.join(__dirname, '..', '..');
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -214,6 +215,9 @@ function stepCarry(ctx) {
       sc.symbols.sort((a, b) => a.evidence_t - b.evidence_t);
     }
   }
+  // beats inside scenes, from the hand-written list next to the episode config
+  const beatsPath = path.join(SERVER, 'scripts', 'seed', 'episodes', `${cfg.video_id}.beats.json`);
+  report.beats = fs.existsSync(beatsPath) ? applyBeats(sceneKb, readJson(beatsPath)) : 0;
   writeJson(ctx.out('scene.json'), sceneKb);
 
   // riffs: old curated ones stay; new ones are added unless they quote the same moment
@@ -235,7 +239,7 @@ function stepCarry(ctx) {
     riffs: [...oldRiffs, ...fresh].sort((a, b) => a.anchor.start_time - b.anchor.start_time),
   });
   writeJson(path.join(ctx.work, 'review', 'promotion-carry.json'), report);
-  console.log(`carry: stance ${triggers.length} (${report.stance.length} re-timed); hotspots kept ${report.symbols_kept}, dropped ${report.symbols_dropped.length}, fused ${report.symbols_fused.length}, added ${report.symbols_added.length}; riffs ${oldRiffs.length} old + ${fresh.length} new (${report.riffs_dropped.length} duplicates dropped)`);
+  console.log(`carry: stance ${triggers.length} (${report.stance.length} re-timed); hotspots kept ${report.symbols_kept}, dropped ${report.symbols_dropped.length}, fused ${report.symbols_fused.length}, added ${report.symbols_added.length}; riffs ${oldRiffs.length} old + ${fresh.length} new (${report.riffs_dropped.length} duplicates dropped); beats ${report.beats}`);
 }
 
 // ------------------------------------------------------------------ write
