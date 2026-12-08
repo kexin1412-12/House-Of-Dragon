@@ -4,7 +4,8 @@
     "Every entry carries the episode where the show makes it true; 'to' is inclusive, as elsewhere in the character DB. {id} in a summary is replaced by that character's display name when applied.",
     "Entries marked src:[\"scene\"] or [\"subtitle\"] come from this project's own S01E05 scene evidence or subtitles, not from the wiki.",
     "Applied by scripts/seed/apply_wiki_facts.js; re-running is safe.",
-    "Entries may carry: end_reason (a code from kb/dictionaries/character-codes.json), status (dragon states: wounded / wild / unknown; the rest is derived), scene (a scene id of that episode's KB) or t (seconds into the episode). Summaries describe the fact only; when and why it ends is carried by the fields."
+    "Entries may carry: end_reason (a code from kb/dictionaries/character-codes.json), status (dragon states: wounded / wild / unknown; the rest is derived), scene (a scene id of that episode's KB) or t (seconds into the episode). Summaries describe the fact only; when and why it ends is carried by the fields.",
+    "Unnamed extras (tag 'extra': attendants, guests, the officiating septon) get no relationships and are left out of the character graph; they stay in the DB only so scenes can say who is on screen."
   ],
   "sources": {
     "CH": "https://en.wikipedia.org/wiki/List_of_House_of_the_Dragon_characters",
@@ -469,6 +470,62 @@
     [
       "corlys_velaryon",
       "seasmoke"
+    ],
+    [
+      "guest_wedding_septon",
+      "rhaenyra_targaryen"
+    ],
+    [
+      "guest_wedding_septon",
+      "laenor_velaryon"
+    ],
+    [
+      "guest_lannister_kin",
+      "jason_lannister"
+    ],
+    [
+      "guest_kingsguard_captain",
+      "viserys_targaryen"
+    ],
+    [
+      "guest_warship_attendant",
+      "viserys_targaryen"
+    ],
+    [
+      "guest_bedchamber_servant",
+      "viserys_targaryen"
+    ],
+    [
+      "guest_velaryon_attendant",
+      "corlys_velaryon"
+    ],
+    [
+      "guest_red_keep_messenger",
+      "alicent_hightower"
+    ],
+    [
+      "guest_red_keep_messenger",
+      "criston_cole"
+    ],
+    [
+      "guest_queen_house_nurse",
+      "alicent_hightower"
+    ],
+    [
+      "guest_queen_house_maid",
+      "alicent_hightower"
+    ],
+    [
+      "guest_queen_house_nurse",
+      "guest_queen_house_baby"
+    ],
+    [
+      "guest_wedding_guest_woman",
+      "viserys_targaryen"
+    ],
+    [
+      "guest_wedding_guest_man",
+      "viserys_targaryen"
     ]
   ],
   "relationships": [
@@ -838,258 +895,6 @@
             "CH",
             "subtitle"
           ]
-        }
-      ]
-    },
-    {
-      "source": "guest_wedding_septon",
-      "target": "rhaenyra_targaryen",
-      "timeline": [
-        {
-          "from": "S01E05",
-          "to": "S01E05",
-          "relation_zh": "主持婚礼",
-          "relation_en": "officiant",
-          "summary_zh": "为{rhaenyra_targaryen}与{laenor_velaryon}主持婚礼宣誓。",
-          "src": [
-            "scene"
-          ],
-          "scene": "s035",
-          "end_reason": "scene_only"
-        }
-      ]
-    },
-    {
-      "source": "guest_wedding_septon",
-      "target": "laenor_velaryon",
-      "timeline": [
-        {
-          "from": "S01E05",
-          "to": "S01E05",
-          "relation_zh": "主持婚礼",
-          "relation_en": "officiant",
-          "summary_zh": "为{rhaenyra_targaryen}与{laenor_velaryon}主持婚礼宣誓。",
-          "src": [
-            "scene"
-          ],
-          "scene": "s035",
-          "end_reason": "scene_only"
-        }
-      ]
-    },
-    {
-      "source": "guest_lannister_kin",
-      "target": "jason_lannister",
-      "timeline": [
-        {
-          "from": "S01E05",
-          "to": "S01E05",
-          "relation_zh": "同族随行",
-          "relation_en": "kin",
-          "summary_zh": "随{jason_lannister}一同出席婚宴的兰尼斯特家族成员。",
-          "src": [
-            "scene"
-          ],
-          "scene": "s021",
-          "end_reason": "scene_only"
-        }
-      ]
-    },
-    {
-      "source": "guest_kingsguard_captain",
-      "target": "viserys_targaryen",
-      "timeline": [
-        {
-          "from": "S01E05",
-          "to": "S01E05",
-          "relation_zh": "护卫",
-          "relation_en": "guards",
-          "summary_zh": "婚礼期间在{viserys_targaryen}身边护卫的御林铁卫。",
-          "src": [
-            "scene"
-          ],
-          "scene": "s020",
-          "end_reason": "scene_only"
-        }
-      ]
-    },
-    {
-      "source": "guest_warship_attendant",
-      "target": "viserys_targaryen",
-      "timeline": [
-        {
-          "from": "S01E05",
-          "to": "S01E05",
-          "relation_zh": "侍从",
-          "relation_en": "attendant",
-          "summary_zh": "渡海途中在战船上服侍{viserys_targaryen}。",
-          "src": [
-            "scene"
-          ],
-          "scene": "s005",
-          "end_reason": "scene_only"
-        }
-      ]
-    },
-    {
-      "source": "guest_bedchamber_servant",
-      "target": "viserys_targaryen",
-      "timeline": [
-        {
-          "from": "S01E05",
-          "to": "S01E05",
-          "relation_zh": "侍从",
-          "relation_en": "attendant",
-          "summary_zh": "在寝宫服侍{viserys_targaryen}。",
-          "src": [
-            "scene"
-          ],
-          "scene": "s019",
-          "end_reason": "scene_only"
-        }
-      ]
-    },
-    {
-      "source": "guest_velaryon_attendant",
-      "target": "corlys_velaryon",
-      "timeline": [
-        {
-          "from": "S01E05",
-          "to": "S01E05",
-          "relation_zh": "侍从",
-          "relation_en": "attendant",
-          "summary_zh": "高潮城迎接王室一行的瓦列利安家族侍从。",
-          "src": [
-            "scene"
-          ],
-          "scene": "s008",
-          "end_reason": "scene_only"
-        }
-      ]
-    },
-    {
-      "source": "guest_red_keep_messenger",
-      "target": "alicent_hightower",
-      "timeline": [
-        {
-          "from": "S01E05",
-          "to": "S01E05",
-          "relation_zh": "传令",
-          "relation_en": "messenger",
-          "summary_zh": "替{alicent_hightower}传召{criston_cole}。",
-          "src": [
-            "scene"
-          ],
-          "scene": "s017",
-          "end_reason": "scene_only"
-        }
-      ]
-    },
-    {
-      "source": "guest_red_keep_messenger",
-      "target": "criston_cole",
-      "timeline": [
-        {
-          "from": "S01E05",
-          "to": "S01E05",
-          "relation_zh": "传召",
-          "relation_en": "summons",
-          "summary_zh": "把{criston_cole}带去见{alicent_hightower}。",
-          "src": [
-            "scene"
-          ],
-          "scene": "s017",
-          "end_reason": "scene_only"
-        }
-      ]
-    },
-    {
-      "source": "guest_queen_house_nurse",
-      "target": "alicent_hightower",
-      "timeline": [
-        {
-          "from": "S01E05",
-          "to": "S01E05",
-          "relation_zh": "侍奉",
-          "relation_en": "serves",
-          "summary_zh": "在王后宫中服侍{alicent_hightower}的乳母。",
-          "src": [
-            "scene"
-          ],
-          "scene": "s018",
-          "end_reason": "scene_only"
-        }
-      ]
-    },
-    {
-      "source": "guest_queen_house_maid",
-      "target": "alicent_hightower",
-      "timeline": [
-        {
-          "from": "S01E05",
-          "to": "S01E05",
-          "relation_zh": "侍奉",
-          "relation_en": "serves",
-          "summary_zh": "在王后宫中服侍{alicent_hightower}的侍女。",
-          "src": [
-            "scene"
-          ],
-          "scene": "s018",
-          "end_reason": "scene_only"
-        }
-      ]
-    },
-    {
-      "source": "guest_queen_house_nurse",
-      "target": "guest_queen_house_baby",
-      "timeline": [
-        {
-          "from": "S01E05",
-          "to": "S01E05",
-          "relation_zh": "照看",
-          "relation_en": "nurses",
-          "summary_zh": "乳母在王后宫中照看这个婴儿。",
-          "src": [
-            "scene"
-          ],
-          "scene": "s018",
-          "end_reason": "scene_only"
-        }
-      ]
-    },
-    {
-      "source": "guest_wedding_guest_woman",
-      "target": "viserys_targaryen",
-      "timeline": [
-        {
-          "from": "S01E05",
-          "to": "S01E05",
-          "relation_zh": "婚宴宾客",
-          "relation_en": "guest",
-          "summary_zh": "出席{viserys_targaryen}为婚礼举办的欢迎宴。",
-          "src": [
-            "scene"
-          ],
-          "scene": "s030",
-          "end_reason": "scene_only"
-        }
-      ]
-    },
-    {
-      "source": "guest_wedding_guest_man",
-      "target": "viserys_targaryen",
-      "timeline": [
-        {
-          "from": "S01E05",
-          "to": "S01E05",
-          "relation_zh": "婚宴宾客",
-          "relation_en": "guest",
-          "summary_zh": "出席{viserys_targaryen}为婚礼举办的欢迎宴。",
-          "src": [
-            "scene"
-          ],
-          "scene": "s030",
-          "end_reason": "scene_only"
         }
       ]
     },
