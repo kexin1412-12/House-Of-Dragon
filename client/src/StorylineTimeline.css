@@ -26,7 +26,7 @@
   display: flex;
   padding: 14px 32px 10px;
   background: linear-gradient(to bottom,
-    rgba(14, 10, 6, 0.55) 0%,
+    rgba(21, 25, 34, 0.55) 0%,
     rgba(14, 10, 6, 0) 100%);
   pointer-events: none;
   z-index: 3;
@@ -58,8 +58,8 @@
   padding: 12px 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   background: linear-gradient(to top,
-    rgba(14, 10, 6, 0.7) 0%,
-    rgba(14, 10, 6, 0.3) 100%);
+    rgba(21, 25, 34, 0.7) 0%,
+    rgba(21, 25, 34, 0.3) 100%);
   z-index: 3;
   font-size: 12px;
 }
@@ -192,7 +192,7 @@
   stroke: var(--sx-gold-soft);
 }
 .sx-node-rect {
-  fill: rgba(20, 14, 12, 0.78);
+  fill: rgba(25, 30, 41, 0.78);
   stroke: rgba(255, 255, 255, 0.36);
   stroke-width: 1.2;
 }
@@ -228,13 +228,13 @@
 
 /* 已观看：略微发暗 + 金色描边轻量化 */
 .sx-node.is-watched .sx-node-rect {
-  fill: rgba(20, 14, 12, 0.55);
+  fill: rgba(25, 30, 41, 0.55);
   stroke: rgba(255, 255, 255, 0.55);
 }
 
 /* 当前节点：双层发光描边 */
 .sx-node.is-current .sx-node-rect {
-  fill: rgba(46, 30, 14, 0.85);
+  fill: rgba(35, 42, 57, 0.85);
   stroke: var(--sx-gold);
   stroke-width: 2;
   filter: drop-shadow(0 0 4px var(--sx-gold-glow))
@@ -252,7 +252,7 @@
 
 /* 锁住的隐藏支线节点：虚线 + 半透明 */
 .sx-node.is-locked .sx-node-rect {
-  fill: rgba(20, 14, 12, 0.42);
+  fill: rgba(25, 30, 41, 0.42);
   stroke: rgba(232, 230, 223, 0.32);
   stroke-dasharray: 4 4;
   stroke-width: 1;
@@ -262,7 +262,7 @@
 
 /* 支线节点：背景略浅，跟主线区分 */
 .sx-node-side .sx-node-rect {
-  fill: rgba(20, 14, 12, 0.65);
+  fill: rgba(25, 30, 41, 0.65);
 }
 
 /* ─── Zoom controls (now inside bottom-bar) ────────────────────────── */
@@ -309,9 +309,9 @@
   width: 340px; max-width: 90vw;
   background:
     linear-gradient(to left,
-      rgba(8, 4, 4, 0.92) 0%,
-      rgba(8, 4, 4, 0.78) 60%,
-      rgba(8, 4, 4, 0.62) 100%);
+      rgba(18, 21, 29, 0.92) 0%,
+      rgba(18, 21, 29, 0.78) 60%,
+      rgba(18, 21, 29, 0.62) 100%);
   border-left: 1px solid rgba(255, 255, 255, 0.2);
   padding: 20px 22px 24px;
   overflow-y: auto;

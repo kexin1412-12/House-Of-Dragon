@@ -3,7 +3,7 @@
 .fv-root {
   min-height: calc(100vh - 64px);
   padding: 32px 40px 60px;
-  background: linear-gradient(180deg, #0e0e0e 0%, #0a0a0a 100%);
+  background: linear-gradient(180deg, #181c27 0%, #151922 100%);
   color: #ddd;
   font-size: 14px;
 }
@@ -330,7 +330,7 @@ html { scrollbar-gutter: stable; }
   height: 100px;
   object-fit: cover;
   border-radius: 6px;
-  background: #111;
+  background: #1a1f2a;
 }
 
 .fv-card-body {
@@ -517,7 +517,7 @@ html { scrollbar-gutter: stable; }
   height: 40px;
   object-fit: cover;
   border-radius: 4px;
-  background: #111;
+  background: #1a1f2a;
 }
 
 .fv-recent-bookmark {
@@ -569,7 +569,7 @@ html { scrollbar-gutter: stable; }
   display: flex; align-items: center; justify-content: center;
   background:
     radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.18), transparent 65%),
-    linear-gradient(135deg, rgba(40, 26, 12, 0.9), rgba(18, 12, 8, 0.9));
+    linear-gradient(135deg, rgba(32, 38, 53, 0.9), rgba(23, 27, 37, 0.9));
   border: 1px solid rgba(212, 175, 55, 0.32);
   border-radius: 6px;
   flex-shrink: 0;

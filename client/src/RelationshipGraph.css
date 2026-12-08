@@ -107,9 +107,9 @@
   min-width: 420px;
   background:
     linear-gradient(to left,
-      rgba(8, 4, 4, 0.62) 0%,
-      rgba(8, 4, 4, 0.42) 35%,
-      rgba(8, 4, 4, 0.18) 75%,
+      rgba(18, 21, 29, 0.62) 0%,
+      rgba(18, 21, 29, 0.42) 35%,
+      rgba(18, 21, 29, 0.18) 75%,
       rgba(8, 4, 4, 0) 100%);
   border-left: 1px solid rgba(212, 175, 55, 0.18);
   display: flex; flex-direction: column;
@@ -265,7 +265,7 @@
 .rg-node image { pointer-events: none; }
 
 .rg-portrait-ring {
-  fill: #1a0a0a;
+  fill: #1b202b;
   stroke: rgba(212, 175, 55, 0.85);
   stroke-width: 1.6;
   transition: stroke .25s ease, filter .25s ease, stroke-width .25s ease;
@@ -399,7 +399,7 @@
 .rg-conf-blood  line { stroke: var(--rg-rel-blood); stroke-dasharray: 4 4; }
 
 .rg-conf-label rect {
-  fill: rgba(10, 6, 6, 0.92);
+  fill: rgba(19, 23, 32, 0.92);
   stroke: currentColor;
   stroke-width: 0.8;
 }
@@ -418,7 +418,7 @@
 .rg-conf-secret .rg-conf-label rect { color: var(--rg-rel-secret); fill: var(--rg-rel-secret); }
 .rg-conf-blood  .rg-conf-label text,
 .rg-conf-blood  .rg-conf-label rect { color: var(--rg-rel-blood);  fill: var(--rg-rel-blood); }
-.rg-conf .rg-conf-label rect { fill: rgba(10, 6, 6, 0.92); }
+.rg-conf .rg-conf-label rect { fill: rgba(19, 23, 32, 0.92); }
 .rg-conf .rg-conf-label text { fill: currentColor; }
 
 /* Edge whose triggering scene hasn't played yet — same shape & color so
@@ -431,12 +431,12 @@
   filter: none;
 }
 .rg-conf.is-future .rg-conf-label { opacity: 0.55; }
-.rg-conf.is-future .rg-conf-label rect { fill: rgba(10, 6, 6, 0.7); }
+.rg-conf.is-future .rg-conf-label rect { fill: rgba(19, 23, 32, 0.7); }
 
 /* ─── Companion (dragon attached to its rider) ────────────────── */
 .rg-companion { pointer-events: none; }
 .rg-companion-bg {
-  fill: #1a1410;
+  fill: #1d222f;
   stroke: rgba(212, 175, 55, 0.5);
   stroke-width: 1;
 }
@@ -475,9 +475,9 @@
   max-width: 90%;
   z-index: 10;
   background: linear-gradient(to left,
-    rgba(8, 4, 4, 0.94) 0%,
-    rgba(8, 4, 4, 0.88) 65%,
-    rgba(8, 4, 4, 0.78) 100%);
+    rgba(18, 21, 29, 0.94) 0%,
+    rgba(18, 21, 29, 0.88) 65%,
+    rgba(18, 21, 29, 0.78) 100%);
   border-left: 1px solid rgba(212, 175, 55, 0.28);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -521,7 +521,7 @@
   overflow: hidden;
   margin-top: 4px;
   border: 1px solid rgba(212, 175, 55, 0.22);
-  background: #0d0a09;
+  background: #161a23;
   box-shadow: 0 18px 40px rgba(0,0,0,0.55);
 }
 .rg-profile-portrait img {
@@ -600,7 +600,7 @@
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid rgba(212, 175, 55, 0.30);
-  background: #0d0a09;
+  background: #161a23;
 }
 .rg-profile-companion-name {
   font-family: var(--rg-serif, 'Noto Serif SC', serif);
