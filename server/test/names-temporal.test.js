@@ -103,3 +103,41 @@ test('scanning a new episode: known, unknown, unresolved', () => {
   assert.deepEqual(res.unknown.map(u => u.term), ['亲自向简妮夫人']);
   assert.deepEqual(res.conflict.map(c => [c.term, c.status]), [['公主', 'ambiguous'], ['我的未婚夫', 'former']]);
 });
+
+test('graph: a request reads only its own nodes and edges, each as of the moment', () => {
+  const d = db();
+  d.relationships = [{ source: 'criston', target: 'rhaenyra', timeline: [
+    { from: 'S01E02', to: 'S01E04', relation_zh: '卫士公主', relation_kind: 'friend' },
+    { from: 'S01E05', to: null, relation_zh: '敌对', relation_kind: 'enemy', triggered_at_time: 3307.5 }] }];
+  T.closeByEvents(d, { episode: 'S01E05' });
+  const g = T.buildCharacterGraph(d);
+  const Q = T.graphQueries;
+  assert.equal(Q.edge(g, 'criston', 'rhaenyra', at(1500)).relation.relation_zh, '卫士公主');
+  assert.deepEqual(Q.edge(g, 'criston', 'rhaenyra', at(1500)).address, ['公主']);
+  assert.equal(Q.edge(g, 'criston', 'rhaenyra', at(3400)).relation.relation_zh, '敌对');
+  assert.equal(Q.edge(g, 'rhaenyra', 'criston', at(3400)), null, 'edges are directed');
+  assert.equal(Q.stateOf(g, 'rhea', at(100)), null);
+  assert.equal(Q.stateOf(g, 'rhea', at(300)).alive, false);
+  assert.equal(Q.stateOf(g, 'otto', at(300)).title_zh, '御前首相');
+  assert.equal(Q.stateOf(g, 'otto', at(400)).title_zh, '前任御前首相');
+  assert.deepEqual(Q.neighbors(g, 'rhaenyra', at(1000)).sort(), ['criston']);
+  assert.deepEqual(Q.neighbors(g, 'rhaenyra', at(2500)).sort(), ['criston', 'laenor']);
+  const sheet = Q.sheet(g, ['rhea', 'laenor'], at(200), id => id);
+  assert.deepEqual(sheet, [{ character_id: 'rhea', name: 'rhea', also_known_as: [], called: [{ by: 'gerold', term: '雷娅夫人' }] }]);
+  assert.deepEqual(Q.sheet(g, ['rhea'], at(300), id => id), [], 'closed by her death');
+});
+
+test('character lookups cut off at the exact second inside the episode', () => {
+  const C = require('../lib/characters');
+  const d = db();
+  d.relationships = [{ source: 'criston', target: 'rhaenyra', timeline: [
+    { from: 'S01E02', to: 'S01E04', relation_zh: '卫士公主' },
+    { from: 'S01E05', to: null, relation_zh: '敌对', triggered_at_time: 3307.5 }] }];
+  assert.equal(C.lookupCharacter(d, 'rhea', 'S01E05', 100).current, null, 'no state yet, and not the death');
+  assert.equal(C.lookupCharacter(d, 'rhea', 'S01E05', 300).current.alive, false);
+  assert.equal(C.lookupCharacter(d, 'rhea', 'S01E05').current.alive, false, 'without a time the old episode-level behaviour stays');
+  assert.equal(C.lookupRelationships(d, 'criston', 'S01E05', 1500)[0].relation, '卫士公主');
+  assert.equal(C.lookupRelationships(d, 'criston', 'S01E05', 3400)[0].relation, '敌对');
+  assert.equal(C.relationAt(d, 'criston', 'rhaenyra', 'S01E05', 1500).relation.relation_zh, '卫士公主');
+  assert.equal(C.resolveName(d, '公主', { cursor: 'S01E05', cursorTime: 1500, speaker: 'criston' }).character_id, 'rhaenyra');
+});

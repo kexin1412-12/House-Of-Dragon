@@ -152,6 +152,119 @@ function buildNameIndex(db) {
   return { byKey, size: byKey.size };
 }
 
+// ------------------------------------------------------------------ graph
+// The character DB as a time-stamped graph, built once per DB object and then only read:
+//   terms   Map(term key → facts)                         who a word can mean
+//   nodes   Map(character → { names, states })            what a person is called / is
+//   edges   Map('from>to' → { address, relation })        directed: what A calls B, what A is to B
+//   out/in  Map(character → Set(character))               who is connected to whom
+// Every list is sorted by start, so "as of t" is a walk that stops at the first later fact.
+// A request touches only the characters it asks about — never the whole database.
+function start(f) {
+  return f.from || { episode: 'S00E00', t: 0 };
+}
+
+function buildCharacterGraph(db) {
+  const index = buildNameIndex(db);
+  const nodes = new Map();
+  const edges = new Map();
+  const out = new Map();
+  const inn = new Map();
+  const node = (id) => { if (!nodes.has(id)) nodes.set(id, { names: [], states: [] }); return nodes.get(id); };
+  const edge = (a, b) => {
+    const k = `${a}>${b}`;
+    if (!edges.has(k)) {
+      edges.set(k, { from: a, to: b, address: [], relation: [] });
+      if (!out.has(a)) out.set(a, new Set());
+      if (!inn.has(b)) inn.set(b, new Set());
+      out.get(a).add(b);
+      inn.get(b).add(a);
+    }
+    return edges.get(k);
+  };
+  for (const c of db.characters || []) {
+    const n = node(c.character_id);
+    for (const x of (c.names && c.names.also_known_as) || []) {
+      n.names.push({ text: x.text, kind: x.kind, from: x.first_at || null, until: x.valid_until || null });
+    }
+    const states = c.state_timeline || [];
+    states.forEach((st, i) => {
+      if (!st.from) return;
+      const next = states[i + 1];
+      n.states.push({
+        state: st,
+        from: { episode: st.from, t: Number.isFinite(st.triggered_at_time) ? st.triggered_at_time : 0 },
+        until: next && next.from ? { episode: next.from, t: Number.isFinite(next.triggered_at_time) ? next.triggered_at_time : 0 } : null,
+      });
+    });
+  }
+  for (const a of db.address_terms || []) {
+    edge(a.from, a.to).address.push({ term: a.term, kind: a.kind || null, from: a.first_at || null, until: a.valid_until || null });
+  }
+  for (const r of db.relationships || []) {
+    const tl = (r.timeline || []).filter(e => e && e.from)
+      .map(e => ({ entry: e, from: { episode: e.from, t: Number.isFinite(e.triggered_at_time) ? e.triggered_at_time : 0 } }))
+      .sort((x, y) => cmp(x.from, y.from));
+    tl.forEach((x, i) => { x.until = tl[i + 1] ? tl[i + 1].from : null; });
+    edge(r.source, r.target).relation.push(...tl);
+  }
+  for (const n of nodes.values()) { n.names.sort((x, y) => cmp(start(x), start(y))); n.states.sort((x, y) => cmp(x.from, y.from)); }
+  for (const e of edges.values()) e.address.sort((x, y) => cmp(start(x), start(y)));
+  return { index, nodes, edges, out, in: inn };
+}
+
+// Facts of a start-sorted list that hold at `at`.
+function liveAt(list, at) {
+  const res = [];
+  for (const f of list) {
+    if (f.from && cmp(f.from, at) > 0) break;
+    if (!f.until || cmp(f.until, at) > 0) res.push(f);
+  }
+  return res;
+}
+
+const graphQueries = {
+  // what a character is called at `at`
+  namesOf(g, id, at) {
+    const n = g.nodes.get(id);
+    return n ? liveAt(n.names.filter(x => x.from), at) : [];
+  },
+  // the state-timeline entry in force at `at` (null before the first one)
+  stateOf(g, id, at) {
+    const n = g.nodes.get(id);
+    const live = n ? liveAt(n.states, at) : [];
+    return live.length ? live[live.length - 1].state : null;
+  },
+  // directed edge a → b at `at`: how a addresses b, and what a is to b
+  edge(g, a, b, at) {
+    const e = g.edges.get(`${a}>${b}`);
+    if (!e) return null;
+    const rel = liveAt(e.relation, at);
+    return { from: a, to: b, address: liveAt(e.address.filter(x => x.from), at).map(x => x.term), relation: rel.length ? rel[rel.length - 1].entry : null };
+  },
+  // everyone connected to `id` (either direction) by a fact that holds at `at`
+  neighbors(g, id, at) {
+    const res = new Set();
+    for (const b of g.out.get(id) || []) { const e = graphQueries.edge(g, id, b, at); if (e && (e.relation || e.address.length)) res.add(b); }
+    for (const a of g.in.get(id) || []) { const e = graphQueries.edge(g, a, id, at); if (e && (e.relation || e.address.length)) res.add(a); }
+    return [...res];
+  },
+  // the name sheet for the people in a scene: only their own nodes and incoming edges are read
+  sheet(g, ids, at, nameOf) {
+    const res = [];
+    for (const id of new Set(ids || [])) {
+      const aka = graphQueries.namesOf(g, id, at).map(x => x.text);
+      const called = [];
+      for (const a of g.in.get(id) || []) {
+        const e = g.edges.get(`${a}>${id}`);
+        for (const x of liveAt(e.address.filter(y => y.from), at)) called.push({ by: nameOf(a), term: x.term });
+      }
+      if (aka.length || called.length) res.push({ character_id: id, name: nameOf(id), also_known_as: aka, called });
+    }
+    return res;
+  },
+};
+
 // Terms that point at more than one character. `hard` ones collide as plain names or
 // spellings (a data error to fix); the rest are context-dependent by nature (陛下, 公主).
 function indexReport(index) {
@@ -254,4 +367,4 @@ function scanSubtitles(index, cues, { episode, sceneOf }) {
   return out;
 }
 
-module.exports = { closeByEvents, buildNameIndex, indexReport, resolveName, scanSubtitles, holdsAt, cmp, norm };
+module.exports = { buildCharacterGraph, graphQueries, liveAt, closeByEvents, buildNameIndex, indexReport, resolveName, scanSubtitles, holdsAt, cmp, norm };

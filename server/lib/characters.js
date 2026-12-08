@@ -62,15 +62,22 @@ function inRange(entry, cursor) {
 }
 
 /** 只保留 from <= cursor 的条目（含 to 可超出 cursor 的——身份"持续"）；剔除 from > cursor */
-function filterPast(timeline, cursor) {
+// With cursorTime, an entry of the cursor's own episode that names the second it happens
+// (triggered_at_time) is in the past only once that second has played — otherwise a death or a
+// broken relationship of this episode would be visible from its first frame.
+function filterPast(timeline, cursor, cursorTime) {
   if (!Array.isArray(timeline)) return [];
   if (!cursor) return [...timeline];
-  return timeline.filter(e => !e.from || e.from <= cursor);
+  return timeline.filter((e) => {
+    if (e.from && e.from > cursor) return false;
+    if (Number.isFinite(cursorTime) && e.from === cursor && Number.isFinite(e.triggered_at_time) && e.triggered_at_time > cursorTime) return false;
+    return true;
+  });
 }
 
 /** 当前生效（命中 cursor 区间）的最近一条；没有则取已发生中最晚的一条 */
-function currentEntry(timeline, cursor) {
-  const past = filterPast(timeline, cursor);
+function currentEntry(timeline, cursor, cursorTime) {
+  const past = filterPast(timeline, cursor, cursorTime);
   if (past.length === 0) return null;
   const hit = past.find(e => inRange(e, cursor));
   if (hit) return hit;
@@ -92,7 +99,7 @@ function currentActorVersion(character, cursor) {
  *   - alive 默认 true（除非已显式标 false 且时间在 cursor 之前）
  *   - 不暴露未来称号、阵营、死亡
  */
-function lookupCharacter(db, characterId, cursor) {
+function lookupCharacter(db, characterId, cursor, cursorTime) {
   const ch = findCharacter(db, characterId);
   if (!ch) return null;
   const actor = currentActorVersion(ch, cursor);
@@ -112,8 +119,8 @@ function lookupCharacter(db, characterId, cursor) {
     return { ...baseline, current: null, history_count: 0, spoiler_safety: 'no_cursor' };
   }
 
-  const state = currentEntry(ch.state_timeline, cursor);
-  const pastStates = filterPast(ch.state_timeline, cursor);
+  const state = currentEntry(ch.state_timeline, cursor, cursorTime);
+  const pastStates = filterPast(ch.state_timeline, cursor, cursorTime);
   return {
     ...baseline,
     current: state ? {
@@ -134,13 +141,13 @@ function lookupCharacter(db, characterId, cursor) {
  * 去重：同一对人在 db.relationships[] 里可能有多条（双向 / 分阶段），都同时 active
  * 时保留 from 最晚的那条（最具体 / 最新的状态）。否则关系图会重复出现同一个对手。
  */
-function lookupRelationships(db, characterId, cursor) {
+function lookupRelationships(db, characterId, cursor, cursorTime) {
   const byOther = new Map();
   for (const rel of db.relationships || []) {
     if (rel.source !== characterId && rel.target !== characterId) continue;
     const otherId = rel.source === characterId ? rel.target : rel.source;
     const direction = rel.source === characterId ? 'outgoing' : 'incoming';
-    const active = currentEntry(rel.timeline, cursor);
+    const active = currentEntry(rel.timeline, cursor, cursorTime);
     if (!active) continue;
     const candidate = {
       with: otherId,
@@ -169,11 +176,11 @@ function lookupRelationships(db, characterId, cursor) {
  * relationship-event-agent 写入的字段；不存在则返回 null。
  * 同 lookupCharacter 一样：cursor 缺失 → 不暴露任何动机（spoiler-safe）。
  */
-function lookupMotivation(db, characterId, cursor) {
+function lookupMotivation(db, characterId, cursor, cursorTime) {
   if (!cursor) return null;
   const ch = findCharacter(db, characterId);
   if (!ch || !Array.isArray(ch.motivations_timeline)) return null;
-  const active = currentEntry(ch.motivations_timeline, cursor);
+  const active = currentEntry(ch.motivations_timeline, cursor, cursorTime);
   if (!active) return null;
   return {
     motivation: active.motivation_zh || null,
@@ -212,7 +219,7 @@ function pickDragonPortraitUrl(dragonId) {
  * - 如果角色有多条"对方是龙"的关系（极少），返回最先匹配的一条
  * - 没有则返回 null
  */
-function findCompanionByTag(db, characterId, cursor, tag) {
+function findCompanionByTag(db, characterId, cursor, tag, cursorTime) {
   if (!characterId || !tag) return null;
   for (const rel of db.relationships || []) {
     if (rel.source !== characterId && rel.target !== characterId) continue;
@@ -220,7 +227,7 @@ function findCompanionByTag(db, characterId, cursor, tag) {
     const otherCard = findCharacter(db, otherId);
     if (!otherCard) continue;
     if (!Array.isArray(otherCard.tags) || !otherCard.tags.includes(tag)) continue;
-    const active = currentEntry(rel.timeline, cursor);
+    const active = currentEntry(rel.timeline, cursor, cursorTime);
     if (!active) continue;
     // tag === 'dragon' 时附上 dragon 肖像；其它 tag 暂未启用图片渠道
     const portrait_url = tag === 'dragon' ? pickDragonPortraitUrl(otherId) : null;
@@ -315,36 +322,32 @@ function pickPortraitUrl(characterId, actorVersion) {
 // once its first appearance is at or before (cursor episode, cursorTime). Without a cursor
 // nothing is returned (fail closed — a title or nickname can itself be a spoiler).
 //   [{ character_id, name, also_known_as: [text], called: [{ by, term }] }]
+// The character DB as a time-stamped graph (lib/names/temporal.js), built once per DB object.
+// Lookups below read single nodes and edges of it — no request scans the whole database.
+const GRAPHS = new WeakMap();
+function characterGraph(db) {
+  if (!db) return null;
+  if (!GRAPHS.has(db)) GRAPHS.set(db, require('./names/temporal').buildCharacterGraph(db));
+  return GRAPHS.get(db);
+}
+
+function position(cursor, cursorTime) {
+  return { episode: cursor, t: Number.isFinite(cursorTime) ? cursorTime : -1 };
+}
+
 function nameSheet(db, ids, cursor, cursorTime) {
   if (!db || !cursor) return [];
-  const { holdsAt } = require('./names/temporal');
-  const at = { episode: cursor, t: Number.isFinite(cursorTime) ? cursorTime : -1 };
-  // a name counts from the line that first uses it until a plot event closes it
-  const live = (x) => x.first_at && holdsAt({ from: x.first_at, until: x.valid_until || null }, at);
-  const nameOf = (id) => (findCharacter(db, id) || {}).display_name_zh || id;
-  const out = [];
-  for (const id of new Set(ids || [])) {
-    const c = findCharacter(db, id);
-    if (!c) continue;
-    const aka = ((c.names && c.names.also_known_as) || []).filter(live).map(x => x.text);
-    const called = (db.address_terms || [])
-      .filter(a => a.to === id && live(a))
-      .map(a => ({ by: nameOf(a.from), term: a.term }));
-    if (!aka.length && !called.length) continue;
-    out.push({ character_id: id, name: c.display_name_zh, also_known_as: aka, called });
-  }
-  return out;
+  const { graphQueries } = require('./names/temporal');
+  return graphQueries.sheet(characterGraph(db), ids, position(cursor, cursorTime),
+    (id) => (findCharacter(db, id) || {}).display_name_zh || id);
 }
 
-// The derived name index for a character DB (rebuilt when the DB object changes).
-const NAME_INDEX = new WeakMap();
 function nameIndex(db) {
-  if (!db) return null;
-  if (!NAME_INDEX.has(db)) NAME_INDEX.set(db, require('./names/temporal').buildNameIndex(db));
-  return NAME_INDEX.get(db);
+  const g = characterGraph(db);
+  return g ? g.index : null;
 }
 
-// Who `term` means at the cursor, given who speaks and who is present (lib/names/temporal.js).
+// Who `term` means at the cursor, given who speaks and who is present.
 function resolveName(db, term, { cursor, cursorTime, speaker, present } = {}) {
   const index = nameIndex(db);
   if (!index) return { status: 'unknown', candidates: [], entries: [] };
@@ -353,10 +356,18 @@ function resolveName(db, term, { cursor, cursorTime, speaker, present } = {}) {
   });
 }
 
+// What `a` is to `b` and how `a` addresses `b`, at the exact second.
+function relationAt(db, a, b, cursor, cursorTime) {
+  if (!db || !cursor) return null;
+  return require('./names/temporal').graphQueries.edge(characterGraph(db), a, b, position(cursor, cursorTime));
+}
+
 module.exports = {
   nameSheet,
   nameIndex,
   resolveName,
+  relationAt,
+  characterGraph,
   loadCharacterDb,
   loadRoleplayProfiles,
   lookupRoleplayProfile,

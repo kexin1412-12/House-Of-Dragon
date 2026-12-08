@@ -162,7 +162,7 @@ function enrichCharacters(kb, sceneCharacters, cursorTime) {
       house: card.house,
       current_actor: card.current_actor,
       current_status: card.current,
-      relationships: charactersLib.lookupRelationships(db, raw.id, cursor),
+      relationships: charactersLib.lookupRelationships(db, raw.id, cursor, cursorTime),
       cursor_used: cursor,
     };
   });
@@ -917,7 +917,7 @@ function register(app) {
     const out = onScreen.map(item => {
       const id = item.character_id || item.id;
       if (!db) return { character_id: id, display_name: id, short_identity: null, bbox: item.bbox || null };
-      const card = charactersLib.lookupCharacter(db, id, cursor);
+      const card = charactersLib.lookupCharacter(db, id, cursor, cursorTime);
       if (!card) return { character_id: id, display_name: id, short_identity: null, bbox: item.bbox || null };
       const identity = card.short_identity || card.current?.title || card.house || null;
       return {
@@ -990,10 +990,10 @@ function register(app) {
 
     const cursorTime = normalizeTime(t);
     const cursor = charactersLib.cursorAtTime(kb, cursorTime);
-    const card = charactersLib.lookupCharacter(db, characterId, cursor);
+    const card = charactersLib.lookupCharacter(db, characterId, cursor, cursorTime);
     if (!card) return res.json({ has_kb: true, has_character_db: true, character: null });
 
-    const relationships = charactersLib.lookupRelationships(db, characterId, cursor);
+    const relationships = charactersLib.lookupRelationships(db, characterId, cursor, cursorTime);
     const relWithNames = relationships.map(r => {
       const other = charactersLib.findCharacter(db, r.with);
       return {
@@ -1030,19 +1030,19 @@ function register(app) {
       heroId = (mains.find(c => c.character_id === 'rhaenyra_targaryen') || mains[0] || db.characters[0]).character_id;
     }
 
-    const heroCard = charactersLib.lookupCharacter(db, heroId, cursor);
+    const heroCard = charactersLib.lookupCharacter(db, heroId, cursor, cursorTime);
     if (!heroCard) {
       return res.json({ has_kb: !!kb, has_character_db: true, cursor_used: cursor, hero: null, edges: [] });
     }
     const heroVersion = heroCard.current_actor?.version || null;
     const heroPortrait = charactersLib.pickPortraitUrl(heroId, heroVersion);
 
-    const rels = charactersLib.lookupRelationships(db, heroId, cursor);
+    const rels = charactersLib.lookupRelationships(db, heroId, cursor, cursorTime);
     const edges = rels
       // 龙不再是关系图的"边"。改成节点的 companion 属性，下面单独挂。
       .filter(r => !charactersLib.characterHasTag(db, r.with, 'dragon'))
       .map(r => {
-        const otherCard = charactersLib.lookupCharacter(db, r.with, cursor);
+        const otherCard = charactersLib.lookupCharacter(db, r.with, cursor, cursorTime);
         const version = otherCard?.current_actor?.version || null;
         const portrait = charactersLib.pickPortraitUrl(r.with, version);
         return {
@@ -1277,7 +1277,7 @@ function register(app) {
         } catch { /* season metadata is an optional recovery source */ }
       }
       const allCharacterDictionary = db ? (db.characters || []).map(c => {
-        const card = charactersLib.lookupCharacter(db, c.character_id, cursor);
+        const card = charactersLib.lookupCharacter(db, c.character_id, cursor, prepared.cursorTime);
         return {
           character_id: c.character_id,
           display_name: c.display_name_zh,
@@ -1483,7 +1483,7 @@ function register(app) {
       if (db && onScreenList.length >= 2) {
         const seen = new Set();
         for (const aId of onScreenList) {
-          const aRels = charactersLib.lookupRelationships(db, aId, cursor);
+          const aRels = charactersLib.lookupRelationships(db, aId, cursor, prepared.cursorTime);
           for (const r of aRels) {
             if (!sceneCharIds.has(r.with)) continue;
             const pairKey = [aId, r.with].sort().join('|');
@@ -1698,7 +1698,7 @@ ${JSON.stringify(prepared.context, null, 2)}
       ? (cardConfig.protagonist_labels || ['当前身份', '当前目标', '当前立场', '最近事件'])
       : (cardConfig.default_labels || ['当前身份', '当前目标', '关键关系', '最近事件']);
 
-    const safeCard = charactersLib.lookupCharacter(db, characterId, cursor);
+    const safeCard = charactersLib.lookupCharacter(db, characterId, cursor, cursorTime);
     if (!safeCard) {
       return res.status(404).json({ error: 'character not in db', character_id: characterId });
     }
@@ -1708,7 +1708,7 @@ ${JSON.stringify(prepared.context, null, 2)}
     const current = safeCard.current || null;
 
     // 关系：取所有有效关系，重点找「与主角」那条（仅当 char 不是主角时）
-    const allRels = charactersLib.lookupRelationships(db, characterId, cursor);
+    const allRels = charactersLib.lookupRelationships(db, characterId, cursor, cursorTime);
     const relWithNames = allRels.map(r => {
       const other = charactersLib.findCharacter(db, r.with);
       return {
@@ -1860,7 +1860,7 @@ ${factMaterial}
     const db = getCharacterDb(showId);
     if (!db) return res.status(503).json({ error: 'character db missing' });
 
-    const safeCard = charactersLib.lookupCharacter(db, characterId, cursor);
+    const safeCard = charactersLib.lookupCharacter(db, characterId, cursor, cursorTime);
     if (!safeCard) {
       return res.status(404).json({ error: 'character not in db', character_id: characterId });
     }
@@ -1877,7 +1877,7 @@ ${factMaterial}
     }));
 
     // 关系（cursor-filtered）：取 top 3 张力最强的（按 intensity_delta 绝对值或显示意义）
-    const allRels = charactersLib.lookupRelationships(db, characterId, cursor);
+    const allRels = charactersLib.lookupRelationships(db, characterId, cursor, cursorTime);
     const relsWithNames = allRels.map(r => {
       const other = charactersLib.findCharacter(db, r.with);
       return {
@@ -2101,7 +2101,7 @@ ${factMaterial}
       if (!profile) continue;
       // 当前 episode 必须有 boundary，否则放走会剧透
       if (!profile.info_boundary_per_episode || !profile.info_boundary_per_episode[episode]) continue;
-      const card = db ? charactersLib.lookupCharacter(db, id, cursor) : null;
+      const card = db ? charactersLib.lookupCharacter(db, id, cursor, cursorTime) : null;
       out.push({
         character_id: id,
         display_name: card?.display_name || id,
