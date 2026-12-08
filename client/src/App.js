@@ -12,14 +12,7 @@ import MemeToggle from './MemeToggle';
 import InPlayerLoreCard from './InPlayerLoreCard';
 import FavoritesView from './FavoritesView';
 import DEMO_VIDEOS from './demoVideos';
-import StanceCard from './StanceCard';
-import useStanceTriggers from './useStanceTriggers';
 import { getEpisodeConfig } from './episodes';
-import {
-  recordFactionChoice,
-  recordRecallResolution,
-  getChoices as getStanceChoices,
-} from './stanceStore';
 
 const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 // 视频源 CDN：生产环境一般是 Cloudflare R2；不设时回落到本地 Express 的 /uploads
@@ -59,27 +52,6 @@ function getVideoSubtitleTracks(video) {
 
 function videoEpisodeTag(video) {
   return video?.episodeTag || episodeTag(video?.filename);
-}
-
-// 从 allTriggers + localStorage 选择记录拼出 AgentPanel "你的立场推演" 入口列表。
-// 一项 = { trigger, choice }；只收 (a) trigger 配了 speculation.by_option (b) 用户
-// 投的那个 option_id 在 by_option 里 —— 即 "与剧情不一样" 的选项。投了 canonical
-// 那项不入这里。
-function computeSpeculationEntries(allTriggers) {
-  if (!allTriggers || allTriggers.length === 0) return [];
-  const choices = getStanceChoices();
-  const choiceByTrigger = {};
-  for (const c of choices) choiceByTrigger[c.trigger_id] = c;
-  const out = [];
-  for (const tg of allTriggers) {
-    const byOpt = tg.speculation?.by_option;
-    if (!byOpt) continue;
-    const ch = choiceByTrigger[tg.trigger_id];
-    if (!ch) continue;
-    if (!byOpt[ch.option_id]) continue;  // canonical / 非 by_option → 跳过
-    out.push({ trigger: tg, choice: ch });
-  }
-  return out;
 }
 
 const HOME_NAV = [
@@ -576,9 +548,6 @@ function TencentPlayer({
   const [aiSessionId] = useState(() => typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `s-${Date.now()}-${Math.random().toString(36).slice(2,8)}`);
   const [aiInput, setAiInput] = useState('');
   const [aiDepth, setAiDepth] = useState('brief'); // 'brief' | 'deep'
-  // 立场推演会话：null = 未开启；活跃时 free-text + chip 都路由到 /continue 端点
-  // history 是 [{role:'user'|'assistant', content}] —— 给 server 续推 prompt 用
-  const [speculationThread, setSpeculationThread] = useState(null);
   // 全屏模式：右边浮一个 icon 按钮，点击展开 AgentPanel 抽屉
   // （非全屏时 aside 里那块 chat 还在原位，无需此抽屉）
   const [aiChatOpen, setAiChatOpen] = useState(false);
@@ -614,65 +583,6 @@ function TencentPlayer({
   const [isFullscreen, setIsFullscreen] = useState(false);
   // 全屏 / 放大模式下被 SceneHotspots 触发的设定百科 id（独立于外栏的 pendingExpandLoreId）
   const [inlineLoreId, setInlineLoreId] = useState(null);
-
-  // ─── 立场追踪 / Stance Tracking ───────────────────────────────────────
-  // 关键转折点（戴蒙杀妻 / 私奔 / 绿裙登场）触发立场选择卡。选择存 localStorage。
-  // 形态：画面左下角小浮层，**不暂停视频、不蒙黑** —— 看见就选，没看见就过。
-  // 总开关跟共谋模式绑在一起：conspiratorMode=false 时整组功能下线。
-  const stance = useStanceTriggers({ videoId: aiKb, videoRef, enabled: conspiratorMode });
-
-  // 立场推演 —— 不再走单独的模态，结果直接喷到 AI 对话流里。
-  // 推演的 per-option eligibility 直接从 trigger.speculation.by_option 读，
-  // useStanceTriggers 拉的 trigger 配置里已经有这个字段。
-
-  // 用户在 StanceCard 里选完 —— 立刻落盘（不论后续会不会展开推演）
-  function handleStanceChoose(option) {
-    const tg = stance.activeTrigger;
-    if (!tg) return;
-    if (tg.type === 'recall') {
-      recordRecallResolution({
-        trigger_id: tg.trigger_id,
-        video_id: aiKb,
-        prior_trigger_id: tg.requires_prior_choice,
-        option_id: option.id,
-        option_label: option.label,
-        option_inner_voice: option.inner_voice,
-        scene_label: tg.scene_label,
-      });
-    } else {
-      recordFactionChoice({
-        trigger_id: tg.trigger_id,
-        video_id: aiKb,
-        option_id: option.id,
-        option_label: option.label,
-        option_inner_voice: option.inner_voice,
-        scene_label: tg.scene_label,
-      });
-    }
-    // 不在这里 dismiss —— StanceCard 自己会显示 post-vote CTA，让用户决定
-    // 是"展开推演"还是"关闭继续看"。
-  }
-
-  function handleStanceDismiss() {
-    stance.dismiss();
-  }
-
-  // 用户在 StanceCard / AgentPanel / TrajectoryChart 任一处点了"展开推演" ——
-  // 收掉立场卡，把推演直接喷到 AI 对话里（submitStanceSpeculation 自己会
-  // 打开抽屉 + 切 analysis 模式）。
-  function handleOpenSpeculation(trigger, choice) {
-    stance.dismiss();
-    submitStanceSpeculation(trigger, choice);
-  }
-
-  // 立场推演 chooser（panelMode='speculation'）用：拼一个 trigger_id → choice 的映射，
-  // 让 chooser 卡上能标"已投"/"你的票"角标。每次 render 重读一次 localStorage 即可
-  // —— 投票后立场卡 dismiss 也会触发 re-render，这里始终是新鲜的。
-  function buildVotedMap() {
-    const out = {};
-    for (const c of getStanceChoices()) out[c.trigger_id] = c;
-    return out;
-  }
 
   useEffect(() => {
     const onFs = () => {
@@ -771,9 +681,7 @@ function TencentPlayer({
   const CHAR_TURN_LIMIT = 10;
 
   // ─── 共谋者 · 机制 A：分支推演 ─────────────────────────────────
-  // 共谋者机制 A（DiegeticCue + BranchModal + branch_points / cue / list / simulate）已下线 ——
-  // 与机制 B（StanceCard）功能重叠（同一时间窗内两种推演卡）。机制 B 用结构化三选项
-  // + speculation，自由文本输入版本退场。
+  // 共谋者机制 A（DiegeticCue + BranchModal + branch_points / cue / list / simulate）已下线。
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
@@ -1095,15 +1003,9 @@ function TencentPlayer({
   function clearAiMessages() {
     setAiMessages([]);
     setAiInput('');
-    setSpeculationThread(null);
   }
 
   async function submitAiQuestion(forcedQuestion) {
-    // 立场推演会话活跃时，free-text 和 chip 都接到续推端点，让 AI 留在那条
-    // 假设世界线里继续推；用户点"结束推演"或主动 clear 才回到普通 chat。
-    if (speculationThread) {
-      return submitSpeculationFollowup(forcedQuestion);
-    }
     const candidate = typeof forcedQuestion === 'string' ? forcedQuestion : aiInput;
     const q = candidate.trim();
     if (!q) { console.warn('[submitAiQuestion] aborted: empty input'); return; }
@@ -1274,266 +1176,6 @@ function TencentPlayer({
       clearTimeout(stallTimer);
       setAiSending(false);
     }
-  }
-
-  // 立场推演 → 直接喷到 AI 对话流里（不再走单独的 SpeculationView 模态）。
-  // 用户可以在同一对话窗口里继续追问 —— LLM 看得到完整 lastExchanges。
-  // 完成时把 trigger/option/full text 落进 speculationThread，让后续 free-text
-  // + chip 路由到 /continue 端点把这条假设世界线接着推下去。
-  async function submitStanceSpeculation(trigger, choice) {
-    if (aiSending) return;
-    if (!trigger || !choice) return;
-
-    // 抽屉打开 + 切到 analysis 模态（如果在角色内心模式里）
-    setAiChatOpen(true);
-    setPanelMode('analysis');
-
-    const t = videoRef.current?.currentTime || 0;
-    const userText = `立场推演 · ${trigger.scene_label} · 你选了：${choice.option_label}`;
-
-    setAiMessages(prev => [
-      ...prev,
-      { role: 'user', text: userText, t, kind: 'speculation_request' },
-      { role: 'agent', text: '', source: 'loading', t, streaming: true, kind: 'speculation' },
-    ]);
-    // 开启 thread；history 暂为空，初轮的 assistant 输出在 finalize 时塞进去
-    setSpeculationThread({
-      triggerId: trigger.trigger_id,
-      optionId: choice.option_id,
-      scene_label: trigger.scene_label,
-      option_label: choice.option_label,
-      history: [],
-    });
-    setAiSending(true);
-
-    // 跟 submitAiQuestion 同款打字机
-    const TYPE_INTERVAL_MS = 18;
-    let queue = '';
-    let typing = false;
-    const flushChunk = (chunk) => setAiMessages(prev => {
-      const copy = prev.slice();
-      const last = copy[copy.length - 1];
-      if (last?.role === 'agent' && last.streaming) {
-        copy[copy.length - 1] = { ...last, text: last.text + chunk };
-      }
-      return copy;
-    });
-    const tick = () => {
-      if (!queue.length) { typing = false; return; }
-      const n = queue.length > 200 ? 3 : queue.length > 80 ? 2 : 1;
-      flushChunk(queue.slice(0, n));
-      queue = queue.slice(n);
-      typing = true;
-      setTimeout(tick, TYPE_INTERVAL_MS);
-    };
-    const appendDelta = (delta) => {
-      if (!delta) return;
-      queue += delta;
-      if (!typing) tick();
-    };
-    const finalizeMsg = (patch) => {
-      const apply = () => {
-        let finalText = '';
-        setAiMessages(prev => {
-          const copy = prev.slice();
-          const last = copy[copy.length - 1];
-          if (last?.role === 'agent' && last.streaming) {
-            finalText = last.text;
-            const parsedQuestions = extractOpenQuestions(finalText);
-            copy[copy.length - 1] = { ...last, streaming: false, kind: 'speculation', parsedQuestions, ...patch };
-          }
-          return copy;
-        });
-        // 把这一轮的 assistant 全文塞进 thread.history，给续推 prompt 用
-        if (finalText) {
-          setSpeculationThread(t => t ? {
-            ...t,
-            history: [...t.history, { role: 'assistant', content: finalText }],
-          } : t);
-        }
-      };
-      const wait = () => {
-        if (queue.length || typing) setTimeout(wait, 40);
-        else apply();
-      };
-      wait();
-    };
-
-    try {
-      const resp = await fetch(`${API}/api/agent/stance/speculate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          videoId: aiKb || null,
-          triggerId: trigger.trigger_id,
-          optionId: choice.option_id,
-        }),
-      });
-      if (!resp.ok || !resp.body) throw new Error(`HTTP ${resp.status}`);
-
-      const reader = resp.body.getReader();
-      const decoder = new TextDecoder('utf-8');
-      let buffer = '';
-      let source = 'llm', provider = null, model = null;
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        let sep;
-        while ((sep = buffer.indexOf('\n\n')) !== -1) {
-          const raw = buffer.slice(0, sep);
-          buffer = buffer.slice(sep + 2);
-          let evtType = 'message', dataStr = '';
-          for (const line of raw.split('\n')) {
-            if (line.startsWith('event: ')) evtType = line.slice(7).trim();
-            else if (line.startsWith('data: ')) dataStr += line.slice(6);
-          }
-          if (!dataStr) continue;
-          let data;
-          try { data = JSON.parse(dataStr); } catch { continue; }
-          if (evtType === 'text') appendDelta(data.delta || '');
-          else if (evtType === 'done') {
-            if (data.source) source = data.source;
-            if (data.provider) provider = data.provider;
-            if (data.model) model = data.model;
-            finalizeMsg({ source, provider, model });
-          }
-        }
-      }
-    } catch (err) {
-      finalizeMsg({ text: `推演中断：${err?.message || '未知错误'}`, source: 'error' });
-    } finally {
-      setAiSending(false);
-    }
-  }
-
-  // 立场推演续推：用户对开放问句继续问下去 / 自己写一句。
-  // 调 /api/agent/stance/speculate/continue，把 thread.history 一起送过去；
-  // 收到的输出再走打字机，结尾问句解析进 parsedQuestions，下一轮 chip。
-  async function submitSpeculationFollowup(forcedQuestion) {
-    const thread = speculationThread;
-    if (!thread) return;
-    if (aiSending) return;
-    const candidate = typeof forcedQuestion === 'string' ? forcedQuestion : aiInput;
-    const q = candidate.trim();
-    if (!q) return;
-    const t = videoRef.current?.currentTime || 0;
-
-    setAiMessages(prev => [
-      ...prev,
-      { role: 'user', text: q, t, kind: 'speculation_followup' },
-      { role: 'agent', text: '', source: 'loading', t, streaming: true, kind: 'speculation' },
-    ]);
-    setAiInput('');
-    setSpeculationThread(prev => prev ? {
-      ...prev,
-      history: [...prev.history, { role: 'user', content: q }],
-    } : prev);
-    setAiSending(true);
-
-    const TYPE_INTERVAL_MS = 18;
-    let queue = '';
-    let typing = false;
-    const flushChunk = (chunk) => setAiMessages(prev => {
-      const copy = prev.slice();
-      const last = copy[copy.length - 1];
-      if (last?.role === 'agent' && last.streaming) {
-        copy[copy.length - 1] = { ...last, text: last.text + chunk };
-      }
-      return copy;
-    });
-    const tick = () => {
-      if (!queue.length) { typing = false; return; }
-      const n = queue.length > 200 ? 3 : queue.length > 80 ? 2 : 1;
-      flushChunk(queue.slice(0, n));
-      queue = queue.slice(n);
-      typing = true;
-      setTimeout(tick, TYPE_INTERVAL_MS);
-    };
-    const appendDelta = (delta) => {
-      if (!delta) return;
-      queue += delta;
-      if (!typing) tick();
-    };
-    const finalizeMsg = (patch) => {
-      const apply = () => {
-        let finalText = '';
-        setAiMessages(prev => {
-          const copy = prev.slice();
-          const last = copy[copy.length - 1];
-          if (last?.role === 'agent' && last.streaming) {
-            finalText = last.text;
-            const parsedQuestions = extractOpenQuestions(finalText);
-            copy[copy.length - 1] = { ...last, streaming: false, kind: 'speculation', parsedQuestions, ...patch };
-          }
-          return copy;
-        });
-        if (finalText) {
-          setSpeculationThread(prev => prev ? {
-            ...prev,
-            history: [...prev.history, { role: 'assistant', content: finalText }],
-          } : prev);
-        }
-      };
-      const wait = () => {
-        if (queue.length || typing) setTimeout(wait, 40);
-        else apply();
-      };
-      wait();
-    };
-
-    try {
-      const resp = await fetch(`${API}/api/agent/stance/speculate/continue`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          videoId: aiKb || null,
-          triggerId: thread.triggerId,
-          optionId: thread.optionId,
-          history: thread.history,
-          question: q,
-        }),
-      });
-      if (!resp.ok || !resp.body) throw new Error(`HTTP ${resp.status}`);
-      const reader = resp.body.getReader();
-      const decoder = new TextDecoder('utf-8');
-      let buffer = '';
-      let source = 'llm', provider = null, model = null;
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        let sep;
-        while ((sep = buffer.indexOf('\n\n')) !== -1) {
-          const raw = buffer.slice(0, sep);
-          buffer = buffer.slice(sep + 2);
-          let evtType = 'message', dataStr = '';
-          for (const line of raw.split('\n')) {
-            if (line.startsWith('event: ')) evtType = line.slice(7).trim();
-            else if (line.startsWith('data: ')) dataStr += line.slice(6);
-          }
-          if (!dataStr) continue;
-          let data;
-          try { data = JSON.parse(dataStr); } catch { continue; }
-          if (evtType === 'text') appendDelta(data.delta || '');
-          else if (evtType === 'done') {
-            if (data.source) source = data.source;
-            if (data.provider) provider = data.provider;
-            if (data.model) model = data.model;
-            finalizeMsg({ source, provider, model });
-          }
-        }
-      }
-    } catch (err) {
-      finalizeMsg({ text: `续推中断：${err?.message || '未知错误'}`, source: 'error' });
-    } finally {
-      setAiSending(false);
-    }
-  }
-
-  function exitSpeculation() {
-    setSpeculationThread(null);
   }
 
   // 角色内心：流式拿三层回应（说/心/潜）+ 三个跟问选项
@@ -1763,7 +1405,6 @@ function TencentPlayer({
                 onChange={setConspiratorMode}
                 hidden={!hasRiffs}
               />
-              {/* "立场轨迹"已并入下方叙事 X 光面板的"我的立场"tab，工具栏不再单设入口。 */}
             </div>
 
             {/* 右边浮 icon → 展开 AgentPanel 抽屉（常驻，与关系图/对谈同族） */}
@@ -1812,14 +1453,6 @@ function TencentPlayer({
                       onBackToChooser={exitCharacter}
                       turnLimit={CHAR_TURN_LIMIT}
                     />
-                  ) : panelMode === 'speculation' ? (
-                    <SpeculationChooserPanel
-                      episodeLabel={episodeConfig.railLabel}
-                      triggers={stance.allTriggers}
-                      voted={buildVotedMap()}
-                      onPick={(tg, ch) => handleOpenSpeculation(tg, ch)}
-                      onExit={() => setPanelMode('analysis')}
-                    />
                   ) : (
                     <AgentPanel
                       episodeLabel={episodeConfig.railLabel}
@@ -1835,11 +1468,6 @@ function TencentPlayer({
                       setDepth={setAiDepth}
                       onClear={clearAiMessages}
                       onEnterCharacterMode={() => setPanelMode('character')}
-                      onEnterSpeculationMode={() => setPanelMode('speculation')}
-                      speculationEntries={computeSpeculationEntries(stance.allTriggers)}
-                      onOpenSpeculation={handleOpenSpeculation}
-                      speculationThread={speculationThread}
-                      onExitSpeculation={exitSpeculation}
                     />
                   )}
                 </div>
@@ -1984,19 +1612,6 @@ function TencentPlayer({
               onClose={() => setInlineLoreId(null)}
             />
 
-            {/* 立场抉择卡 / 回顾卡 —— inline 浮层，挂在共谋模式下。
-                StanceCard 自己根据 trigger.speculation.by_option[pickedId] 决定
-                投后是否显示"展开推演"CTA —— 投了 canonical 选项不出 CTA。 */}
-            {conspiratorMode && stance.activeTrigger && (
-              <StanceCard
-                trigger={stance.activeTrigger}
-                priorChoice={stance.priorChoice}
-                onChoose={handleStanceChoose}
-                onDismiss={handleStanceDismiss}
-                onOpenSpeculation={(trigger, choice) => handleOpenSpeculation(trigger, choice)}
-              />
-            )}
-
             <PlayerControls
               videoRef={videoRef}
               videoId={aiKb}
@@ -2080,14 +1695,6 @@ function TencentPlayer({
                 onBackToChooser={exitCharacter}
                 turnLimit={CHAR_TURN_LIMIT}
               />
-            ) : panelMode === 'speculation' ? (
-              <SpeculationChooserPanel
-                episodeLabel={episodeConfig.railLabel}
-                triggers={stance.allTriggers}
-                voted={buildVotedMap()}
-                onPick={(tg, ch) => handleOpenSpeculation(tg, ch)}
-                onExit={() => setPanelMode('analysis')}
-              />
             ) : (
               <AgentPanel
                 episodeLabel={episodeConfig.railLabel}
@@ -2103,11 +1710,6 @@ function TencentPlayer({
                 setDepth={setAiDepth}
                 onClear={clearAiMessages}
                 onEnterCharacterMode={() => setPanelMode('character')}
-                onEnterSpeculationMode={() => setPanelMode('speculation')}
-                speculationEntries={computeSpeculationEntries(stance.allTriggers)}
-                onOpenSpeculation={handleOpenSpeculation}
-                speculationThread={speculationThread}
-                onExitSpeculation={exitSpeculation}
               />
             )
           )}
@@ -2127,15 +1729,11 @@ function TencentPlayer({
         </aside>
       </main>
 
-      {/* 叙事 X 光 —— 视频下方常驻面板：关键事件 / 人物关系 / 本集符号 三 tab
-          额外接受立场触发点 + onOpenStance：脉络图上每个投票点会画一个对话气泡 marker，
-          点击就能弹出对应的立场卡。 */}
+      {/* 叙事 X 光 —— 视频下方常驻面板：关键事件 / 人物关系 / 本集符号 三 tab */}
       <StorylineXRay
         videoId={aiKb}
         videoRef={videoRef}
         inline
-        stanceTriggers={stance.allTriggers}
-        onOpenStance={stance.openManually}
       />
 
       {/* Floating side icons */}
@@ -2146,7 +1744,6 @@ function TencentPlayer({
       {/* 机制 A 已下线（DiegeticCue + BranchModal）。
           机制 B/C 不再全屏 —— 改成画面内浮层，挂在 .tx-player-wrap 里 */}
 
-      {/* 立场轨迹已并入叙事 X 光面板（"我的立场"tab），不再 body 级模态。 */}
 
     </div>
   );
@@ -2171,11 +1768,11 @@ function episodeTag(filename) {
   return null;
 }
 
-// 把导演注和立场推演的分层标签切成段。任何 tag 之前的纯文本视为 [事实]。
+// 把导演注的分层标签切成段。任何 tag 之前的纯文本视为 [事实]。
 // 同一 tag 重复出现的话取第一段（system prompt 里要求每个 tag 最多一次）。
 function parseTaggedAnswer(text) {
   if (!text) return [];
-  // 支持多次出现 —— 立场推演会有连续 [事实]→[解读]→[推测]→[事实]→...→[问] 分段。
+  // 支持多次出现 —— 同一段回答里可以有连续多组标签。
   // 兼容模型常见的中英文括号、括号内空格和 Markdown 加粗；标签只负责分段，不进入正文。
   const TAG_RE = /(?:\*{1,2}\s*)?(?:\[|［|【)\s*(事实|解读|关联|推测|问)\s*(?:\]|］|】)(?:\s*\*{1,2})?/g;
   const positions = [];
@@ -2201,7 +1798,7 @@ function parseTaggedAnswer(text) {
   return segments;
 }
 
-// 分层标注 → 用字体色区分。导演注深挖使用“事实 / 解读 / 关联”，立场推演仍使用“推测”。
+// 分层标注 → 用字体色区分。导演注深挖使用“事实 / 解读 / 关联”。
 // 让回答像台词流动，而不是 UI 表格。
 
 const QUICK_QUESTIONS = [
@@ -2228,22 +1825,6 @@ const VOICE_CAT = {
   '权衡': 'blue', '旧账': 'purple', '不祥': 'amber',
 };
 const STANCE_NAMES = ['王者', '血亲', '审慎', '火焰'];
-
-// 立场推演结尾的开放问句抽取：服务端 prompt 要求结尾每个问句独占一段、以 ？/? 收尾。
-// 倒着扫，连续遇到的"以问号结尾"段算开放问句，遇到非问句段就停。
-function extractOpenQuestions(text) {
-  if (!text) return [];
-  const paragraphs = String(text).split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
-  const out = [];
-  for (let i = paragraphs.length - 1; i >= 0; i--) {
-    const p = paragraphs[i];
-    if (!/[？?]$/.test(p)) break;
-    if (p.length < 6 || p.length > 200) break;
-    out.unshift(p);
-    if (out.length >= 3) break;
-  }
-  return out;
-}
 
 // 进入角色的开场流式 raw → { surface, depth }。每来一个 delta 都会调一次，
 // 必须容忍部分输出（[深层] 还没出现 / 1./2./3. 还没出现）。
@@ -2399,69 +1980,17 @@ function AgentPanel({
   depth = 'brief', setDepth = () => {},
   onClear,
   onEnterCharacterMode,
-  onEnterSpeculationMode,
-  speculationEntries = [],
-  onOpenSpeculation,
-  speculationThread = null,
-  onExitSpeculation,
   episodeLabel = 'EP',
   quickQuestions = QUICK_QUESTIONS,
   suggestions = [],
 }) {
   const weighted = depth === 'deep';
-  const inSpeculation = !!speculationThread;
-  // 在推演会话里：取最新一条 agent speculation 消息上 parser 抓出来的 1-3 个开放问句，
-  // 用它们替换默认 quick chip，让用户一点就把这条假设世界线再往下推。
-  const lastSpeculationMsg = inSpeculation
-    ? [...messages].reverse().find(m => m.role === 'agent' && m.kind === 'speculation' && !m.streaming)
-    : null;
-  const followupQuestions = (lastSpeculationMsg?.parsedQuestions || []).filter(Boolean);
-
   return (
     <div className="tx-agent-de">
       {/* 极淡侧栏页码（DE 是 01A11；这里沿用 S01·A05·turn 计数） */}
       <div className="tx-agent-de-rail" aria-hidden="true">
         <span className="tx-agent-de-page">{episodeLabel}·{String(messages.length).padStart(2, '0')}</span>
       </div>
-
-      {/* "你的立场推演" 入口行 —— 投过票且后端标记为可推演的场景才会出现这里 */}
-      {speculationEntries.length > 0 && onOpenSpeculation && (
-        <div className="tx-agent-de-spec">
-          <div className="tx-agent-de-spec-label">
-            <svg
-              className="tx-agent-de-spec-icon"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M 8 14 L 8 9" />
-              <path d="M 8 9 C 8 7 6 6 4 6 L 4 3" />
-              <path d="M 8 9 C 8 7 10 6 12 6 L 12 3" />
-              <path d="M 2.4 5 L 4 3 L 5.6 5" />
-              <path d="M 10.4 5 L 12 3 L 13.6 5" />
-            </svg>
-            你的立场推演
-            <span className="tx-agent-de-spec-count">{speculationEntries.length}</span>
-          </div>
-          <div className="tx-agent-de-spec-chips">
-            {speculationEntries.map(({ trigger, choice }) => (
-              <button
-                key={trigger.trigger_id}
-                className="tx-agent-de-spec-chip"
-                onClick={() => onOpenSpeculation(trigger, choice)}
-                title={`你投了：${choice.option_label} — 点击展开"如果走这条路"`}
-              >
-                <span className="tx-agent-de-spec-chip-scene">{trigger.scene_label}</span>
-                <span className="tx-agent-de-spec-chip-arrow">→</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* 上半区：纯阅读，纵向叙事流 —— scrollbar 走 .tx-agent-log（DE 风格 4px 细金线） */}
       <div ref={logRef} className="tx-agent-log tx-agent-de-log">
@@ -2510,37 +2039,7 @@ function AgentPanel({
           )}
         </div>
 
-        {inSpeculation && (
-          <div className="tx-agent-de-spec-active">
-            <span className="tx-agent-de-spec-active-label">
-              推演中 · {speculationThread.scene_label} · 你选了：{speculationThread.option_label}
-            </span>
-            {onExitSpeculation && (
-              <button
-                type="button"
-                className="tx-agent-de-spec-active-exit"
-                onClick={() => !sending && onExitSpeculation()}
-                disabled={sending}
-                title="结束这条假设世界线，回到普通解析"
-              >结束推演</button>
-            )}
-          </div>
-        )}
-
         <div className="tx-agent-de-chips">
-          {inSpeculation
-            ? followupQuestions.map((q, i) => (
-                <button
-                  key={`spq-${i}`}
-                  type="button"
-                  className="tx-agent-de-chip tx-agent-de-chip-spec"
-                  onClick={() => !sending && onSubmit(q)}
-                  disabled={sending}
-                  title="顺着这个问题让 AI 继续往下推"
-                >{q}</button>
-              ))
-            : (
-              <>
                 {quickQuestions.map(q => (
                   <button
                     key={q}
@@ -2560,17 +2059,6 @@ function AgentPanel({
                     title="钻进角色脑子里和 TA 对话"
                   >角色内心</button>
                 )}
-                {onEnterSpeculationMode && (
-                  <button
-                    type="button"
-                    className="tx-agent-de-chip tx-agent-de-chip-mode tx-agent-de-chip-spec-mode"
-                    onClick={() => !sending && onEnterSpeculationMode()}
-                    disabled={sending}
-                    title="不必先投票 —— 挑一个分支点，推演一条没走的路"
-                  >立场推演</button>
-                )}
-              </>
-            )}
         </div>
 
         {/* 自由输入：平面下划线，不是实色卡片 */}
@@ -2580,7 +2068,7 @@ function AgentPanel({
             value={input}
             onChange={e => setInput(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onSubmit(); } }}
-            placeholder={inSpeculation ? '继续追问，让 AI 把这条路再推一步……' : '问点什么……'}
+            placeholder="问点什么……"
             disabled={sending}
           />
           <button
@@ -2847,91 +2335,6 @@ function CharLine({ message, speakerName }) {
           {showCursor && lastIdx === 'sub' && <span className="de-cursor">▍</span>}
         </div>
       )}
-    </div>
-  );
-}
-
-/* ─── 立场推演 chooser · AgentPanel 的第三种模态 ────────────────
-   不依赖"先投票"这条路径 —— 用户随时进来，挑一个分支点 + 一个反事实
-   选项，直接走 submitStanceSpeculation。投过的选项小角标"已投"，
-   canonical 选项灰掉（"剧中走向"）。 */
-function SpeculationChooserPanel({ triggers, voted, onPick, onExit, episodeLabel = 'EP' }) {
-  const eligible = (triggers || []).filter(t => t?.speculation?.by_option);
-  return (
-    <div className="tx-agent-de tx-spec-mode">
-      <div className="tx-agent-de-rail" aria-hidden="true">
-        <span className="tx-agent-de-page">{episodeLabel}·SPEC</span>
-      </div>
-
-      <div className="tx-char-header">
-        <button className="tx-char-back" onClick={onExit} title="回到 AI 解析">‹ 解析模式</button>
-        <div className="tx-char-title">
-          <div className="tx-char-name tx-char-name-dim">本集分支 · 选一个场景，挑一条没走的路</div>
-        </div>
-      </div>
-
-      <div className="tx-spec-chooser">
-        {eligible.length === 0 ? (
-          <div className="tx-agent-de-empty">本集暂时没有可推演的分支点。</div>
-        ) : (
-          <div className="tx-spec-grid">
-            {eligible.map(tg => {
-              const userChoice = voted[tg.trigger_id];
-              const byOpt = tg.speculation?.by_option || {};
-              return (
-                <div key={tg.trigger_id} className="tx-spec-card">
-                  <div className="tx-spec-card-head">
-                    <span className="tx-spec-card-scene">{tg.scene_label}</span>
-                    {userChoice && (
-                      <span className="tx-spec-card-badge" title={`你之前投了：${userChoice.option_label}`}>
-                        已投
-                      </span>
-                    )}
-                  </div>
-                  {Array.isArray(tg.prompt_lines) && tg.prompt_lines.length > 0 && (
-                    <div className="tx-spec-card-prompt">
-                      {tg.prompt_lines.join(' ')}
-                    </div>
-                  )}
-                  <div className="tx-spec-card-options">
-                    {(tg.options || []).map(opt => {
-                      const isCanon = !!opt.is_canonical;
-                      const inByOpt = !!byOpt[opt.id];
-                      const disabled = isCanon || !inByOpt;
-                      const isYours = userChoice?.option_id === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          className={
-                            'tx-spec-opt' +
-                            (isCanon ? ' is-canonical' : '') +
-                            (isYours ? ' is-yours' : '')
-                          }
-                          onClick={() => {
-                            if (disabled) return;
-                            onPick(tg, {
-                              option_id: opt.id,
-                              option_label: opt.label,
-                              option_inner_voice: opt.inner_voice,
-                            });
-                          }}
-                          disabled={disabled}
-                          title={isCanon ? '剧情就是这么走的，没有"如果"' : `推演：${opt.label}`}
-                        >
-                          <span className="tx-spec-opt-label">{opt.label}</span>
-                          {isCanon && <span className="tx-spec-opt-tag">剧中走向</span>}
-                          {isYours && !isCanon && <span className="tx-spec-opt-tag tx-spec-opt-tag-yours">你的票</span>}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
     </div>
   );
 }

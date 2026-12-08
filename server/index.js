@@ -312,31 +312,6 @@ app.get('/api/storyline', (req, res) => {
   res.json(data);
 });
 
-// 立场追踪 / Stance Tracking —— 静态 KB 直出。
-// 触发点按 video_id 组织（每集一个 JSON）。
-// 选择本身不入服务器：anonymous + 无 DB，全部存在 client 的 localStorage。
-let _stanceTriggersCache = null;
-function loadStanceTriggers() {
-  if (_stanceTriggersCache) return _stanceTriggersCache;
-  const byVideo = {};
-  for (const { path: p } of kbPaths.eachVideoFile('stance.json')) {
-    try {
-      const j = JSON.parse(fs.readFileSync(p, 'utf8'));
-      if (j.video_id) byVideo[j.video_id] = j;
-    } catch (e) { console.warn(`[stance] skip bad triggers file ${p}:`, e.message); }
-  }
-  _stanceTriggersCache = byVideo;
-  return byVideo;
-}
-
-app.get('/api/stance/triggers', (req, res) => {
-  const videoId = req.query.videoId;
-  if (!videoId) return res.status(400).json({ error: 'videoId required' });
-  const byVideo = loadStanceTriggers();
-  const data = byVideo[videoId];
-  if (!data) return res.json({ video_id: videoId, triggers: [] });
-  res.json(data);
-});
 
 app.use((err, req, res, next) => {
   if (err instanceof multer.MulterError && err.code === 'LIMIT_FILE_SIZE') {
