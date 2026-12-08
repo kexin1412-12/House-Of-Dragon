@@ -9,7 +9,7 @@
   "characters": [
     {
       "character_id": "alicent_hightower",
-      "display_name": "阿莉森特·海塔尔",
+      "display_name": "阿莉森·海塔尔",
       "name_en": "ALICENT HIGHTOWER",
       "short_identity": "韦赛里斯一世之妻，奥托·海塔尔之女",
       "epithet": null,
@@ -50,7 +50,7 @@
     },
     {
       "character_id": "rhaenyra_targaryen",
-      "display_name": "雷尼拉·坦格利安",
+      "display_name": "雷妮拉·坦格利安",
       "name_en": "RHAENYRA TARGARYEN",
       "short_identity": "龙石岛公主，铁王座继承人",
       "epithet": "王国之光",
@@ -67,7 +67,7 @@
       "companion": {
         "character_id": "syrax",
         "display_name": "赛拉克丝",
-        "short_identity": "雷尼拉的金龙",
+        "short_identity": "雷妮拉的金龙",
         "bond_relation": "龙骑士",
         "portrait_url": "/kb/characters/dragon_refs/syrax.png"
       }
@@ -150,7 +150,7 @@
       "character_id": "aegon_targaryen_ii",
       "display_name": "伊耿二世·坦格利安",
       "name_en": "AEGON II TARGARYEN",
-      "short_identity": "韦赛里斯与阿莉森特的长子",
+      "short_identity": "韦赛里斯与阿莉森的长子",
       "epithet": null,
       "house": "Targaryen",
       "actor_version": "adult",
@@ -173,7 +173,7 @@
       "character_id": "helaena_targaryen",
       "display_name": "海拉娜·坦格利安",
       "name_en": "HELAENA TARGARYEN",
-      "short_identity": "韦赛里斯与阿莉森特之女",
+      "short_identity": "韦赛里斯与阿莉森之女",
       "epithet": null,
       "house": "Targaryen",
       "actor_version": "adult",
@@ -196,7 +196,7 @@
       "character_id": "aemond_targaryen",
       "display_name": "艾蒙德·坦格利安",
       "name_en": "AEMOND TARGARYEN",
-      "short_identity": "韦赛里斯与阿莉森特的次子",
+      "short_identity": "韦赛里斯与阿莉森的次子",
       "epithet": "弑亲者",
       "house": "Targaryen",
       "actor_version": "adult",
@@ -417,7 +417,7 @@
       "to": "daemon_targaryen",
       "kind": "blood",
       "relation": "叔侄",
-      "summary": "戴蒙是雷尼拉的叔叔。两人之间存在超越正常血亲的张力。",
+      "summary": "戴蒙是雷妮拉的叔叔。两人之间存在超越正常血亲的张力。",
       "triggered_by_scene_id": null
     },
     {
@@ -497,7 +497,7 @@
       "to": "rhaenyra_targaryen",
       "kind": "enemy",
       "relation": "公开对立",
-      "summary": "绿衣登场是阿莉森特把对雷妮拉父女轴线的告别公开化的瞬间——闺蜜→疏离→当众宣战。",
+      "summary": "绿衣登场是阿莉森把对雷妮拉父女轴线的告别公开化的瞬间——闺蜜→疏离→当众宣战。",
       "triggered_by_scene_id": "s454"
     },
     {

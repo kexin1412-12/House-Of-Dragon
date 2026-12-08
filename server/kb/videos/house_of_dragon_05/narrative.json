@@ -835,7 +835,7 @@
         }
       ],
       "title": "韦赛里斯病重返回",
-      "summary": "韦赛里斯乘船返回城堡时病情发作，侍从紧急呼叫学士并准备水蛭治疗。阿莉森特在阳台目睹了这一幕。",
+      "summary": "韦赛里斯乘船返回城堡时病情发作，侍从紧急呼叫学士并准备水蛭治疗。阿莉森在阳台目睹了这一幕。",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": null,
@@ -959,8 +959,8 @@
           "role": "actor"
         }
       ],
-      "title": "旧镇对阿莉森特的支持",
-      "summary": "阿莉森特的伯父在宴会上向她致意，并明确表示旧镇将永远支持她。",
+      "title": "旧镇对阿莉森的支持",
+      "summary": "阿莉森的伯父在宴会上向她致意，并明确表示旧镇将永远支持她。",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": null,
@@ -1019,7 +1019,7 @@
         }
       ],
       "title": "婚宴上的众人",
-      "summary": "宾客在长桌间宴饮跳舞，戴蒙独坐观察，韦赛里斯注视大厅，莱诺与乔弗里穿行人群。",
+      "summary": "宾客在长桌间宴饮跳舞，戴蒙独坐观察，韦赛里斯注视大厅，兰尼诺与乔佛里穿行人群。",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": null,
@@ -1327,7 +1327,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "奥托·海塔尔在雨中离开，阿莉森特·海塔尔试图挽留他。",
+      "statement": "奥托·海塔尔在雨中离开，阿莉森·海塔尔试图挽留他。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_002"
@@ -1391,7 +1391,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "阿莉森特·海塔尔相信了雷妮拉关于自己是清白之身的誓言。",
+      "statement": "阿莉森·海塔尔相信了雷妮拉关于自己是清白之身的誓言。",
       "speaker_id": "alicent_hightower",
       "about_event_ids": [
         "ev_002"
@@ -1419,7 +1419,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "奥托·海塔尔认为如果雷妮拉继承王位，战争就会爆发，且雷妮拉为了保全王位必须杀死阿莉森特的孩子。",
+      "statement": "奥托·海塔尔认为如果雷妮拉继承王位，战争就会爆发，且雷妮拉为了保全王位必须杀死阿莉森的孩子。",
       "speaker_id": "otto_hightower",
       "about_event_ids": [
         "ev_002"
@@ -1455,7 +1455,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "奥托·海塔尔建议阿莉森特·海塔尔让伊耿做好继承大统的准备。",
+      "statement": "奥托·海塔尔建议阿莉森·海塔尔让伊耿做好继承大统的准备。",
       "speaker_id": "otto_hightower",
       "about_event_ids": [
         "ev_002"
@@ -1539,7 +1539,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "韦赛里斯携队伍抵达高潮城时，莱诺·瓦列利安与乔弗里·朗茅斯正在院中比剑。",
+      "statement": "韦赛里斯携队伍抵达高潮城时，兰尼诺·瓦列利安与乔佛里·乔佛里正在院中比剑。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_003"
@@ -1557,7 +1557,7 @@
           "scene_id": "s008",
           "start": 522.731,
           "end": 590.231,
-          "quote": "韦赛里斯携队伍抵达高潮城，莱诺与乔弗里正在院中比剑。",
+          "quote": "韦赛里斯携队伍抵达高潮城，兰尼诺与乔佛里正在院中比剑。",
           "precision": "exact"
         }
       ]
@@ -1679,7 +1679,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "拉里斯·斯壮愿意成为阿莉森特·海塔尔的盟友。",
+      "statement": "拉里斯·斯壮愿意成为阿莉森·海塔尔的盟友。",
       "speaker_id": "larys_strong",
       "about_event_ids": [
         "ev_003"
@@ -1743,7 +1743,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "阿莉森特·海塔尔听到大学士给雷妮拉送茶的消息后神色凝重。",
+      "statement": "阿莉森·海塔尔听到大学士给雷妮拉送茶的消息后神色凝重。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_003"
@@ -2031,7 +2031,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "拉里斯·斯壮向阿莉森特·海塔尔提议结盟。",
+      "statement": "拉里斯·斯壮向阿莉森·海塔尔提议结盟。",
       "speaker_id": "larys_strong",
       "about_event_ids": [
         "ev_004"
@@ -2059,7 +2059,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "阿莉森特·海塔尔表示自己作为王后不缺盟友。",
+      "statement": "阿莉森·海塔尔表示自己作为王后不缺盟友。",
       "speaker_id": "alicent_hightower",
       "about_event_ids": [
         "ev_004"
@@ -2143,7 +2143,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "雷妮拉与莱诺在海滩同行。",
+      "statement": "雷妮拉与兰尼诺在海滩同行。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_005"
@@ -2171,7 +2171,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "雷妮拉表示如果必须要嫁人，她很高兴能嫁给莱诺。",
+      "statement": "雷妮拉表示如果必须要嫁人，她很高兴能嫁给兰尼诺。",
       "speaker_id": "rhaenyra_targaryen",
       "about_event_ids": [
         "ev_005"
@@ -2199,7 +2199,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "莱诺表示比起鹅肉，他更喜欢烤鸭。",
+      "statement": "兰尼诺表示比起鹅肉，他更喜欢烤鸭。",
       "speaker_id": "laenor_velaryon",
       "about_event_ids": [
         "ev_005"
@@ -2367,7 +2367,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "科利斯认为蕾妮丝本该是七大王国的女王。",
+      "statement": "科利斯认为雷妮丝本该是七大王国的女王。",
       "speaker_id": "corlys_velaryon",
       "about_event_ids": [
         "ev_005"
@@ -2395,7 +2395,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "兰尼诺·瓦列利安与乔佛里·朗茅斯在海边沙丘草丛中亲吻亲热。",
+      "statement": "兰尼诺·瓦列利安与乔佛里·乔佛里在海边沙丘草丛中亲吻亲热。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_005"
@@ -2649,7 +2649,7 @@
           "scene_id": "s016",
           "start": 1678.913,
           "end": 1708.813,
-          "quote": "一艘船驶向海岸城堡；阿莉森特在阳台俯视庭院，患病的韦赛里斯抵达",
+          "quote": "一艘船驶向海岸城堡；阿莉森在阳台俯视庭院，患病的韦赛里斯抵达",
           "precision": "exact"
         }
       ]
@@ -2687,7 +2687,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "阿莉森特·海塔尔在阳台俯视庭院，看到了韦赛里斯抵达的场景。",
+      "statement": "阿莉森·海塔尔在阳台俯视庭院，看到了韦赛里斯抵达的场景。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_015"
@@ -2705,7 +2705,7 @@
           "scene_id": "s016",
           "start": 1678.913,
           "end": 1708.813,
-          "quote": "阿莉森特在阳台俯视庭院，患病的韦赛里斯抵达",
+          "quote": "阿莉森在阳台俯视庭院，患病的韦赛里斯抵达",
           "precision": "exact"
         }
       ]
@@ -2743,7 +2743,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "阿莉森特·海塔尔表示，在戴蒙归来那晚，有关于雷妮拉公主发生有违道德之事的谣言。",
+      "statement": "阿莉森·海塔尔表示，在戴蒙归来那晚，有关于雷妮拉公主发生有违道德之事的谣言。",
       "speaker_id": "alicent_hightower",
       "about_event_ids": [
         "ev_007"
@@ -2799,7 +2799,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "克里斯顿·科尔请求阿莉森特·海塔尔直接处死他，而不是阉割或折磨他。",
+      "statement": "克里斯顿·科尔请求阿莉森·海塔尔直接处死他，而不是阉割或折磨他。",
       "speaker_id": "criston_cole",
       "about_event_ids": [
         "ev_007"
@@ -3175,7 +3175,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "韦赛里斯解释王后阿莉森特还在为庆祝活动做准备，因此未能及时出席。",
+      "statement": "韦赛里斯解释王后阿莉森还在为庆祝活动做准备，因此未能及时出席。",
       "speaker_id": "viserys_targaryen",
       "about_event_ids": [
         "ev_008"
@@ -3463,7 +3463,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "阿莉森特身着绿裙入场，打断了韦赛里斯的致辞。",
+      "statement": "阿莉森身着绿裙入场，打断了韦赛里斯的致辞。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_008"
@@ -3481,7 +3481,7 @@
           "scene_id": "s025",
           "start": 2507.613,
           "end": 2588.713,
-          "quote": "阿莉森特着绿裙入场打断致辞",
+          "quote": "阿莉森着绿裙入场打断致辞",
           "precision": "exact"
         }
       ]
@@ -3519,7 +3519,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "阿莉森特向雷尼拉道贺，称其有福气。",
+      "statement": "阿莉森向雷妮拉道贺，称其有福气。",
       "speaker_id": "alicent_hightower",
       "about_event_ids": [
         "ev_008"
@@ -3547,7 +3547,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "韦赛里斯宣布雷尼拉与兰尼诺将举行王室婚礼。",
+      "statement": "韦赛里斯宣布雷妮拉与兰尼诺将举行王室婚礼。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_008"
@@ -3565,7 +3565,7 @@
           "scene_id": "s026",
           "start": 2588.713,
           "end": 2793.913,
-          "quote": "韦赛里斯恢复致辞，宣布雷尼拉与兰尼诺将举行王室婚礼，并安排七天比武和盛宴。",
+          "quote": "韦赛里斯恢复致辞，宣布雷妮拉与兰尼诺将举行王室婚礼，并安排七天比武和盛宴。",
           "precision": "exact"
         }
       ]
@@ -3603,7 +3603,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "旧镇永远支持阿莉森特。",
+      "statement": "旧镇永远支持阿莉森。",
       "speaker_id": "guest_alicent_uncle",
       "about_event_ids": [
         "ev_018"
@@ -3631,7 +3631,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "阿莉森特的伯父曾担心她在失去父亲庇护后会在君临城枯萎，但她依旧傲然挺立。",
+      "statement": "阿莉森的伯父曾担心她在失去父亲庇护后会在君临城枯萎，但她依旧傲然挺立。",
       "speaker_id": "guest_alicent_uncle",
       "about_event_ids": [
         "ev_018"
@@ -3759,7 +3759,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "戴蒙·坦格利安计划在雷尼拉大婚后飞往鹰巢城向简妮夫人呈请继承权。",
+      "statement": "戴蒙·坦格利安计划在雷妮拉大婚后飞往鹰巢城向简妮夫人呈请继承权。",
       "speaker_id": "daemon_targaryen",
       "about_event_ids": [
         "ev_009"
@@ -3787,7 +3787,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "宾客在长桌间宴饮跳舞，莱诺与乔弗里等人穿行人群。",
+      "statement": "宾客在长桌间宴饮跳舞，兰尼诺与乔佛里等人穿行人群。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_019"
@@ -3813,7 +3813,7 @@
           "scene_id": "s030",
           "start": 2927.713,
           "end": 2979.713,
-          "quote": "莱诺与乔弗里等人穿行人群",
+          "quote": "兰尼诺与乔佛里等人穿行人群",
           "precision": "exact"
         }
       ]
@@ -3963,7 +3963,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "雷妮拉知道莱诺的秘密，而莱诺现在也知道了雷妮拉的秘密。",
+      "statement": "雷妮拉知道兰尼诺的秘密，而兰尼诺现在也知道了雷妮拉的秘密。",
       "speaker_id": "joffrey_lonmouth",
       "about_event_ids": [
         "ev_010"
@@ -3991,7 +3991,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "乔弗里·朗茅斯向值守的克里斯顿·科尔自报身份，并提议互相保护并保守秘密。",
+      "statement": "乔佛里·乔佛里向值守的克里斯顿·科尔自报身份，并提议互相保护并保守秘密。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_010"
@@ -4009,7 +4009,7 @@
           "scene_id": "s032",
           "start": 3046.713,
           "end": 3131.713,
-          "quote": "乔弗里向值守的克里斯顿自报身份，点明两人各自珍爱兰尼诺和雷妮拉，提议互相保护并保守秘密。",
+          "quote": "乔佛里向值守的克里斯顿自报身份，点明两人各自珍爱兰尼诺和雷妮拉，提议互相保护并保守秘密。",
           "precision": "exact"
         }
       ]
@@ -4019,7 +4019,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "乔弗里·朗茅斯表示自己很珍爱兰尼诺爵士。",
+      "statement": "乔佛里·乔佛里表示自己很珍爱兰尼诺爵士。",
       "speaker_id": "joffrey_lonmouth",
       "about_event_ids": [
         "ev_010"
@@ -4047,7 +4047,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "乔弗里·朗茅斯表示他知道克里斯顿·科尔很珍爱雷妮拉公主。",
+      "statement": "乔佛里·乔佛里表示他知道克里斯顿·科尔很珍爱雷妮拉公主。",
       "speaker_id": "joffrey_lonmouth",
       "about_event_ids": [
         "ev_010"
@@ -4075,7 +4075,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "乔弗里·朗茅斯认为如果秘密得以保守，他们都会安全无虞。",
+      "statement": "乔佛里·乔佛里认为如果秘密得以保守，他们都会安全无虞。",
       "speaker_id": "joffrey_lonmouth",
       "about_event_ids": [
         "ev_010"
@@ -4215,7 +4215,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "婚宴现场发生混乱，克里斯顿·科尔将乔弗里·朗茅斯按在地上暴打。",
+      "statement": "婚宴现场发生混乱，克里斯顿·科尔将乔佛里·乔佛里按在地上暴打。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_010"
@@ -4233,7 +4233,7 @@
           "scene_id": "s034",
           "start": 3229.713,
           "end": 3397.413,
-          "quote": "随后人群大乱；克里斯顿将乔弗里按在地上暴打",
+          "quote": "随后人群大乱；克里斯顿将乔佛里按在地上暴打",
           "precision": "exact"
         }
       ]
@@ -4243,7 +4243,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "莱诺·瓦列利安试图阻止克里斯顿·科尔殴打乔弗里·朗茅斯。",
+      "statement": "兰尼诺·瓦列利安试图阻止克里斯顿·科尔殴打乔佛里·乔佛里。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_010"
@@ -4261,7 +4261,7 @@
           "scene_id": "s034",
           "start": 3229.713,
           "end": 3397.413,
-          "quote": "莱诺试图阻止",
+          "quote": "兰尼诺试图阻止",
           "precision": "exact"
         }
       ]
@@ -4327,7 +4327,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "克里斯顿在鱼梁木下念诵七神祷词、割掌准备自尽，被阿莉森特发现。",
+      "statement": "克里斯顿在鱼梁木下念诵七神祷词、割掌准备自尽，被阿莉森发现。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_011"
@@ -4345,7 +4345,7 @@
           "scene_id": "s035",
           "start": 3397.413,
           "end": 3494.513,
-          "quote": "克里斯顿在鱼梁木下念诵七神祷词、割掌准备自尽，被阿莉森特发现。",
+          "quote": "克里斯顿在鱼梁木下念诵七神祷词、割掌准备自尽，被阿莉森发现。",
           "precision": "exact"
         }
       ]
@@ -4397,7 +4397,7 @@
           "scene_id": "s009",
           "start": 590.231,
           "end": 746.231,
-          "quote": "阿莉森特对雷妮拉贞洁的怀疑与调查。",
+          "quote": "阿莉森对雷妮拉贞洁的怀疑与调查。",
           "precision": "exact"
         },
         {
@@ -4427,7 +4427,7 @@
           "scene_id": "s014",
           "start": 1278.113,
           "end": 1359.013,
-          "quote": "乔弗里掌握了雷妮拉的情人身份并试图将其作为结盟筹码。",
+          "quote": "乔佛里掌握了雷妮拉的情人身份并试图将其作为结盟筹码。",
           "precision": "exact"
         },
         {
@@ -4907,7 +4907,7 @@
           "scene_id": "s016",
           "start": 1678.913,
           "end": 1708.813,
-          "quote": "阿莉森特在阳台俯视庭院，患病的韦赛里斯抵达",
+          "quote": "阿莉森在阳台俯视庭院，患病的韦赛里斯抵达",
           "precision": "exact"
         }
       ]
@@ -5147,7 +5147,7 @@
           "scene_id": "s034",
           "start": 3229.713,
           "end": 3397.413,
-          "quote": "克里斯顿将乔弗里按在地上暴打，莱诺试图阻止",
+          "quote": "克里斯顿将乔佛里按在地上暴打，兰尼诺试图阻止",
           "precision": "exact"
         }
       ]
@@ -5171,7 +5171,7 @@
           "scene_id": "s035",
           "start": 3397.413,
           "end": 3494.513,
-          "quote": "被阿莉森特发现",
+          "quote": "被阿莉森发现",
           "precision": "exact"
         }
       ]
@@ -5287,7 +5287,7 @@
       "id": "q_005",
       "status": "proposed",
       "source": "model",
-      "question": "克里斯顿·科尔为何突然暴打乔弗里·朗茅斯？",
+      "question": "克里斯顿·科尔为何突然暴打乔佛里·乔佛里？",
       "related_event_ids": [
         "ev_010"
       ],

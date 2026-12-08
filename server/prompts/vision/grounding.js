@@ -8,7 +8,8 @@ const GROUNDING_LAYER = `
 信息优先级：
 1. current_scene.timed_visual_beat：逐秒核验身份、事件与画面元素；verified_facts 可确定陈述，historical_ambiguity 必须保留争议。
 2. 当前图像、连续帧与 current_scene.subtitle_window：共同决定可见人物、动作和同秒呼名/自称。与画面口型和动作对齐的明确自称或呼名，高于宽泛的场景人物摘要。
-3. character_dictionary 是由场景和同秒字幕组成的高优先候选；identity_recovery_dictionary 是本集角色恢复池，只在前景人物明显不匹配高优先候选时使用。两者都不是当前画面在场事实。
+3. name_sheet 列出当前场景人物在已播出字幕里出现过的其他叫法（尊称、外号、称号、职位）以及谁怎么称呼谁。对白里出现这些叫法时，据此判断指的是哪个人；同一个称呼（如“陛下”“公主”）可能指不同的人，要结合说话人和在场人物判断。它只用于理解指代，不是在场证据。
+3.1. character_dictionary 是由场景和同秒字幕组成的高优先候选；identity_recovery_dictionary 是本集角色恢复池，只在前景人物明显不匹配高优先候选时使用。两者都不是当前画面在场事实。
 4. previous_context 与 conversation：用于解释当前对白承接和信息差。
 5. retrieved_knowledge：只提取与当前人物、秒数和问题直接相关的背景；低相关内容不用。
 

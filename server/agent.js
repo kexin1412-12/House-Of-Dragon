@@ -1534,6 +1534,8 @@ function register(app) {
         },
         conversation,
         character_dictionary: characterDictionary,
+        // 当前场景里的人各自还被叫作什么、谁怎么称呼谁（只含播到当前秒为止字幕里出现过的）
+        name_sheet: charactersLib.nameSheet(db, [...sceneCharIds], cursor, prepared.cursorTime),
         identity_recovery_dictionary: identityRecoveryDictionary,
         mentioned_locations: prepared.context.tool_bundle?.location_matches || [],
         retrieved_knowledge: retrievedKnowledge,

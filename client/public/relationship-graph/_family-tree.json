@@ -9,7 +9,7 @@
   "characters": [
     {
       "character_id": "rhea_royce",
-      "display_name": "瑞亚·罗伊斯",
+      "display_name": "雷娅·罗伊斯",
       "name_en": "RHEA ROYCE",
       "short_identity": "戴蒙·坦格利安的妻子，谷地青铜骑手",
       "epithet": null,
@@ -66,7 +66,7 @@
     },
     {
       "character_id": "alicent_hightower",
-      "display_name": "阿莉森特·海塔尔",
+      "display_name": "阿莉森·海塔尔",
       "name_en": "ALICENT HIGHTOWER",
       "short_identity": "韦赛里斯一世之妻，奥托·海塔尔之女",
       "epithet": null,
@@ -141,7 +141,7 @@
     },
     {
       "character_id": "rhaenys_targaryen",
-      "display_name": "蕾妮丝·坦格利安",
+      "display_name": "雷妮丝·坦格利安",
       "name_en": "RHAENYS TARGARYEN",
       "short_identity": "「无冕女王」",
       "epithet": "无冕女王",
@@ -157,7 +157,7 @@
       "companion": {
         "character_id": "meleys",
         "display_name": "梅蕾斯",
-        "short_identity": "红色女王，蕾妮丝的龙",
+        "short_identity": "红色女王，雷妮丝的龙",
         "bond_relation": "龙骑士",
         "portrait_url": "/kb/characters/dragon_refs/meleys.png"
       }
@@ -198,7 +198,7 @@
     },
     {
       "character_id": "rhaenyra_targaryen",
-      "display_name": "雷尼拉·坦格利安",
+      "display_name": "雷妮拉·坦格利安",
       "name_en": "RHAENYRA TARGARYEN",
       "short_identity": "龙石岛公主，铁王座继承人",
       "epithet": "王国之光",
@@ -215,7 +215,7 @@
       "companion": {
         "character_id": "syrax",
         "display_name": "赛拉克丝",
-        "short_identity": "雷尼拉的金龙",
+        "short_identity": "雷妮拉的金龙",
         "bond_relation": "龙骑士",
         "portrait_url": "/kb/characters/dragon_refs/syrax.png"
       }
@@ -224,7 +224,7 @@
       "character_id": "aegon_targaryen_ii",
       "display_name": "伊耿二世·坦格利安",
       "name_en": "AEGON II TARGARYEN",
-      "short_identity": "韦赛里斯与阿莉森特的长子",
+      "short_identity": "韦赛里斯与阿莉森的长子",
       "epithet": null,
       "house": "Targaryen",
       "actor_version": "adult",
@@ -247,7 +247,7 @@
       "character_id": "helaena_targaryen",
       "display_name": "海拉娜·坦格利安",
       "name_en": "HELAENA TARGARYEN",
-      "short_identity": "韦赛里斯与阿莉森特之女",
+      "short_identity": "韦赛里斯与阿莉森之女",
       "epithet": null,
       "house": "Targaryen",
       "actor_version": "adult",
@@ -270,7 +270,7 @@
       "character_id": "aemond_targaryen",
       "display_name": "艾蒙德·坦格利安",
       "name_en": "AEMOND TARGARYEN",
-      "short_identity": "韦赛里斯与阿莉森特的次子",
+      "short_identity": "韦赛里斯与阿莉森的次子",
       "epithet": "弑亲者",
       "house": "Targaryen",
       "actor_version": "adult",
@@ -325,7 +325,7 @@
     },
     {
       "character_id": "laenor_velaryon",
-      "display_name": "莱诺·瓦列利安",
+      "display_name": "兰尼诺·瓦列利安",
       "name_en": "LAENOR VELARYON",
       "short_identity": "潮头岛继承人，海蛇科利斯之子",
       "epithet": null,
@@ -342,9 +342,9 @@
     },
     {
       "character_id": "joffrey_lonmouth",
-      "display_name": "乔弗里·朗茅斯",
+      "display_name": "乔佛里·隆莫斯",
       "name_en": "JOFFREY LONMOUTH",
-      "short_identity": "莱诺·瓦列利安的情人，'骑士骑士'",
+      "short_identity": "兰尼诺·瓦列利安的情人，'骑士骑士'",
       "epithet": null,
       "house": "Lonmouth",
       "actor_version": "default",
@@ -475,7 +475,7 @@
       "to": "daemon_targaryen",
       "kind": "blood",
       "relation": "叔侄",
-      "summary": "戴蒙是雷尼拉的叔叔。两人之间存在超越正常血亲的张力。",
+      "summary": "戴蒙是雷妮拉的叔叔。两人之间存在超越正常血亲的张力。",
       "triggered_by_scene_id": null,
       "triggered_at_time": null,
       "triggered_in_episode": null
@@ -505,7 +505,7 @@
       "to": "viserys_targaryen",
       "kind": "enemy",
       "relation": "表亲冷淡",
-      "summary": "蕾妮丝在潮头岛迎接仪式上对韦赛里斯施以'不全礼'——海蛇家族用礼节表达不满，蕾妮丝的注视则是冷审视。",
+      "summary": "雷妮丝在潮头岛迎接仪式上对韦赛里斯施以'不全礼'——海蛇家族用礼节表达不满，雷妮丝的注视则是冷审视。",
       "triggered_by_scene_id": "s008",
       "triggered_at_time": 569,
       "triggered_in_episode": "S01E05"
@@ -515,7 +515,7 @@
       "to": "rhaenyra_targaryen",
       "kind": "blood",
       "relation": "表姑侄",
-      "summary": "同样的\"被跳过\"是雷尼拉的镜子——蕾妮丝是同盟，也是警示。",
+      "summary": "同样的\"被跳过\"是雷妮拉的镜子——雷妮丝是同盟，也是警示。",
       "triggered_by_scene_id": null,
       "triggered_at_time": null,
       "triggered_in_episode": null
@@ -555,7 +555,7 @@
       "to": "rhaenyra_targaryen",
       "kind": "secret",
       "relation": "私情",
-      "summary": "雷尼拉三个儿子的生父（公开身份是公主与驸马劳琳诺的孩子）。",
+      "summary": "雷妮拉三个儿子的生父（公开身份是公主与驸马劳琳诺的孩子）。",
       "triggered_by_scene_id": null,
       "triggered_at_time": null,
       "triggered_in_episode": null
@@ -655,7 +655,7 @@
       "to": "rhaenyra_targaryen",
       "kind": "enemy",
       "relation": "公开对立",
-      "summary": "绿衣登场是阿莉森特把对雷妮拉父女轴线的告别公开化的瞬间——闺蜜→疏离→当众宣战。",
+      "summary": "绿衣登场是阿莉森把对雷妮拉父女轴线的告别公开化的瞬间——闺蜜→疏离→当众宣战。",
       "triggered_by_scene_id": "s025",
       "triggered_at_time": 2557,
       "triggered_in_episode": "S01E05"
@@ -685,7 +685,7 @@
       "to": "joffrey_lonmouth",
       "kind": "enemy",
       "relation": "凶手",
-      "summary": "克里斯顿在婚宴上当众殴打致死乔弗里·朗茅斯。",
+      "summary": "克里斯顿在婚宴上当众殴打致死乔佛里·乔佛里。",
       "triggered_by_scene_id": "s034",
       "triggered_at_time": 3337,
       "triggered_in_episode": "S01E05"
@@ -695,7 +695,7 @@
       "to": "laenor_velaryon",
       "kind": "enemy",
       "relation": "杀其情人",
-      "summary": "克里斯顿是莱诺情人乔弗里的凶手——这层关系将贯穿莱诺余生的痛楚。",
+      "summary": "克里斯顿是兰尼诺情人乔佛里的凶手——这层关系将贯穿兰尼诺余生的痛楚。",
       "triggered_by_scene_id": "s034",
       "triggered_at_time": 3337,
       "triggered_in_episode": "S01E05"
@@ -705,7 +705,7 @@
       "to": "rhea_royce",
       "kind": "secret",
       "relation": "凶手",
-      "summary": "戴蒙在 Vale 用伪装坠马的方式谋杀合法妻子瑞亚·罗伊斯——蒙太奇拍法让暴行被遮蔽但已成既成事实。",
+      "summary": "戴蒙在 Vale 用伪装坠马的方式谋杀合法妻子雷娅·罗伊斯——蒙太奇拍法让暴行被遮蔽但已成既成事实。",
       "triggered_by_scene_id": "s004",
       "triggered_at_time": 290.1,
       "triggered_in_episode": "S01E05"

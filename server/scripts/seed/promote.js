@@ -16,6 +16,8 @@ const path = require('path');
 const fs = require('fs');
 const kbPaths = require('../../lib/kb-paths');
 const { applyBeats } = require('../../lib/seed/beats');
+const { parseSrt } = require('../../lib/srt');
+const { verifyNames, applyNames, transliterationMap, normalizeNames } = require('../../lib/seed/names');
 
 const SERVER = path.join(__dirname, '..', '..');
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -131,9 +133,25 @@ function stepChars(ctx) {
   }
   for (const r of db.relationships || []) (r.timeline || []).forEach(e => fix(e, 'rel', `${r.source}>${r.target}`));
 
+  // 4. names: standard spellings, other names and who-calls-whom, each checked against the
+  // subtitles / recorded on-screen text before it is merged
+  const namesPath = path.join(SERVER, 'scripts', 'seed', 'episodes', `${cfg.video_id}.names.json`);
+  report.names = null;
+  if (fs.existsSync(namesPath)) {
+    const cues = parseSrt(fs.readFileSync(path.resolve(SERVER, cfg.srt), 'utf8'));
+    const verified = verifyNames(readJson(namesPath), {
+      cues, sceneKb: readJson(ctx.out('scene.json')), characterIds: new Set(db.characters.map(c => c.character_id)),
+    });
+    if (verified.errors.length) throw new Error(`names file has entries that are not in the subtitles:\n  ${verified.errors.join('\n  ')}`);
+    applyNames(db, verified, { episode: cfg.episode });
+    const fixed = normalizeNames(db, transliterationMap(db));
+    report.names = { standard: verified.standard.length, also_known_as: verified.aka.length, address: verified.address.length, db_strings_normalized: fixed };
+  }
+
   writeJson(kbPaths.charactersDb(cfg.show_id), db);
   writeJson(path.join(ctx.work, 'review', 'promotion-characters.json'), report);
-  console.log(`chars: +${report.added.length} characters, aliases on ${report.aliases.length}, ${report.triggers.length} triggers re-anchored, ${report.dropped_triggers.length} dropped; ${renamed} draft files re-keyed`);
+  console.log(`chars: +${report.added.length} characters, aliases on ${report.aliases.length}, ${report.triggers.length} triggers re-anchored, ${report.dropped_triggers.length} dropped; ${renamed} draft files re-keyed`
+    + (report.names ? `; names: ${report.names.standard} standard, ${report.names.also_known_as} other names, ${report.names.address} address terms, ${report.names.db_strings_normalized} DB strings normalized` : ''));
 }
 
 // ------------------------------------------------------------------ carry
@@ -247,9 +265,15 @@ function stepWrite(ctx) {
   const { cfg } = ctx;
   const dir = kbPaths.videoDir(cfg.video_id);
   const files = ['scene.json', 'storyline.json', 'stance.json', 'dialogue_riffs.json', 'narrative.json', 'objects.json'];
+  // generated text is rewritten to the standard name spellings on the way in; subtitles,
+  // quoted lines and evidence quotes stay verbatim
+  const pairs = transliterationMap(readJson(kbPaths.charactersDb(cfg.show_id)));
+  let normalized = 0;
   for (const f of files) {
     if (!fs.existsSync(ctx.out(f))) throw new Error(`write: draft ${f} is missing`);
-    fs.copyFileSync(ctx.out(f), path.join(dir, f));
+    const doc = readJson(ctx.out(f));
+    normalized += normalizeNames(doc, pairs);
+    writeJson(path.join(dir, f), doc);
   }
   // keyframes: served from server/kb/frames in dev and from client/public in deploys
   const src = path.join(ctx.work, 'out', 'frames', cfg.video_id);
@@ -266,7 +290,7 @@ function stepWrite(ctx) {
     moved = show.riffs.length - keep.length;
     if (moved) writeJson(ctx.showRiffs, { ...show, riffs: keep });
   }
-  console.log(`write: ${files.length} files → ${path.relative(SERVER, dir)}; ${frames / 2} keyframes × 2 locations; ${moved} riffs moved out of the show-level file`);
+  console.log(`write: ${normalized} strings normalized to standard names; ${files.length} files → ${path.relative(SERVER, dir)}; ${frames / 2} keyframes × 2 locations; ${moved} riffs moved out of the show-level file`);
 }
 
 function main() {

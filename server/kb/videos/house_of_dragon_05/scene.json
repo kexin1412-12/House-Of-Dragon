@@ -467,7 +467,7 @@
             "character_ids": [
               "rhea_royce"
             ],
-            "basis": "台词[#1 120.7s] 瑞亚·罗伊斯：鹿；认知线索：当天狩猎目标是鹿",
+            "basis": "台词[#1 120.7s] 雷娅·罗伊斯：鹿；认知线索：当天狩猎目标是鹿",
             "meaning_revealed_at": 123,
             "reveal_srt_index": 1,
             "confidence": "high",
@@ -490,7 +490,7 @@
             "character_ids": [
               "rhea_royce"
             ],
-            "basis": "台词[#3 128.0s] 瑞亚·罗伊斯：我更愿独自前往；认知线索：她希望独自狩猎、拒绝同行",
+            "basis": "台词[#3 128.0s] 雷娅·罗伊斯：我更愿独自前往；认知线索：她希望独自狩猎、拒绝同行",
             "meaning_revealed_at": 135,
             "reveal_srt_index": 3,
             "confidence": "high",
@@ -537,7 +537,7 @@
           "start_time": 104.5,
           "end_time": 133,
           "title": "猎前寒暄",
-          "summary": "瑞亚带着弓箭骑马出猎，对堂兄说今天要猎鹿，谢绝了他同行的提议，独自离开。",
+          "summary": "雷娅带着弓箭骑马出猎，对堂兄说今天要猎鹿，谢绝了他同行的提议，独自离开。",
           "character_ids": [
             "rhea_royce",
             "gerold_royce"
@@ -602,12 +602,12 @@
         {
           "t": 265.546,
           "framing": "低角度特写",
-          "note": "戴蒙的靴子踩住瑞亚手臂上的皮护臂"
+          "note": "戴蒙的靴子踩住雷娅手臂上的皮护臂"
         },
         {
           "t": 279.546,
           "framing": "远景",
-          "note": "戴蒙向隘口外走，瑞亚躺在前景，远处山丘上有城堡"
+          "note": "戴蒙向隘口外走，雷娅躺在前景，远处山丘上有城堡"
         },
         {
           "t": 287.546,
@@ -718,7 +718,7 @@
         "夫妻冲突",
         "暴力威胁",
         "戴蒙",
-        "瑞亚"
+        "雷娅"
       ],
       "spoiler_level": 0,
       "scene_type": "story",
@@ -1071,7 +1071,7 @@
         {
           "t": 260.546,
           "kind": "costume",
-          "description": "瑞亚身穿棕色皮甲与灰褐相间的缝制战衣，头发散乱地躺在草地上。",
+          "description": "雷娅身穿棕色皮甲与灰褐相间的缝制战衣，头发散乱地躺在草地上。",
           "character_ids": [
             "rhea_royce"
           ],
@@ -1094,7 +1094,7 @@
         {
           "t": 265.546,
           "kind": "gesture",
-          "description": "戴蒙的靴底压在瑞亚前臂的棕色皮护臂上，形成明确压制。",
+          "description": "戴蒙的靴底压在雷娅前臂的棕色皮护臂上，形成明确压制。",
           "character_ids": [
             "daemon_targaryen",
             "rhea_royce"
@@ -1229,7 +1229,7 @@
           "character_id": "daemon_targaryen",
           "kind": "reveals",
           "about": "他被激怒后准备使用石块",
-          "how": "当着瑞亚的面拾起尖石",
+          "how": "当着雷娅的面拾起尖石",
           "srt_index": null
         }
       ],
@@ -1300,10 +1300,10 @@
         },
         {
           "symbol_id": "royce_bronze_runic_armor",
-          "evidence_in_frame": "蕾雅·罗伊斯（KB 中识别为\"莱娜·瓦列利安\"）身着雕刻先民符文的青铜甲，神情严肃，背景是开阔山地。",
+          "evidence_in_frame": "雷娅·罗伊斯（KB 中识别为\"莱娜·瓦列利安\"）身着雕刻先民符文的青铜甲，神情严肃，背景是开阔山地。",
           "confidence": "medium",
           "source": "user_seed_e5_2026-05-01",
-          "_user_note": "KB 把蕾雅误识别为莱娜——anchor 仍以镜头内容为准",
+          "_user_note": "KB 把雷娅误识别为莱娜——anchor 仍以镜头内容为准",
           "evidence_t": 227.018,
           "legacy_scene_id": "s51"
         }
@@ -1314,7 +1314,7 @@
           "start_time": 133,
           "end_time": 180,
           "title": "独行入隘口",
-          "summary": "瑞亚独自骑马进入狭窄的岩石隘口，一个戴兜帽的人站在小径中央。",
+          "summary": "雷娅独自骑马进入狭窄的岩石隘口，一个戴兜帽的人站在小径中央。",
           "character_ids": [
             "rhea_royce",
             "daemon_targaryen"
@@ -1326,7 +1326,7 @@
           "start_time": 180,
           "end_time": 232,
           "title": "言语交锋",
-          "summary": "瑞亚认出来人是丈夫戴蒙，嘲讽两人从未圆房、他被兄长为了一个小姑娘抛在一边，又质问他是不是要让“那个孩子”垮台；戴蒙几乎不答话，伸手靠近她的白马。",
+          "summary": "雷娅认出来人是丈夫戴蒙，嘲讽两人从未圆房、他被兄长为了一个小姑娘抛在一边，又质问他是不是要让“那个孩子”垮台；戴蒙几乎不答话，伸手靠近她的白马。",
           "character_ids": [
             "rhea_royce",
             "daemon_targaryen"
@@ -1338,7 +1338,7 @@
           "start_time": 232,
           "end_time": 268,
           "title": "惊马坠地",
-          "summary": "白马受惊人立，瑞亚摔落在地后躺着不动；戴蒙走近，踩住她的前臂。",
+          "summary": "白马受惊人立，雷娅摔落在地后躺着不动；戴蒙走近，踩住她的前臂。",
           "character_ids": [
             "rhea_royce",
             "daemon_targaryen"
@@ -1350,7 +1350,7 @@
           "start_time": 268,
           "end_time": 290.146,
           "title": "“懦夫”与石块",
-          "summary": "戴蒙一度转身要走，瑞亚骂他做事从来有始无终、是个懦夫；戴蒙回过身，手里握着一块边缘锋利的石头。",
+          "summary": "戴蒙一度转身要走，雷娅骂他做事从来有始无终、是个懦夫；戴蒙回过身，手里握着一块边缘锋利的石头。",
           "character_ids": [
             "rhea_royce",
             "daemon_targaryen"
@@ -2342,7 +2342,7 @@
           "start_time": 347.946,
           "end_time": 378,
           "title": "雨中挽留",
-          "summary": "奥托披着斗篷在雨中备马，阿莉森特追出来，说不想看到他走。",
+          "summary": "奥托披着斗篷在雨中备马，阿莉森追出来，说不想看到他走。",
           "character_ids": [
             "otto_hightower",
             "alicent_hightower"
@@ -2354,7 +2354,7 @@
           "start_time": 378,
           "end_time": 416,
           "title": "互相责怪",
-          "summary": "奥托说离开是国王的决定；阿莉森特说自己信了雷妮拉的清白誓言，责怪父亲一心想把伊耿推上继承人的位置才落到这一步。",
+          "summary": "奥托说离开是国王的决定；阿莉森说自己信了雷妮拉的清白誓言，责怪父亲一心想把伊耿推上继承人的位置才落到这一步。",
           "character_ids": [
             "otto_hightower",
             "alicent_hightower"
@@ -2366,7 +2366,7 @@
           "start_time": 416,
           "end_time": 462,
           "title": "奥托的警告",
-          "summary": "奥托断言国王活不长，雷妮拉一旦继位必起战争、为保王位会杀死阿莉森特的孩子，要她在扶伊耿继位和依附雷妮拉求生之间做选择。",
+          "summary": "奥托断言国王活不长，雷妮拉一旦继位必起战争、为保王位会杀死阿莉森的孩子，要她在扶伊耿继位和依附雷妮拉求生之间做选择。",
           "character_ids": [
             "otto_hightower",
             "alicent_hightower"
@@ -2378,7 +2378,7 @@
           "start_time": 462,
           "end_time": 504.846,
           "title": "拥别",
-          "summary": "奥托把女儿紧紧抱住后离去，阿莉森特独自站在高大的城门洞下。",
+          "summary": "奥托把女儿紧紧抱住后离去，阿莉森独自站在高大的城门洞下。",
           "character_ids": [
             "otto_hightower",
             "alicent_hightower"
@@ -2641,7 +2641,7 @@
       "keyframe": "frames/house_of_dragon_05/seed-s008.jpg",
       "title": "抵达高潮城",
       "plot": {
-        "fact": "韦赛里斯携队伍抵达高潮城，莱诺与乔弗里正在院中比剑。国王未见科利斯迎接，莱昂诺质问礼仪，兰娜尔出面称父亲已在九壁堂恭候。韦赛里斯压下不快，命众人直接过去。",
+        "fact": "韦赛里斯携队伍抵达高潮城，兰尼诺与乔佛里正在院中比剑。国王未见科利斯迎接，莱昂诺质问礼仪，兰娜尔出面称父亲已在九壁堂恭候。韦赛里斯压下不快，命众人直接过去。",
         "reading": "瓦列利安家族以缺席迎接表达谈判中的强硬姿态，韦赛里斯选择隐忍而非追究，显示他急于促成联姻协商、不愿在礼节上僵持。",
         "deep_reading": null
       },
@@ -2763,7 +2763,7 @@
         {
           "id": "laenor_velaryon",
           "emotion": "专注、警觉",
-          "action": "与乔弗里在院中比剑，随后停手低头行礼",
+          "action": "与乔佛里在院中比剑，随后停手低头行礼",
           "motivation_shift": null,
           "dramatic_position": "supporting",
           "on_screen": [
@@ -2797,7 +2797,7 @@
         {
           "id": "joffrey_lonmouth",
           "emotion": "专注",
-          "action": "与莱诺比剑，停手后双手拄剑站立",
+          "action": "与兰尼诺比剑，停手后双手拄剑站立",
           "motivation_shift": null,
           "dramatic_position": "supporting",
           "on_screen": [
@@ -3075,22 +3075,22 @@
         {
           "t": 536.731,
           "kind": "prop",
-          "description": "莱诺与乔弗里各持一柄训练用长剑，剑身细长，在庭院中对峙",
+          "description": "兰尼诺与乔佛里各持一柄训练用长剑，剑身细长，在庭院中对峙",
           "character_ids": [
             "laenor_velaryon",
             "joffrey_lonmouth"
           ],
           "role": {
             "function": "relationship",
-            "role": "展示莱诺与乔弗里在庭院中比剑，交代两人亲密的日常互动。",
-            "surface": "莱诺与乔弗里手持训练长剑在庭院中对峙比剑。",
+            "role": "展示兰尼诺与乔佛里在庭院中比剑，交代两人亲密的日常互动。",
+            "surface": "兰尼诺与乔佛里手持训练长剑在庭院中对峙比剑。",
             "subtext": null,
             "craft": null,
             "character_ids": [
               "laenor_velaryon",
               "joffrey_lonmouth"
             ],
-            "basis": "事实：莱诺与乔弗里正在院中比剑",
+            "basis": "事实：兰尼诺与乔佛里正在院中比剑",
             "meaning_revealed_at": 536.731,
             "reveal_srt_index": null,
             "confidence": "high",
@@ -3136,7 +3136,7 @@
             "character_ids": [
               "rhaenyra_targaryen"
             ],
-            "basis": "事实：雷尼拉随队伍抵达，站在卫兵与侍从之间沉默注视前方",
+            "basis": "事实：雷妮拉随队伍抵达，站在卫兵与侍从之间沉默注视前方",
             "meaning_revealed_at": 578.731,
             "reveal_srt_index": null,
             "confidence": "high",
@@ -3152,8 +3152,8 @@
           ],
           "role": {
             "function": "setup",
-            "role": "通过字幕直接向观众交代莱诺的身份与血统。",
-            "surface": "画面叠加文字标注了莱诺的名字及其父母身份。",
+            "role": "通过字幕直接向观众交代兰尼诺的身份与血统。",
+            "surface": "画面叠加文字标注了兰尼诺的名字及其父母身份。",
             "subtext": null,
             "craft": null,
             "character_ids": [
@@ -3253,7 +3253,7 @@
         },
         {
           "symbol_id": "seahorse_no_greeting",
-          "evidence_in_frame": "瓦列利安海蛇与蕾妮丝在潮头岛迎接韦赛里斯,传令官未做完整告位,迎宾词被刻意精简——海马家族用'不全礼'对国王做政治冷处理。",
+          "evidence_in_frame": "瓦列利安海蛇与雷妮丝在潮头岛迎接韦赛里斯,传令官未做完整告位,迎宾词被刻意精简——海马家族用'不全礼'对国王做政治冷处理。",
           "confidence": "high",
           "bbox": null,
           "evidence_t": 569.903,
@@ -3267,7 +3267,7 @@
           "start_time": 522.731,
           "end_time": 553,
           "title": "抵达庭院",
-          "summary": "国王一行抵达高潮城，莱诺与乔弗里正在院中比剑。",
+          "summary": "国王一行抵达高潮城，兰尼诺与乔佛里正在院中比剑。",
           "character_ids": [
             "viserys_targaryen",
             "lyonel_strong",
@@ -3448,11 +3448,11 @@
         "is_setup_for": [
           {
             "target_scene": "s018",
-            "what": "阿莉森特对雷妮拉贞洁的怀疑与调查。"
+            "what": "阿莉森对雷妮拉贞洁的怀疑与调查。"
           }
         ],
         "is_payoff_of": [],
-        "setup_hint": "拉里斯向阿莉森特透露大学士深夜给公主送茶，暗示雷妮拉身体状况异常。"
+        "setup_hint": "拉里斯向阿莉森透露大学士深夜给公主送茶，暗示雷妮拉身体状况异常。"
       },
       "tags": [
         "红堡",
@@ -3985,7 +3985,7 @@
         },
         {
           "symbol_id": "hightower_as_outsider",
-          "evidence_in_frame": "潮头岛仪式队列中,阿莉森特·海塔尔被构图与人群推到画面远端,与韦赛里斯—雷妮拉父女轴线之间隔着遮挡和景深——'王后却不在权力中心'的视觉画押。",
+          "evidence_in_frame": "潮头岛仪式队列中,阿莉森·海塔尔被构图与人群推到画面远端,与韦赛里斯—雷妮拉父女轴线之间隔着遮挡和景深——'王后却不在权力中心'的视觉画押。",
           "confidence": "high",
           "bbox": null,
           "evidence_t": 603.853,
@@ -4008,7 +4008,7 @@
           "start_time": 590.231,
           "end_time": 622,
           "title": "锦葵之喻",
-          "summary": "拉里斯在鱼梁木旁向阿莉森特搭话，指着一丛原产布拉佛斯的锦葵说，它严格来说不该在这里盛开。",
+          "summary": "拉里斯在鱼梁木旁向阿莉森搭话，指着一丛原产布拉佛斯的锦葵说，它严格来说不该在这里盛开。",
           "character_ids": [
             "alicent_hightower",
             "larys_strong"
@@ -4020,7 +4020,7 @@
           "start_time": 622,
           "end_time": 672,
           "title": "自荐为盟友",
-          "summary": "拉里斯说奥托离开得不公，自称靠观察感知身边之事，问王后是否需要一个盟友；阿莉森特说自己不缺盟友，要他有话直说。",
+          "summary": "拉里斯说奥托离开得不公，自称靠观察感知身边之事，问王后是否需要一个盟友；阿莉森说自己不缺盟友，要他有话直说。",
           "character_ids": [
             "alicent_hightower",
             "larys_strong"
@@ -4032,7 +4032,7 @@
           "start_time": 672,
           "end_time": 712,
           "title": "那杯茶",
-          "summary": "拉里斯说雷妮拉“最近身体不适”，透露奥托被解职当晚，大学士奉国王之命亲自往公主卧房送了一杯茶；阿莉森特听后神色凝重。",
+          "summary": "拉里斯说雷妮拉“最近身体不适”，透露奥托被解职当晚，大学士奉国王之命亲自往公主卧房送了一杯茶；阿莉森听后神色凝重。",
           "character_ids": [
             "alicent_hightower",
             "larys_strong"
@@ -4326,7 +4326,7 @@
             "character_ids": [
               "rhaenyra_targaryen"
             ],
-            "basis": "认知线索：[768.7s] 雷尼拉·坦格利安 witnesses：卫兵在九壁堂门口拦住她，不允许年轻女眷进入会谈场所",
+            "basis": "认知线索：[768.7s] 雷妮拉·坦格利安 witnesses：卫兵在九壁堂门口拦住她，不允许年轻女眷进入会谈场所",
             "meaning_revealed_at": 768.893,
             "reveal_srt_index": 87,
             "confidence": "high",
@@ -4582,7 +4582,7 @@
         {
           "t": 1047.213,
           "framing": "中近景",
-          "note": "科利斯与蕾妮丝面对韦赛里斯，科利斯胸前家族纹章清晰"
+          "note": "科利斯与雷妮丝面对韦赛里斯，科利斯胸前家族纹章清晰"
         },
         {
           "t": 1057.213,
@@ -5857,7 +5857,7 @@
         },
         {
           "symbol_id": "rhaenys_watchful",
-          "evidence_in_frame": "婚事谈判间隙,蕾妮丝立于厅一侧沉默注视韦赛里斯与海蛇的进展,目光在国王和雷妮拉之间游移——'未加冕的女王'的注视线在中段持续。",
+          "evidence_in_frame": "婚事谈判间隙,雷妮丝立于厅一侧沉默注视韦赛里斯与海蛇的进展,目光在国王和雷妮拉之间游移——'未加冕的女王'的注视线在中段持续。",
           "confidence": "high",
           "evidence_t": 935.893,
           "legacy_scene_id": "s195",
@@ -5870,7 +5870,7 @@
           "start_time": 802.093,
           "end_time": 876,
           "title": "见礼与寒暄",
-          "summary": "科利斯屈膝迎驾；蕾妮丝问候时，韦赛里斯遮住自己的手，只说身体很好；科利斯恭喜莱昂诺出任国王之手。",
+          "summary": "科利斯屈膝迎驾；雷妮丝问候时，韦赛里斯遮住自己的手，只说身体很好；科利斯恭喜莱昂诺出任国王之手。",
           "character_ids": [
             "viserys_targaryen",
             "corlys_velaryon",
@@ -5883,8 +5883,8 @@
           "beat_id": "s011.b2",
           "start_time": 876,
           "end_time": 912,
-          "title": "瑞亚的死讯",
-          "summary": "科利斯告知戴蒙的妻子瑞亚打猎时坠马身亡，并说以她远近闻名的骑术，这是“最令人意想不到的死法”。",
+          "title": "雷娅的死讯",
+          "summary": "科利斯告知戴蒙的妻子雷娅打猎时坠马身亡，并说以她远近闻名的骑术，这是“最令人意想不到的死法”。",
           "character_ids": [
             "viserys_targaryen",
             "corlys_velaryon",
@@ -5898,7 +5898,7 @@
           "start_time": 912,
           "end_time": 952,
           "title": "国王求亲",
-          "summary": "韦赛里斯提出让莱诺与雷妮拉成婚，联合两大家族；科利斯称不胜荣幸，但要先问清一些细节。",
+          "summary": "韦赛里斯提出让兰尼诺与雷妮拉成婚，联合两大家族；科利斯称不胜荣幸，但要先问清一些细节。",
           "character_ids": [
             "viserys_targaryen",
             "corlys_velaryon",
@@ -6323,7 +6323,7 @@
       "symbols": [
         {
           "symbol_id": "laenor_agreement",
-          "evidence_in_frame": "兰诺侧头看向雷尼拉，雷尼拉低头，但台词显示兰诺正在向雷尼拉表明理解和承诺，这是一种非言语的契约达成。",
+          "evidence_in_frame": "兰诺侧头看向雷妮拉，雷妮拉低头，但台词显示兰诺正在向雷妮拉表明理解和承诺，这是一种非言语的契约达成。",
           "confidence": "high",
           "evidence_t": 1079.62,
           "legacy_scene_id": "s225",
@@ -6336,7 +6336,7 @@
         },
         {
           "symbol_id": "rhaenyra_red_black",
-          "evidence_in_frame": "雷尼拉身着红色与金色相间的礼服，红色是坦格利安家族的代表色之一。",
+          "evidence_in_frame": "雷妮拉身着红色与金色相间的礼服，红色是坦格利安家族的代表色之一。",
           "confidence": "medium",
           "evidence_t": 1079.62,
           "legacy_scene_id": "s225",
@@ -6362,7 +6362,7 @@
           "start_time": 1072.113,
           "end_time": 1120,
           "title": "鸭肉与鹅肉",
-          "summary": "雷妮拉说知道莱诺不喜欢这桩婚事，用“比起鹅肉更喜欢烤鸭”点破这只是口味的问题。",
+          "summary": "雷妮拉说知道兰尼诺不喜欢这桩婚事，用“比起鹅肉更喜欢烤鸭”点破这只是口味的问题。",
           "character_ids": [
             "rhaenyra_targaryen",
             "laenor_velaryon"
@@ -6374,7 +6374,7 @@
           "start_time": 1120,
           "end_time": 1152.913,
           "title": "各吃各的",
-          "summary": "雷妮拉提议两人履行对各自父亲和王国的责任，之后“各吃各的”；莱诺听完露出笑容。",
+          "summary": "雷妮拉提议两人履行对各自父亲和王国的责任，之后“各吃各的”；兰尼诺听完露出笑容。",
           "character_ids": [
             "rhaenyra_targaryen",
             "laenor_velaryon"
@@ -6390,8 +6390,8 @@
       "keyframe": "frames/house_of_dragon_05/seed-s013.jpg",
       "title": "瓦列利安夫妇的风险盘算",
       "plot": {
-        "fact": "科利斯与蕾妮丝谈及韦赛里斯病倒、兰尼诺的本性和继承权风险；科利斯强调瓦列利安实力，并称妻子本应为女王。",
-        "reading": "父母将儿子婚事置于继承战争预期中权衡；科利斯以权力与公道包装野心，蕾妮丝则更清楚代价。",
+        "fact": "科利斯与雷妮丝谈及韦赛里斯病倒、兰尼诺的本性和继承权风险；科利斯强调瓦列利安实力，并称妻子本应为女王。",
+        "reading": "父母将儿子婚事置于继承战争预期中权衡；科利斯以权力与公道包装野心，雷妮丝则更清楚代价。",
         "deep_reading": null
       },
       "narrative": {
@@ -6419,7 +6419,7 @@
         {
           "t": 1157.213,
           "framing": "高角度全景",
-          "note": "蕾妮丝在楼梯下桌旁，科利斯站在大厅远端"
+          "note": "雷妮丝在楼梯下桌旁，科利斯站在大厅远端"
         },
         {
           "t": 1187.613,
@@ -6496,7 +6496,7 @@
       "scene_type": "story",
       "location": "高潮城厅堂",
       "dramatic_goal": "评估韦赛里斯状态、兰尼诺婚约以及雷妮拉继承权的未来风险",
-      "conflict": "科利斯看重家族权力、公道与妻子的旧王位，蕾妮丝则担忧儿子被卷入继承冲突",
+      "conflict": "科利斯看重家族权力、公道与妻子的旧王位，雷妮丝则担忧儿子被卷入继承冲突",
       "boundary_reason": "105.8秒切到高潮城室内面具与科利斯脸部，海滩双人戏结束，转为科利斯夫妇评估婚约风险。",
       "subtitles": [
         {
@@ -6762,14 +6762,14 @@
         {
           "t": 1173.213,
           "kind": "prop",
-          "description": "蕾妮丝身旁桌上有蜡烛、卷轴、海图与黑色星形金属器具。",
+          "description": "雷妮丝身旁桌上有蜡烛、卷轴、海图与黑色星形金属器具。",
           "character_ids": [
             "rhaenys_targaryen"
           ],
           "role": {
             "function": "atmosphere",
             "role": "桌面上的海图与器具点明了家族的航海与贸易根基。",
-            "surface": "蕾妮丝身旁的桌上摆放着海图、卷轴和航海器具。",
+            "surface": "雷妮丝身旁的桌上摆放着海图、卷轴和航海器具。",
             "subtext": null,
             "craft": "航海道具进一步丰富了家族以海权立足的背景设定。",
             "character_ids": [
@@ -6785,7 +6785,7 @@
         {
           "t": 1234.213,
           "kind": "composition",
-          "description": "高窗光下，科利斯与蕾妮丝在两把高背椅之间拥抱，身影几乎成剪影。",
+          "description": "高窗光下，科利斯与雷妮丝在两把高背椅之间拥抱，身影几乎成剪影。",
           "character_ids": [
             "corlys_velaryon",
             "rhaenys_targaryen"
@@ -6793,7 +6793,7 @@
           "role": {
             "function": "relationship",
             "role": "逆光剪影下的拥抱展现了夫妻在权力博弈与风险面前的紧密同盟。",
-            "surface": "科利斯与蕾妮丝在窗前相拥，画面呈现剪影效果。",
+            "surface": "科利斯与雷妮丝在窗前相拥，画面呈现剪影效果。",
             "subtext": "夫妻二人在面对家族未来与继承权风险时，尽管有分歧，但依然保持着紧密的同盟与情感纽带。",
             "craft": "逆光剪影将两人融为一体，在空旷暗沉的厅堂中凸显他们在权力游戏中的相互依存。",
             "character_ids": [
@@ -6810,16 +6810,16 @@
         {
           "t": 1244.213,
           "kind": "gesture",
-          "description": "蕾妮丝将双手按在科利斯胸前，科利斯握住她的手臂。",
+          "description": "雷妮丝将双手按在科利斯胸前，科利斯握住她的手臂。",
           "character_ids": [
             "corlys_velaryon",
             "rhaenys_targaryen"
           ],
           "role": {
             "function": "character_state",
-            "role": "肢体拉扯具象化了蕾妮丝的担忧与科利斯对旧王位执念之间的冲突。",
-            "surface": "蕾妮丝双手抵住科利斯胸膛，科利斯则握住她的手臂。",
-            "subtext": "蕾妮丝试图用身体接触劝阻科利斯的野心，而科利斯则以握臂动作坚持自己的“公道”诉求，体现了两人在风险认知上的拉扯。",
+            "role": "肢体拉扯具象化了雷妮丝的担忧与科利斯对旧王位执念之间的冲突。",
+            "surface": "雷妮丝双手抵住科利斯胸膛，科利斯则握住她的手臂。",
+            "subtext": "雷妮丝试图用身体接触劝阻科利斯的野心，而科利斯则以握臂动作坚持自己的“公道”诉求，体现了两人在风险认知上的拉扯。",
             "craft": "肢体接触的特写放大了两人在“公道”与“代价”之间的观念冲突。",
             "character_ids": [
               "corlys_velaryon",
@@ -6839,7 +6839,7 @@
           "character_id": "corlys_velaryon",
           "kind": "learns",
           "about": "韦赛里斯的船已备好，但他已经上床休息",
-          "how": "听蕾妮丝说明",
+          "how": "听雷妮丝说明",
           "srt_index": 168
         },
         {
@@ -6855,14 +6855,14 @@
           "character_id": "corlys_velaryon",
           "kind": "learns",
           "about": "兰尼诺正和雷妮拉在海边散步",
-          "how": "听蕾妮丝回答",
+          "how": "听雷妮丝回答",
           "srt_index": 175
         },
         {
           "t": 1201.213,
           "character_id": "corlys_velaryon",
           "kind": "reveals",
-          "about": "蕾妮丝提醒他兰尼诺的真实本性不会因婚姻消失",
+          "about": "雷妮丝提醒他兰尼诺的真实本性不会因婚姻消失",
           "how": "夫妻私下对话",
           "srt_index": 182
         },
@@ -6870,8 +6870,8 @@
           "t": 1224.213,
           "character_id": "corlys_velaryon",
           "kind": "learns",
-          "about": "蕾妮丝认为嫡出王子伊耿出生后，雷妮拉的继承权会受到挑战",
-          "how": "听蕾妮丝分析",
+          "about": "雷妮丝认为嫡出王子伊耿出生后，雷妮拉的继承权会受到挑战",
+          "how": "听雷妮丝分析",
           "srt_index": 188
         },
         {
@@ -6894,8 +6894,8 @@
           "t": 1268.313,
           "character_id": "corlys_velaryon",
           "kind": "learns",
-          "about": "蕾妮丝表示自己已经放下旧王位之事",
-          "how": "亲耳听蕾妮丝说明",
+          "about": "雷妮丝表示自己已经放下旧王位之事",
+          "how": "亲耳听雷妮丝说明",
           "srt_index": 200
         }
       ],
@@ -6925,7 +6925,7 @@
       "symbols": [
         {
           "symbol_id": "rhaenys_watchful",
-          "evidence_in_frame": "婚事段落收尾处,蕾妮丝静默立于人群一侧,目光跟随当事人移动,姿态与 s123/s195 保持一致——本集注视线第三个节拍。",
+          "evidence_in_frame": "婚事段落收尾处,雷妮丝静默立于人群一侧,目光跟随当事人移动,姿态与 s123/s195 保持一致——本集注视线第三个节拍。",
           "confidence": "high",
           "evidence_t": 1197.154,
           "legacy_scene_id": "s238",
@@ -6938,7 +6938,7 @@
           "start_time": 1152.913,
           "end_time": 1200,
           "title": "是否逼得太紧",
-          "summary": "科利斯问自己是不是把国王逼得太狠；蕾妮丝说国王冒着风暴亲自来求亲本就有失身份，又说莱诺正和雷妮拉在海边散步。",
+          "summary": "科利斯问自己是不是把国王逼得太狠；雷妮丝说国王冒着风暴亲自来求亲本就有失身份，又说兰尼诺正和雷妮拉在海边散步。",
           "character_ids": [
             "corlys_velaryon",
             "rhaenys_targaryen"
@@ -6950,7 +6950,7 @@
           "start_time": 1200,
           "end_time": 1233,
           "title": "儿子的处境",
-          "summary": "蕾妮丝提醒丈夫莱诺的本性不会因成婚而改变，并警告：嫡出的王子伊耿降生后，雷妮拉的继承人之位必然动摇，刀剑会指向她、她的丈夫和他们的孩子。",
+          "summary": "雷妮丝提醒丈夫兰尼诺的本性不会因成婚而改变，并警告：嫡出的王子伊耿降生后，雷妮拉的继承人之位必然动摇，刀剑会指向她、她的丈夫和他们的孩子。",
           "character_ids": [
             "corlys_velaryon",
             "rhaenys_targaryen"
@@ -6962,7 +6962,7 @@
           "start_time": 1233,
           "end_time": 1278.113,
           "title": "“你该是女王”",
-          "summary": "科利斯说瓦列利安掌握着海军和半数的龙，谁敢撼动雷妮拉都会死无葬身之地；他要的是公道——妻子本该是七大王国的女王。蕾妮丝说自己早已放下。",
+          "summary": "科利斯说瓦列利安掌握着海军和半数的龙，谁敢撼动雷妮拉都会死无葬身之地；他要的是公道——妻子本该是七大王国的女王。雷妮丝说自己早已放下。",
           "character_ids": [
             "corlys_velaryon",
             "rhaenys_targaryen"
@@ -7022,7 +7022,7 @@
         {
           "t": 1358.113,
           "framing": "近景",
-          "note": "高草环绕两人，兰尼诺俯身，乔弗里仰面相对。"
+          "note": "高草环绕两人，兰尼诺俯身，乔佛里仰面相对。"
         }
       ],
       "characters": [
@@ -7091,11 +7091,11 @@
         "is_setup_for": [
           {
             "target_scene": "s032",
-            "what": "乔弗里掌握了雷妮拉的情人身份并试图将其作为结盟筹码。"
+            "what": "乔佛里掌握了雷妮拉的情人身份并试图将其作为结盟筹码。"
           }
         ],
         "is_payoff_of": [],
-        "setup_hint": "乔弗里在沙丘中向兰尼诺指出雷妮拉也有情人，显示他已察觉公主的私密关系。"
+        "setup_hint": "乔佛里在沙丘中向兰尼诺指出雷妮拉也有情人，显示他已察觉公主的私密关系。"
       },
       "tags": [
         "海边沙丘",
@@ -7243,8 +7243,8 @@
           ],
           "role": {
             "function": "character_state",
-            "role": "直接交代乔弗里的身份及其与兰尼诺的关系。",
-            "surface": "姓名牌直接标明了乔弗里·隆莫斯的身份，并点明他是兰尼诺·瓦列利安的男伴。",
+            "role": "直接交代乔佛里的身份及其与兰尼诺的关系。",
+            "surface": "姓名牌直接标明了乔佛里·隆莫斯的身份，并点明他是兰尼诺·瓦列利安的男伴。",
             "subtext": null,
             "craft": null,
             "character_ids": [
@@ -7361,7 +7361,7 @@
         {
           "t": 1358.113,
           "kind": "gesture",
-          "description": "乔弗里的手贴在兰尼诺颈侧，两人面部距离很近。",
+          "description": "乔佛里的手贴在兰尼诺颈侧，两人面部距离很近。",
           "character_ids": [
             "laenor_velaryon",
             "joffrey_lonmouth"
@@ -7369,14 +7369,14 @@
           "role": {
             "function": "relationship",
             "role": "展现两人在谈论雷妮拉情人时的亲密状态。",
-            "surface": "乔弗里的手贴在兰尼诺颈侧，两人面部距离很近，表现出极度亲密的肢体接触。",
+            "surface": "乔佛里的手贴在兰尼诺颈侧，两人面部距离很近，表现出极度亲密的肢体接触。",
             "subtext": null,
             "craft": null,
             "character_ids": [
               "joffrey_lonmouth",
               "laenor_velaryon"
             ],
-            "basis": "乔弗里的手贴在兰尼诺颈侧，两人面部距离很近。",
+            "basis": "乔佛里的手贴在兰尼诺颈侧，两人面部距离很近。",
             "meaning_revealed_at": 1358.113,
             "reveal_srt_index": null,
             "confidence": "high",
@@ -7432,7 +7432,7 @@
           "start_time": 1278.113,
           "end_time": 1319,
           "title": "拿婚约开玩笑",
-          "summary": "乔弗里说自己一直怕莱诺终有一天要娶妻，又拿“我是鸭肉还是鹅肉”打趣，畅想莱诺成为王夫之后的比武和盛宴。",
+          "summary": "乔佛里说自己一直怕兰尼诺终有一天要娶妻，又拿“我是鸭肉还是鹅肉”打趣，畅想兰尼诺成为王夫之后的比武和盛宴。",
           "character_ids": [
             "laenor_velaryon",
             "joffrey_lonmouth"
@@ -7444,7 +7444,7 @@
           "start_time": 1319,
           "end_time": 1359.013,
           "title": "“她也有情人”",
-          "summary": "两人在沙丘草丛里亲热；乔弗里说雷妮拉的宽容超出了预期，因为她自己也有情人。",
+          "summary": "两人在沙丘草丛里亲热；乔佛里说雷妮拉的宽容超出了预期，因为她自己也有情人。",
           "character_ids": [
             "laenor_velaryon",
             "joffrey_lonmouth"
@@ -8198,7 +8198,7 @@
       "symbols": [
         {
           "symbol_id": "parallel_walk_no_touch",
-          "evidence_in_frame": "雷尼拉公主与莱诺·瓦列利安在船上交谈，背景黄昏海景；两人保持一臂距离，从未接触。",
+          "evidence_in_frame": "雷妮拉公主与兰尼诺·瓦列利安在船上交谈，背景黄昏海景；两人保持一臂距离，从未接触。",
           "confidence": "high",
           "source": "user_seed_e5_2026-05-01",
           "evidence_t": 1464.463,
@@ -8206,7 +8206,7 @@
         },
         {
           "symbol_id": "duck_goose_euphemism",
-          "evidence_in_frame": "雷尼拉公主与莱诺·瓦列利安在船上交谈，雷尼拉用\"鸭肉/鹅肉\"委婉表达她理解莱诺的性取向。",
+          "evidence_in_frame": "雷妮拉公主与兰尼诺·瓦列利安在船上交谈，雷妮拉用\"鸭肉/鹅肉\"委婉表达她理解兰尼诺的性取向。",
           "confidence": "high",
           "source": "user_seed_e5_2026-05-01",
           "evidence_t": 1490.656,
@@ -8232,7 +8232,7 @@
           "start_time": 1359.013,
           "end_time": 1445,
           "title": "清晨的甲板",
-          "summary": "克里斯顿找到雷妮拉，说相识多年，知道她一直憎恶被父亲安排婚事，如今这一天来了——莱诺是别人替她选的。",
+          "summary": "克里斯顿找到雷妮拉，说相识多年，知道她一直憎恶被父亲安排婚事，如今这一天来了——兰尼诺是别人替她选的。",
           "character_ids": [
             "rhaenyra_targaryen",
             "criston_cole"
@@ -8268,7 +8268,7 @@
           "start_time": 1565,
           "end_time": 1612,
           "title": "留在身边的提议",
-          "summary": "雷妮拉说成婚不意味着两人结束，她和莱诺已互相许可各寻所爱，希望克里斯顿继续做她的誓忠守卫者；克里斯顿反问，是不是要他当她的奸夫。",
+          "summary": "雷妮拉说成婚不意味着两人结束，她和兰尼诺已互相许可各寻所爱，希望克里斯顿继续做她的誓忠守卫者；克里斯顿反问，是不是要他当她的奸夫。",
           "character_ids": [
             "rhaenyra_targaryen",
             "criston_cole"
@@ -8296,8 +8296,8 @@
       "keyframe": "frames/house_of_dragon_05/seed-s016.jpg",
       "title": "船抵红堡与病王抵达",
       "plot": {
-        "fact": "一艘船驶向海岸城堡；阿莉森特在阳台俯视庭院，患病的韦赛里斯抵达，侍从急召学士并准备水蛭。",
-        "reading": "国王的病体与临海城堡中的公开抵达并置；阿莉森特身处高台旁观，医疗命令显出王权核心的脆弱。",
+        "fact": "一艘船驶向海岸城堡；阿莉森在阳台俯视庭院，患病的韦赛里斯抵达，侍从急召学士并准备水蛭。",
+        "reading": "国王的病体与临海城堡中的公开抵达并置；阿莉森身处高台旁观，医疗命令显出王权核心的脆弱。",
         "deep_reading": null
       },
       "narrative": {
@@ -8325,7 +8325,7 @@
         {
           "t": 1682.913,
           "framing": "高角度远景",
-          "note": "阿莉森特立于石栏后，俯视庭院中的人马与车厢"
+          "note": "阿莉森立于石栏后，俯视庭院中的人马与车厢"
         },
         {
           "t": 1690.913,
@@ -8335,7 +8335,7 @@
         {
           "t": 1703.913,
           "framing": "中近景",
-          "note": "阿莉森特面无表情地听着庭院中的命令"
+          "note": "阿莉森面无表情地听着庭院中的命令"
         }
       ],
       "characters": [
@@ -8427,7 +8427,7 @@
       "spoiler_level": 0,
       "scene_type": "story",
       "location": "海上；红堡阳台与外庭院",
-      "dramatic_goal": "展示韦赛里斯抵达与病况，以及阿莉森特在高处旁观",
+      "dramatic_goal": "展示韦赛里斯抵达与病况，以及阿莉森在高处旁观",
       "conflict": "国王病体与迎接秩序、紧急医疗处置之间的张力",
       "boundary_reason": "0秒为海上建立镜头，随后进入红堡抵达；29.9秒后切至封闭石梯，空间与行动从公开迎接转为私密传唤。",
       "subtitles": [
@@ -8500,16 +8500,16 @@
         {
           "t": 1682.913,
           "kind": "composition",
-          "description": "阿莉森特位于画面左侧高台，庭院人马在下方低处，海面与夕阳占据远景。",
+          "description": "阿莉森位于画面左侧高台，庭院人马在下方低处，海面与夕阳占据远景。",
           "character_ids": [
             "alicent_hightower"
           ],
           "role": {
             "function": "relationship",
-            "role": "表现阿莉森特对王室归来的旁观姿态。",
-            "surface": "阿莉森特站在高处阳台俯视下方庭院中抵达的队伍。",
-            "subtext": "阿莉森特在高处冷眼旁观，结合前一场她得知雷妮拉喝茶的秘密，这种物理上的高低差暗示了她心理上的疏离与审视。",
-            "craft": "高角度构图将阿莉森特置于观察者位置，庭院中的人马处于被观察的低位。",
+            "role": "表现阿莉森对王室归来的旁观姿态。",
+            "surface": "阿莉森站在高处阳台俯视下方庭院中抵达的队伍。",
+            "subtext": "阿莉森在高处冷眼旁观，结合前一场她得知雷妮拉喝茶的秘密，这种物理上的高低差暗示了她心理上的疏离与审视。",
+            "craft": "高角度构图将阿莉森置于观察者位置，庭院中的人马处于被观察的低位。",
             "character_ids": [
               "alicent_hightower"
             ],
@@ -8546,14 +8546,14 @@
         {
           "t": 1703.913,
           "kind": "costume",
-          "description": "阿莉森特穿深青绿色露肩长裙，佩戴金色项圈、耳坠与金腰带。",
+          "description": "阿莉森穿深青绿色露肩长裙，佩戴金色项圈、耳坠与金腰带。",
           "character_ids": [
             "alicent_hightower"
           ],
           "role": {
             "function": "stance_signal",
-            "role": "阿莉森特的服饰暗示其身份与潜在的立场变化。",
-            "surface": "阿莉森特穿着深青绿色长裙并佩戴金色饰品。",
+            "role": "阿莉森的服饰暗示其身份与潜在的立场变化。",
+            "surface": "阿莉森穿着深青绿色长裙并佩戴金色饰品。",
             "subtext": "绿色是海塔尔家族的颜色，在得知雷妮拉的秘密和父亲被解职后，她穿着绿色服饰旁观，暗示她正在回归家族立场。",
             "craft": "服装颜色作为视觉符号，在没有台词的情况下传达了人物的阵营倾向。",
             "character_ids": [
@@ -8586,7 +8586,7 @@
           "start_time": 1678.913,
           "end_time": 1708.813,
           "title": "病王回宫",
-          "summary": "船抵君临，阿莉森特在高处看着病重的韦赛里斯被人扶下车，侍从急召梅罗斯并叫人备好水蛭。",
+          "summary": "船抵君临，阿莉森在高处看着病重的韦赛里斯被人扶下车，侍从急召梅罗斯并叫人备好水蛭。",
           "character_ids": [
             "alicent_hightower",
             "viserys_targaryen",
@@ -8882,8 +8882,8 @@
       "keyframe": "frames/house_of_dragon_05/seed-s018.jpg",
       "title": "王后宫中的审问与认罪",
       "plot": {
-        "fact": "阿莉森特支开侍从，追问雷妮拉在戴蒙归来当晚的传闻；克里斯顿承认自己与公主越轨并请求处死。",
-        "reading": "阿莉森特本在核实雷妮拉与戴蒙的传闻，克里斯顿却理解为自己与公主的事泄；一问一答把贞洁传闻变成御林铁卫的背誓死罪。",
+        "fact": "阿莉森支开侍从，追问雷妮拉在戴蒙归来当晚的传闻；克里斯顿承认自己与公主越轨并请求处死。",
+        "reading": "阿莉森本在核实雷妮拉与戴蒙的传闻，克里斯顿却理解为自己与公主的事泄；一问一答把贞洁传闻变成御林铁卫的背誓死罪。",
         "deep_reading": null
       },
       "narrative": {
@@ -8906,17 +8906,17 @@
         {
           "t": 1732.913,
           "framing": "中景",
-          "note": "阿莉森特穿深绿长裙坐在椅上抱着白色襁褓婴儿"
+          "note": "阿莉森穿深绿长裙坐在椅上抱着白色襁褓婴儿"
         },
         {
           "t": 1759.913,
           "framing": "室内全景",
-          "note": "克里斯顿站在房间一端，阿莉森特在另一端绕圆桌行走，距离明显"
+          "note": "克里斯顿站在房间一端，阿莉森在另一端绕圆桌行走，距离明显"
         },
         {
           "t": 1798.913,
           "framing": "双人中景",
-          "note": "克里斯顿解剑后与阿莉森特并肩坐在沙发上，双方都回避直视"
+          "note": "克里斯顿解剑后与阿莉森并肩坐在沙发上，双方都回避直视"
         },
         {
           "t": 1875.913,
@@ -9087,7 +9087,7 @@
         {
           "id": "guest_queen_house_baby",
           "emotion": null,
-          "action": "被阿莉森特抱着，后交给乳母抱走",
+          "action": "被阿莉森抱着，后交给乳母抱走",
           "motivation_shift": null,
           "dramatic_position": "supporting",
           "on_screen": [
@@ -9129,7 +9129,7 @@
       "spoiler_level": 0,
       "scene_type": "story",
       "location": "红堡王后宫中起居室",
-      "dramatic_goal": "阿莉森特私下向克里斯顿核实雷妮拉的传闻；克里斯顿回应自己的罪行",
+      "dramatic_goal": "阿莉森私下向克里斯顿核实雷妮拉的传闻；克里斯顿回应自己的罪行",
       "conflict": "王后试探贞洁传闻，克里斯顿却误认为与公主的私情败露并主动承担死罪",
       "boundary_reason": "299.9秒后切至无人物的城市模型镜头，王后宫中的私密审问已经结束。",
       "subtitles": [
@@ -9365,15 +9365,15 @@
         {
           "t": 1732.913,
           "kind": "other",
-          "description": "阿莉森特怀中的婴儿穿白色襁褓、戴白色软帽，在她臂弯里挥动小手。",
+          "description": "阿莉森怀中的婴儿穿白色襁褓、戴白色软帽，在她臂弯里挥动小手。",
           "character_ids": [
             "alicent_hightower",
             "guest_queen_house_baby"
           ],
           "role": {
             "function": "setting",
-            "role": "交代阿莉森特作为母亲的日常状态。",
-            "surface": "阿莉森特抱着穿白色襁褓的婴儿。",
+            "role": "交代阿莉森作为母亲的日常状态。",
+            "surface": "阿莉森抱着穿白色襁褓的婴儿。",
             "subtext": null,
             "craft": null,
             "character_ids": [
@@ -9390,7 +9390,7 @@
         {
           "t": 1744.913,
           "kind": "gesture",
-          "description": "阿莉森特起身，双手把婴儿交给穿红衣的乳母。",
+          "description": "阿莉森起身，双手把婴儿交给穿红衣的乳母。",
           "character_ids": [
             "alicent_hightower",
             "guest_queen_house_nurse",
@@ -9399,8 +9399,8 @@
           "role": {
             "function": "setup",
             "role": "清场准备进行私密谈话。",
-            "surface": "阿莉森特将婴儿交给乳母。",
-            "subtext": "阿莉森特准备进行不宜外人听到的敏感谈话，掌握了谈话的主动权。",
+            "surface": "阿莉森将婴儿交给乳母。",
+            "subtext": "阿莉森准备进行不宜外人听到的敏感谈话，掌握了谈话的主动权。",
             "craft": null,
             "character_ids": [
               "alicent_hightower",
@@ -9417,7 +9417,7 @@
         {
           "t": 1756.913,
           "kind": "setting",
-          "description": "侍女从门外合上厚重房门，室内只剩阿莉森特与克里斯顿。",
+          "description": "侍女从门外合上厚重房门，室内只剩阿莉森与克里斯顿。",
           "character_ids": [
             "guest_queen_house_maid"
           ],
@@ -9466,7 +9466,7 @@
         {
           "t": 1813.913,
           "kind": "composition",
-          "description": "阿莉森特站在窗光前，克里斯顿穿盔甲坐在低处，形成高低权力构图。",
+          "description": "阿莉森站在窗光前，克里斯顿穿盔甲坐在低处，形成高低权力构图。",
           "character_ids": [
             "alicent_hightower",
             "criston_cole"
@@ -9474,9 +9474,9 @@
           "role": {
             "function": "power_move",
             "role": "视觉化呈现王后对骑士的权力压制。",
-            "surface": "阿莉森特站立，克里斯顿坐着。",
-            "subtext": "阿莉森特在审问中占据主导地位，克里斯顿处于被动和受压迫的状态。",
-            "craft": "高低构图强化了两人之间的权力落差，阿莉森特居高临下，克里斯顿处于低位。",
+            "surface": "阿莉森站立，克里斯顿坐着。",
+            "subtext": "阿莉森在审问中占据主导地位，克里斯顿处于被动和受压迫的状态。",
+            "craft": "高低构图强化了两人之间的权力落差，阿莉森居高临下，克里斯顿处于低位。",
             "character_ids": [
               "alicent_hightower",
               "criston_cole"
@@ -9514,7 +9514,7 @@
         {
           "t": 1965.913,
           "kind": "gesture",
-          "description": "克里斯顿拿起长剑，向阿莉森特鞠躬后快步离开房间。",
+          "description": "克里斯顿拿起长剑，向阿莉森鞠躬后快步离开房间。",
           "character_ids": [
             "criston_cole",
             "alicent_hightower"
@@ -9546,9 +9546,9 @@
           ],
           "role": {
             "function": "character_state",
-            "role": "交代阿莉森特在得知真相后的震惊与沉思。",
-            "surface": "阿莉森特独自站在室内。",
-            "subtext": "阿莉森特意外得知了雷妮拉与克里斯顿的私情，掌握了足以摧毁雷妮拉的致命把柄，陷入震惊与权衡之中。",
+            "role": "交代阿莉森在得知真相后的震惊与沉思。",
+            "surface": "阿莉森独自站在室内。",
+            "subtext": "阿莉森意外得知了雷妮拉与克里斯顿的私情，掌握了足以摧毁雷妮拉的致命把柄，陷入震惊与权衡之中。",
             "craft": null,
             "character_ids": [
               "alicent_hightower"
@@ -9567,7 +9567,7 @@
           "character_id": "criston_cole",
           "kind": "learns",
           "about": "王后的敏感问题关乎雷妮拉公主",
-          "how": "听阿莉森特当面说明",
+          "how": "听阿莉森当面说明",
           "srt_index": 287
         },
         {
@@ -9575,14 +9575,14 @@
           "character_id": "criston_cole",
           "kind": "learns",
           "about": "奥托收到一份关于某人道德失当的报告",
-          "how": "听阿莉森特在审问中透露",
+          "how": "听阿莉森在审问中透露",
           "srt_index": 293
         },
         {
           "t": 1863.913,
           "character_id": "criston_cole",
           "kind": "misreads",
-          "about": "阿莉森特尚未说明当事人的那宗罪",
+          "about": "阿莉森尚未说明当事人的那宗罪",
           "how": "在王后含糊追问时主动承认确有此事",
           "srt_index": 302
         },
@@ -9591,7 +9591,7 @@
           "character_id": "criston_cole",
           "kind": "reveals",
           "about": "他自认就是王后所暗示之罪的实施者",
-          "how": "当面向阿莉森特认罪",
+          "how": "当面向阿莉森认罪",
           "srt_index": 304
         },
         {
@@ -9615,7 +9615,7 @@
           "character_id": "criston_cole",
           "kind": "reveals",
           "about": "他恐惧阉割和折磨，只请求王后端庄判处死刑",
-          "how": "向阿莉森特直接求刑",
+          "how": "向阿莉森直接求刑",
           "srt_index": 316
         }
       ],
@@ -9663,7 +9663,7 @@
         },
         {
           "symbol_id": "alicent_truth_callback_e05",
-          "evidence_in_frame": "亚莉森意识到雷妮拉对她撒了谎",
+          "evidence_in_frame": "阿莉森意识到雷妮拉对她撒了谎",
           "confidence": "high",
           "source": "scene_hotspots_migration_2026-05-01",
           "cta": {
@@ -9682,7 +9682,7 @@
           "start_time": 1732.813,
           "end_time": 1760,
           "title": "屏退左右",
-          "summary": "阿莉森特把怀里的婴儿交给乳母，侍女从外面关上门，屋里只剩她和克里斯顿。",
+          "summary": "阿莉森把怀里的婴儿交给乳母，侍女从外面关上门，屋里只剩她和克里斯顿。",
           "character_ids": [
             "alicent_hightower",
             "criston_cole",
@@ -9709,7 +9709,7 @@
           "start_time": 1811,
           "end_time": 1861,
           "title": "欲言又止的试探",
-          "summary": "阿莉森特提起戴蒙回来那晚的传言，说年少冲动难免犯错，却始终没有说出是哪件事、当事人是谁。",
+          "summary": "阿莉森提起戴蒙回来那晚的传言，说年少冲动难免犯错，却始终没有说出是哪件事、当事人是谁。",
           "character_ids": [
             "alicent_hightower",
             "criston_cole"
@@ -9733,7 +9733,7 @@
           "start_time": 1935,
           "end_time": 1979.813,
           "title": "“你可以退下了”",
-          "summary": "阿莉森特只谢了他的坦诚，让他退下；克里斯顿取剑鞠躬离开，王后独自站在屋里。",
+          "summary": "阿莉森只谢了他的坦诚，让他退下；克里斯顿取剑鞠躬离开，王后独自站在屋里。",
           "character_ids": [
             "alicent_hightower",
             "criston_cole"
@@ -11261,7 +11261,7 @@
       "symbols": [
         {
           "symbol_id": "rhaenys_watchful",
-          "evidence_in_frame": "画面前景右侧是蕾妮丝公主的背影，她面无表情地旁观宴席。",
+          "evidence_in_frame": "画面前景右侧是雷妮丝公主的背影，她面无表情地旁观宴席。",
           "confidence": "high",
           "evidence_t": 2280.653,
           "legacy_scene_id": "s381",
@@ -11659,7 +11659,7 @@
         },
         {
           "symbol_id": "rhaenys_watchful",
-          "evidence_in_frame": "蕾妮丝立于偏后一侧,目光持续扫向国王与新人——'未加冕的女王'的注视线进入婚宴段最高潮。",
+          "evidence_in_frame": "雷妮丝立于偏后一侧,目光持续扫向国王与新人——'未加冕的女王'的注视线进入婚宴段最高潮。",
           "confidence": "high",
           "evidence_t": 2293.249,
           "legacy_scene_id": "s385",
@@ -11672,7 +11672,7 @@
           "start_time": 2288.713,
           "end_time": 2326.613,
           "title": "杰洛的悼念",
-          "summary": "杰洛爵士道贺之后提起瑞亚夫人过世，试探王室能否为罗伊斯家族做些什么。",
+          "summary": "杰洛爵士道贺之后提起雷娅夫人过世，试探王室能否为罗伊斯家族做些什么。",
           "character_ids": [
             "gerold_royce",
             "viserys_targaryen",
@@ -12212,7 +12212,7 @@
               "laenor_velaryon",
               "rhaenyra_targaryen"
             ],
-            "basis": "认知线索：[2383.8s] 莱诺·瓦列利安 reveals：兰尼诺与雷妮拉彼此以未婚夫妻相称，公开确认婚约；台词：[#381 2383.7s] 未知：我的未婚夫 / 我的未婚妻",
+            "basis": "认知线索：[2383.8s] 兰尼诺·瓦列利安 reveals：兰尼诺与雷妮拉彼此以未婚夫妻相称，公开确认婚约；台词：[#381 2383.7s] 未知：我的未婚夫 / 我的未婚妻",
             "meaning_revealed_at": 2384.813,
             "reveal_srt_index": 381,
             "confidence": "high",
@@ -12306,7 +12306,7 @@
           "start_time": 2326.613,
           "end_time": 2380,
           "title": "瓦列利安入场",
-          "summary": "科利斯、蕾妮丝和莱诺入场，通报称莱诺为“未来的王夫”，两侧宾客起立鼓掌。",
+          "summary": "科利斯、雷妮丝和兰尼诺入场，通报称兰尼诺为“未来的王夫”，两侧宾客起立鼓掌。",
           "character_ids": [
             "corlys_velaryon",
             "rhaenys_targaryen",
@@ -12322,7 +12322,7 @@
           "start_time": 2380,
           "end_time": 2421.813,
           "title": "未婚夫妻相见",
-          "summary": "雷妮拉与莱诺互称“我的未婚夫”“我的未婚妻”，莱诺托起她的手亲吻。",
+          "summary": "雷妮拉与兰尼诺互称“我的未婚夫”“我的未婚妻”，兰尼诺托起她的手亲吻。",
           "character_ids": [
             "corlys_velaryon",
             "rhaenys_targaryen",
@@ -12522,7 +12522,7 @@
         {
           "id": "laenor_velaryon",
           "emotion": "拘谨、配合",
-          "action": "穿金色织纹礼服坐在雷尼拉身旁。",
+          "action": "穿金色织纹礼服坐在雷妮拉身旁。",
           "motivation_shift": null,
           "dramatic_position": "supporting",
           "on_screen": [
@@ -12716,7 +12716,7 @@
       "location": "红堡宴会大厅",
       "dramatic_goal": "韦赛里斯主持婚礼庆典并向瓦列利安家族公开致意。",
       "conflict": "戴蒙在国王讲话时穿过大厅，吸引全场注意，形成叔侄间的无声张力。",
-      "boundary_reason": "85.8秒切到厅门处的女性剪影，阿莉森特入场并打断国王致辞，戏剧焦点由戴蒙入场和宴会开场转为绿裙引发的公开反应。",
+      "boundary_reason": "85.8秒切到厅门处的女性剪影，阿莉森入场并打断国王致辞，戏剧焦点由戴蒙入场和宴会开场转为绿裙引发的公开反应。",
       "subtitles": [
         {
           "start": 2469.761,
@@ -12819,7 +12819,7 @@
         {
           "t": 2429.813,
           "kind": "costume",
-          "description": "韦赛里斯戴金冠、穿黑金礼服；雷尼拉梳白金发辫发髻，穿白色礼服并佩戴金项链。",
+          "description": "韦赛里斯戴金冠、穿黑金礼服；雷妮拉梳白金发辫发髻，穿白色礼服并佩戴金项链。",
           "character_ids": [
             "viserys_targaryen",
             "rhaenyra_targaryen"
@@ -12834,7 +12834,7 @@
               "viserys_targaryen",
               "rhaenyra_targaryen"
             ],
-            "basis": "韦赛里斯戴金冠、穿黑金礼服；雷尼拉穿白色礼服并佩戴金项链。",
+            "basis": "韦赛里斯戴金冠、穿黑金礼服；雷妮拉穿白色礼服并佩戴金项链。",
             "meaning_revealed_at": 2429.813,
             "reveal_srt_index": null,
             "confidence": "high",
@@ -13034,9 +13034,9 @@
       "start_time": 2507.613,
       "end_time": 2588.713,
       "keyframe": "frames/house_of_dragon_05/seed-s025.jpg",
-      "title": "阿莉森特绿裙入场",
+      "title": "阿莉森绿裙入场",
       "plot": {
-        "fact": "阿莉森特着绿裙入场打断致辞，宾客起身议论；她向雷尼拉道贺，随后在韦赛里斯身旁落座。",
+        "fact": "阿莉森着绿裙入场打断致辞，宾客起身议论；她向雷妮拉道贺，随后在韦赛里斯身旁落座。",
         "reading": "绿色裙装被斯壮兄弟联系到参天塔战时灯火，使一次迟到入场从私人失礼转化为可被贵族解读的海塔尔政治信号。",
         "deep_reading": null
       },
@@ -13049,18 +13049,18 @@
       },
       "shot": {
         "framing": "门框剪影、绿裙特写、俯拍中轴和席间耳语近景结合。",
-        "camera": "先固定于门外，再随阿莉森特沿通道推进，最后切到贵族解读反应。",
+        "camera": "先固定于门外，再随阿莉森沿通道推进，最后切到贵族解读反应。",
         "light": "门外火把在她身后形成逆光，厅内烛光昏暗，绿色礼服成为视觉中心。",
         "intent": "把迟到入场拍成被全厅见证的公开仪式，并用耳语赋予绿色政治含义。",
         "emotion": "压迫、凝重、暗流涌动",
-        "editing_pattern": "阿莉森特行进镜头与国王、宾客、斯壮兄弟反应镜头交叉剪辑。",
+        "editing_pattern": "阿莉森行进镜头与国王、宾客、斯壮兄弟反应镜头交叉剪辑。",
         "evidence_basis": "video"
       },
       "shots": [
         {
           "t": 2507.813,
           "framing": "门框远景",
-          "note": "阿莉森特以黑色剪影站在敞开的大门中央。"
+          "note": "阿莉森以黑色剪影站在敞开的大门中央。"
         },
         {
           "t": 2516.813,
@@ -13070,7 +13070,7 @@
         {
           "t": 2519.813,
           "framing": "高位俯拍",
-          "note": "阿莉森特独自走在两列宾客与长桌之间的中轴线上。"
+          "note": "阿莉森独自走在两列宾客与长桌之间的中轴线上。"
         },
         {
           "t": 2552.813,
@@ -13082,7 +13082,7 @@
         {
           "id": "alicent_hightower",
           "emotion": "紧绷、强作镇定",
-          "action": "穿深绿露肩礼服从厅门走入，沿中路上台阶，向雷尼拉道贺后站到韦赛里斯身旁。",
+          "action": "穿深绿露肩礼服从厅门走入，沿中路上台阶，向雷妮拉道贺后站到韦赛里斯身旁。",
           "motivation_shift": null,
           "dramatic_position": "main",
           "on_screen": [
@@ -13107,7 +13107,7 @@
         {
           "id": "viserys_targaryen",
           "emotion": "意外、克制不快",
-          "action": "看见阿莉森特后停止致辞，接受她的贴面礼，随后命众人就座。",
+          "action": "看见阿莉森后停止致辞，接受她的贴面礼，随后命众人就座。",
           "motivation_shift": null,
           "dramatic_position": "main",
           "on_screen": [
@@ -13144,7 +13144,7 @@
         {
           "id": "rhaenyra_targaryen",
           "emotion": "压抑不快、警觉",
-          "action": "起身面对阿莉森特，听她道贺后抿嘴注视前方。",
+          "action": "起身面对阿莉森，听她道贺后抿嘴注视前方。",
           "motivation_shift": null,
           "dramatic_position": "supporting",
           "on_screen": [
@@ -13249,7 +13249,7 @@
         "setup_hint": null
       },
       "tags": [
-        "阿莉森特",
+        "阿莉森",
         "绿裙",
         "海塔尔",
         "政治信号",
@@ -13258,7 +13258,7 @@
       "spoiler_level": 0,
       "scene_type": "story",
       "location": "红堡宴会大厅",
-      "dramatic_goal": "阿莉森特以迟到入场和绿色礼服向全厅展示自身姿态。",
+      "dramatic_goal": "阿莉森以迟到入场和绿色礼服向全厅展示自身姿态。",
       "conflict": "她在国王致辞中途入场，绿色裙装被斯壮兄弟解读为海塔尔召集封臣的信号。",
       "boundary_reason": "166.9秒韦赛里斯命众人就座，入场打断造成的即时骚动结束；下一秒起宾客落座，国王恢复婚约致辞。",
       "subtitles": [
@@ -13350,15 +13350,15 @@
           ],
           "role": {
             "function": "power_move",
-            "role": "用构图强调阿莉森特入场的仪式感与压迫感，打断了国王的致辞。",
-            "surface": "阿莉森特出现在大厅门口，处于画面中心，两侧宾客形成夹道。",
-            "subtext": "通过迟到并占据视觉中心，阿莉森特强行夺取了全场的注意力，将原本属于国王和雷妮拉的场合变成了她个人立场的展示舞台。",
+            "role": "用构图强调阿莉森入场的仪式感与压迫感，打断了国王的致辞。",
+            "surface": "阿莉森出现在大厅门口，处于画面中心，两侧宾客形成夹道。",
+            "subtext": "通过迟到并占据视觉中心，阿莉森强行夺取了全场的注意力，将原本属于国王和雷妮拉的场合变成了她个人立场的展示舞台。",
             "craft": "对称构图和门框剪影将她置于视觉焦点，凸显其入场的仪式感和压迫感。",
             "character_ids": [
               "alicent_hightower",
               "viserys_targaryen"
             ],
-            "basis": "韦赛里斯一世·坦格利安 witnesses：阿莉森特在致辞中途出现在厅门",
+            "basis": "韦赛里斯一世·坦格利安 witnesses：阿莉森在致辞中途出现在厅门",
             "meaning_revealed_at": 2534.659,
             "reveal_srt_index": 388,
             "confidence": "high",
@@ -13368,15 +13368,15 @@
         {
           "t": 2513.813,
           "kind": "color",
-          "description": "阿莉森特穿深绿色露肩长裙，胸前和袖口有金色装饰，外披同色长斗篷。",
+          "description": "阿莉森穿深绿色露肩长裙，胸前和袖口有金色装饰，外披同色长斗篷。",
           "character_ids": [
             "alicent_hightower"
           ],
           "role": {
             "function": "stance_signal",
             "role": "用绿色礼服公开表明海塔尔家族的战时立场与敌对态度。",
-            "surface": "阿莉森特身穿深绿色露肩长裙入场。",
-            "subtext": "绿色是海塔尔家族召集封臣开战的信号，阿莉森特借此公开与雷妮拉割席，表明自己不再退让，并向全场贵族释放海塔尔家族准备对抗的政治信号。",
+            "surface": "阿莉森身穿深绿色露肩长裙入场。",
+            "subtext": "绿色是海塔尔家族召集封臣开战的信号，阿莉森借此公开与雷妮拉割席，表明自己不再退让，并向全场贵族释放海塔尔家族准备对抗的政治信号。",
             "craft": "在昏暗的烛光中，深绿色礼服成为强烈的视觉中心，强化了其政治符号意味。",
             "character_ids": [
               "alicent_hightower"
@@ -13405,7 +13405,7 @@
             "character_ids": [
               "alicent_hightower"
             ],
-            "basis": "阿莉森特着绿裙入场打断致辞",
+            "basis": "阿莉森着绿裙入场打断致辞",
             "meaning_revealed_at": 2516.813,
             "reveal_srt_index": null,
             "confidence": "medium",
@@ -13415,15 +13415,15 @@
         {
           "t": 2519.813,
           "kind": "composition",
-          "description": "俯拍镜头中，两排长桌和站立宾客把阿莉森特围在狭窄的中央通道。",
+          "description": "俯拍镜头中，两排长桌和站立宾客把阿莉森围在狭窄的中央通道。",
           "character_ids": [
             "alicent_hightower"
           ],
           "role": {
             "function": "setting",
-            "role": "展现全场宾客对阿莉森特入场的注视，强调此举的公开性。",
-            "surface": "俯拍镜头显示阿莉森特走在中央通道，两侧是站立的宾客。",
-            "subtext": "全场贵族的注视意味着阿莉森特的政治表态被所有人见证，她将私人恩怨转化为公开的阵营对立，没有给自己留退路。",
+            "role": "展现全场宾客对阿莉森入场的注视，强调此举的公开性。",
+            "surface": "俯拍镜头显示阿莉森走在中央通道，两侧是站立的宾客。",
+            "subtext": "全场贵族的注视意味着阿莉森的政治表态被所有人见证，她将私人恩怨转化为公开的阵营对立，没有给自己留退路。",
             "craft": "俯拍全景交代了空间关系和人群规模，凸显她孤身穿过人群却吸引所有目光的张力。",
             "character_ids": [
               "alicent_hightower"
@@ -13463,16 +13463,16 @@
         {
           "t": 2576.813,
           "kind": "gesture",
-          "description": "阿莉森特与韦赛里斯贴面致意，随后站到他身旁，手搭其肩侧。",
+          "description": "阿莉森与韦赛里斯贴面致意，随后站到他身旁，手搭其肩侧。",
           "character_ids": [
             "alicent_hightower",
             "viserys_targaryen"
           ],
           "role": {
             "function": "relationship",
-            "role": "阿莉森特在国王身边落座，确立其作为王后的权威地位。",
-            "surface": "阿莉森特与韦赛里斯贴面致意并站到他身旁。",
-            "subtext": "在公开挑衅雷妮拉后，阿莉森特回到国王身边，利用王后的合法身份为自己的行为背书，迫使国王接受她的迟到和表态。",
+            "role": "阿莉森在国王身边落座，确立其作为王后的权威地位。",
+            "surface": "阿莉森与韦赛里斯贴面致意并站到他身旁。",
+            "subtext": "在公开挑衅雷妮拉后，阿莉森回到国王身边，利用王后的合法身份为自己的行为背书，迫使国王接受她的迟到和表态。",
             "craft": null,
             "character_ids": [
               "alicent_hightower",
@@ -13491,7 +13491,7 @@
           "t": 2507.813,
           "character_id": "viserys_targaryen",
           "kind": "witnesses",
-          "about": "阿莉森特在致辞中途出现在厅门",
+          "about": "阿莉森在致辞中途出现在厅门",
           "how": "亲眼看到",
           "srt_index": null
         },
@@ -13507,7 +13507,7 @@
           "t": 2556.813,
           "character_id": "harwin_strong",
           "kind": "learns",
-          "about": "阿莉森特的绿色裙装可被解读为海塔尔召集封臣的信号",
+          "about": "阿莉森的绿色裙装可被解读为海塔尔召集封臣的信号",
           "how": "听拉里斯提问后答出绿色",
           "srt_index": 391
         },
@@ -13515,7 +13515,7 @@
           "t": 2570.813,
           "character_id": "rhaenyra_targaryen",
           "kind": "witnesses",
-          "about": "阿莉森特身穿绿裙并以“继女”身份公开向她道贺",
+          "about": "阿莉森身穿绿裙并以“继女”身份公开向她道贺",
           "how": "亲眼看到并亲耳听到",
           "srt_index": 392
         }
@@ -13548,7 +13548,7 @@
       "symbols": [
         {
           "symbol_id": "hightower_green",
-          "evidence_in_frame": "阿莉森特王后身着深祖母绿礼服，在宾客的注视下步入大厅。",
+          "evidence_in_frame": "阿莉森王后身着深祖母绿礼服，在宾客的注视下步入大厅。",
           "confidence": "high",
           "evidence_t": 2528.86,
           "legacy_scene_id": "s448",
@@ -13559,16 +13559,16 @@
             2547.253,
             2556.262
           ],
-          "deep_reading": "阿莉森特此前一直以顺从的王后形象示人，但在得知雷妮拉的谎言和父亲被解职的真相后，她选择在最具政治意义的王室婚礼上迟到并穿上家族战时颜色的礼服。这不仅是对雷妮拉的无声宣战，也是向君临的贵族们展示海塔尔家族的力量与她不再妥协的决心。",
-          "meaning_zh": "绿色代表海塔尔家族在旧镇召集封臣开战的烽火颜色，象征阿莉森特正式确立自己的政治阵营。",
+          "deep_reading": "阿莉森此前一直以顺从的王后形象示人，但在得知雷妮拉的谎言和父亲被解职的真相后，她选择在最具政治意义的王室婚礼上迟到并穿上家族战时颜色的礼服。这不仅是对雷妮拉的无声宣战，也是向君临的贵族们展示海塔尔家族的力量与她不再妥协的决心。",
+          "meaning_zh": "绿色代表海塔尔家族在旧镇召集封臣开战的烽火颜色，象征阿莉森正式确立自己的政治阵营。",
           "viewer_takeaway": "注意王后在国王致辞中途换上绿裙入场，这是她向全场宣告独立政治立场的信号。",
-          "selection_basis": "阿莉森特在关键政治场合的着装颜色突变，且剧中人物明确点出了该颜色的家族战时含义。",
-          "expressive_function": "作为本集最重要的视觉转折点，将阿莉森特的个人觉醒与海塔尔家族的政治野心具象化，标志着绿党阵营在视觉和叙事上的正式确立。",
+          "selection_basis": "阿莉森在关键政治场合的着装颜色突变，且剧中人物明确点出了该颜色的家族战时含义。",
+          "expressive_function": "作为本集最重要的视觉转折点，将阿莉森的个人觉醒与海塔尔家族的政治野心具象化，标志着绿党阵营在视觉和叙事上的正式确立。",
           "reading_source": "kb_analysis"
         },
         {
           "symbol_id": "rhaenys_watchful",
-          "evidence_in_frame": "蕾妮丝·坦格利安（虽然不在当前帧中，但根据前后场景的人物列表，她应在宴会现场）作为'从未成为女王的女人'，她的存在本身就是一种无声的政治评论。",
+          "evidence_in_frame": "雷妮丝·坦格利安（虽然不在当前帧中，但根据前后场景的人物列表，她应在宴会现场）作为'从未成为女王的女人'，她的存在本身就是一种无声的政治评论。",
           "confidence": "low",
           "evidence_t": 2532.28,
           "legacy_scene_id": "s449",
@@ -13576,7 +13576,7 @@
         },
         {
           "symbol_id": "greens_birth_e05",
-          "evidence_in_frame": "拉蕊斯向哈尔温拆解亚莉森绿裙的军事含义",
+          "evidence_in_frame": "拉蕊斯向哈尔温拆解阿莉森绿裙的军事含义",
           "confidence": "high",
           "source": "scene_hotspots_migration_2026-05-01",
           "cta": {
@@ -13594,7 +13594,7 @@
           "start_time": 2507.613,
           "end_time": 2548,
           "title": "打断致辞",
-          "summary": "国王的话说到一半，阿莉森特身穿深绿色长裙出现在门口，沿中央通道走来，宾客纷纷起身；有人低声说国王一定会不悦。",
+          "summary": "国王的话说到一半，阿莉森身穿深绿色长裙出现在门口，沿中央通道走来，宾客纷纷起身；有人低声说国王一定会不悦。",
           "character_ids": [
             "alicent_hightower",
             "viserys_targaryen",
@@ -13621,7 +13621,7 @@
           "start_time": 2562,
           "end_time": 2588.713,
           "title": "“恭喜了，继女”",
-          "summary": "阿莉森特当众向雷妮拉道贺，称她为继女，与国王贴面致意后在他身旁落座。",
+          "summary": "阿莉森当众向雷妮拉道贺，称她为继女，与国王贴面致意后在他身旁落座。",
           "character_ids": [
             "alicent_hightower",
             "viserys_targaryen",
@@ -13639,7 +13639,7 @@
       "keyframe": "frames/house_of_dragon_05/seed-s026.jpg",
       "title": "国王宣布婚约与庆典安排",
       "plot": {
-        "fact": "韦赛里斯恢复致辞，宣布雷尼拉与兰尼诺将举行王室婚礼，并安排七天比武和盛宴。",
+        "fact": "韦赛里斯恢复致辞，宣布雷妮拉与兰尼诺将举行王室婚礼，并安排七天比武和盛宴。",
         "reading": "国王以第二个龙族时代和未来女王的话语巩固联盟，贵族集体鼓掌；绿裙入场后，这场公开团结更像是在压制厅内分歧。",
         "deep_reading": null
       },
@@ -13663,7 +13663,7 @@
         {
           "t": 2604.813,
           "framing": "高桌全景",
-          "note": "韦赛里斯站在阿莉森特、雷尼拉和兰尼诺之间，身后可见家族旗帜。"
+          "note": "韦赛里斯站在阿莉森、雷妮拉和兰尼诺之间，身后可见家族旗帜。"
         },
         {
           "t": 2613.813,
@@ -13688,7 +13688,7 @@
         {
           "t": 2683.713,
           "framing": "中全景",
-          "note": "雷尼拉与莱诺在高桌前牵手，贵族宾客环坐。"
+          "note": "雷妮拉与兰尼诺在高桌前牵手，贵族宾客环坐。"
         },
         {
           "t": 2699.713,
@@ -13705,7 +13705,7 @@
         {
           "id": "viserys_targaryen",
           "emotion": "疲惫但努力维持喜庆",
-          "action": "站在高桌后继续致辞，轻触雷尼拉肩膀，向全厅宣布婚礼与庆典。",
+          "action": "站在高桌后继续致辞，轻触雷妮拉肩膀，向全厅宣布婚礼与庆典。",
           "motivation_shift": null,
           "dramatic_position": "main",
           "on_screen": [
@@ -13905,7 +13905,7 @@
         {
           "id": "laenor_velaryon",
           "emotion": "礼貌、略带紧张",
-          "action": "穿金色礼服坐在雷尼拉身旁，被介绍时与她对视。",
+          "action": "穿金色礼服坐在雷妮拉身旁，被介绍时与她对视。",
           "motivation_shift": null,
           "dramatic_position": "supporting",
           "on_screen": [
@@ -14088,7 +14088,7 @@
             "costume"
           ],
           "confidence": "medium",
-          "note": "红棕发、织花礼服，结合人物名单与后续注视兰尼诺的镜头判断为乔弗里·朗茅斯。",
+          "note": "红棕发、织花礼服，结合人物名单与后续注视兰尼诺的镜头判断为乔佛里·乔佛里。",
           "interval_precision_sec": 1
         },
         {
@@ -14193,7 +14193,7 @@
         {
           "id": "guest_alicent_uncle",
           "emotion": "郑重",
-          "action": "在席间鼓掌，随后起身走向阿莉森特。",
+          "action": "在席间鼓掌，随后起身走向阿莉森。",
           "motivation_shift": null,
           "dramatic_position": "supporting",
           "on_screen": [
@@ -14209,7 +14209,7 @@
             "context"
           ],
           "confidence": "high",
-          "note": "名单未列；海塔尔家长辈，下一场自称阿莉森特的伯父。",
+          "note": "名单未列；海塔尔家长辈，下一场自称阿莉森的伯父。",
           "interval_precision_sec": 1,
           "identified_from": "unknown_s11_1"
         }
@@ -14223,7 +14223,7 @@
       "tags": [
         "王室婚礼",
         "继承合法性",
-        "雷尼拉",
+        "雷妮拉",
         "兰尼诺",
         "公开致辞",
         "婚宴",
@@ -14234,9 +14234,9 @@
       "spoiler_level": 0,
       "scene_type": "story",
       "location": "红堡宴会大厅",
-      "dramatic_goal": "韦赛里斯恢复讲话，正式确认雷尼拉与兰尼诺的婚约及后续庆典。",
-      "conflict": "国王努力塑造两大家族团结的公开叙事，但阿莉森特、戴蒙等人的反应保留。",
-      "boundary_reason": "256.9秒后切入鼓槌特写，乐声开始，雷尼拉与兰尼诺走下高桌准备跳舞，叙事由公开致辞转为仪式舞。",
+      "dramatic_goal": "韦赛里斯恢复讲话，正式确认雷妮拉与兰尼诺的婚约及后续庆典。",
+      "conflict": "国王努力塑造两大家族团结的公开叙事，但阿莉森、戴蒙等人的反应保留。",
+      "boundary_reason": "256.9秒后切入鼓槌特写，乐声开始，雷妮拉与兰尼诺走下高桌准备跳舞，叙事由公开致辞转为仪式舞。",
       "subtitles": [
         {
           "start": 2597.639,
@@ -14429,7 +14429,7 @@
             "function": "character_state",
             "role": "表现戴蒙在这一政治联姻场合中的边缘化与旁观者地位。",
             "surface": "戴蒙坐在暗影中，脸部被遮挡物分割，远远望着高桌。",
-            "subtext": "戴蒙被排除在核心权力安排之外，只能作为旁观者注视着雷尼拉的婚约宣布。",
+            "subtext": "戴蒙被排除在核心权力安排之外，只能作为旁观者注视着雷妮拉的婚约宣布。",
             "craft": "利用前景遮挡和暗影构图，将戴蒙与高桌的明亮中心隔绝，视觉上呈现他的疏离感。",
             "character_ids": [
               "daemon_targaryen"
@@ -14452,7 +14452,7 @@
             "function": "character_state",
             "role": "强调克里斯顿作为御林铁卫的身份，反衬他内心的痛苦。",
             "surface": "克里斯顿穿着银色盔甲和白色披风站在墙边。",
-            "subtext": "他身穿代表荣誉与誓言的白骑士盔甲，却因之前的越轨和拒绝私奔而陷入痛苦，只能眼看雷尼拉被宣布为他人的妻子。",
+            "subtext": "他身穿代表荣誉与誓言的白骑士盔甲，却因之前的越轨和拒绝私奔而陷入痛苦，只能眼看雷妮拉被宣布为他人的妻子。",
             "craft": "盔甲的反光在暗调中突出他的存在，与他低头的动作形成反差。",
             "character_ids": [
               "criston_cole"
@@ -14468,15 +14468,15 @@
         {
           "t": 2659.813,
           "kind": "gesture",
-          "description": "雷尼拉转头看向兰尼诺，兰尼诺也望向她，随后两人轻轻转回前方。",
+          "description": "雷妮拉转头看向兰尼诺，兰尼诺也望向她，随后两人轻轻转回前方。",
           "character_ids": [
             "rhaenyra_targaryen",
             "laenor_velaryon"
           ],
           "role": {
             "function": "relationship",
-            "role": "展示雷尼拉与兰尼诺在公开场合的默契与配合。",
-            "surface": "在国王宣布他们结合时，雷尼拉与兰尼诺互相转头对视。",
+            "role": "展示雷妮拉与兰尼诺在公开场合的默契与配合。",
+            "surface": "在国王宣布他们结合时，雷妮拉与兰尼诺互相转头对视。",
             "subtext": "两人在公开场合维持着联姻的体面，呼应了他们在海滩上达成的“履行责任”的默契。",
             "craft": null,
             "character_ids": [
@@ -14493,7 +14493,7 @@
         {
           "t": 2667.813,
           "kind": "gesture",
-          "description": "科利斯和蕾妮丝坐在桌后鼓掌，桌上有大块烤肉和点燃的蜡烛。",
+          "description": "科利斯和雷妮丝坐在桌后鼓掌，桌上有大块烤肉和点燃的蜡烛。",
           "character_ids": [
             "corlys_velaryon",
             "rhaenys_targaryen"
@@ -14501,7 +14501,7 @@
           "role": {
             "function": "stance_signal",
             "role": "表明瓦列利安家族对这场联姻的接受与支持。",
-            "surface": "科利斯和蕾妮丝在国王致辞后鼓掌。",
+            "surface": "科利斯和雷妮丝在国王致辞后鼓掌。",
             "subtext": "尽管之前对继承权风险有盘算，科利斯夫妇在公开场合依然表态支持这场巩固家族实力的联姻。",
             "craft": null,
             "character_ids": [
@@ -14518,14 +14518,14 @@
         {
           "t": 2673.813,
           "kind": "costume",
-          "description": "阿莉森特的绿色礼服在高桌暗调背景中仍然醒目，她佩戴圆形金属项圈。",
+          "description": "阿莉森的绿色礼服在高桌暗调背景中仍然醒目，她佩戴圆形金属项圈。",
           "character_ids": [
             "alicent_hightower"
           ],
           "role": {
             "function": "stance_signal",
-            "role": "阿莉森特的绿裙在暗调中持续宣示她的独立立场。",
-            "surface": "阿莉森特穿着醒目的绿色礼服坐在高桌旁。",
+            "role": "阿莉森的绿裙在暗调中持续宣示她的独立立场。",
+            "surface": "阿莉森穿着醒目的绿色礼服坐在高桌旁。",
             "subtext": "绿裙作为海塔尔家族宣战的信号，在国王试图塑造团结的场合中显得格格不入，表明她已不再顺从。",
             "craft": "色彩对比：绿裙在暗调背景中极为醒目，视觉上打破了高桌的和谐。",
             "character_ids": [
@@ -14561,7 +14561,7 @@
         {
           "t": 2683.713,
           "kind": "costume",
-          "description": "雷尼拉穿白色露肩礼服、金色项链和高耸编发；莱诺穿金黑花纹礼服。",
+          "description": "雷妮拉穿白色露肩礼服、金色项链和高耸编发；兰尼诺穿金黑花纹礼服。",
           "character_ids": [
             "rhaenyra_targaryen",
             "laenor_velaryon"
@@ -14569,7 +14569,7 @@
           "role": {
             "function": "setting",
             "role": "展示新人的华丽装扮，符合王室婚礼庆典的规格。",
-            "surface": "雷尼拉穿着白色露肩礼服，莱诺穿着金黑花纹礼服。",
+            "surface": "雷妮拉穿着白色露肩礼服，兰尼诺穿着金黑花纹礼服。",
             "subtext": null,
             "craft": null,
             "character_ids": [
@@ -14594,7 +14594,7 @@
           "role": {
             "function": "setting",
             "role": "交代舞池的空间布局，强调新人处于众人注视之下。",
-            "surface": "舞池被长桌和贵族包围，雷尼拉和莱诺在中央跳舞。",
+            "surface": "舞池被长桌和贵族包围，雷妮拉和兰尼诺在中央跳舞。",
             "subtext": "新人的结合是一场公开的政治表演，必须在全厅贵族的注视下完成。",
             "craft": "中心构图将新人置于视线焦点，凸显他们作为政治联姻主角的压力。",
             "character_ids": [
@@ -14634,7 +14634,7 @@
         {
           "t": 2730.713,
           "kind": "costume",
-          "description": "阿莉森特穿深绿色露肩礼服，韦赛里斯戴金色王冠、留白色长发。",
+          "description": "阿莉森穿深绿色露肩礼服，韦赛里斯戴金色王冠、留白色长发。",
           "character_ids": [
             "alicent_hightower",
             "viserys_targaryen"
@@ -14642,8 +14642,8 @@
           "role": {
             "function": "relationship",
             "role": "展示国王与王后在公开场合的同框，但立场已生分歧。",
-            "surface": "阿莉森特穿绿裙，韦赛里斯戴王冠，两人同处高桌。",
-            "subtext": "韦赛里斯试图维持王室的团结表象，而阿莉森特的绿裙则无声地宣告了她与国王（及雷尼拉）阵营的割裂。",
+            "surface": "阿莉森穿绿裙，韦赛里斯戴王冠，两人同处高桌。",
+            "subtext": "韦赛里斯试图维持王室的团结表象，而阿莉森的绿裙则无声地宣告了她与国王（及雷妮拉）阵营的割裂。",
             "craft": null,
             "character_ids": [
               "alicent_hightower",
@@ -14670,7 +14670,7 @@
           "t": 2655.813,
           "character_id": "viserys_targaryen",
           "kind": "reveals",
-          "about": "雷尼拉作为国王继承人和未来女王的公开定位",
+          "about": "雷妮拉作为国王继承人和未来女王的公开定位",
           "how": "面向全厅公开致辞",
           "srt_index": 406
         },
@@ -14678,7 +14678,7 @@
           "t": 2658.813,
           "character_id": "viserys_targaryen",
           "kind": "reveals",
-          "about": "兰尼诺是潮头岛继承人，并将与雷尼拉结合",
+          "about": "兰尼诺是潮头岛继承人，并将与雷妮拉结合",
           "how": "面向全厅公开致辞",
           "srt_index": 407
         },
@@ -14686,15 +14686,15 @@
           "t": 2718.713,
           "character_id": "rhaenyra_targaryen",
           "kind": "reveals",
-          "about": "她对与莱诺的婚姻仍期盼不同结果",
-          "how": "跳舞时当面告诉莱诺",
+          "about": "她对与兰尼诺的婚姻仍期盼不同结果",
+          "how": "跳舞时当面告诉兰尼诺",
           "srt_index": 409
         },
         {
           "t": 2721.713,
           "character_id": "criston_cole",
           "kind": "witnesses",
-          "about": "雷尼拉与莱诺的公开婚宴首舞",
+          "about": "雷妮拉与兰尼诺的公开婚宴首舞",
           "how": "在厅边亲眼观看",
           "srt_index": null
         }
@@ -14798,7 +14798,7 @@
           "start_time": 2630,
           "end_time": 2676,
           "title": "宣布婚礼",
-          "summary": "国王宣布七天的比武和盛宴之后举行王室婚礼，称雷妮拉是他的继承人、众人未来的女王，将与潮头岛的继承人莱诺结合；宾客鼓掌。",
+          "summary": "国王宣布七天的比武和盛宴之后举行王室婚礼，称雷妮拉是他的继承人、众人未来的女王，将与潮头岛的继承人兰尼诺结合；宾客鼓掌。",
           "character_ids": [
             "viserys_targaryen",
             "alicent_hightower",
@@ -14817,7 +14817,7 @@
           "start_time": 2676,
           "end_time": 2793.913,
           "title": "首舞",
-          "summary": "鼓声响起，雷妮拉与莱诺走进舞池领舞，她说跳舞“跟格斗没什么区别”；克里斯顿站在石柱旁看着。",
+          "summary": "鼓声响起，雷妮拉与兰尼诺走进舞池领舞，她说跳舞“跟格斗没什么区别”；克里斯顿站在石柱旁看着。",
           "character_ids": [
             "viserys_targaryen",
             "alicent_hightower",
@@ -14841,8 +14841,8 @@
       "keyframe": "frames/house_of_dragon_05/seed-s027.jpg",
       "title": "旧镇的表态",
       "plot": {
-        "fact": "阿莉森特在宴会上接见海塔尔家伯父；对方称她在君临挺立，并表示旧镇支持她。",
-        "reading": "伯父以旧镇为担保，把阿莉森特的王后姿态同海塔尔家族力量连接，提示她在君临并非孤立。",
+        "fact": "阿莉森在宴会上接见海塔尔家伯父；对方称她在君临挺立，并表示旧镇支持她。",
+        "reading": "伯父以旧镇为担保，把阿莉森的王后姿态同海塔尔家族力量连接，提示她在君临并非孤立。",
         "deep_reading": null
       },
       "narrative": {
@@ -14858,24 +14858,24 @@
         "light": "暖暗烛光，人物面部有柔和侧光",
         "intent": "突出王太后家家族对其地位的公开承认与私下担保",
         "emotion": "客套、谨慎、带政治分量",
-        "editing_pattern": "阿莉森特与伯父正反打，偶有第三人入画",
+        "editing_pattern": "阿莉森与伯父正反打，偶有第三人入画",
         "evidence_basis": "video"
       },
       "shots": [
         {
           "t": 2794.213,
           "framing": "中景",
-          "note": "阿莉森特与伯父在舞池旁相对而立，周围宾客继续活动。"
+          "note": "阿莉森与伯父在舞池旁相对而立，周围宾客继续活动。"
         },
         {
           "t": 2801.713,
           "framing": "近景",
-          "note": "阿莉森特抬眼聆听，表情由礼貌微笑转为凝重。"
+          "note": "阿莉森抬眼聆听，表情由礼貌微笑转为凝重。"
         },
         {
           "t": 2807.713,
           "framing": "过肩中景",
-          "note": "伯父面对阿莉森特说话，另一名金发女子站在他身侧。"
+          "note": "伯父面对阿莉森说话，另一名金发女子站在他身侧。"
         }
       ],
       "characters": [
@@ -14920,7 +14920,7 @@
             "costume"
           ],
           "confidence": "high",
-          "note": "名单未列；台词称其为阿莉森特的伯父，并代表旧镇表态。",
+          "note": "名单未列；台词称其为阿莉森的伯父，并代表旧镇表态。",
           "interval_precision_sec": 1,
           "identified_from": "unknown_s11_1"
         }
@@ -14940,9 +14940,9 @@
       "spoiler_level": 0,
       "scene_type": "story",
       "location": "红堡宴会大厅",
-      "dramatic_goal": "海塔尔家长辈向王后阿莉森特表达家族支持。",
-      "conflict": "阿莉森特在君临的王后地位需要母家旧镇作为政治后盾。",
-      "boundary_reason": "海塔尔家伯父与阿莉森特的私人谈话结束，画面切回舞池人群，核心行动转为宴会继续和新冲突的酝酿。",
+      "dramatic_goal": "海塔尔家长辈向王后阿莉森表达家族支持。",
+      "conflict": "阿莉森在君临的王后地位需要母家旧镇作为政治后盾。",
+      "boundary_reason": "海塔尔家伯父与阿莉森的私人谈话结束，画面切回舞池人群，核心行动转为宴会继续和新冲突的酝酿。",
       "subtitles": [
         {
           "start": 2794.627,
@@ -15012,22 +15012,22 @@
         {
           "t": 2794.713,
           "kind": "costume",
-          "description": "阿莉森特穿深绿色露肩长裙，佩戴粗重的金属颈链；伯父穿黑色礼服，披有纹样饰带。",
+          "description": "阿莉森穿深绿色露肩长裙，佩戴粗重的金属颈链；伯父穿黑色礼服，披有纹样饰带。",
           "character_ids": [
             "alicent_hightower",
             "guest_alicent_uncle"
           ],
           "role": {
             "function": "stance_signal",
-            "role": "阿莉森特的绿裙与伯父的礼服共同强化了海塔尔家族在宴会上的政治存在感。",
-            "surface": "阿莉森特穿着深绿色长裙，伯父穿着带有纹样饰带的黑色礼服。",
-            "subtext": "阿莉森特的绿裙（海塔尔家族宣战色）与伯父的到来相呼应，标志着海塔尔家族在奥托被解职后依然在君临保持政治存在，并公开支持阿莉森特。",
+            "role": "阿莉森的绿裙与伯父的礼服共同强化了海塔尔家族在宴会上的政治存在感。",
+            "surface": "阿莉森穿着深绿色长裙，伯父穿着带有纹样饰带的黑色礼服。",
+            "subtext": "阿莉森的绿裙（海塔尔家族宣战色）与伯父的到来相呼应，标志着海塔尔家族在奥托被解职后依然在君临保持政治存在，并公开支持阿莉森。",
             "craft": "null",
             "character_ids": [
               "alicent_hightower",
               "guest_alicent_uncle"
             ],
-            "basis": "画面细节0；前序场景s025阿莉森特绿裙入场；台词#414",
+            "basis": "画面细节0；前序场景s025阿莉森绿裙入场；台词#414",
             "meaning_revealed_at": 2794.713,
             "reveal_srt_index": null,
             "confidence": "high",
@@ -15037,16 +15037,16 @@
         {
           "t": 2807.713,
           "kind": "gesture",
-          "description": "伯父身体微前倾，面对阿莉森特郑重说话；阿莉森特直立回应。",
+          "description": "伯父身体微前倾，面对阿莉森郑重说话；阿莉森直立回应。",
           "character_ids": [
             "alicent_hightower",
             "guest_alicent_uncle"
           ],
           "role": {
             "function": "relationship",
-            "role": "伯父前倾的姿态与阿莉森特的直立回应，体现了家族长辈对王后的效忠与支持。",
-            "surface": "伯父身体微前倾对阿莉森特说话，阿莉森特直立回应。",
-            "subtext": "伯父的姿态既是长辈的关切，也是臣子对王后的效忠，确认了旧镇作为阿莉森特政治后盾的立场。",
+            "role": "伯父前倾的姿态与阿莉森的直立回应，体现了家族长辈对王后的效忠与支持。",
+            "surface": "伯父身体微前倾对阿莉森说话，阿莉森直立回应。",
+            "subtext": "伯父的姿态既是长辈的关切，也是臣子对王后的效忠，确认了旧镇作为阿莉森政治后盾的立场。",
             "craft": "null",
             "character_ids": [
               "alicent_hightower",
@@ -15062,16 +15062,16 @@
         {
           "t": 2810.713,
           "kind": "composition",
-          "description": "阿莉森特独自留在画面一侧，背景人群虚化，形成被家族话语包围的构图。",
+          "description": "阿莉森独自留在画面一侧，背景人群虚化，形成被家族话语包围的构图。",
           "character_ids": [
             "alicent_hightower"
           ],
           "role": {
             "function": "character_state",
-            "role": "构图将阿莉森特与喧闹人群隔绝，凸显她获得家族支持后的独立与坚定。",
-            "surface": "阿莉森特独自留在画面一侧，背景人群虚化。",
-            "subtext": "在奥托离开后，阿莉森特曾面临孤立，但伯父的承诺让她在君临的政治舞台上重新获得了底气与支撑。",
-            "craft": "通过浅景深将背景人群虚化，在喧闹的宴会中为阿莉森特隔出一个私人的心理空间，强调她此刻内心的坚定与家族力量的包围感。",
+            "role": "构图将阿莉森与喧闹人群隔绝，凸显她获得家族支持后的独立与坚定。",
+            "surface": "阿莉森独自留在画面一侧，背景人群虚化。",
+            "subtext": "在奥托离开后，阿莉森曾面临孤立，但伯父的承诺让她在君临的政治舞台上重新获得了底气与支撑。",
+            "craft": "通过浅景深将背景人群虚化，在喧闹的宴会中为阿莉森隔出一个私人的心理空间，强调她此刻内心的坚定与家族力量的包围感。",
             "character_ids": [
               "alicent_hightower"
             ],
@@ -15111,7 +15111,7 @@
           "start_time": 2793.913,
           "end_time": 2813.213,
           "title": "旧镇的表态",
-          "summary": "阿莉森特的海塔尔伯父说，没了父亲庇护她依旧傲然挺立，并保证“旧镇永远支持您”。",
+          "summary": "阿莉森的海塔尔伯父说，没了父亲庇护她依旧傲然挺立，并保证“旧镇永远支持您”。",
           "character_ids": [
             "alicent_hightower",
             "guest_alicent_uncle"
@@ -15127,7 +15127,7 @@
       "keyframe": "frames/house_of_dragon_05/seed-s028.jpg",
       "title": "欢庆中的逼近",
       "plot": {
-        "fact": "舞会继续，雷尼拉与莱诺走入人群；戴蒙独坐高桌，杰洛·罗伊斯起身走近。",
+        "fact": "舞会继续，雷妮拉与兰尼诺走入人群；戴蒙独坐高桌，杰洛·罗伊斯起身走近。",
         "reading": "人群的欢庆与戴蒙静止独坐形成反差，杰洛的接近把婚宴从家族仪式推向私人仇怨。",
         "deep_reading": null
       },
@@ -15151,7 +15151,7 @@
         {
           "t": 2820.713,
           "framing": "过肩全景",
-          "note": "从阿莉森特身后看向雷尼拉与莱诺在人群中会合。"
+          "note": "从阿莉森身后看向雷妮拉与兰尼诺在人群中会合。"
         },
         {
           "t": 2823.713,
@@ -15173,7 +15173,7 @@
         {
           "id": "rhaenyra_targaryen",
           "emotion": "平静、警觉",
-          "action": "与莱诺和其他宾客在舞池中走动。",
+          "action": "与兰尼诺和其他宾客在舞池中走动。",
           "motivation_shift": null,
           "dramatic_position": "supporting",
           "on_screen": [
@@ -15202,7 +15202,7 @@
         {
           "id": "laenor_velaryon",
           "emotion": "克制",
-          "action": "穿金色礼服在人群中与雷尼拉会合。",
+          "action": "穿金色礼服在人群中与雷妮拉会合。",
           "motivation_shift": null,
           "dramatic_position": "supporting",
           "on_screen": [
@@ -16059,7 +16059,7 @@
           "start_time": 2836.413,
           "end_time": 2866,
           "title": "自报家门",
-          "summary": "杰洛对戴蒙说，在谷地人人都要为犯下的罪行付出代价，哪怕是坦格利安家的人；他自称符石城的杰洛·罗伊斯，瑞亚的堂哥。",
+          "summary": "杰洛对戴蒙说，在谷地人人都要为犯下的罪行付出代价，哪怕是坦格利安家的人；他自称符石城的杰洛·罗伊斯，雷娅的堂哥。",
           "character_ids": [
             "daemon_targaryen",
             "gerold_royce",
@@ -16085,7 +16085,7 @@
           "start_time": 2889,
           "end_time": 2927.713,
           "title": "索要符石城",
-          "summary": "戴蒙说自己和瑞亚没有继承人，作为丈夫，她的一切如今都归他，并打算在侄女大婚后飞去鹰巢城，亲自向简妮夫人请愿。",
+          "summary": "戴蒙说自己和雷娅没有继承人，作为丈夫，她的一切如今都归他，并打算在侄女大婚后飞去鹰巢城，亲自向简妮夫人请愿。",
           "character_ids": [
             "daemon_targaryen",
             "gerold_royce"
@@ -16101,7 +16101,7 @@
       "keyframe": "frames/house_of_dragon_05/seed-s030.jpg",
       "title": "婚宴开场与各方观察",
       "plot": {
-        "fact": "宾客在长桌间宴饮跳舞，戴蒙独坐观察，韦赛里斯注视大厅，莱诺与乔弗里等人穿行人群。",
+        "fact": "宾客在长桌间宴饮跳舞，戴蒙独坐观察，韦赛里斯注视大厅，兰尼诺与乔佛里等人穿行人群。",
         "reading": "婚礼表面盛大，王室与贵族的视线、独坐的戴蒙和舞者之间形成对照，为公开庆典下的私人冲突铺垫。",
         "deep_reading": null
       },
@@ -16256,7 +16256,7 @@
         {
           "id": "joffrey_lonmouth",
           "emotion": null,
-          "action": "站在莱诺身旁。",
+          "action": "站在兰尼诺身旁。",
           "motivation_shift": null,
           "dramatic_position": "background",
           "on_screen": [
@@ -16503,8 +16503,8 @@
       "keyframe": "frames/house_of_dragon_05/seed-s031.jpg",
       "title": "戴蒙调情与私情议论",
       "plot": {
-        "fact": "戴蒙邀一名白发女子跳舞，冷淡谈及亡妻；乔弗里向莱诺指认克里斯顿是雷妮拉的情人。",
-        "reading": "戴蒙以轻佻言辞试探联姻对象，乔弗里则把隐秘私情转化为情报，婚礼的表象被迅速侵蚀。",
+        "fact": "戴蒙邀一名白发女子跳舞，冷淡谈及亡妻；乔佛里向兰尼诺指认克里斯顿是雷妮拉的情人。",
+        "reading": "戴蒙以轻佻言辞试探联姻对象，乔佛里则把隐秘私情转化为情报，婚礼的表象被迅速侵蚀。",
         "deep_reading": null
       },
       "narrative": {
@@ -16520,7 +16520,7 @@
         "light": "暖黄烛光，人物面部常被周围人群半遮挡。",
         "intent": "让调情和窃听在同一庆典空间中并行，强调秘密的流动性。",
         "emotion": "表面轻松，底层不安。",
-        "editing_pattern": "戴蒙舞池对话与莱诺、乔弗里私语交叉剪辑。",
+        "editing_pattern": "戴蒙舞池对话与兰尼诺、乔佛里私语交叉剪辑。",
         "evidence_basis": "video"
       },
       "shots": [
@@ -16537,7 +16537,7 @@
         {
           "t": 3003.713,
           "framing": "双人中景",
-          "note": "莱诺与乔弗里并肩望向舞池，低声交谈。"
+          "note": "兰尼诺与乔佛里并肩望向舞池，低声交谈。"
         },
         {
           "t": 3021.713,
@@ -16601,7 +16601,7 @@
         {
           "id": "laenor_velaryon",
           "emotion": "好奇、紧张",
-          "action": "与乔弗里站在舞池边交谈，听到秘密后要求对方小声。",
+          "action": "与乔佛里站在舞池边交谈，听到秘密后要求对方小声。",
           "motivation_shift": null,
           "dramatic_position": "main",
           "on_screen": [
@@ -16635,7 +16635,7 @@
         {
           "id": "joffrey_lonmouth",
           "emotion": "机敏、得意、谨慎",
-          "action": "向莱诺指出克里斯顿，并低声讲述雷妮拉的私情。",
+          "action": "向兰尼诺指出克里斯顿，并低声讲述雷妮拉的私情。",
           "motivation_shift": null,
           "dramatic_position": "main",
           "on_screen": [
@@ -16751,9 +16751,9 @@
       "spoiler_level": 0,
       "scene_type": "story",
       "location": "红堡宴会大厅舞池",
-      "dramatic_goal": "戴蒙试探瓦列利安女性；乔弗里和莱诺交换关于雷妮拉与克里斯顿的秘密情报。",
+      "dramatic_goal": "戴蒙试探瓦列利安女性；乔佛里和兰尼诺交换关于雷妮拉与克里斯顿的秘密情报。",
       "conflict": "公开调情与私下议论彼此交错，婚姻背后的隐秘关系被挑明。",
-      "boundary_reason": "戴蒙与女子的对话告一段落，镜头转向更大规模的乐舞与宴饮，随后乔弗里主动接近克里斯顿。",
+      "boundary_reason": "戴蒙与女子的对话告一段落，镜头转向更大规模的乐舞与宴饮，随后乔佛里主动接近克里斯顿。",
       "subtitles": [
         {
           "start": 2990.699,
@@ -16925,22 +16925,22 @@
         {
           "t": 3004.713,
           "kind": "costume",
-          "description": "莱诺穿金色织锦短上衣，乔弗里穿银灰花纹长上衣。",
+          "description": "兰尼诺穿金色织锦短上衣，乔佛里穿银灰花纹长上衣。",
           "character_ids": [
             "laenor_velaryon",
             "joffrey_lonmouth"
           ],
           "role": {
             "function": "relationship",
-            "role": "莱诺与乔弗里的服饰差异体现了两人身份的不同，但站在一起交谈显示了亲密关系。",
-            "surface": "莱诺穿金色织锦短上衣，乔弗里穿银灰花纹长上衣。",
-            "subtext": "两人在舞池边私语，乔弗里分享关于雷妮拉私情的秘密，展现了两人之间的信任与情报共享。",
+            "role": "兰尼诺与乔佛里的服饰差异体现了两人身份的不同，但站在一起交谈显示了亲密关系。",
+            "surface": "兰尼诺穿金色织锦短上衣，乔佛里穿银灰花纹长上衣。",
+            "subtext": "两人在舞池边私语，乔佛里分享关于雷妮拉私情的秘密，展现了两人之间的信任与情报共享。",
             "craft": "null",
             "character_ids": [
               "laenor_velaryon",
               "joffrey_lonmouth"
             ],
-            "basis": "乔弗里向莱诺指认克里斯顿（#443）",
+            "basis": "乔佛里向兰尼诺指认克里斯顿（#443）",
             "meaning_revealed_at": 3008.466,
             "reveal_srt_index": 443,
             "confidence": "high",
@@ -16956,15 +16956,15 @@
           ],
           "role": {
             "function": "character_state",
-            "role": "克里斯顿身穿御林铁卫铠甲值守，其身份与乔弗里口中的“情人”形成反差。",
+            "role": "克里斯顿身穿御林铁卫铠甲值守，其身份与乔佛里口中的“情人”形成反差。",
             "surface": "克里斯顿穿银色铠甲，肩披白色御林铁卫斗篷，站在墙边值守。",
-            "subtext": "白斗篷象征纯洁与誓言，乔弗里却指出其沾染了雷妮拉的处子之血，揭示了克里斯顿违背誓言的隐秘事实。",
+            "subtext": "白斗篷象征纯洁与誓言，乔佛里却指出其沾染了雷妮拉的处子之血，揭示了克里斯顿违背誓言的隐秘事实。",
             "craft": "null",
             "character_ids": [
               "criston_cole",
               "joffrey_lonmouth"
             ],
-            "basis": "乔弗里声称克里斯顿的白斗篷沾染了雷妮拉的处子之血（认知线索 [3027.5s]）",
+            "basis": "乔佛里声称克里斯顿的白斗篷沾染了雷妮拉的处子之血（认知线索 [3027.5s]）",
             "meaning_revealed_at": 3011.713,
             "reveal_srt_index": null,
             "confidence": "high",
@@ -17009,16 +17009,16 @@
           "t": 3008.513,
           "character_id": "joffrey_lonmouth",
           "kind": "reveals",
-          "about": "乔弗里向莱诺指认克里斯顿·科尔是雷妮拉的情人。",
-          "how": "乔弗里望着舞池边缘的克里斯顿，私下告知莱诺。",
+          "about": "乔佛里向兰尼诺指认克里斯顿·科尔是雷妮拉的情人。",
+          "how": "乔佛里望着舞池边缘的克里斯顿，私下告知兰尼诺。",
           "srt_index": 443
         },
         {
           "t": 3027.513,
           "character_id": "joffrey_lonmouth",
           "kind": "reveals",
-          "about": "乔弗里声称克里斯顿的白斗篷沾染了雷妮拉的处子之血。",
-          "how": "乔弗里低声向莱诺讲述其推断。",
+          "about": "乔佛里声称克里斯顿的白斗篷沾染了雷妮拉的处子之血。",
+          "how": "乔佛里低声向兰尼诺讲述其推断。",
           "srt_index": 450
         }
       ],
@@ -17061,7 +17061,7 @@
           "start_time": 3001,
           "end_time": 3046.713,
           "title": "认出情人",
-          "summary": "乔弗里告诉莱诺，雷妮拉的情人就是她的誓忠守卫者克里斯顿，并说这是好事：她知道你的秘密，现在你也知道了她的。",
+          "summary": "乔佛里告诉兰尼诺，雷妮拉的情人就是她的誓忠守卫者克里斯顿，并说这是好事：她知道你的秘密，现在你也知道了她的。",
           "character_ids": [
             "daemon_targaryen",
             "guest_wedding_guest_woman",
@@ -17079,10 +17079,10 @@
       "start_time": 3046.713,
       "end_time": 3131.713,
       "keyframe": "frames/house_of_dragon_05/seed-s032.jpg",
-      "title": "乔弗里向克里斯顿提议结盟",
+      "title": "乔佛里向克里斯顿提议结盟",
       "plot": {
-        "fact": "乔弗里向值守的克里斯顿自报身份，点明两人各自珍爱兰尼诺和雷妮拉，提议互相保护并保守秘密。",
-        "reading": "乔弗里以为共享秘密能换来安全，却把克里斯顿的羞耻与恐惧直接暴露，结盟请求在对方眼中成为威胁。",
+        "fact": "乔佛里向值守的克里斯顿自报身份，点明两人各自珍爱兰尼诺和雷妮拉，提议互相保护并保守秘密。",
+        "reading": "乔佛里以为共享秘密能换来安全，却把克里斯顿的羞耻与恐惧直接暴露，结盟请求在对方眼中成为威胁。",
         "deep_reading": null
       },
       "narrative": {
@@ -17094,7 +17094,7 @@
       },
       "shot": {
         "framing": "大厅俯拍、乐手特写和两人近景结合。",
-        "camera": "在喧闹舞池中缓慢推向乔弗里与克里斯顿，形成私密压迫感。",
+        "camera": "在喧闹舞池中缓慢推向乔佛里与克里斯顿，形成私密压迫感。",
         "light": "暖光被人群和阴影分割，克里斯顿身后较暗。",
         "intent": "用周围庆典的欢乐反衬两人的秘密交易和心理对峙。",
         "emotion": "不安、试探、危险。",
@@ -17115,19 +17115,19 @@
         {
           "t": 3070.713,
           "framing": "过肩近景",
-          "note": "乔弗里站到克里斯顿身旁，两人都望向舞池。"
+          "note": "乔佛里站到克里斯顿身旁，两人都望向舞池。"
         },
         {
           "t": 3131.713,
           "framing": "特写",
-          "note": "克里斯顿戴甲的手握住武器柄，乔弗里从旁离开。"
+          "note": "克里斯顿戴甲的手握住武器柄，乔佛里从旁离开。"
         }
       ],
       "characters": [
         {
           "id": "criston_cole",
           "emotion": "警惕、压抑、被激怒",
-          "action": "靠墙值守，与乔弗里对话，最后握紧武器柄。",
+          "action": "靠墙值守，与乔佛里对话，最后握紧武器柄。",
           "motivation_shift": null,
           "dramatic_position": "main",
           "on_screen": [
@@ -17314,9 +17314,9 @@
       "spoiler_level": 0,
       "scene_type": "story",
       "location": "红堡宴会大厅边缘与舞池",
-      "dramatic_goal": "乔弗里试图让克里斯顿承认彼此处境相同，并建立共同保护秘密的默契。",
-      "conflict": "乔弗里将秘密视为结盟筹码，克里斯顿却将其视为致命威胁。",
-      "boundary_reason": "乔弗里离开克里斯顿，场面回到完整乐舞，随后戴蒙介入雷妮拉的舞伴关系。",
+      "dramatic_goal": "乔佛里试图让克里斯顿承认彼此处境相同，并建立共同保护秘密的默契。",
+      "conflict": "乔佛里将秘密视为结盟筹码，克里斯顿却将其视为致命威胁。",
+      "boundary_reason": "乔佛里离开克里斯顿，场面回到完整乐舞，随后戴蒙介入雷妮拉的舞伴关系。",
       "subtitles": [
         {
           "start": 3046.254,
@@ -17483,12 +17483,12 @@
             "function": "character_state",
             "role": "克里斯顿的御林铁卫装束强调了他的誓言与职责，与他内心的罪恶感形成对比。",
             "surface": "克里斯顿身穿御林铁卫的银色铠甲和白色斗篷，手扶剑柄在宴会边缘值守。",
-            "subtext": "这身装束代表了他发誓效忠的职责和纯洁，而乔弗里即将点破的秘密正是对他这身白袍的亵渎，加剧了他的羞耻与恐惧。",
+            "subtext": "这身装束代表了他发誓效忠的职责和纯洁，而乔佛里即将点破的秘密正是对他这身白袍的亵渎，加剧了他的羞耻与恐惧。",
             "craft": "null",
             "character_ids": [
               "criston_cole"
             ],
-            "basis": "克里斯顿靠墙值守，与乔弗里对话，最后握紧武器柄。",
+            "basis": "克里斯顿靠墙值守，与乔佛里对话，最后握紧武器柄。",
             "meaning_revealed_at": 3044.713,
             "reveal_srt_index": null,
             "confidence": "high",
@@ -17498,22 +17498,22 @@
         {
           "t": 3070.713,
           "kind": "composition",
-          "description": "乔弗里贴近克里斯顿并肩而立，前景和背景都是舞动的人群。",
+          "description": "乔佛里贴近克里斯顿并肩而立，前景和背景都是舞动的人群。",
           "character_ids": [
             "criston_cole",
             "joffrey_lonmouth"
           ],
           "role": {
             "function": "relationship",
-            "role": "乔弗里在喧闹人群中贴近克里斯顿，营造出一种危险的私密感，强行建立联系。",
-            "surface": "乔弗里在舞池边缘贴近克里斯顿并肩站立，两人周围是喧闹跳舞的宾客。",
-            "subtext": "乔弗里利用环境的掩护，强行拉近物理距离以传递结盟信号；但这种不请自来的亲近和对秘密的掌控，让克里斯顿感到被威胁和无处可逃。",
-            "craft": "在喧闹舞池中缓慢推向乔弗里与克里斯顿，形成私密压迫感。",
+            "role": "乔佛里在喧闹人群中贴近克里斯顿，营造出一种危险的私密感，强行建立联系。",
+            "surface": "乔佛里在舞池边缘贴近克里斯顿并肩站立，两人周围是喧闹跳舞的宾客。",
+            "subtext": "乔佛里利用环境的掩护，强行拉近物理距离以传递结盟信号；但这种不请自来的亲近和对秘密的掌控，让克里斯顿感到被威胁和无处可逃。",
+            "craft": "在喧闹舞池中缓慢推向乔佛里与克里斯顿，形成私密压迫感。",
             "character_ids": [
               "joffrey_lonmouth",
               "criston_cole"
             ],
-            "basis": "乔弗里主动接近克里斯顿，自报称号并提出互保秘密。",
+            "basis": "乔佛里主动接近克里斯顿，自报称号并提出互保秘密。",
             "meaning_revealed_at": 3099.224,
             "reveal_srt_index": 468,
             "confidence": "high",
@@ -17523,20 +17523,20 @@
         {
           "t": 3103.713,
           "kind": "costume",
-          "description": "阿莉森特穿深绿色露肩礼服，胸前有金色饰扣，颈戴金属项链。",
+          "description": "阿莉森穿深绿色露肩礼服，胸前有金色饰扣，颈戴金属项链。",
           "character_ids": [
             "alicent_hightower"
           ],
           "role": {
             "function": "stance_signal",
-            "role": "阿莉森特的绿裙再次出现，持续提醒观众她已确立的独立立场与海塔尔阵营身份。",
-            "surface": "阿莉森特穿着深绿色礼服坐在韦赛里斯身旁观看宴会。",
+            "role": "阿莉森的绿裙再次出现，持续提醒观众她已确立的独立立场与海塔尔阵营身份。",
+            "surface": "阿莉森穿着深绿色礼服坐在韦赛里斯身旁观看宴会。",
             "subtext": "绿裙标志着她不再盲从王室安排，而是代表海塔尔家族的利益；她此前已从克里斯顿处得知秘密，这件绿裙也暗示了克里斯顿秘密暴露后的政治风险。",
             "craft": "null",
             "character_ids": [
               "alicent_hightower"
             ],
-            "basis": "阿莉森特穿绿色露肩礼服坐在韦赛里斯身旁。",
+            "basis": "阿莉森穿绿色露肩礼服坐在韦赛里斯身旁。",
             "meaning_revealed_at": 3103.713,
             "reveal_srt_index": null,
             "confidence": "medium",
@@ -17554,13 +17554,13 @@
           "role": {
             "function": "character_state",
             "role": "克里斯顿握紧武器的动作暴露了他极度的紧张与防御心理，暗示他可能采取暴力。",
-            "surface": "在听完乔弗里的提议后，克里斯顿戴着铠甲的手指收紧，握住了腰间的武器柄。",
-            "subtext": "乔弗里自以为递出了结盟的橄榄枝，但在克里斯顿看来，这是对他名誉和生命的致命威胁。握剑动作表明他已将乔弗里视为必须消除的危险，失去了退路。",
+            "surface": "在听完乔佛里的提议后，克里斯顿戴着铠甲的手指收紧，握住了腰间的武器柄。",
+            "subtext": "乔佛里自以为递出了结盟的橄榄枝，但在克里斯顿看来，这是对他名誉和生命的致命威胁。握剑动作表明他已将乔佛里视为必须消除的危险，失去了退路。",
             "craft": "null",
             "character_ids": [
               "criston_cole"
             ],
-            "basis": "克里斯顿靠墙值守，与乔弗里对话，最后握紧武器柄。",
+            "basis": "克里斯顿靠墙值守，与乔佛里对话，最后握紧武器柄。",
             "meaning_revealed_at": 3131.713,
             "reveal_srt_index": 473,
             "confidence": "high",
@@ -17575,23 +17575,23 @@
           "character_id": "criston_cole",
           "kind": "learns",
           "about": "主动与他说话的人是乔佛里·隆莫斯爵士，人称热吻骑士。",
-          "how": "乔弗里当面向克里斯顿自报姓名和称号。",
+          "how": "乔佛里当面向克里斯顿自报姓名和称号。",
           "srt_index": 464
         },
         {
           "t": 3107.913,
           "character_id": "criston_cole",
           "kind": "learns",
-          "about": "乔弗里与兰尼诺关系亲密，且乔弗里知道克里斯顿与雷妮拉的特殊关系。",
-          "how": "乔弗里直接说明兰尼诺是自己珍爱之人，并称公主也是克里斯顿珍爱之人。",
+          "about": "乔佛里与兰尼诺关系亲密，且乔佛里知道克里斯顿与雷妮拉的特殊关系。",
+          "how": "乔佛里直接说明兰尼诺是自己珍爱之人，并称公主也是克里斯顿珍爱之人。",
           "srt_index": 472
         },
         {
           "t": 3116.313,
           "character_id": "criston_cole",
           "kind": "learns",
-          "about": "乔弗里提出两人互相保护兰尼诺、雷妮拉并共同保守秘密。",
-          "how": "乔弗里在舞池边当面提议结盟。",
+          "about": "乔佛里提出两人互相保护兰尼诺、雷妮拉并共同保守秘密。",
+          "how": "乔佛里在舞池边当面提议结盟。",
           "srt_index": 473
         }
       ],
@@ -17637,7 +17637,7 @@
           "start_time": 3046.713,
           "end_time": 3094,
           "title": "搭话",
-          "summary": "乔弗里走到值守的克里斯顿身旁，夸公主和莱诺是金童玉女，自报姓名，人称“热吻骑士”。",
+          "summary": "乔佛里走到值守的克里斯顿身旁，夸公主和兰尼诺是金童玉女，自报姓名，人称“热吻骑士”。",
           "character_ids": [
             "criston_cole",
             "joffrey_lonmouth",
@@ -17652,7 +17652,7 @@
           "start_time": 3094,
           "end_time": 3131.713,
           "title": "守秘的提议",
-          "summary": "乔弗里说莱诺是他珍爱的人，公主也是克里斯顿珍爱的人，提议两人互相发誓保护他们、保守他们的秘密；克里斯顿的手攥紧了剑柄。",
+          "summary": "乔佛里说兰尼诺是他珍爱的人，公主也是克里斯顿珍爱的人，提议两人互相发誓保护他们、保守他们的秘密；克里斯顿的手攥紧了剑柄。",
           "character_ids": [
             "criston_cole",
             "joffrey_lonmouth",
@@ -17702,7 +17702,7 @@
         {
           "t": 3156.713,
           "framing": "中景",
-          "note": "莱诺与乔弗里在人群中拥抱，随后被舞者隔开。"
+          "note": "兰尼诺与乔佛里在人群中拥抱，随后被舞者隔开。"
         },
         {
           "t": 3170.713,
@@ -17799,7 +17799,7 @@
         {
           "id": "laenor_velaryon",
           "emotion": "愉悦",
-          "action": "在人群中与乔弗里跳舞、拥抱，随后被人群带开。",
+          "action": "在人群中与乔佛里跳舞、拥抱，随后被人群带开。",
           "motivation_shift": null,
           "dramatic_position": "supporting",
           "on_screen": [
@@ -17820,7 +17820,7 @@
         {
           "id": "joffrey_lonmouth",
           "emotion": "愉悦、亲密",
-          "action": "与莱诺贴身跳舞并拥抱。",
+          "action": "与兰尼诺贴身跳舞并拥抱。",
           "motivation_shift": null,
           "dramatic_position": "supporting",
           "on_screen": [
@@ -17841,7 +17841,7 @@
         {
           "id": "corlys_velaryon",
           "emotion": null,
-          "action": "在高桌旁亲近蕾妮丝。",
+          "action": "在高桌旁亲近雷妮丝。",
           "motivation_shift": null,
           "dramatic_position": "background",
           "on_screen": [
@@ -17945,7 +17945,7 @@
       "location": "红堡宴会大厅舞池",
       "dramatic_goal": "雷妮拉向戴蒙表明自己不愿接受既定婚姻，并要求他带自己离开。",
       "conflict": "雷妮拉的个人欲望与婚礼、王室安排和御林铁卫封锁直接冲突。",
-      "boundary_reason": "雷妮拉与戴蒙的私密共舞和对话结束，画面切到韦赛里斯与阿莉森特的反应，公开冲突开始浮现。",
+      "boundary_reason": "雷妮拉与戴蒙的私密共舞和对话结束，画面切到韦赛里斯与阿莉森的反应，公开冲突开始浮现。",
       "subtitles": [
         {
           "start": 3147.522,
@@ -18143,22 +18143,22 @@
         {
           "t": 3156.713,
           "kind": "gesture",
-          "description": "莱诺与乔弗里在欢呼人群中正面拥抱，乔弗里手搭莱诺后背。",
+          "description": "兰尼诺与乔佛里在欢呼人群中正面拥抱，乔佛里手搭兰尼诺后背。",
           "character_ids": [
             "laenor_velaryon",
             "joffrey_lonmouth"
           ],
           "role": {
             "function": "relationship",
-            "role": "莱诺与乔弗里在人群中拥抱，展现了两人在公共场合下隐秘的亲密关系。",
-            "surface": "莱诺与乔弗里在舞池人群中正面拥抱。",
-            "subtext": "两人利用混乱的舞池掩护，在公共场合表达私情，呼应了之前沙丘中的亲热和乔弗里对克里斯顿的试探。",
+            "role": "兰尼诺与乔佛里在人群中拥抱，展现了两人在公共场合下隐秘的亲密关系。",
+            "surface": "兰尼诺与乔佛里在舞池人群中正面拥抱。",
+            "subtext": "两人利用混乱的舞池掩护，在公共场合表达私情，呼应了之前沙丘中的亲热和乔佛里对克里斯顿的试探。",
             "craft": "null",
             "character_ids": [
               "laenor_velaryon",
               "joffrey_lonmouth"
             ],
-            "basis": "莱诺与乔弗里在欢呼人群中正面拥抱，乔弗里手搭莱诺后背。",
+            "basis": "兰尼诺与乔佛里在欢呼人群中正面拥抱，乔佛里手搭兰尼诺后背。",
             "meaning_revealed_at": 3156.713,
             "reveal_srt_index": null,
             "confidence": "high",
@@ -18282,7 +18282,7 @@
           "start_time": 3184,
           "end_time": 3229.713,
           "title": "“那就娶我”",
-          "summary": "戴蒙说莱诺会让她无聊到死；雷妮拉反将一军：那就从她父亲的御林铁卫中杀出一条血路，带她去龙石岛，娶她为妻。",
+          "summary": "戴蒙说兰尼诺会让她无聊到死；雷妮拉反将一军：那就从她父亲的御林铁卫中杀出一条血路，带她去龙石岛，娶她为妻。",
           "character_ids": [
             "rhaenyra_targaryen",
             "daemon_targaryen"
@@ -18298,7 +18298,7 @@
       "keyframe": "frames/house_of_dragon_05/seed-s034.jpg",
       "title": "婚宴失控与克里斯顿施暴",
       "plot": {
-        "fact": "韦赛里斯等人看见戴蒙与雷妮拉过度亲密，随后人群大乱；克里斯顿将乔弗里按在地上暴打，莱诺试图阻止。",
+        "fact": "韦赛里斯等人看见戴蒙与雷妮拉过度亲密，随后人群大乱；克里斯顿将乔佛里按在地上暴打，兰尼诺试图阻止。",
         "reading": "亲密舞接触发王室警觉，克里斯顿被秘密压垮后的暴力把婚礼变成公开丑闻，联姻秩序当场失控。",
         "deep_reading": null
       },
@@ -18322,7 +18322,7 @@
         {
           "t": 3229.713,
           "framing": "中景",
-          "note": "韦赛里斯与阿莉森特坐在高桌，表情凝固。"
+          "note": "韦赛里斯与阿莉森坐在高桌，表情凝固。"
         },
         {
           "t": 3239.713,
@@ -18332,12 +18332,12 @@
         {
           "t": 3270.713,
           "framing": "低角度中近景",
-          "note": "克里斯顿穿白色斗篷在人群中挥拳，莱诺扑近。"
+          "note": "克里斯顿穿白色斗篷在人群中挥拳，兰尼诺扑近。"
         },
         {
           "t": 3281.713,
           "framing": "特写",
-          "note": "乔弗里满脸是血，仰头惨叫。"
+          "note": "乔佛里满脸是血，仰头惨叫。"
         },
         {
           "t": 3295.713,
@@ -18352,12 +18352,12 @@
         {
           "t": 3336.713,
           "framing": "近景",
-          "note": "乔弗里满脸血污，克里斯顿戴甲的手抚过他的面部"
+          "note": "乔佛里满脸血污，克里斯顿戴甲的手抚过他的面部"
         },
         {
           "t": 3372.713,
           "framing": "全景",
-          "note": "大厅中央留出空地，乔弗里平躺，兰尼诺爬向他，宾客沿桌椅围观"
+          "note": "大厅中央留出空地，乔佛里平躺，兰尼诺爬向他，宾客沿桌椅围观"
         }
       ],
       "characters": [
@@ -18601,7 +18601,7 @@
         {
           "id": "criston_cole",
           "emotion": "暴怒、失控",
-          "action": "在人群围拢中反复殴打乔弗里，阻拦者难以将他拉开。",
+          "action": "在人群围拢中反复殴打乔佛里，阻拦者难以将他拉开。",
           "motivation_shift": null,
           "dramatic_position": "main",
           "on_screen": [
@@ -18667,7 +18667,7 @@
         {
           "id": "laenor_velaryon",
           "emotion": "惊恐、愤怒",
-          "action": "冲入斗殴中心试图阻止或靠近乔弗里，被旁人拉住。",
+          "action": "冲入斗殴中心试图阻止或靠近乔佛里，被旁人拉住。",
           "motivation_shift": null,
           "dramatic_position": "supporting",
           "on_screen": [
@@ -18776,7 +18776,7 @@
       "spoiler_level": 0,
       "scene_type": "story",
       "location": "红堡宴会大厅",
-      "dramatic_goal": "公开呈现戴蒙与雷妮拉亲密引发的王室反应，以及克里斯顿对乔弗里的暴力爆发。",
+      "dramatic_goal": "公开呈现戴蒙与雷妮拉亲密引发的王室反应，以及克里斯顿对乔佛里的暴力爆发。",
       "conflict": "王室婚礼秩序与个人羞耻、愤怒和私情冲突正面相撞。",
       "boundary_reason": "斗殴全面爆发并持续到韦赛里斯、科利斯等人喝止，下一段从制止无效和各方善后开始。",
       "subtitles": [
@@ -18900,7 +18900,7 @@
         {
           "t": 3229.713,
           "kind": "composition",
-          "description": "高桌上的韦赛里斯和阿莉森特位于画面后方，前景被模糊人头遮挡。",
+          "description": "高桌上的韦赛里斯和阿莉森位于画面后方，前景被模糊人头遮挡。",
           "character_ids": [
             "viserys_targaryen",
             "alicent_hightower"
@@ -18908,7 +18908,7 @@
           "role": {
             "function": "relationship",
             "role": "表现王室对舞池中戴蒙与雷妮拉亲密举动的窥视与警觉。",
-            "surface": "韦赛里斯和阿莉森特在高桌上注视着被人群遮挡的舞池。",
+            "surface": "韦赛里斯和阿莉森在高桌上注视着被人群遮挡的舞池。",
             "subtext": "王室高层对戴蒙与雷妮拉的禁忌接触感到不安，韦赛里斯的权威在混乱前显得无力。",
             "craft": "前景模糊人头与后方高桌的构图，强化了王室视角的窥探感和距离感。",
             "character_ids": [
@@ -18927,7 +18927,7 @@
         {
           "t": 3244.713,
           "kind": "gesture",
-          "description": "阿莉森特从座位站起，韦赛里斯扶桌起身。",
+          "description": "阿莉森从座位站起，韦赛里斯扶桌起身。",
           "character_ids": [
             "viserys_targaryen",
             "alicent_hightower"
@@ -18935,7 +18935,7 @@
           "role": {
             "function": "character_state",
             "role": "表现国王与王后对突发骚乱的震惊与试图控制局面的反应。",
-            "surface": "阿莉森特和韦赛里斯相继起身，望向发生混乱的舞池。",
+            "surface": "阿莉森和韦赛里斯相继起身，望向发生混乱的舞池。",
             "subtext": "面对失控的婚宴，韦赛里斯试图维持秩序，但身体虚弱和事态突变让他失去主动权。",
             "craft": null,
             "character_ids": [
@@ -18965,7 +18965,7 @@
             "character_ids": [
               "criston_cole"
             ],
-            "basis": "克里斯顿·科尔（在人群围拢中反复殴打乔弗里，阻拦者难以将他拉开。）",
+            "basis": "克里斯顿·科尔（在人群围拢中反复殴打乔佛里，阻拦者难以将他拉开。）",
             "meaning_revealed_at": 3270.713,
             "reveal_srt_index": null,
             "confidence": "high",
@@ -18976,21 +18976,21 @@
         {
           "t": 3281.713,
           "kind": "color",
-          "description": "乔弗里面部和嘴角布满鲜红色血迹，银灰礼服被压皱。",
+          "description": "乔佛里面部和嘴角布满鲜红色血迹，银灰礼服被压皱。",
           "character_ids": [
             "joffrey_lonmouth"
           ],
           "role": {
             "function": "character_state",
-            "role": "展示乔弗里遭受严重暴力袭击的惨状。",
-            "surface": "乔弗里面部流血，礼服被压皱，被克里斯顿按在地上殴打。",
-            "subtext": "乔弗里因试图用秘密结盟而激怒了处于崩溃边缘的克里斯顿，付出了生命的代价。",
+            "role": "展示乔佛里遭受严重暴力袭击的惨状。",
+            "surface": "乔佛里面部流血，礼服被压皱，被克里斯顿按在地上殴打。",
+            "subtext": "乔佛里因试图用秘密结盟而激怒了处于崩溃边缘的克里斯顿，付出了生命的代价。",
             "craft": null,
             "character_ids": [
               "joffrey_lonmouth",
               "criston_cole"
             ],
-            "basis": "乔弗里·朗茅斯（被克里斯顿压在地上殴打，面部出血并挣扎惨叫。）",
+            "basis": "乔佛里·乔佛里（被克里斯顿压在地上殴打，面部出血并挣扎惨叫。）",
             "meaning_revealed_at": 3281.713,
             "reveal_srt_index": null,
             "confidence": "high",
@@ -19034,7 +19034,7 @@
             "character_ids": [
               "criston_cole"
             ],
-            "basis": "克里斯顿·科尔 witnesses：自己徒手将乔弗里殴打致死",
+            "basis": "克里斯顿·科尔 witnesses：自己徒手将乔佛里殴打致死",
             "meaning_revealed_at": 3321.713,
             "reveal_srt_index": null,
             "confidence": "high",
@@ -19045,21 +19045,21 @@
         {
           "t": 3336.713,
           "kind": "other",
-          "description": "乔弗里面部被殴打至血肉模糊，金发与礼服均沾有血迹",
+          "description": "乔佛里面部被殴打至血肉模糊，金发与礼服均沾有血迹",
           "character_ids": [
             "joffrey_lonmouth"
           ],
           "role": {
             "function": "plot_device",
-            "role": "确认乔弗里被克里斯顿当场打死的事实。",
-            "surface": "乔弗里面部血肉模糊，金发和礼服沾满鲜血，已经死亡。",
-            "subtext": "莱诺失去了情人，瓦列利安家族遭到公开羞辱，联姻的脆弱性暴露无遗。",
+            "role": "确认乔佛里被克里斯顿当场打死的事实。",
+            "surface": "乔佛里面部血肉模糊，金发和礼服沾满鲜血，已经死亡。",
+            "subtext": "兰尼诺失去了情人，瓦列利安家族遭到公开羞辱，联姻的脆弱性暴露无遗。",
             "craft": null,
             "character_ids": [
               "joffrey_lonmouth",
               "criston_cole"
             ],
-            "basis": "莱诺·瓦列利安 witnesses：乔弗里被打死在宴会大厅中央",
+            "basis": "兰尼诺·瓦列利安 witnesses：乔佛里被打死在宴会大厅中央",
             "meaning_revealed_at": 3336.713,
             "reveal_srt_index": null,
             "confidence": "high",
@@ -19069,20 +19069,20 @@
         {
           "t": 3365.713,
           "kind": "prop",
-          "description": "乔弗里无力垂下的手上戴着一枚镶嵌绿色宝石的金戒指",
+          "description": "乔佛里无力垂下的手上戴着一枚镶嵌绿色宝石的金戒指",
           "character_ids": [
             "joffrey_lonmouth"
           ],
           "role": {
             "function": "character_state",
-            "role": "通过遗物细节强调乔弗里的死亡与莱诺的悲痛。",
-            "surface": "乔弗里无力垂下的手上戴着镶嵌绿色宝石的金戒指。",
-            "subtext": "这枚戒指可能象征着他与莱诺的特殊关系，如今成为死亡的见证。",
+            "role": "通过遗物细节强调乔佛里的死亡与兰尼诺的悲痛。",
+            "surface": "乔佛里无力垂下的手上戴着镶嵌绿色宝石的金戒指。",
+            "subtext": "这枚戒指可能象征着他与兰尼诺的特殊关系，如今成为死亡的见证。",
             "craft": "特写镜头聚焦于死者的手部细节，增强了悲剧感。",
             "character_ids": [
               "joffrey_lonmouth"
             ],
-            "basis": "莱诺·瓦列利安 witnesses：乔弗里被打死在宴会大厅中央",
+            "basis": "兰尼诺·瓦列利安 witnesses：乔佛里被打死在宴会大厅中央",
             "meaning_revealed_at": 3365.713,
             "reveal_srt_index": null,
             "confidence": "medium",
@@ -19130,8 +19130,8 @@
           "t": 3270.713,
           "character_id": "laenor_velaryon",
           "kind": "witnesses",
-          "about": "莱诺亲眼看见克里斯顿殴打乔弗里并试图靠近阻止。",
-          "how": "莱诺冲入斗殴中心。",
+          "about": "兰尼诺亲眼看见克里斯顿殴打乔佛里并试图靠近阻止。",
+          "how": "兰尼诺冲入斗殴中心。",
           "srt_index": null
         },
         {
@@ -19146,7 +19146,7 @@
           "t": 3337.713,
           "character_id": "criston_cole",
           "kind": "witnesses",
-          "about": "自己徒手将乔弗里殴打致死",
+          "about": "自己徒手将乔佛里殴打致死",
           "how": "亲身实施、亲眼所见",
           "srt_index": null
         },
@@ -19154,7 +19154,7 @@
           "t": 3362.713,
           "character_id": "laenor_velaryon",
           "kind": "witnesses",
-          "about": "乔弗里被打死在宴会大厅中央",
+          "about": "乔佛里被打死在宴会大厅中央",
           "how": "亲眼所见",
           "srt_index": null
         },
@@ -19162,7 +19162,7 @@
           "t": 3352.713,
           "character_id": "unknown_s13_1",
           "kind": "witnesses",
-          "about": "御林铁卫克里斯顿在婚宴上徒手打死乔弗里",
+          "about": "御林铁卫克里斯顿在婚宴上徒手打死乔佛里",
           "how": "在场围观亲眼所见",
           "srt_index": null
         }
@@ -19244,7 +19244,7 @@
       "symbols": [
         {
           "symbol_id": "wedding_chaos",
-          "evidence_in_frame": "婚宴大厅,克里斯顿·科尔(白袍铁卫)步入/冲向乔弗里·朗茅斯所在区域,人群尚未察觉,音乐与喧嚣仍未停——婚宴混乱临界帧。",
+          "evidence_in_frame": "婚宴大厅,克里斯顿·科尔(白袍铁卫)步入/冲向乔佛里·乔佛里所在区域,人群尚未察觉,音乐与喧嚣仍未停——婚宴混乱临界帧。",
           "confidence": "high",
           "bbox": null,
           "evidence_t": 3236.066,
@@ -19265,7 +19265,7 @@
           "evidence_in_frame": "克里斯顿的银色铠甲和白斗篷在拥挤混乱的婚宴人群中极为刺眼，随后沾染了血迹。",
           "evidence_t": 3270.7,
           "category": "costume",
-          "deep_reading": "乔弗里的试探精准击中了克里斯顿最脆弱的痛点，将他极力隐藏的羞耻感暴露无遗。在极度的恐惧与愤怒下，他用最暴力的手段摧毁了威胁者，同时也彻底玷污了自己视若生命的白斗篷。这场暴力不仅是私愤的宣泄，更是他对自己破灭理想的绝望反噬。",
+          "deep_reading": "乔佛里的试探精准击中了克里斯顿最脆弱的痛点，将他极力隐藏的羞耻感暴露无遗。在极度的恐惧与愤怒下，他用最暴力的手段摧毁了威胁者，同时也彻底玷污了自己视若生命的白斗篷。这场暴力不仅是私愤的宣泄，更是他对自己破灭理想的绝望反噬。",
           "meaning_zh": "沾血的白斗篷象征着克里斯顿荣誉的彻底破灭与道德底线的崩塌。",
           "viewer_takeaway": "原本代表守护与纯洁的白骑士，在婚宴上变成了失控的施暴者。",
           "selection_basis": "克里斯顿的御林铁卫制服在多场戏中被反复强调，且他本人在台词中明确将其与自身荣誉和生命价值绑定。",
@@ -19287,7 +19287,7 @@
         },
         {
           "symbol_id": "rhaenys_watchful",
-          "evidence_in_frame": "事件后蕾妮丝立于人群一侧,目光扫过新人与国王,姿态依旧不动——本集注视线在血变后的最终总账。",
+          "evidence_in_frame": "事件后雷妮丝立于人群一侧,目光扫过新人与国王,姿态依旧不动——本集注视线在血变后的最终总账。",
           "confidence": "medium",
           "evidence_t": 3318.607,
           "legacy_scene_id": "s663",
@@ -19295,7 +19295,7 @@
         },
         {
           "symbol_id": "reaction_montage",
-          "evidence_in_frame": "婚宴大厅，殴杀事件已发生：地面血迹、人群退散或惊愕、新人处于震惊状态；蕾妮丝立于人群一侧静观。",
+          "evidence_in_frame": "婚宴大厅，殴杀事件已发生：地面血迹、人群退散或惊愕、新人处于震惊状态；雷妮丝立于人群一侧静观。",
           "confidence": "high",
           "source": "user_seed_e5_2026-05-01",
           "evidence_t": 3318.607,
@@ -19316,7 +19316,7 @@
           "start_time": 3229.713,
           "end_time": 3262,
           "title": "高桌起身",
-          "summary": "韦赛里斯看见戴蒙与雷妮拉在舞池中过分亲近，他和阿莉森特先后起身；大厅另一头突然乱了起来，雷妮拉四处找莱诺。",
+          "summary": "韦赛里斯看见戴蒙与雷妮拉在舞池中过分亲近，他和阿莉森先后起身；大厅另一头突然乱了起来，雷妮拉四处找兰尼诺。",
           "character_ids": [
             "viserys_targaryen",
             "alicent_hightower",
@@ -19333,7 +19333,7 @@
           "start_time": 3262,
           "end_time": 3340,
           "title": "当众施暴",
-          "summary": "克里斯顿把乔弗里按在地上一拳拳殴打，莱诺想冲过去阻止，雷妮拉被人架离人群，韦赛里斯咳出血来；乔弗里被打得血肉模糊，不再动弹。",
+          "summary": "克里斯顿把乔佛里按在地上一拳拳殴打，兰尼诺想冲过去阻止，雷妮拉被人架离人群，韦赛里斯咳出血来；乔佛里被打得血肉模糊，不再动弹。",
           "character_ids": [
             "viserys_targaryen",
             "alicent_hightower",
@@ -19352,7 +19352,7 @@
           "start_time": 3340,
           "end_time": 3378,
           "title": "血泊旁",
-          "summary": "大厅安静下来，莱诺伏在乔弗里的尸体旁，桌椅被推到两侧，满地打翻的杯盘。",
+          "summary": "大厅安静下来，兰尼诺伏在乔佛里的尸体旁，桌椅被推到两侧，满地打翻的杯盘。",
           "character_ids": [
             "viserys_targaryen",
             "rhaenyra_targaryen",
@@ -19385,8 +19385,8 @@
       "keyframe": "frames/house_of_dragon_05/seed-s035.jpg",
       "title": "平行叙事：婚礼宣誓与庭院忏悔",
       "plot": {
-        "fact": "雷妮拉与兰尼诺在大厅宣誓成婚，克里斯顿在鱼梁木下念诵七神祷词、割掌准备自尽，被阿莉森特发现。",
-        "reading": "公开的家族联盟仪式在死亡余波中走完流程，克里斯顿的道德世界彻底崩塌，阿莉森特的出现成为他唯一的外部转机。",
+        "fact": "雷妮拉与兰尼诺在大厅宣誓成婚，克里斯顿在鱼梁木下念诵七神祷词、割掌准备自尽，被阿莉森发现。",
+        "reading": "公开的家族联盟仪式在死亡余波中走完流程，克里斯顿的道德世界彻底崩塌，阿莉森的出现成为他唯一的外部转机。",
         "deep_reading": null
       },
       "narrative": {
@@ -19431,7 +19431,7 @@
         {
           "id": "criston_cole",
           "emotion": "悔恨、绝望、错愕",
-          "action": "卸去铠甲走到鱼梁木下，念诵七神祷词，割破手掌准备自尽，抬头看见阿莉森特",
+          "action": "卸去铠甲走到鱼梁木下，念诵七神祷词，割破手掌准备自尽，抬头看见阿莉森",
           "motivation_shift": null,
           "dramatic_position": "main",
           "on_screen": [
@@ -19866,14 +19866,14 @@
         {
           "t": 3483.713,
           "kind": "color",
-          "description": "阿莉森特身着墨绿色露肩礼服、披浅绿披风，在冷色夜色中十分突出",
+          "description": "阿莉森身着墨绿色露肩礼服、披浅绿披风，在冷色夜色中十分突出",
           "character_ids": [
             "alicent_hightower"
           ],
           "role": {
             "function": "stance_signal",
-            "role": "阿莉森特以绿党标志性颜色出现，介入克里斯顿的命运",
-            "surface": "阿莉森特穿着绿裙出现在庭院中，打断了克里斯顿的自尽。",
+            "role": "阿莉森以绿党标志性颜色出现，介入克里斯顿的命运",
+            "surface": "阿莉森穿着绿裙出现在庭院中，打断了克里斯顿的自尽。",
             "subtext": "绿裙代表海塔尔家族的宣战色彩（前场s025已铺垫），她的出现不仅救了克里斯顿，也暗示她将收编这位绝望的骑士，掌握了主动权。",
             "craft": "在冷色调的夜景中，墨绿色的礼服在视觉上十分突出，强调了她的介入和存在感。",
             "character_ids": [
@@ -19894,7 +19894,7 @@
           "t": 3421.713,
           "character_id": "criston_cole",
           "kind": "hides",
-          "about": "自己打死乔弗里的罪行与崩溃情绪，独自离开大厅到鱼梁木下准备自尽",
+          "about": "自己打死乔佛里的罪行与崩溃情绪，独自离开大厅到鱼梁木下准备自尽",
           "how": "独自避开人群",
           "srt_index": null
         },
@@ -19956,7 +19956,7 @@
         },
         {
           "symbol_id": "cloaking_ritual",
-          "evidence_in_frame": "雷尼拉公主与莱诺·瓦列利安在神木林举行婚礼，新郎为新娘披上瓦列利安家族斗篷的\"披纱礼\"瞬间。",
+          "evidence_in_frame": "雷妮拉公主与兰尼诺·瓦列利安在神木林举行婚礼，新郎为新娘披上瓦列利安家族斗篷的\"披纱礼\"瞬间。",
           "confidence": "high",
           "source": "user_seed_e5_2026-05-01",
           "evidence_t": 3427.591,
@@ -19964,7 +19964,7 @@
         },
         {
           "symbol_id": "cloaking_e05",
-          "evidence_in_frame": "雷妮拉与莱诺的婚礼誓词与披纱仪式",
+          "evidence_in_frame": "雷妮拉与兰尼诺的婚礼誓词与披纱仪式",
           "confidence": "high",
           "source": "scene_hotspots_migration_2026-05-01",
           "cta": {
@@ -19986,14 +19986,14 @@
         {
           "symbol_id": "hightower_green",
           "confidence": "high",
-          "evidence_in_frame": "阿莉森特身着墨绿色露肩礼服、披浅绿披风，在冷色夜色与雾气弥漫的鱼梁木庭院中十分突出。",
+          "evidence_in_frame": "阿莉森身着墨绿色露肩礼服、披浅绿披风，在冷色夜色与雾气弥漫的鱼梁木庭院中十分突出。",
           "evidence_t": 3483.7,
           "category": "color_code",
-          "deep_reading": "在克里斯顿因违背誓言和杀人而彻底崩溃、准备自尽时，阿莉森特以海塔尔家族的绿色姿态介入。她不再是那个被动接受命运的少女，而是作为一个拥有独立意志和政治图谋的掌权者，开始在王权边缘收拢那些被雷妮拉抛弃或伤害的力量。",
+          "deep_reading": "在克里斯顿因违背誓言和杀人而彻底崩溃、准备自尽时，阿莉森以海塔尔家族的绿色姿态介入。她不再是那个被动接受命运的少女，而是作为一个拥有独立意志和政治图谋的掌权者，开始在王权边缘收拢那些被雷妮拉抛弃或伤害的力量。",
           "meaning_zh": "绿裙在暗夜中成为绝望者眼前的唯一指引，象征她开始主动收编属于自己的政治盟友。",
           "viewer_takeaway": "身穿绿裙的王后出现在崩溃的克里斯顿面前，暗示她正在建立自己的势力。",
-          "selection_basis": "阿莉森特在关键政治场合的着装颜色突变，且剧中人物明确点出了该颜色的家族战时含义。",
-          "expressive_function": "作为本集最重要的视觉转折点，将阿莉森特的个人觉醒与海塔尔家族的政治野心具象化，标志着绿党阵营在视觉和叙事上的正式确立。",
+          "selection_basis": "阿莉森在关键政治场合的着装颜色突变，且剧中人物明确点出了该颜色的家族战时含义。",
+          "expressive_function": "作为本集最重要的视觉转折点，将阿莉森的个人觉醒与海塔尔家族的政治野心具象化，标志着绿党阵营在视觉和叙事上的正式确立。",
           "bbox": null,
           "source": "kb_analysis"
         }
@@ -20017,7 +20017,7 @@
           "start_time": 3423,
           "end_time": 3477,
           "title": "血泊中的誓言",
-          "summary": "雷妮拉与莱诺在大厅里互道“我是你的，你是我的”，被宣布结为夫妻；与此同时，克里斯顿把匕首压在自己的掌心。",
+          "summary": "雷妮拉与兰尼诺在大厅里互道“我是你的，你是我的”，被宣布结为夫妻；与此同时，克里斯顿把匕首压在自己的掌心。",
           "character_ids": [
             "criston_cole",
             "rhaenyra_targaryen",
@@ -20032,7 +20032,7 @@
           "start_time": 3477,
           "end_time": 3494.513,
           "title": "“克里斯顿爵士”",
-          "summary": "一个声音叫住了他——阿莉森特身穿绿裙，站在夜色里。",
+          "summary": "一个声音叫住了他——阿莉森身穿绿裙，站在夜色里。",
           "character_ids": [
             "criston_cole",
             "alicent_hightower",

@@ -1,0 +1,156 @@
+{
+  "_notes": [
+    "本集里每个人被怎么称呼。人工从字幕和画面文字（姓名牌）整理，没有调用模型接口。",
+    "每一条都带原文 quote 和时间 t（整集秒数）；写入角色库前由代码逐条核对：字幕来源必须能在该时间附近的字幕里找到 quote，画面文字来源必须能在拉片记录的画面文字里找到。找不到就报错，不写入。",
+    "standard 是显示用的标准写法，以本集字幕为准。also_known_as 是这个人自己的其他叫法；address 是“谁对谁怎么称呼”，有方向。",
+    "kind：译名（同一名字的其他写法，只用于匹配）／全名／尊称／外号／称号／职位／戏称／蔑称／亲属称呼／直呼其名。"
+  ],
+  "video_id": "house_of_dragon_05",
+  "episode": "S01E05",
+  "standard": {
+    "rhaenyra_targaryen": { "zh": "雷妮拉·坦格利安", "was": ["雷尼拉"], "quote": "坦格利安家族的雷妮拉", "t": 3457 },
+    "laenor_velaryon": { "zh": "兰尼诺·瓦列利安", "was": ["莱诺"], "quote": "兰尼诺瓦列利安爵士", "t": 2336 },
+    "rhea_royce": { "zh": "雷娅·罗伊斯", "was": ["瑞亚", "蕾雅"], "quote": "雷娅罗伊斯夫人过世了", "t": 879 },
+    "alicent_hightower": { "zh": "阿莉森·海塔尔", "was": ["阿莉森特", "亚莉森"], "quote": "那个时候就快到了,阿莉森", "t": 451 },
+    "rhaenys_targaryen": { "zh": "雷妮丝·坦格利安", "was": ["蕾妮丝"], "quote": "其妻雷妮丝坦格利安公主", "t": 2332 },
+    "joffrey_lonmouth": { "zh": "乔佛里·隆莫斯", "was": ["乔弗里", "朗茅斯"], "quote": "我是乔佛里隆莫斯爵士", "t": 3087 },
+    "guest_alicent_uncle": { "zh": "霍伯特·海塔尔", "was": [], "quote": "海塔尔家族及其领主霍伯特海塔尔", "t": 2213 },
+    "guest_corlys_brother": { "zh": "魏蒙德·瓦列利安", "was": [], "source": "on_screen_text", "quote": "魏蒙德·瓦列利安，科利斯的弟弟", "t": 2484 }
+  },
+  "also_known_as": [
+    { "id": "viserys_targaryen", "text": "韦赛里斯一世", "kind": "全名", "quote": "国王陛下韦赛里斯一世", "t": 2193 },
+    { "id": "viserys_targaryen", "text": "国王陛下", "kind": "尊称", "quote": "好好休息,国王陛下,我去拿水蛭", "t": 1983 },
+
+    { "id": "rhaenyra_targaryen", "text": "雷妮拉公主", "kind": "尊称", "quote": "雷妮拉公主结为百年之好", "t": 927 },
+    { "id": "rhaenyra_targaryen", "text": "继承人", "kind": "称号", "quote": "我的继承人", "t": 2654 },
+    { "id": "rhaenyra_targaryen", "text": "未来的女王", "kind": "称号", "quote": "你们未来的女王", "t": 2656 },
+
+    { "id": "daemon_targaryen", "text": "坦格利安王子", "kind": "尊称", "quote": "坦格利安王子", "t": 3017 },
+
+    { "id": "alicent_hightower", "text": "王后陛下", "kind": "尊称", "quote": "王后陛下,克里斯顿爵士到了", "t": 1740 },
+
+    { "id": "otto_hightower", "text": "奥托爵士", "kind": "尊称", "quote": "奥托爵士的事真令人遗憾", "t": 860 },
+
+    { "id": "corlys_velaryon", "text": "科利斯大人", "kind": "尊称", "quote": "起来吧,科利斯大人", "t": 824 },
+    { "id": "corlys_velaryon", "text": "潮汐之主", "kind": "称号", "quote": "潮汐之主,潮头岛伯爵", "t": 2330 },
+    { "id": "corlys_velaryon", "text": "潮头岛伯爵", "kind": "称号", "quote": "潮汐之主,潮头岛伯爵", "t": 2330 },
+    { "id": "corlys_velaryon", "text": "海蛇", "kind": "外号", "source": "on_screen_text", "quote": "海蛇、潮汛之主、潮头岛伯爵", "t": 799 },
+    { "id": "corlys_velaryon", "text": "潮汛之主", "kind": "称号", "source": "on_screen_text", "quote": "海蛇、潮汛之主、潮头岛伯爵", "t": 799 },
+
+    { "id": "rhaenys_targaryen", "text": "雷妮丝公主", "kind": "尊称", "quote": "在我和雷妮丝公主", "t": 944 },
+
+    { "id": "laenor_velaryon", "text": "兰尼诺爵士", "kind": "尊称", "quote": "我希望你儿子兰尼诺爵士", "t": 923 },
+    { "id": "laenor_velaryon", "text": "未来的王夫", "kind": "称号", "quote": "未来的王夫", "t": 2340 },
+    { "id": "laenor_velaryon", "text": "潮头岛的继承人", "kind": "称号", "quote": "潮头岛的继承人的结合", "t": 2659 },
+
+    { "id": "rhea_royce", "text": "雷娅夫人", "kind": "尊称", "quote": "早上好,雷娅夫人", "t": 118 },
+    { "id": "rhea_royce", "text": "雷娅罗伊斯夫人", "kind": "全名", "quote": "雷娅罗伊斯夫人过世了", "t": 879 },
+
+    { "id": "criston_cole", "text": "克里斯顿爵士", "kind": "尊称", "quote": "克里斯顿爵士,我就是王权", "t": 1536 },
+    { "id": "criston_cole", "text": "克里斯顿科尔爵士", "kind": "全名", "quote": "克里斯顿科尔爵士", "t": 3008 },
+    { "id": "criston_cole", "text": "誓忠守卫者", "kind": "职位", "quote": "你继续担任我的誓忠守卫者", "t": 1608 },
+
+    { "id": "lyonel_strong", "text": "莱昂诺大人", "kind": "尊称", "quote": "恭喜了,莱昂诺大人", "t": 847 },
+    { "id": "lyonel_strong", "text": "国王之手", "kind": "职位", "quote": "担任国王之手一职", "t": 849 },
+
+    { "id": "larys_strong", "text": "拉里斯大人", "kind": "尊称", "quote": "拉里斯大人", "t": 603 },
+    { "id": "larys_strong", "text": "弯足", "kind": "外号", "source": "on_screen_text", "quote": "拉里斯·斯壮，弯足，莱昂诺的次子", "t": 605 },
+
+    { "id": "harwin_strong", "text": "哈尔温爵士", "kind": "尊称", "quote": "可否借用公主一下,哈尔温爵士?", "t": 3171 },
+    { "id": "harwin_strong", "text": "碎骨人", "kind": "外号", "source": "on_screen_text", "quote": "碎骨人、莱昂诺的长子", "t": 2504 },
+
+    { "id": "joffrey_lonmouth", "text": "乔佛里爵士", "kind": "尊称", "quote": "乔佛里爵士,直说就好", "t": 3105 },
+    { "id": "joffrey_lonmouth", "text": "乔佛里隆莫斯爵士", "kind": "全名", "quote": "我是乔佛里隆莫斯爵士", "t": 3087 },
+    { "id": "joffrey_lonmouth", "text": "热吻骑士", "kind": "外号", "quote": "或者人称〝热吻骑士〞", "t": 3089 },
+
+    { "id": "gerold_royce", "text": "杰洛爵士", "kind": "尊称", "quote": "我们很荣幸你能前来,杰洛爵士", "t": 2299 },
+    { "id": "gerold_royce", "text": "符石城的杰洛罗伊斯爵士", "kind": "全名", "quote": "符石城的杰洛罗伊斯爵士", "t": 2846 },
+
+    { "id": "laena_velaryon", "text": "兰娜尔小姐", "kind": "尊称", "quote": "这是什么意思,兰娜尔小姐?", "t": 569 },
+
+    { "id": "grand_maester_mellos", "text": "梅罗斯", "kind": "直呼其名", "quote": "快叫学士来,去叫梅罗斯", "t": 1701 },
+    { "id": "grand_maester_mellos", "text": "大学士", "kind": "职位", "quote": "恕我冒昧,大学士", "t": 1987 },
+
+    { "id": "maester_orwyle", "text": "欧维尔", "kind": "直呼其名", "quote": "没那个必要,欧维尔", "t": 1996 },
+
+    { "id": "jason_lannister", "text": "杰森大人", "kind": "尊称", "quote": "谢谢,杰森大人", "t": 2238 },
+    { "id": "jason_lannister", "text": "兰尼斯特家族族长", "kind": "称号", "quote": "兰尼斯特家族族长,杰森兰尼斯特", "t": 2203 },
+    { "id": "jason_lannister", "text": "西境公爵", "kind": "称号", "quote": "西境公爵及凯岩城领主", "t": 2208 },
+    { "id": "jason_lannister", "text": "凯岩城领主", "kind": "称号", "quote": "西境公爵及凯岩城领主", "t": 2208 },
+
+    { "id": "guest_alicent_uncle", "text": "南境灯塔", "kind": "称号", "quote": "南境灯塔,学城守护者", "t": 2217 },
+    { "id": "guest_alicent_uncle", "text": "学城守护者", "kind": "称号", "quote": "南境灯塔,学城守护者", "t": 2217 },
+    { "id": "guest_alicent_uncle", "text": "旧镇之声", "kind": "称号", "quote": "旧镇之声", "t": 2220 },
+
+    { "id": "meleys", "text": "梅丽亚斯", "kind": "译名", "source": "on_screen_text", "quote": "梅丽亚斯——雷妮丝的龙", "t": 2178 },
+    { "id": "seasmoke", "text": "海烟", "kind": "译名", "source": "on_screen_text", "quote": "海烟——兰尼诺的龙", "t": 2178 }
+  ],
+  "address": [
+    { "from": "gerold_royce", "to": "rhea_royce", "term": "雷娅夫人", "kind": "尊称", "quote": "早上好,雷娅夫人", "t": 118 },
+    { "from": "rhea_royce", "to": "gerold_royce", "term": "堂哥", "kind": "亲属称呼", "quote": "堂哥", "t": 118 },
+    { "from": "rhea_royce", "to": "daemon_targaryen", "term": "夫君", "kind": "亲属称呼", "quote": "夫君", "t": 180 },
+
+    { "from": "otto_hightower", "to": "alicent_hightower", "term": "女儿", "kind": "亲属称呼", "quote": "听我说,女儿", "t": 419 },
+    { "from": "otto_hightower", "to": "alicent_hightower", "term": "阿莉森", "kind": "直呼其名", "quote": "那个时候就快到了,阿莉森", "t": 451 },
+
+    { "from": "laena_velaryon", "to": "viserys_targaryen", "term": "陛下", "kind": "尊称", "quote": "欢迎来到高潮城,陛下", "t": 567 },
+    { "from": "lyonel_strong", "to": "laena_velaryon", "term": "兰娜尔小姐", "kind": "尊称", "quote": "这是什么意思,兰娜尔小姐?", "t": 569 },
+    { "from": "laena_velaryon", "to": "rhaenyra_targaryen", "term": "表姐", "kind": "亲属称呼", "quote": "走吧,表姐", "t": 770 },
+
+    { "from": "alicent_hightower", "to": "larys_strong", "term": "拉里斯大人", "kind": "尊称", "quote": "拉里斯大人", "t": 603 },
+    { "from": "larys_strong", "to": "alicent_hightower", "term": "陛下", "kind": "尊称", "quote": "不好意思,陛下,那我可能弄错了", "t": 687 },
+
+    { "from": "corlys_velaryon", "to": "viserys_targaryen", "term": "陛下", "kind": "尊称", "quote": "陛下", "t": 808 },
+    { "from": "viserys_targaryen", "to": "corlys_velaryon", "term": "科利斯大人", "kind": "尊称", "quote": "起来吧,科利斯大人", "t": 824 },
+    { "from": "rhaenys_targaryen", "to": "viserys_targaryen", "term": "堂弟", "kind": "亲属称呼", "quote": "堂弟", "t": 832 },
+    { "from": "viserys_targaryen", "to": "rhaenys_targaryen", "term": "公主", "kind": "尊称", "quote": "公主", "t": 835 },
+    { "from": "corlys_velaryon", "to": "lyonel_strong", "term": "莱昂诺大人", "kind": "尊称", "quote": "恭喜了,莱昂诺大人", "t": 847 },
+    { "from": "lyonel_strong", "to": "corlys_velaryon", "term": "科利斯大人", "kind": "尊称", "quote": "过奖了,科利斯大人", "t": 852 },
+    { "from": "rhaenys_targaryen", "to": "corlys_velaryon", "term": "科利斯", "kind": "直呼其名", "quote": "为了什么呢,科利斯?", "t": 1241 },
+
+    { "from": "laenor_velaryon", "to": "rhaenyra_targaryen", "term": "表妹", "kind": "亲属称呼", "quote": "我对你没有不满,表妹", "t": 1084 },
+    { "from": "joffrey_lonmouth", "to": "laenor_velaryon", "term": "陛下", "kind": "戏称", "quote": "陛下,你愿意今日戴上王冠吗?", "t": 1311 },
+
+    { "from": "criston_cole", "to": "rhaenyra_targaryen", "term": "公主", "kind": "尊称", "quote": "我需要见你,公主", "t": 1390 },
+    { "from": "criston_cole", "to": "rhaenyra_targaryen", "term": "雷妮拉", "kind": "直呼其名", "quote": "雷妮拉,我来这里之前", "t": 1454 },
+    { "from": "rhaenyra_targaryen", "to": "criston_cole", "term": "克里斯顿爵士", "kind": "尊称", "quote": "克里斯顿爵士,我就是王权", "t": 1536 },
+    { "from": "rhaenyra_targaryen", "to": "criston_cole", "term": "我的白骑士", "kind": "外号", "quote": "我的白骑士", "t": 1611 },
+
+    { "from": "criston_cole", "to": "alicent_hightower", "term": "王后陛下", "kind": "尊称", "quote": "王后陛下,身为臣子", "t": 1767 },
+    { "from": "alicent_hightower", "to": "criston_cole", "term": "克里斯顿爵士", "kind": "尊称", "quote": "克里斯顿爵士", "t": 1761 },
+
+    { "from": "grand_maester_mellos", "to": "viserys_targaryen", "term": "国王陛下", "kind": "尊称", "quote": "好好休息,国王陛下,我去拿水蛭", "t": 1983 },
+    { "from": "maester_orwyle", "to": "grand_maester_mellos", "term": "大学士", "kind": "职位", "quote": "恕我冒昧,大学士", "t": 1987 },
+    { "from": "grand_maester_mellos", "to": "maester_orwyle", "term": "欧维尔", "kind": "直呼其名", "quote": "没那个必要,欧维尔", "t": 1996 },
+    { "from": "viserys_targaryen", "to": "lyonel_strong", "term": "莱昂诺", "kind": "直呼其名", "quote": "莱昂诺,我会被后人铭记为圣君吗?", "t": 2062 },
+    { "from": "lyonel_strong", "to": "viserys_targaryen", "term": "陛下", "kind": "尊称", "quote": "陛下?", "t": 2066 },
+
+    { "from": "jason_lannister", "to": "viserys_targaryen", "term": "陛下", "kind": "尊称", "quote": "恭喜了,陛下", "t": 2234 },
+    { "from": "viserys_targaryen", "to": "jason_lannister", "term": "杰森大人", "kind": "尊称", "quote": "谢谢,杰森大人", "t": 2238 },
+    { "from": "rhaenyra_targaryen", "to": "jason_lannister", "term": "杰森大人", "kind": "尊称", "quote": "杰森大人,您的到来总是令人愉悦", "t": 2278 },
+    { "from": "jason_lannister", "to": "rhaenyra_targaryen", "term": "公主", "kind": "尊称", "quote": "公主,陛下", "t": 2281 },
+
+    { "from": "gerold_royce", "to": "viserys_targaryen", "term": "陛下", "kind": "尊称", "quote": "陛下,雷妮拉公主,恭喜", "t": 2294 },
+    { "from": "gerold_royce", "to": "rhaenyra_targaryen", "term": "雷妮拉公主", "kind": "尊称", "quote": "陛下,雷妮拉公主,恭喜", "t": 2294 },
+    { "from": "viserys_targaryen", "to": "gerold_royce", "term": "杰洛爵士", "kind": "尊称", "quote": "我们很荣幸你能前来,杰洛爵士", "t": 2299 },
+
+    { "from": "rhaenyra_targaryen", "to": "laenor_velaryon", "term": "我的未婚夫", "kind": "亲属称呼", "quote": "我的未婚夫", "t": 2384 },
+    { "from": "laenor_velaryon", "to": "rhaenyra_targaryen", "term": "我的未婚妻", "kind": "亲属称呼", "quote": "我的未婚妻", "t": 2384 },
+
+    { "from": "alicent_hightower", "to": "rhaenyra_targaryen", "term": "继女", "kind": "亲属称呼", "quote": "恭喜了,继女,你真是有福气", "t": 2570 },
+
+    { "from": "guest_alicent_uncle", "to": "alicent_hightower", "term": "王后陛下", "kind": "尊称", "quote": "王后陛下", "t": 2795 },
+    { "from": "alicent_hightower", "to": "guest_alicent_uncle", "term": "伯父", "kind": "亲属称呼", "quote": "感谢你前来,伯父", "t": 2795 },
+
+    { "from": "daemon_targaryen", "to": "gerold_royce", "term": "杰洛爵士", "kind": "尊称", "quote": "杰洛爵士,你是要坦白罪过吗?", "t": 2874 },
+    { "from": "daemon_targaryen", "to": "gerold_royce", "term": "老青铜贱人", "kind": "蔑称", "quote": "哪怕是你这样的老青铜贱人", "t": 2886 },
+
+    { "from": "joffrey_lonmouth", "to": "criston_cole", "term": "克里斯顿爵士", "kind": "尊称", "quote": "你不认识我,克里斯顿爵士", "t": 3096 },
+    { "from": "criston_cole", "to": "joffrey_lonmouth", "term": "乔佛里爵士", "kind": "尊称", "quote": "乔佛里爵士,直说就好", "t": 3105 },
+
+    { "from": "daemon_targaryen", "to": "harwin_strong", "term": "哈尔温爵士", "kind": "尊称", "quote": "可否借用公主一下,哈尔温爵士?", "t": 3171 },
+    { "from": "harwin_strong", "to": "daemon_targaryen", "term": "王子", "kind": "尊称", "quote": "当然可以,王子", "t": 3171 },
+
+    { "from": "alicent_hightower", "to": "criston_cole", "term": "克里斯顿爵士", "kind": "尊称", "quote": "克里斯顿爵士", "t": 3478 }
+  ]
+}

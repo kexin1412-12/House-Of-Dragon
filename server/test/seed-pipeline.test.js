@@ -378,3 +378,72 @@ test('beats tile every story scene, snap to its edges, and reject a list that do
   assert.throws(() => applyBeats(kb(), { beats: [{ start: 105, end: 200, title: 'a', summary: 'x' }] }), /last beat ends/);
   assert.throws(() => applyBeats(kb(), { beats: [...doc.beats, { start: 500, end: 600, title: 'z', summary: 'z' }] }), /fits no story scene/);
 });
+
+const NM = require('../lib/seed/names');
+test('names: every entry must literally occur in its cited subtitle or on-screen text', () => {
+  const cues = [{ start: 118, end: 120, text: '- 早上好,雷娅夫人\n- 堂哥' }, { start: 3089, end: 3092, text: '或者人称〝热吻骑士〞' }];
+  const sceneKb = { scenes: [{ scene_id: 's010', visual_evidence: [{ t: 799, description: "画面叠加文字标注'科利斯·瓦列利安，海蛇、潮汛之主、潮头岛伯爵'" }] }] };
+  const ids = new Set(['rhea', 'gerold', 'joffrey', 'corlys']);
+  const ok = NM.verifyNames({
+    standard: { rhea: { zh: '雷娅·罗伊斯', was: ['瑞亚'], quote: '早上好,雷娅夫人', t: 118 } },
+    also_known_as: [
+      { id: 'joffrey', text: '热吻骑士', kind: '外号', quote: '或者人称〝热吻骑士〞', t: 3089 },
+      { id: 'corlys', text: '海蛇', kind: '外号', source: 'on_screen_text', quote: '海蛇、潮汛之主、潮头岛伯爵', t: 799 },
+    ],
+    address: [{ from: 'rhea', to: 'gerold', term: '堂哥', kind: '亲属称呼', quote: '堂哥', t: 118 }],
+  }, { cues, sceneKb, characterIds: ids });
+  assert.deepEqual(ok.errors, []);
+  assert.equal(ok.address[0].evidence.srt_index, 0);
+  const bad = NM.verifyNames({
+    also_known_as: [
+      { id: 'joffrey', text: '拥王者', kind: '外号', quote: '或者人称〝热吻骑士〞', t: 3089 },
+      { id: 'corlys', text: '海蛇', kind: '外号', quote: '海蛇', t: 799 },
+      { id: 'nobody', text: 'x', kind: '外号', quote: '堂哥', t: 118 },
+    ],
+    address: [{ from: 'gerold', to: 'rhea', term: '堂妹', quote: '早上好,雷娅夫人', t: 118 }],
+  }, { cues, sceneKb, characterIds: ids });
+  assert.equal(bad.errors.length, 4);
+  assert.equal(bad.aka.length + bad.address.length, 0);
+});
+
+test('names: applied to the DB, aliases stay unambiguous, generated text is normalized but quotes are not', () => {
+  const db = { characters: [
+    { character_id: 'rhea', display_name_zh: '瑞亚·罗伊斯', tags: ['supporting'], aliases: [] },
+    { character_id: 'viserys', display_name_zh: '韦赛里斯一世·坦格利安', tags: ['main'] },
+  ], relationships: [{ timeline: [{ summary_zh: '戴蒙谋杀瑞亚', evidence_zh: 's10：瑞亚' }] }] };
+  const ev = (t) => ({ source: 'subtitle', t, srt_index: 0, quote: 'q' });
+  NM.applyNames(db, {
+    standard: [{ id: 'rhea', zh: '雷娅·罗伊斯', was: ['蕾雅'], evidence: ev(118) }],
+    aka: [{ id: 'rhea', text: '雷娅夫人', kind: '尊称', evidence: ev(118) }, { id: 'viserys', text: '国王陛下', kind: '尊称', evidence: ev(1983) }],
+    address: [{ from: 'rhea', to: 'viserys', term: '陛下', kind: '尊称', evidence: ev(200) }],
+  }, { episode: 'S01E05' });
+  NM.applyNames(db, { standard: [], aka: [{ id: 'rhea', text: '雷娅夫人', kind: '尊称', evidence: ev(118) }], address: [{ from: 'rhea', to: 'viserys', term: '陛下', evidence: ev(200) }] }, { episode: 'S01E05' });
+  const rhea = db.characters[0];
+  assert.equal(rhea.display_name_zh, '雷娅·罗伊斯');
+  assert.deepEqual(rhea.names.transliterations, ['蕾雅', '瑞亚']);
+  assert.deepEqual(rhea.aliases, ['雷娅', '蕾雅', '瑞亚', '雷娅夫人']);
+  assert.ok(!db.characters[1].aliases.includes('国王陛下'), 'a generic honorific is not an alias');
+  assert.equal(rhea.names.also_known_as.length, 1);
+  assert.equal(db.address_terms.length, 1);
+  const doc = { plot: { fact: '瑞亚坠地，蕾雅不动' }, subtitles: [{ text: '瑞亚' }], evidence: [{ kind: 'subtitle', quote: '瑞亚' }, { kind: 'knowledge_base', quote: '瑞亚之死' }] };
+  assert.equal(NM.normalizeNames(doc, NM.transliterationMap(db)), 2);
+  assert.deepEqual(doc, { plot: { fact: '雷娅坠地，雷娅不动' }, subtitles: [{ text: '瑞亚' }], evidence: [{ kind: 'subtitle', quote: '瑞亚' }, { kind: 'knowledge_base', quote: '雷娅之死' }] });
+  NM.normalizeNames(db, NM.transliterationMap(db));
+  assert.equal(db.relationships[0].timeline[0].summary_zh, '戴蒙谋杀雷娅');
+  assert.equal(db.relationships[0].timeline[0].evidence_zh, 's10：瑞亚');
+});
+
+test('name sheet only shows what has aired by the cursor', () => {
+  const { nameSheet } = require('../lib/characters');
+  const db = { characters: [
+    { character_id: 'joffrey', display_name_zh: '乔佛里·隆莫斯', names: { also_known_as: [{ text: '热吻骑士', kind: '外号', first_at: { episode: 'S01E05', t: 3089 } }] } },
+    { character_id: 'criston', display_name_zh: '克里斯顿·科尔', names: { also_known_as: [{ text: '克里斯顿爵士', kind: '尊称', first_at: { episode: 'S01E05', t: 1536 } }] } },
+  ], address_terms: [{ from: 'joffrey', to: 'criston', term: '克里斯顿爵士', first_at: { episode: 'S01E05', t: 3096 } }] };
+  assert.deepEqual(nameSheet(db, ['joffrey', 'criston'], null, 4000), []);
+  assert.deepEqual(nameSheet(db, ['joffrey', 'criston'], 'S01E05', 2000), [{ character_id: 'criston', name: '克里斯顿·科尔', also_known_as: ['克里斯顿爵士'], called: [] }]);
+  const late = nameSheet(db, ['joffrey', 'criston'], 'S01E05', 3100);
+  assert.deepEqual(late[0].also_known_as, ['热吻骑士']);
+  assert.deepEqual(late[1].called, [{ by: '乔佛里·隆莫斯', term: '克里斯顿爵士' }]);
+  assert.equal(nameSheet(db, ['joffrey'], 'S01E06', 0)[0].also_known_as[0], '热吻骑士');
+  assert.deepEqual(nameSheet(db, ['joffrey'], 'S01E04', 5000), []);
+});

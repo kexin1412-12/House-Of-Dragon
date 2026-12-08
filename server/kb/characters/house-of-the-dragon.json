@@ -67,19 +67,45 @@
           "title_en": null,
           "political_role_zh": null,
           "alive": false,
-          "safe_summary_zh": "S01E08 在病榻上逝世；他临终前最后一句话被阿莉森特误读为指定阿伊耿继位，绿党据此政变。",
+          "safe_summary_zh": "S01E08 在病榻上逝世；他临终前最后一句话被阿莉森误读为指定阿伊耿继位，绿党据此政变。",
           "triggered_by_change": "death",
           "evidence_zh": "韦赛里斯长期被麻风症折磨，剧中他在Driftmark争端裁决后病情加剧，于S01E08临终床畔留下'梦中之子'的遗言，被阿莉森特误听为指定 Aegon —— 这一帧后绿党加速准备政变。"
         }
       ],
       "aliases": [
-        "韦赛里斯"
-      ]
+        "韦赛里斯",
+        "韦赛里斯一世"
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "韦赛里斯一世",
+            "kind": "全名",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2193.443
+            },
+            "quote": "国王陛下韦赛里斯一世 / 怀着喜悦的心情宣布"
+          },
+          {
+            "text": "国王陛下",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 1982.691
+            },
+            "quote": "好好休息,国王陛下,我去拿水蛭"
+          }
+        ]
+      }
     },
     {
       "character_id": "rhaenyra_targaryen",
       "canonical_name": "Rhaenyra Targaryen",
-      "display_name_zh": "雷尼拉·坦格利安",
+      "display_name_zh": "雷妮拉·坦格利安",
       "short_identity_zh": "龙石岛公主，铁王座继承人",
       "house": "Targaryen",
       "tags": [
@@ -129,11 +155,11 @@
         {
           "from": "S01E05",
           "to": null,
-          "title_zh": "龙石岛公主，铁王座继承人，莱诺·瓦列利安之妻",
+          "title_zh": "龙石岛公主，铁王座继承人，兰尼诺·瓦列利安之妻",
           "title_en": null,
           "political_role_zh": "通过血泊婚礼与瓦列利安家族绑定；其婚事开局即被血涂改",
           "alive": true,
-          "safe_summary_zh": "在血泊残局中与莱诺·瓦列利安完成割手交血礼，婚事完成但其象征意义已坍塌。",
+          "safe_summary_zh": "在血泊残局中与兰尼诺·瓦列利安完成割手交血礼，婚事完成但其象征意义已坍塌。",
           "triggered_by_scene_id": "s035",
           "triggered_by_change": "title_added",
           "evidence_zh": "s680 deep_reading：婚礼在血泊中草草完成……仪式被压到能压的最短——但还是必须做完。",
@@ -180,8 +206,54 @@
         }
       ],
       "aliases": [
-        "雷妮拉"
-      ]
+        "雷妮拉",
+        "雷尼拉",
+        "雷妮拉公主"
+      ],
+      "names": {
+        "transliterations": [
+          "雷尼拉"
+        ],
+        "also_known_as": [
+          {
+            "text": "雷妮拉公主",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 927.135
+            },
+            "quote": "和我女儿及继承人 / 雷妮拉公主结为百年之好"
+          },
+          {
+            "text": "继承人",
+            "kind": "称号",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2654.237
+            },
+            "quote": "我的继承人"
+          },
+          {
+            "text": "未来的女王",
+            "kind": "称号",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2656.114
+            },
+            "quote": "你们未来的女王"
+          }
+        ],
+        "standard_evidence": {
+          "episode": "S01E05",
+          "source": "subtitle",
+          "t": 3456.998,
+          "srt_index": 520,
+          "quote": "与坦格利安家族的雷妮拉"
+        }
+      }
     },
     {
       "character_id": "daemon_targaryen",
@@ -233,12 +305,30 @@
           "alive": true,
           "safe_summary_zh": "S03E01 中继续河间地战事，并以武力确认敌军动向。"
         }
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "坦格利安王子",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 3017.1
+            },
+            "quote": "坦格利安王子 / 富有魅力的骑士和龙骑士"
+          }
+        ]
+      },
+      "aliases": [
+        "戴蒙"
       ]
     },
     {
       "character_id": "alicent_hightower",
       "canonical_name": "Alicent Hightower",
-      "display_name_zh": "阿莉森特·海塔尔",
+      "display_name_zh": "阿莉森·海塔尔",
       "short_identity_zh": "韦赛里斯一世之妻，奥托·海塔尔之女",
       "house": "Hightower",
       "tags": [
@@ -272,9 +362,9 @@
           "to": "S01E01",
           "title_en": "Lady-in-waiting",
           "title_zh": "宫廷侍女 / 王之手之女",
-          "political_role_zh": "海塔尔家族在朝中的延伸；与雷尼拉自幼相识",
+          "political_role_zh": "海塔尔家族在朝中的延伸；与雷妮拉自幼相识",
           "alive": true,
-          "safe_summary_zh": "御前首相奥托之女，与雷尼拉公主同龄、关系亲密。"
+          "safe_summary_zh": "御前首相奥托之女，与雷妮拉公主同龄、关系亲密。"
         },
         {
           "from": "S01E02",
@@ -321,8 +411,35 @@
         }
       ],
       "aliases": [
-        "阿莉森"
-      ]
+        "阿莉森",
+        "阿莉森特",
+        "亚莉森"
+      ],
+      "names": {
+        "transliterations": [
+          "阿莉森特",
+          "亚莉森"
+        ],
+        "also_known_as": [
+          {
+            "text": "王后陛下",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 1739.614
+            },
+            "quote": "王后陛下,克里斯顿爵士到了"
+          }
+        ],
+        "standard_evidence": {
+          "episode": "S01E05",
+          "source": "subtitle",
+          "t": 450.7,
+          "srt_index": 39,
+          "quote": "那个时候就快到了,阿莉森"
+        }
+      }
     },
     {
       "character_id": "otto_hightower",
@@ -370,6 +487,25 @@
           "triggered_at_time": 362.3,
           "triggered_by_legacy_scene_id": "s109"
         }
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "奥托爵士",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 859.776
+            },
+            "quote": "奥托爵士的事真令人遗憾"
+          }
+        ]
+      },
+      "aliases": [
+        "奥托",
+        "奥托爵士"
       ]
     },
     {
@@ -413,12 +549,72 @@
           "alive": true,
           "safe_summary_zh": "S03E01 中指挥舰队进入喉道并遭遇伏击。"
         }
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "科利斯大人",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 824.115
+            },
+            "quote": "起来吧,科利斯大人"
+          },
+          {
+            "text": "潮汐之主",
+            "kind": "称号",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2329.871
+            },
+            "quote": "潮汐之主,潮头岛伯爵"
+          },
+          {
+            "text": "潮头岛伯爵",
+            "kind": "称号",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2329.871
+            },
+            "quote": "潮汐之主,潮头岛伯爵"
+          },
+          {
+            "text": "海蛇",
+            "kind": "外号",
+            "source": "on_screen_text",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 798.731
+            },
+            "quote": "海蛇、潮汛之主、潮头岛伯爵"
+          },
+          {
+            "text": "潮汛之主",
+            "kind": "称号",
+            "source": "on_screen_text",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 798.731
+            },
+            "quote": "海蛇、潮汛之主、潮头岛伯爵"
+          }
+        ]
+      },
+      "aliases": [
+        "科利斯",
+        "科利斯大人",
+        "海蛇"
       ]
     },
     {
       "character_id": "rhaenys_targaryen",
       "canonical_name": "Rhaenys Targaryen",
-      "display_name_zh": "蕾妮丝·坦格利安",
+      "display_name_zh": "雷妮丝·坦格利安",
       "short_identity_zh": "「无冕女王」",
       "house": "Targaryen",
       "tags": [
@@ -449,8 +645,34 @@
         }
       ],
       "aliases": [
-        "雷妮丝"
-      ]
+        "雷妮丝",
+        "蕾妮丝",
+        "雷妮丝公主"
+      ],
+      "names": {
+        "transliterations": [
+          "蕾妮丝"
+        ],
+        "also_known_as": [
+          {
+            "text": "雷妮丝公主",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 943.61
+            },
+            "quote": "在我和雷妮丝公主 / 接受这个最为‥"
+          }
+        ],
+        "standard_evidence": {
+          "episode": "S01E05",
+          "source": "subtitle",
+          "t": 2332.499,
+          "srt_index": 378,
+          "quote": "其妻雷妮丝坦格利安公主"
+        }
+      }
     },
     {
       "character_id": "criston_cole",
@@ -480,9 +702,9 @@
           "to": "S01E04",
           "title_en": "Kingsguard Knight",
           "title_zh": "御林铁卫骑士",
-          "political_role_zh": "御林铁卫；与雷尼拉公主关系破裂",
+          "political_role_zh": "御林铁卫；与雷妮拉公主关系破裂",
           "alive": true,
-          "safe_summary_zh": "出身寒微的杰出比武骑士，被雷尼拉钦点入御林铁卫。"
+          "safe_summary_zh": "出身寒微的杰出比武骑士，被雷妮拉钦点入御林铁卫。"
         },
         {
           "from": "S01E05",
@@ -491,7 +713,7 @@
           "title_en": "Kingsguard Knight",
           "political_role_zh": "在王室婚宴上当众杀人，从公主守卫者跌入私愤暴徒",
           "alive": true,
-          "safe_summary_zh": "因雷妮拉拒绝私奔积压的羞愤在婚宴上爆发，对乔弗里·朗茅斯施以致命暴打。",
+          "safe_summary_zh": "因雷妮拉拒绝私奔积压的羞愤在婚宴上爆发，对乔佛里·乔佛里施以致命暴打。",
           "triggered_by_scene_id": "s034",
           "triggered_by_change": "moral_breakdown",
           "evidence_zh": "s661 deep_reading：御林铁卫在王室婚宴上当众杀人，礼法系统在仪式中心被碾过……克里斯顿本人也在这一帧黑化完成。",
@@ -518,6 +740,46 @@
           "triggered_at_time": 3307.5,
           "triggered_by_legacy_scene_id": "s661"
         }
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "克里斯顿爵士",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 1535.744
+            },
+            "quote": "克里斯顿爵士,我就是王权"
+          },
+          {
+            "text": "克里斯顿科尔爵士",
+            "kind": "全名",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 3008.466
+            },
+            "quote": "克里斯顿科尔爵士"
+          },
+          {
+            "text": "誓忠守卫者",
+            "kind": "职位",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 1608.108
+            },
+            "quote": "你继续担任我的誓忠守卫者"
+          }
+        ]
+      },
+      "aliases": [
+        "克里斯顿",
+        "克里斯顿爵士",
+        "克里斯顿科尔爵士"
       ]
     },
     {
@@ -551,6 +813,36 @@
           "alive": true,
           "safe_summary_zh": "御前首相之子，七国最强壮的男人之一，绰号「碎骨人」。"
         }
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "哈尔温爵士",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 3170.587
+            },
+            "quote": "- 可否借用公主一下,哈尔温爵士? / - 当然可以,王子"
+          },
+          {
+            "text": "碎骨人",
+            "kind": "外号",
+            "source": "on_screen_text",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2503.813
+            },
+            "quote": "碎骨人、莱昂诺的长子"
+          }
+        ]
+      },
+      "aliases": [
+        "哈尔温",
+        "哈尔温爵士",
+        "碎骨人"
       ]
     },
     {
@@ -593,6 +885,36 @@
           "alive": true,
           "safe_summary_zh": "S03E01 中与伊耿处于逃亡线，掌握信息与安排，也把伊耿视为未来政治筹码。"
         }
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "拉里斯大人",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 602.644
+            },
+            "quote": "拉里斯大人"
+          },
+          {
+            "text": "弯足",
+            "kind": "外号",
+            "source": "on_screen_text",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 604.731
+            },
+            "quote": "拉里斯·斯壮，弯足，莱昂诺的次子"
+          }
+        ]
+      },
+      "aliases": [
+        "拉里斯",
+        "拉里斯大人",
+        "弯足"
       ]
     },
     {
@@ -627,6 +949,35 @@
           "alive": true,
           "safe_summary_zh": "赫伦堡的莱昂诺·斯壮公爵，以学识与公正见长，曾任国王法律顾问。"
         }
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "莱昂诺大人",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 847.222
+            },
+            "quote": "恭喜了,莱昂诺大人"
+          },
+          {
+            "text": "国王之手",
+            "kind": "职位",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 849.307
+            },
+            "quote": "我想不出有谁比你更适合 / 担任国王之手一职"
+          }
+        ]
+      },
+      "aliases": [
+        "莱昂诺",
+        "莱昂诺大人"
       ]
     },
     {
@@ -675,7 +1026,7 @@
       "character_id": "aegon_targaryen_ii",
       "canonical_name": "Aegon II Targaryen",
       "display_name_zh": "伊耿二世·坦格利安",
-      "short_identity_zh": "韦赛里斯与阿莉森特的长子",
+      "short_identity_zh": "韦赛里斯与阿莉森的长子",
       "house": "Targaryen",
       "tags": [
         "main",
@@ -699,9 +1050,9 @@
           "to": null,
           "title_en": "Prince",
           "title_zh": "王子",
-          "political_role_zh": "韦赛里斯与阿莉森特的长子；母系希望他成为继承人",
+          "political_role_zh": "韦赛里斯与阿莉森的长子；母系希望他成为继承人",
           "alive": true,
-          "safe_summary_zh": "韦赛里斯与阿莉森特之长子，年少放荡，对继承王位无兴趣。"
+          "safe_summary_zh": "韦赛里斯与阿莉森之长子，年少放荡，对继承王位无兴趣。"
         },
         {
           "from": "S03E01",
@@ -718,7 +1069,7 @@
       "character_id": "aemond_targaryen",
       "canonical_name": "Aemond Targaryen",
       "display_name_zh": "艾蒙德·坦格利安",
-      "short_identity_zh": "韦赛里斯与阿莉森特的次子",
+      "short_identity_zh": "韦赛里斯与阿莉森的次子",
       "house": "Targaryen",
       "tags": [
         "main",
@@ -742,9 +1093,9 @@
           "to": null,
           "title_en": "Prince",
           "title_zh": "王子",
-          "political_role_zh": "韦赛里斯与阿莉森特的次子；自小被嘲未驯龙，性格冷峻",
+          "political_role_zh": "韦赛里斯与阿莉森的次子；自小被嘲未驯龙，性格冷峻",
           "alive": true,
-          "safe_summary_zh": "阿莉森特次子，性格内敛冷峻，与兄姐不同极有抱负。"
+          "safe_summary_zh": "阿莉森次子，性格内敛冷峻，与兄姐不同极有抱负。"
         },
         {
           "from": "S03E01",
@@ -761,7 +1112,7 @@
       "character_id": "helaena_targaryen",
       "canonical_name": "Helaena Targaryen",
       "display_name_zh": "海拉娜·坦格利安",
-      "short_identity_zh": "韦赛里斯与阿莉森特之女",
+      "short_identity_zh": "韦赛里斯与阿莉森之女",
       "house": "Targaryen",
       "tags": [
         "main",
@@ -785,9 +1136,9 @@
           "to": null,
           "title_en": "Princess",
           "title_zh": "公主",
-          "political_role_zh": "韦赛里斯与阿莉森特之女；性格疏离，痴迷昆虫",
+          "political_role_zh": "韦赛里斯与阿莉森之女；性格疏离，痴迷昆虫",
           "alive": true,
-          "safe_summary_zh": "阿莉森特之女，性情温和却疏离世事，对昆虫有特别兴趣。"
+          "safe_summary_zh": "阿莉森之女，性情温和却疏离世事，对昆虫有特别兴趣。"
         },
         {
           "from": "S03E01",
@@ -796,7 +1147,7 @@
           "title_zh": "王后",
           "political_role_zh": "绿党宫廷中的象征性人物，常以预感和疏离感回应局势",
           "alive": true,
-          "safe_summary_zh": "S03E01 中处于绿党宫廷线，与阿莉森特共同承受战争阴影。"
+          "safe_summary_zh": "S03E01 中处于绿党宫廷线，与阿莉森共同承受战争阴影。"
         }
       ]
     },
@@ -816,7 +1167,7 @@
       "character_id": "syrax",
       "canonical_name": "Syrax",
       "display_name_zh": "赛拉克丝",
-      "short_identity_zh": "雷尼拉的金龙",
+      "short_identity_zh": "雷妮拉的金龙",
       "house": "dragon",
       "tags": [
         "dragon"
@@ -840,13 +1191,31 @@
       "character_id": "meleys",
       "canonical_name": "Meleys",
       "display_name_zh": "梅蕾斯",
-      "short_identity_zh": "红色女王，蕾妮丝的龙",
+      "short_identity_zh": "红色女王，雷妮丝的龙",
       "house": "dragon",
       "tags": [
         "dragon"
       ],
       "actor_versions": [],
-      "state_timeline": []
+      "state_timeline": [],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "梅丽亚斯",
+            "kind": "译名",
+            "source": "on_screen_text",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2177.813
+            },
+            "quote": "梅丽亚斯——雷妮丝的龙"
+          }
+        ]
+      },
+      "aliases": [
+        "梅丽亚斯"
+      ]
     },
     {
       "character_id": "sunfyre",
@@ -882,12 +1251,30 @@
         "dragon"
       ],
       "actor_versions": [],
-      "state_timeline": []
+      "state_timeline": [],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "海烟",
+            "kind": "译名",
+            "source": "on_screen_text",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2177.813
+            },
+            "quote": "海烟——兰尼诺的龙"
+          }
+        ]
+      },
+      "aliases": [
+        "海烟"
+      ]
     },
     {
       "character_id": "laenor_velaryon",
       "canonical_name": "Laenor Velaryon",
-      "display_name_zh": "莱诺·瓦列利安",
+      "display_name_zh": "兰尼诺·瓦列利安",
       "short_identity_zh": "潮头岛继承人，海蛇科利斯之子",
       "house": "Velaryon",
       "tags": [
@@ -912,7 +1299,7 @@
           "to": "S01E04",
           "title_zh": "潮头岛继承人",
           "alive": true,
-          "safe_summary_zh": "瓦列利安家族继承人，与情人乔弗里·朗茅斯维持秘密关系。"
+          "safe_summary_zh": "瓦列利安家族继承人，与情人乔佛里·乔佛里维持秘密关系。"
         },
         {
           "from": "S01E05",
@@ -921,7 +1308,7 @@
           "title_en": null,
           "political_role_zh": null,
           "alive": true,
-          "safe_summary_zh": "在情人乔弗里被杀的同夜与雷妮拉完成婚礼。",
+          "safe_summary_zh": "在情人乔佛里被杀的同夜与雷妮拉完成婚礼。",
           "triggered_by_scene_id": "s035",
           "triggered_by_change": "title_added",
           "evidence_zh": "s680 deep_reading：雷妮拉与莱诺在已沾血的宴厅一侧完成割手交血礼。",
@@ -930,14 +1317,60 @@
         }
       ],
       "aliases": [
-        "兰尼诺"
-      ]
+        "兰尼诺",
+        "莱诺",
+        "兰尼诺爵士"
+      ],
+      "names": {
+        "transliterations": [
+          "莱诺"
+        ],
+        "also_known_as": [
+          {
+            "text": "兰尼诺爵士",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 922.797
+            },
+            "quote": "我希望你儿子兰尼诺爵士"
+          },
+          {
+            "text": "未来的王夫",
+            "kind": "称号",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2339.923
+            },
+            "quote": "未来的王夫"
+          },
+          {
+            "text": "潮头岛的继承人",
+            "kind": "称号",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2658.742
+            },
+            "quote": "以及兰尼诺瓦列利安爵士 / 潮头岛的继承人的结合"
+          }
+        ],
+        "standard_evidence": {
+          "episode": "S01E05",
+          "source": "subtitle",
+          "t": 2336.336,
+          "srt_index": 379,
+          "quote": "及他们的儿子和继承人 / 兰尼诺瓦列利安爵士"
+        }
+      }
     },
     {
       "character_id": "joffrey_lonmouth",
       "canonical_name": "Joffrey Lonmouth",
-      "display_name_zh": "乔弗里·朗茅斯",
-      "short_identity_zh": "莱诺·瓦列利安的情人，'骑士骑士'",
+      "display_name_zh": "乔佛里·隆莫斯",
+      "short_identity_zh": "兰尼诺·瓦列利安的情人，'骑士骑士'",
       "house": "Lonmouth",
       "tags": [
         "supporting",
@@ -958,14 +1391,14 @@
         {
           "from": "S01E01",
           "to": "S01E04",
-          "title_zh": "莱诺的情人",
+          "title_zh": "兰尼诺的情人",
           "alive": true,
-          "safe_summary_zh": "莱诺·瓦列利安的恋人；只在私下被承认。"
+          "safe_summary_zh": "兰尼诺·瓦列利安的恋人；只在私下被承认。"
         },
         {
           "from": "S01E05",
           "to": null,
-          "title_zh": "已故莱诺之恋人",
+          "title_zh": "已故兰尼诺之恋人",
           "title_en": null,
           "political_role_zh": null,
           "alive": false,
@@ -979,13 +1412,63 @@
       ],
       "aliases": [
         "乔佛里",
-        "隆莫斯"
-      ]
+        "隆莫斯",
+        "乔弗里",
+        "朗茅斯",
+        "乔佛里爵士",
+        "乔佛里隆莫斯爵士",
+        "热吻骑士"
+      ],
+      "names": {
+        "transliterations": [
+          "乔弗里",
+          "朗茅斯"
+        ],
+        "also_known_as": [
+          {
+            "text": "乔佛里爵士",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 3104.771
+            },
+            "quote": "如果你有话要说 / 乔佛里爵士,直说就好"
+          },
+          {
+            "text": "乔佛里隆莫斯爵士",
+            "kind": "全名",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 3086.961
+            },
+            "quote": "我是乔佛里隆莫斯爵士"
+          },
+          {
+            "text": "热吻骑士",
+            "kind": "外号",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 3089.422
+            },
+            "quote": "或者人称〝热吻骑士〞 / 尽管我不知道原因"
+          }
+        ],
+        "standard_evidence": {
+          "episode": "S01E05",
+          "source": "subtitle",
+          "t": 3086.961,
+          "srt_index": 464,
+          "quote": "我是乔佛里隆莫斯爵士"
+        }
+      }
     },
     {
       "character_id": "rhea_royce",
       "canonical_name": "Rhea Royce",
-      "display_name_zh": "瑞亚·罗伊斯",
+      "display_name_zh": "雷娅·罗伊斯",
       "short_identity_zh": "戴蒙·坦格利安的妻子，谷地青铜骑手",
       "house": "Royce",
       "tags": [
@@ -1027,8 +1510,46 @@
       ],
       "aliases": [
         "雷娅",
-        "雷娅夫人"
-      ]
+        "雷娅夫人",
+        "瑞亚",
+        "蕾雅",
+        "雷娅罗伊斯夫人"
+      ],
+      "names": {
+        "transliterations": [
+          "瑞亚",
+          "蕾雅"
+        ],
+        "also_known_as": [
+          {
+            "text": "雷娅夫人",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 118.118
+            },
+            "quote": "- 早上好,雷娅夫人 / - 堂哥"
+          },
+          {
+            "text": "雷娅罗伊斯夫人",
+            "kind": "全名",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 879.462
+            },
+            "quote": "雷娅罗伊斯夫人过世了"
+          }
+        ],
+        "standard_evidence": {
+          "episode": "S01E05",
+          "source": "subtitle",
+          "t": 879.462,
+          "srt_index": 105,
+          "quote": "雷娅罗伊斯夫人过世了"
+        }
+      }
     },
     {
       "character_id": "jacaerys_velaryon",
@@ -1451,7 +1972,7 @@
       "character_id": "gwayne_hightower",
       "canonical_name": "Gwayne Hightower",
       "display_name_zh": "格韦恩·海塔尔",
-      "short_identity_zh": "阿莉森特的兄弟，海塔尔家族成员",
+      "short_identity_zh": "阿莉森的兄弟，海塔尔家族成员",
       "house": "Hightower",
       "tags": [
         "green",
@@ -1475,7 +1996,7 @@
           "to": null,
           "title_en": "Ser",
           "title_zh": "海塔尔骑士",
-          "political_role_zh": "绿党军政线中的观察者，连接阿莉森特、科尔与海塔尔家族利益",
+          "political_role_zh": "绿党军政线中的观察者，连接阿莉森、科尔与海塔尔家族利益",
           "alive": true,
           "safe_summary_zh": "S03E01 中处在海塔尔军营与绿党军事线，常承担现实提醒和道德质询功能。"
         }
@@ -1595,7 +2116,8 @@
       ],
       "aliases": [
         "杰洛",
-        "杰洛爵士"
+        "杰洛爵士",
+        "符石城的杰洛罗伊斯爵士"
       ],
       "actor_versions": [],
       "state_timeline": [],
@@ -1608,7 +2130,32 @@
         "t": 2298.798
       },
       "identity_evidence_zh": "s003中雷娅称其为堂兄，他邀约雷娅同行狩猎；s023字幕#370称其为杰洛爵士，他提及雷娅夫人过世并询问王室能否帮助罗伊斯家族；s030字幕#418自报为符石城的杰洛罗伊斯爵士，#420表明为雷娅的堂兄，指责戴蒙与雷娅之死有关。",
-      "source": "seed_identity"
+      "source": "seed_identity",
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "杰洛爵士",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2298.798
+            },
+            "quote": "我们很荣幸你能前来,杰洛爵士"
+          },
+          {
+            "text": "符石城的杰洛罗伊斯爵士",
+            "kind": "全名",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2846.304
+            },
+            "quote": "符石城的杰洛罗伊斯爵士"
+          }
+        ]
+      }
     },
     {
       "character_id": "laena_velaryon",
@@ -1635,7 +2182,22 @@
         "t": 569.444
       },
       "identity_evidence_zh": "s008中她在高潮城迎接韦赛里斯，字幕#44称其为兰娜尔小姐，画面标注为科利斯与雷妮丝之女，她说明科利斯已在九壁堂恭候；s010中她称雷妮拉为表姐，邀请其一同查看早膳。",
-      "source": "seed_identity"
+      "source": "seed_identity",
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "兰娜尔小姐",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 569.444
+            },
+            "quote": "这是什么意思,兰娜尔小姐?"
+          }
+        ]
+      }
     },
     {
       "character_id": "guest_warship_attendant",
@@ -1766,7 +2328,22 @@
         "t": 1996.496
       },
       "identity_evidence_zh": "s020中为黑人学士，着浅色兜帽学士袍，向大学士进言并展示私自调配的新草药膏，字幕#323称其为欧维尔，后将助眠药瓶交给莱昂诺·斯壮。",
-      "source": "seed_identity"
+      "source": "seed_identity",
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "欧维尔",
+            "kind": "直呼其名",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 1996.496
+            },
+            "quote": "没那个必要,欧维尔"
+          }
+        ]
+      }
     },
     {
       "character_id": "grand_maester_mellos",
@@ -1793,7 +2370,32 @@
         "t": 1701.076
       },
       "identity_evidence_zh": "s016字幕#275传唤梅罗斯；s020画面字幕标注其为梅罗斯大学士，着浅色兜帽学士袍，安排水蛭为韦赛里斯治疗，维护既有疗法后离开。",
-      "source": "seed_identity"
+      "source": "seed_identity",
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "梅罗斯",
+            "kind": "直呼其名",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 1701.076
+            },
+            "quote": "- 快叫学士来,去叫梅罗斯 / - 后退‥"
+          },
+          {
+            "text": "大学士",
+            "kind": "职位",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 1987.07
+            },
+            "quote": "恕我冒昧,大学士"
+          }
+        ]
+      }
     },
     {
       "character_id": "guest_bedchamber_servant",
@@ -1862,7 +2464,52 @@
         "t": 2203.411
       },
       "identity_evidence_zh": "s022字幕#350通报其为兰尼斯特家族族长、杰森兰尼斯特，身着红色礼服入场，向韦赛里斯与雷妮拉道贺并寒暄；s024中在婚宴烛火旁随众鼓掌。",
-      "source": "seed_identity"
+      "source": "seed_identity",
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "杰森大人",
+            "kind": "尊称",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2238.154
+            },
+            "quote": "谢谢,杰森大人 / 我想不出比兰尼诺爵士更合适的人选"
+          },
+          {
+            "text": "兰尼斯特家族族长",
+            "kind": "称号",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2203.411
+            },
+            "quote": "兰尼斯特家族族长,杰森兰尼斯特"
+          },
+          {
+            "text": "西境公爵",
+            "kind": "称号",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2207.791
+            },
+            "quote": "西境公爵及凯岩城领主"
+          },
+          {
+            "text": "凯岩城领主",
+            "kind": "称号",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2207.791
+            },
+            "quote": "西境公爵及凯岩城领主"
+          }
+        ]
+      }
     },
     {
       "character_id": "guest_lannister_kin",
@@ -1888,44 +2535,106 @@
     {
       "character_id": "guest_alicent_uncle",
       "canonical_name": null,
-      "display_name_zh": "阿莉森特的伯父",
-      "short_identity_zh": "阿莉森特的伯父",
+      "display_name_zh": "霍伯特·海塔尔",
+      "short_identity_zh": "阿莉森的伯父",
       "house": "Hightower",
       "tags": [
-        "extra",
-        "guest"
+        "guest",
+        "supporting"
       ],
-      "aliases": [],
+      "aliases": [
+        "霍伯特"
+      ],
       "actor_versions": [],
       "state_timeline": [],
       "first_seen": {
         "episode": "S01E05",
         "t": 2203.213
       },
-      "name_revealed_at": null,
+      "name_revealed_at": {
+        "episode": "S01E05",
+        "t": 2213.129
+      },
       "identity_evidence_zh": "s022字幕#352通报其为海塔尔家族领主霍巴特海塔尔，随家族队伍入场；s027中在席间鼓掌后起身走向阿莉森特；s028中阿莉森特称其为伯父，他向王后行礼并表示旧镇永远支持她。",
-      "source": "seed_identity"
+      "source": "seed_identity",
+      "names": {
+        "transliterations": [],
+        "also_known_as": [
+          {
+            "text": "南境灯塔",
+            "kind": "称号",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2216.591
+            },
+            "quote": "南境灯塔,学城守护者"
+          },
+          {
+            "text": "学城守护者",
+            "kind": "称号",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2216.591
+            },
+            "quote": "南境灯塔,学城守护者"
+          },
+          {
+            "text": "旧镇之声",
+            "kind": "称号",
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 2219.844
+            },
+            "quote": "旧镇之声"
+          }
+        ],
+        "standard_evidence": {
+          "episode": "S01E05",
+          "source": "subtitle",
+          "t": 2213.129,
+          "srt_index": 352,
+          "quote": "海塔尔家族及其领主霍伯特海塔尔"
+        }
+      }
     },
     {
       "character_id": "guest_corlys_brother",
       "canonical_name": null,
-      "display_name_zh": "科利斯的弟弟",
+      "display_name_zh": "魏蒙德·瓦列利安",
       "short_identity_zh": "科利斯的弟弟",
       "house": "Velaryon",
       "tags": [
-        "extra",
-        "guest"
+        "guest",
+        "supporting"
       ],
-      "aliases": [],
+      "aliases": [
+        "魏蒙德"
+      ],
       "actor_versions": [],
       "state_timeline": [],
       "first_seen": {
         "episode": "S01E05",
         "t": 2421.813
       },
-      "name_revealed_at": null,
+      "name_revealed_at": {
+        "episode": "S01E05",
+        "t": 2483.813
+      },
       "identity_evidence_zh": "s025画面字幕标注其为魏蒙德·瓦列利安，科利斯的弟弟，坐在瓦列利安家属席中央。",
-      "source": "seed_identity"
+      "source": "seed_identity",
+      "names": {
+        "transliterations": [],
+        "also_known_as": [],
+        "standard_evidence": {
+          "episode": "S01E05",
+          "source": "on_screen_text",
+          "t": 2483.813,
+          "quote": "魏蒙德·瓦列利安，科利斯的弟弟"
+        }
+      }
     },
     {
       "character_id": "guest_wedding_guest_woman",
@@ -2022,7 +2731,7 @@
           "to": null,
           "relation_zh": "父女",
           "relation_en": "daughter-of",
-          "summary_zh": "韦赛里斯是雷尼拉的父亲。",
+          "summary_zh": "韦赛里斯是雷妮拉的父亲。",
           "relation_kind": "blood"
         }
       ]
@@ -2036,7 +2745,7 @@
           "to": null,
           "relation_zh": "叔侄",
           "relation_en": "uncle-niece",
-          "summary_zh": "戴蒙是雷尼拉的叔叔。两人之间存在超越正常血亲的张力。",
+          "summary_zh": "戴蒙是雷妮拉的叔叔。两人之间存在超越正常血亲的张力。",
           "relation_zh_original": "叔侄",
           "relation_kind": "blood"
         }
@@ -2074,7 +2783,7 @@
           "to": "S01E01",
           "relation_zh": "侍女",
           "relation_en": "court-attendant",
-          "summary_zh": "阿莉森特奉父命陪伴国王舒缓哀痛。",
+          "summary_zh": "阿莉森奉父命陪伴国王舒缓哀痛。",
           "relation_zh_original": "国王与侍女",
           "relation_kind": "ally"
         },
@@ -2083,7 +2792,7 @@
           "to": "S01E04",
           "relation_zh": "夫妻",
           "relation_en": "spouse",
-          "summary_zh": "阿莉森特成为韦赛里斯的第二任王后。",
+          "summary_zh": "阿莉森成为韦赛里斯的第二任王后。",
           "relation_kind": "marriage"
         },
         {
@@ -2112,7 +2821,7 @@
           "to": null,
           "relation_zh": "父女",
           "relation_en": "daughter-of",
-          "summary_zh": "阿莉森特是奥托·海塔尔的女儿。",
+          "summary_zh": "阿莉森是奥托·海塔尔的女儿。",
           "relation_kind": "blood"
         }
       ]
@@ -2169,7 +2878,7 @@
           "to": "S01E04",
           "relation_zh": "表亲",
           "relation_en": "cousin",
-          "summary_zh": "本应继承王位的人。先王大议会上韦赛里斯被选中，蕾妮丝被跳过。",
+          "summary_zh": "本应继承王位的人。先王大议会上韦赛里斯被选中，雷妮丝被跳过。",
           "relation_kind": "blood"
         },
         {
@@ -2179,7 +2888,7 @@
           "relation_en": "cousin-watchful-rival",
           "relation_kind": "enemy",
           "intensity_delta": -1,
-          "summary_zh": "蕾妮丝在潮头岛迎接仪式上对韦赛里斯施以'不全礼'——海蛇家族用礼节表达不满，蕾妮丝的注视则是冷审视。",
+          "summary_zh": "雷妮丝在潮头岛迎接仪式上对韦赛里斯施以'不全礼'——海蛇家族用礼节表达不满，雷妮丝的注视则是冷审视。",
           "triggered_by_scene_id": "s008",
           "triggered_by_change": "relation_reaffirmed",
           "evidence_zh": "s123 deep_reading：婚事谈得再漂亮，这家人不会真的承认你这一支的优越性。",
@@ -2198,7 +2907,7 @@
           "to": null,
           "relation_zh": "表姑侄",
           "relation_en": "aunt-niece",
-          "summary_zh": "同样的\"被跳过\"是雷尼拉的镜子——蕾妮丝是同盟，也是警示。",
+          "summary_zh": "同样的\"被跳过\"是雷妮拉的镜子——雷妮丝是同盟，也是警示。",
           "relation_kind": "blood"
         }
       ]
@@ -2212,7 +2921,7 @@
           "to": "S01E09",
           "relation_zh": "政治盟友",
           "relation_en": "political-ally",
-          "summary_zh": "通过子嗣联姻把瓦列利安家族绑在雷尼拉一方。",
+          "summary_zh": "通过子嗣联姻把瓦列利安家族绑在雷妮拉一方。",
           "relation_kind": "ally"
         },
         {
@@ -2304,7 +3013,7 @@
           "to": "S01E06",
           "relation_zh": "私情",
           "relation_en": "lover",
-          "summary_zh": "雷尼拉三个儿子的生父（公开身份是公主与驸马劳琳诺的孩子）。",
+          "summary_zh": "雷妮拉三个儿子的生父（公开身份是公主与驸马劳琳诺的孩子）。",
           "relation_kind": "secret"
         }
       ]
@@ -2346,7 +3055,7 @@
           "to": "S01E04",
           "relation_zh": "卫士公主",
           "relation_en": "protector",
-          "summary_zh": "雷尼拉亲选的白袍护卫，曾因好感生情。",
+          "summary_zh": "雷妮拉亲选的白袍护卫，曾因好感生情。",
           "relation_zh_original": "卫士与公主",
           "relation_kind": "friend"
         },
@@ -2355,7 +3064,7 @@
           "to": "S01E04",
           "relation_zh": "决裂",
           "relation_en": "rival",
-          "summary_zh": "私情破裂后倒向阿莉森特一方，自此对她抱有近乎扭曲的恨意。",
+          "summary_zh": "私情破裂后倒向阿莉森一方，自此对她抱有近乎扭曲的恨意。",
           "relation_kind": "enemy"
         },
         {
@@ -2413,7 +3122,7 @@
           "to": null,
           "relation_zh": "母子",
           "relation_en": "mother-son",
-          "summary_zh": "王后阿莉森特的长子，\"绿党\"立场上的王位候选。",
+          "summary_zh": "王后阿莉森的长子，\"绿党\"立场上的王位候选。",
           "relation_kind": "blood"
         }
       ]
@@ -2450,7 +3159,7 @@
           "relation_zh": "母子 / 权力恐惧",
           "relation_en": "mother-son-power-fear",
           "relation_kind": "blood",
-          "summary_zh": "阿莉森特面对伊蒙德时混杂亲情、恐惧、厌恶与政治判断。"
+          "summary_zh": "阿莉森面对伊蒙德时混杂亲情、恐惧、厌恶与政治判断。"
         }
       ]
     },
@@ -2527,7 +3236,7 @@
           "to": null,
           "relation_zh": "夫妻",
           "relation_en": "spouse",
-          "summary_zh": "为延续坦格利安血统由阿莉森特安排的政治联姻。",
+          "summary_zh": "为延续坦格利安血统由阿莉森安排的政治联姻。",
           "relation_kind": "marriage"
         }
       ]
@@ -2555,7 +3264,7 @@
           "to": "S01E07",
           "relation_zh": "同父异母",
           "relation_en": "half-siblings",
-          "summary_zh": "同一个父亲；雷尼拉是嫡长女继承人，伊耿是男性长子。",
+          "summary_zh": "同一个父亲；雷妮拉是嫡长女继承人，伊耿是男性长子。",
           "relation_kind": "blood"
         },
         {
@@ -2762,7 +3471,7 @@
           "relation_en": "spouse-political-blooded",
           "relation_kind": "enemy",
           "intensity_delta": 1,
-          "summary_zh": "在乔弗里被杀同夜完成割手交血礼——婚事完成，但 s231 海滩协议的私人维度已被克里斯顿一拳打废。",
+          "summary_zh": "在乔佛里被杀同夜完成割手交血礼——婚事完成，但 s231 海滩协议的私人维度已被克里斯顿一拳打废。",
           "triggered_by_scene_id": "s035",
           "triggered_by_change": "relation_intensified",
           "evidence_zh": "s680 deep_reading：海滩协议——本帧让其当晚作废……婚礼在血泊中草草完成。",
@@ -2783,7 +3492,7 @@
           "relation_en": "political-rival",
           "relation_kind": "enemy",
           "intensity_delta": -3,
-          "summary_zh": "绿衣登场是阿莉森特把对雷妮拉父女轴线的告别公开化的瞬间——闺蜜→疏离→当众宣战。",
+          "summary_zh": "绿衣登场是阿莉森把对雷妮拉父女轴线的告别公开化的瞬间——闺蜜→疏离→当众宣战。",
           "triggered_by_scene_id": "s025",
           "triggered_by_change": "relation_inverted",
           "evidence_zh": "s454 deep_reading：色码、迟到、独行，三个仪式层面的动作叠加……'绿党'诞生的视觉签字时刻。",
@@ -2846,7 +3555,7 @@
           "relation_en": "killer-victim",
           "relation_kind": "enemy",
           "intensity_delta": -3,
-          "summary_zh": "克里斯顿在婚宴上当众殴打致死乔弗里·朗茅斯。",
+          "summary_zh": "克里斯顿在婚宴上当众殴打致死乔佛里·乔佛里。",
           "triggered_by_scene_id": "s034",
           "triggered_by_change": "relation_created",
           "evidence_zh": "s661 deep_reading：御林铁卫在王室婚礼上将人当众打死。",
@@ -2867,7 +3576,7 @@
           "relation_en": "lover-killer",
           "relation_kind": "enemy",
           "intensity_delta": -3,
-          "summary_zh": "克里斯顿是莱诺情人乔弗里的凶手——这层关系将贯穿莱诺余生的痛楚。",
+          "summary_zh": "克里斯顿是兰尼诺情人乔佛里的凶手——这层关系将贯穿兰尼诺余生的痛楚。",
           "triggered_by_scene_id": "s034",
           "triggered_by_change": "relation_created",
           "evidence_zh": "s661 deep_reading：乔弗里之死也直接把 s231 海滩协议（政治婚姻+各自情人）在数小时内写废：莱诺这一侧的'各自为政'当晚就报销。",
@@ -2888,7 +3597,7 @@
           "relation_en": "killer-of-spouse",
           "relation_kind": "secret",
           "intensity_delta": -3,
-          "summary_zh": "戴蒙在 Vale 用伪装坠马的方式谋杀合法妻子瑞亚·罗伊斯——蒙太奇拍法让暴行被遮蔽但已成既成事实。",
+          "summary_zh": "戴蒙在 Vale 用伪装坠马的方式谋杀合法妻子雷娅·罗伊斯——蒙太奇拍法让暴行被遮蔽但已成既成事实。",
           "triggered_by_scene_id": "s004",
           "triggered_by_change": "relation_terminated",
           "evidence_zh": "s10 deep_reading：HBO 用蒙太奇取代正面拍杀戮……戴蒙刚杀了瑞亚……血已经出来了。",
@@ -3180,5 +3889,535 @@
     }
   ],
   "s3_character_expansion_at": "2026-07-15T01:55:43.644Z",
-  "s3_reference_expansion_at": "2026-07-15T03:02:22.472Z"
+  "s3_reference_expansion_at": "2026-07-15T03:02:22.472Z",
+  "address_terms": [
+    {
+      "from": "gerold_royce",
+      "to": "rhea_royce",
+      "term": "雷娅夫人",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 118.118
+      },
+      "quote": "- 早上好,雷娅夫人 / - 堂哥"
+    },
+    {
+      "from": "rhea_royce",
+      "to": "gerold_royce",
+      "term": "堂哥",
+      "kind": "亲属称呼",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 118.118
+      },
+      "quote": "- 早上好,雷娅夫人 / - 堂哥"
+    },
+    {
+      "from": "rhea_royce",
+      "to": "daemon_targaryen",
+      "term": "夫君",
+      "kind": "亲属称呼",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 180.055
+      },
+      "quote": "夫君"
+    },
+    {
+      "from": "otto_hightower",
+      "to": "alicent_hightower",
+      "term": "女儿",
+      "kind": "亲属称呼",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 418.793
+      },
+      "quote": "听我说,女儿"
+    },
+    {
+      "from": "otto_hightower",
+      "to": "alicent_hightower",
+      "term": "阿莉森",
+      "kind": "直呼其名",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 450.7
+      },
+      "quote": "那个时候就快到了,阿莉森"
+    },
+    {
+      "from": "laena_velaryon",
+      "to": "viserys_targaryen",
+      "term": "陛下",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 566.816
+      },
+      "quote": "欢迎来到高潮城,陛下"
+    },
+    {
+      "from": "lyonel_strong",
+      "to": "laena_velaryon",
+      "term": "兰娜尔小姐",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 569.444
+      },
+      "quote": "这是什么意思,兰娜尔小姐?"
+    },
+    {
+      "from": "alicent_hightower",
+      "to": "larys_strong",
+      "term": "拉里斯大人",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 602.644
+      },
+      "quote": "拉里斯大人"
+    },
+    {
+      "from": "larys_strong",
+      "to": "alicent_hightower",
+      "term": "陛下",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 687.228
+      },
+      "quote": "不好意思,陛下,那我可能弄错了"
+    },
+    {
+      "from": "laena_velaryon",
+      "to": "rhaenyra_targaryen",
+      "term": "表姐",
+      "kind": "亲属称呼",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 770.27
+      },
+      "quote": "走吧,表姐 / 我们去看看早膳要吃什么"
+    },
+    {
+      "from": "corlys_velaryon",
+      "to": "viserys_targaryen",
+      "term": "陛下",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 807.766
+      },
+      "quote": "陛下"
+    },
+    {
+      "from": "viserys_targaryen",
+      "to": "corlys_velaryon",
+      "term": "科利斯大人",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 824.115
+      },
+      "quote": "起来吧,科利斯大人"
+    },
+    {
+      "from": "rhaenys_targaryen",
+      "to": "viserys_targaryen",
+      "term": "堂弟",
+      "kind": "亲属称呼",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 832.374
+      },
+      "quote": "堂弟"
+    },
+    {
+      "from": "viserys_targaryen",
+      "to": "rhaenys_targaryen",
+      "term": "公主",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 834.918
+      },
+      "quote": "公主"
+    },
+    {
+      "from": "corlys_velaryon",
+      "to": "lyonel_strong",
+      "term": "莱昂诺大人",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 847.222
+      },
+      "quote": "恭喜了,莱昂诺大人"
+    },
+    {
+      "from": "lyonel_strong",
+      "to": "corlys_velaryon",
+      "term": "科利斯大人",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 852.435
+      },
+      "quote": "过奖了,科利斯大人"
+    },
+    {
+      "from": "laenor_velaryon",
+      "to": "rhaenyra_targaryen",
+      "term": "表妹",
+      "kind": "亲属称呼",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 1084
+      },
+      "quote": "我对你没有不满,表妹"
+    },
+    {
+      "from": "rhaenys_targaryen",
+      "to": "corlys_velaryon",
+      "term": "科利斯",
+      "kind": "直呼其名",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 1241.491
+      },
+      "quote": "为了什么呢,科利斯? / 财富?权力?自尊?"
+    },
+    {
+      "from": "joffrey_lonmouth",
+      "to": "laenor_velaryon",
+      "term": "陛下",
+      "kind": "戏称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 1311.394
+      },
+      "quote": "陛下,你愿意今日戴上王冠吗?"
+    },
+    {
+      "from": "criston_cole",
+      "to": "rhaenyra_targaryen",
+      "term": "公主",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 1389.723
+      },
+      "quote": "我需要见你,公主"
+    },
+    {
+      "from": "criston_cole",
+      "to": "rhaenyra_targaryen",
+      "term": "雷妮拉",
+      "kind": "直呼其名",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 1454.371
+      },
+      "quote": "雷妮拉,我来这里之前"
+    },
+    {
+      "from": "rhaenyra_targaryen",
+      "to": "criston_cole",
+      "term": "克里斯顿爵士",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 1535.744
+      },
+      "quote": "克里斯顿爵士,我就是王权"
+    },
+    {
+      "from": "rhaenyra_targaryen",
+      "to": "criston_cole",
+      "term": "我的白骑士",
+      "kind": "外号",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 1611.069
+      },
+      "quote": "- 我的白骑士 / - 我曾宣誓‥"
+    },
+    {
+      "from": "alicent_hightower",
+      "to": "criston_cole",
+      "term": "克里斯顿爵士",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 1760.51
+      },
+      "quote": "我必须问你一个敏感的问题 / 克里斯顿爵士"
+    },
+    {
+      "from": "criston_cole",
+      "to": "alicent_hightower",
+      "term": "王后陛下",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 1767.142
+      },
+      "quote": "王后陛下,身为臣子 / 我自当有问必答"
+    },
+    {
+      "from": "grand_maester_mellos",
+      "to": "viserys_targaryen",
+      "term": "国王陛下",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 1982.691
+      },
+      "quote": "好好休息,国王陛下,我去拿水蛭"
+    },
+    {
+      "from": "maester_orwyle",
+      "to": "grand_maester_mellos",
+      "term": "大学士",
+      "kind": "职位",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 1987.07
+      },
+      "quote": "恕我冒昧,大学士"
+    },
+    {
+      "from": "grand_maester_mellos",
+      "to": "maester_orwyle",
+      "term": "欧维尔",
+      "kind": "直呼其名",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 1996.496
+      },
+      "quote": "没那个必要,欧维尔"
+    },
+    {
+      "from": "viserys_targaryen",
+      "to": "lyonel_strong",
+      "term": "莱昂诺",
+      "kind": "直呼其名",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2062.228
+      },
+      "quote": "莱昂诺,我会被后人铭记为圣君吗?"
+    },
+    {
+      "from": "lyonel_strong",
+      "to": "viserys_targaryen",
+      "term": "陛下",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2066.316
+      },
+      "quote": "陛下?"
+    },
+    {
+      "from": "jason_lannister",
+      "to": "viserys_targaryen",
+      "term": "陛下",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2234.192
+      },
+      "quote": "恭喜了,陛下"
+    },
+    {
+      "from": "viserys_targaryen",
+      "to": "jason_lannister",
+      "term": "杰森大人",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2238.154
+      },
+      "quote": "谢谢,杰森大人 / 我想不出比兰尼诺爵士更合适的人选"
+    },
+    {
+      "from": "rhaenyra_targaryen",
+      "to": "jason_lannister",
+      "term": "杰森大人",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2278.111
+      },
+      "quote": "杰森大人,您的到来总是令人愉悦"
+    },
+    {
+      "from": "jason_lannister",
+      "to": "rhaenyra_targaryen",
+      "term": "公主",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2280.655
+      },
+      "quote": "公主,陛下"
+    },
+    {
+      "from": "gerold_royce",
+      "to": "viserys_targaryen",
+      "term": "陛下",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2293.668
+      },
+      "quote": "陛下,雷妮拉公主,恭喜"
+    },
+    {
+      "from": "gerold_royce",
+      "to": "rhaenyra_targaryen",
+      "term": "雷妮拉公主",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2293.668
+      },
+      "quote": "陛下,雷妮拉公主,恭喜"
+    },
+    {
+      "from": "viserys_targaryen",
+      "to": "gerold_royce",
+      "term": "杰洛爵士",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2298.798
+      },
+      "quote": "我们很荣幸你能前来,杰洛爵士"
+    },
+    {
+      "from": "rhaenyra_targaryen",
+      "to": "laenor_velaryon",
+      "term": "我的未婚夫",
+      "kind": "亲属称呼",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2383.717
+      },
+      "quote": "- 我的未婚夫 / - 我的未婚妻"
+    },
+    {
+      "from": "laenor_velaryon",
+      "to": "rhaenyra_targaryen",
+      "term": "我的未婚妻",
+      "kind": "亲属称呼",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2383.717
+      },
+      "quote": "- 我的未婚夫 / - 我的未婚妻"
+    },
+    {
+      "from": "alicent_hightower",
+      "to": "rhaenyra_targaryen",
+      "term": "继女",
+      "kind": "亲属称呼",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2570.111
+      },
+      "quote": "恭喜了,继女,你真是有福气"
+    },
+    {
+      "from": "guest_alicent_uncle",
+      "to": "alicent_hightower",
+      "term": "王后陛下",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2794.627
+      },
+      "quote": "- 王后陛下 / - 感谢你前来,伯父"
+    },
+    {
+      "from": "alicent_hightower",
+      "to": "guest_alicent_uncle",
+      "term": "伯父",
+      "kind": "亲属称呼",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2794.627
+      },
+      "quote": "- 王后陛下 / - 感谢你前来,伯父"
+    },
+    {
+      "from": "daemon_targaryen",
+      "to": "gerold_royce",
+      "term": "杰洛爵士",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2874.457
+      },
+      "quote": "杰洛爵士,你是要坦白罪过吗?"
+    },
+    {
+      "from": "daemon_targaryen",
+      "to": "gerold_royce",
+      "term": "老青铜贱人",
+      "kind": "蔑称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 2885.593
+      },
+      "quote": "哪怕是你这样的老青铜贱人"
+    },
+    {
+      "from": "joffrey_lonmouth",
+      "to": "criston_cole",
+      "term": "克里斯顿爵士",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 3096.388
+      },
+      "quote": "你不认识我,克里斯顿爵士"
+    },
+    {
+      "from": "criston_cole",
+      "to": "joffrey_lonmouth",
+      "term": "乔佛里爵士",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 3104.771
+      },
+      "quote": "如果你有话要说 / 乔佛里爵士,直说就好"
+    },
+    {
+      "from": "daemon_targaryen",
+      "to": "harwin_strong",
+      "term": "哈尔温爵士",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 3170.587
+      },
+      "quote": "- 可否借用公主一下,哈尔温爵士? / - 当然可以,王子"
+    },
+    {
+      "from": "harwin_strong",
+      "to": "daemon_targaryen",
+      "term": "王子",
+      "kind": "尊称",
+      "first_at": {
+        "episode": "S01E05",
+        "t": 3170.587
+      },
+      "quote": "- 可否借用公主一下,哈尔温爵士? / - 当然可以,王子"
+    }
+  ]
 }

@@ -311,7 +311,41 @@ function pickPortraitUrl(characterId, actorVersion) {
   return url;
 }
 
+// Who is called what, for the characters in `ids`, as far as the viewer has got: an entry counts
+// once its first appearance is at or before (cursor episode, cursorTime). Without a cursor
+// nothing is returned (fail closed — a title or nickname can itself be a spoiler).
+//   [{ character_id, name, also_known_as: [text], called: [{ by, term }] }]
+function nameSheet(db, ids, cursor, cursorTime) {
+  if (!db || !cursor) return [];
+  const epNum = (ep) => {
+    const m = /S(\d+)E(\d+)/i.exec(ep || '');
+    return m ? Number(m[1]) * 100 + Number(m[2]) : null;
+  };
+  const cur = epNum(cursor);
+  if (cur == null) return [];
+  const aired = (at) => {
+    const e = epNum(at && at.episode);
+    if (e == null) return false;
+    if (e !== cur) return e < cur;
+    return Number.isFinite(cursorTime) && Number(at.t) <= cursorTime;
+  };
+  const nameOf = (id) => (findCharacter(db, id) || {}).display_name_zh || id;
+  const out = [];
+  for (const id of new Set(ids || [])) {
+    const c = findCharacter(db, id);
+    if (!c) continue;
+    const aka = ((c.names && c.names.also_known_as) || []).filter(x => aired(x.first_at)).map(x => x.text);
+    const called = (db.address_terms || [])
+      .filter(a => a.to === id && aired(a.first_at))
+      .map(a => ({ by: nameOf(a.from), term: a.term }));
+    if (!aka.length && !called.length) continue;
+    out.push({ character_id: id, name: c.display_name_zh, also_known_as: aka, called });
+  }
+  return out;
+}
+
 module.exports = {
+  nameSheet,
   loadCharacterDb,
   loadRoleplayProfiles,
   lookupRoleplayProfile,
