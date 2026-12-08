@@ -12,6 +12,7 @@ const { shouldGate, assessEvidence } = require('./lib/evidence-gate');
 const { runEvidenceLoop } = require('./lib/agent-loop');
 const { traceHandler, recordResponse } = require('./lib/trace');
 const kbPaths = require('./lib/kb-paths');
+const { sceneAsOf, onScreenAt, seenNear, symbolWindowAt } = require('./lib/scene-asof');
 const { buildAnswerSpec } = require('./prompts/answer-spec');
 const { buildDialogueSystemPrompt } = require('./prompts/dialogue');
 const { buildVisionSystemPrompt, buildVisionUserContent } = require('./prompts/vision');
@@ -327,8 +328,16 @@ function resolveEpisode(kb) {
   return null;
 }
 
-function currentScene(kb, cursorTime) {
+function currentSceneRaw(kb, cursorTime) {
   return kb.scenes.find(s => s.start_time <= cursorTime && cursorTime < s.end_time) || null;
+}
+
+// What readers may know about the scene under the cursor. Plot-level scenes run for minutes and
+// their summary fields describe the whole scene, so until the scene ends this is a view built
+// from the evidence aired so far (lib/scene-asof.js). Shot-level KBs pass through unchanged.
+function currentScene(kb, cursorTime) {
+  const raw = currentSceneRaw(kb, cursorTime);
+  return raw ? sceneAsOf(raw, cursorTime) : null;
 }
 
 function currentVisualBeat(scene, cursorTime) {
@@ -339,7 +348,8 @@ function currentVisualBeat(scene, cursorTime) {
 }
 
 function scenesUpTo(kb, cursorTime) {
-  return kb.scenes.filter(s => s.start_time <= cursorTime);
+  return kb.scenes.filter(s => s.start_time <= cursorTime)
+    .map(s => (s.end_time > cursorTime ? sceneAsOf(s, cursorTime) : s));
 }
 
 function scenesBetween(kb, from, to) {
@@ -2029,21 +2039,27 @@ ${factMaterial}
     //  · 严格当前场景（who's on this exact frame）—— 优先权重高
     //  · ±20s 邻近场景的并集 —— 覆盖一段持续对白 / 一个房间内的人
     const NEAR_S = 20;
-    const nearbyScenes = kb.scenes.filter(s =>
+    // 按剧情切的长场景自带逐秒出场区间：邻近＝过去 NEAR_S 秒内出现过，当前＝此刻在画面里；
+    // 文本字段换成“截至当前秒”的视图，避免整场摘要把还没出场的人提前算进来。
+    const nearbyScenesRaw = kb.scenes.filter(s =>
       s.end_time >= cursorTime - NEAR_S && s.start_time <= cursorTime + NEAR_S
     );
+    const nearbyScenes = nearbyScenesRaw.map(s => sceneAsOf(s, cursorTime));
     const idsNear = Array.from(new Set(
-      nearbyScenes.flatMap(s =>
-        Array.isArray(s.characters_on_screen) && s.characters_on_screen.length
-          ? s.characters_on_screen.map(c => c.character_id || c.id).filter(Boolean)
-          : (s.characters || []).map(c => c.id).filter(Boolean)
+      nearbyScenesRaw.flatMap((s, i) =>
+        seenNear(s, cursorTime, NEAR_S)
+          || (Array.isArray(s.characters_on_screen) && s.characters_on_screen.length
+            ? s.characters_on_screen.map(c => c.character_id || c.id).filter(Boolean)
+            : (nearbyScenes[i].characters || []).map(c => c.id).filter(Boolean))
       )
     ));
+    const sceneRaw = currentSceneRaw(kb, cursorTime);
     const scene = currentScene(kb, cursorTime);
     const idsExact = scene
-      ? (Array.isArray(scene.characters_on_screen) && scene.characters_on_screen.length
-          ? scene.characters_on_screen.map(c => c.character_id || c.id).filter(Boolean)
-          : (scene.characters || []).map(c => c.id).filter(Boolean))
+      ? (onScreenAt(sceneRaw, cursorTime)
+          || (Array.isArray(scene.characters_on_screen) && scene.characters_on_screen.length
+            ? scene.characters_on_screen.map(c => c.character_id || c.id).filter(Boolean)
+            : (scene.characters || []).map(c => c.id).filter(Boolean)))
       : [];
     const exactSet = new Set(idsExact);
 
@@ -2490,6 +2506,9 @@ ${stancePalette.map(stance => `· ${stance}：${voiceConfig.stances.hints[stance
     const cursorTime = normalizeTime(t);
     const scene = currentScene(kb, cursorTime);
     if (!scene) return res.json({ has_kb: true, scene_id: null, symbols: [] });
+    // 符号带 evidence_t 时，角标跟着符号出现的那一秒走，而不是跟着（可能长达几分钟的）场景走：
+    // 每个 10 秒窗口对前端来说就是一个新的“场景”。
+    const symWindow = symbolWindowAt(currentSceneRaw(kb, cursorTime), cursorTime);
 
     // 加载符号词典（meaning_zh / viewer_takeaway / category）
     const showId = kb.show_id || videoId;
@@ -2503,7 +2522,7 @@ ${stancePalette.map(stance => `· ${stance}：${voiceConfig.stances.hints[stance
     }
 
     // 优先用 scene-level 字段（agent 写入的、贴当前 scene 的解读），回落到词典
-    const enriched = (scene.symbols || []).map(sym => {
+    const enriched = (symWindow ? symWindow.symbols : (scene.symbols || [])).map(sym => {
       const dict = symMap[sym.symbol_id] || {};
       return {
         symbol_id: sym.symbol_id,
@@ -2525,9 +2544,9 @@ ${stancePalette.map(stance => `· ${stance}：${voiceConfig.stances.hints[stance
 
     res.json({
       has_kb: true,
-      scene_id: scene.scene_id,
-      scene_start: scene.start_time,
-      scene_end: scene.end_time,
+      scene_id: symWindow ? symWindow.key : scene.scene_id,
+      scene_start: symWindow ? symWindow.start : scene.start_time,
+      scene_end: symWindow ? symWindow.end : scene.end_time,
       symbols: enriched,
       deep_reading: scene.plot?.deep_reading || null,
       directing: scene.directing || null,
@@ -2562,17 +2581,18 @@ ${stancePalette.map(stance => `· ${stance}：${voiceConfig.stances.hints[stance
         const existing = byId.get(sym.symbol_id);
         if (existing) {
           existing.occurrences += 1;
-          existing.last_scene_start = scene.start_time;
+          existing.last_scene_start = Number.isFinite(sym.evidence_t) ? sym.evidence_t : scene.start_time;
           continue;
         }
         const dict = symMap[sym.symbol_id] || {};
         byId.set(sym.symbol_id, {
           symbol_id: sym.symbol_id,
           scene_id: scene.scene_id,
-          scene_start: scene.start_time,
-          scene_end: scene.end_time,
-          last_scene_start: scene.start_time,
-          occurrences: 1,
+          // 带 evidence_t 的符号按它出现的那一秒揭示和跳转
+          scene_start: Number.isFinite(sym.evidence_t) ? sym.evidence_t : scene.start_time,
+          scene_end: Number.isFinite(sym.evidence_t) ? sym.evidence_t + 3 : scene.end_time,
+          last_scene_start: Number.isFinite(sym.evidence_t) ? sym.evidence_t : scene.start_time,
+          occurrences: Array.isArray(sym.also_at) ? 1 + sym.also_at.length : 1,
           keyframe: scene.keyframe || null,
           category: sym.category || dict.category || null,
           meaning_zh: sym.meaning_zh || dict.meaning_zh || null,

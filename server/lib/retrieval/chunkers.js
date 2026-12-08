@@ -160,7 +160,7 @@ function chunkScenes(kb) {
   return out;
 }
 
-function charChunk({ meta, id, knowledge_type, content, episode, character_ids, confidence, retrieval_text, triggered_by_scene_id }) {
+function charChunk({ meta, id, knowledge_type, content, episode, character_ids, confidence, retrieval_text, triggered_by_scene_id, triggered_at_time }) {
   return {
     id, knowledge_type, content, retrieval_text: retrieval_text || content,
     show_id: meta.show_id, video_id: meta.video_id, season: meta.season,
@@ -168,6 +168,8 @@ function charChunk({ meta, id, knowledge_type, content, episode, character_ids, 
     available_from_episode: episode, available_from_time: null,
     // scene of `episode` that triggered this entry; timeCharacterChunks turns it into a time
     triggered_by_scene_id: triggered_by_scene_id || null,
+    // exact second inside that scene (plot-level scenes run for minutes; the start is too early)
+    triggered_at_time: Number.isFinite(triggered_at_time) ? triggered_at_time : null,
     character_ids, location_ids: [], symbol_ids: [],
     source_type: 'character_kb', canonicality: 'episode_verified',
     canon_layer: 'screen_canon', authority_class: 'screen_content',
@@ -194,12 +196,12 @@ function chunkCharacters(charDb, meta) {
     for (const [i, st] of (ch.state_timeline || []).entries()) {
       const content = [st.title_zh, st.political_role_zh, st.safe_summary_zh].filter(Boolean).join(' / ');
       if (!content) continue;
-      out.push(charChunk({ meta, id: `${meta.show_id}:char:${cid}:state:${i}`, knowledge_type: 'character_state', content, retrieval_text: `${content} ${names}`.trim(), episode: st.from || 'S01E01', character_ids: [cid], triggered_by_scene_id: st.triggered_by_scene_id }));
+      out.push(charChunk({ meta, id: `${meta.show_id}:char:${cid}:state:${i}`, knowledge_type: 'character_state', content, retrieval_text: `${content} ${names}`.trim(), episode: st.from || 'S01E01', character_ids: [cid], triggered_by_scene_id: st.triggered_by_scene_id, triggered_at_time: st.triggered_at_time }));
     }
     for (const [i, mo] of (ch.motivations_timeline || []).entries()) {
       const content = [mo.motivation_zh, mo.evidence_zh].filter(Boolean).join(' — ');
       if (!content) continue;
-      out.push(charChunk({ meta, id: `${meta.show_id}:char:${cid}:motive:${i}`, knowledge_type: 'character_motivation', content, retrieval_text: `${content} ${names}`.trim(), episode: mo.from || 'S01E01', character_ids: [cid], triggered_by_scene_id: mo.triggered_by_scene_id }));
+      out.push(charChunk({ meta, id: `${meta.show_id}:char:${cid}:motive:${i}`, knowledge_type: 'character_motivation', content, retrieval_text: `${content} ${names}`.trim(), episode: mo.from || 'S01E01', character_ids: [cid], triggered_by_scene_id: mo.triggered_by_scene_id, triggered_at_time: mo.triggered_at_time }));
     }
   }
   for (const [i, rel] of ((charDb && charDb.relationships) || []).entries()) {
@@ -207,7 +209,7 @@ function chunkCharacters(charDb, meta) {
     for (const [j, t] of (rel.timeline || []).entries()) {
       const content = [t.relation_zh || t.relation_en, t.summary_zh, t.evidence_zh].filter(Boolean).join(' — ');
       if (!content) continue;
-      out.push(charChunk({ meta, id: `${meta.show_id}:rel:${i}:${j}`, knowledge_type: 'character_relationship', content, retrieval_text: `${content} ${relNames}`.trim(), episode: t.from || 'S01E01', character_ids: [rel.source, rel.target].filter(Boolean), triggered_by_scene_id: t.triggered_by_scene_id }));
+      out.push(charChunk({ meta, id: `${meta.show_id}:rel:${i}:${j}`, knowledge_type: 'character_relationship', content, retrieval_text: `${content} ${relNames}`.trim(), episode: t.from || 'S01E01', character_ids: [rel.source, rel.target].filter(Boolean), triggered_by_scene_id: t.triggered_by_scene_id, triggered_at_time: t.triggered_at_time }));
     }
   }
   return out;
@@ -230,7 +232,8 @@ function timeCharacterChunks(chunks, episodeTimes) {
     const scene = (ep.sceneKb.scenes || []).find(s => s && s.scene_id === c.triggered_by_scene_id);
     if (!scene || !Number.isFinite(Number(scene.start_time))) return c;
     const floor = ep.floors && ep.floors.get(scene.scene_id);
-    const t = Math.max(Number(scene.start_time), Number.isFinite(floor) ? floor : -Infinity);
+    const at = Number.isFinite(c.triggered_at_time) ? c.triggered_at_time : -Infinity;
+    const t = Math.max(Number(scene.start_time), at, Number.isFinite(floor) ? floor : -Infinity);
     return { ...c, available_from_time: t };
   });
 }

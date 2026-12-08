@@ -202,13 +202,21 @@ app.delete('/api/videos/:filename', (req, res) => {
 // 扫 server/kb/dialogue_riffs/*.json，flatMap 所有 riffs，按 video_id 过滤。
 // 内存缓存：进程内一次性加载，重启失效（demo 不需要 hot-reload）。
 let _riffsCache = null;
+// The client treats anchor.subtitle_en as the line to show and to highlight in. Riffs made from
+// a Chinese-only subtitle track have no English line, so the Chinese line takes that slot
+// (and is not repeated underneath).
+function withPrimaryLine(riff) {
+  const a = riff && riff.anchor;
+  if (!a || a.subtitle_en || !a.subtitle_zh) return riff;
+  return { ...riff, anchor: { ...a, subtitle_en: a.subtitle_zh.replace(/\n/g, ' '), subtitle_zh: null, primary_lang: 'zh' } };
+}
 function loadRiffs() {
   if (_riffsCache) return _riffsCache;
   const all = [];
   const readInto = (p, label) => {
     try {
       const j = JSON.parse(fs.readFileSync(p, 'utf8'));
-      for (const r of (j.riffs || [])) all.push(r);
+      for (const r of (j.riffs || [])) all.push(withPrimaryLine(r));
     } catch (e) { console.warn(`[riffs] skip bad file ${label}:`, e.message); }
   };
   const showDir = kbPaths.showDialogueRiffsDir();

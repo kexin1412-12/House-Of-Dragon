@@ -44,7 +44,8 @@ function mergedCharDb(ctx) {
     ...ctx.charDb,
     characters: [
       ...ctx.charDb.characters,
-      ...guests(ctx).map(g => ({
+      // guests already promoted into the character DB are not added twice
+      ...guests(ctx).filter(g => !ctx.charDb.characters.some(c => c.character_id === g.character_id)).map(g => ({
         character_id: g.character_id,
         display_name_zh: g.label_zh,
         canonical_name: g.canonical_name,

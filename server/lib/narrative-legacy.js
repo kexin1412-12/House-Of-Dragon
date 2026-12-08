@@ -77,7 +77,7 @@ function buildLegacyNarrative({ sceneKb, storyline, stance, charDb }) {
       if (st.from !== episode || !st.triggered_by_scene_id) return;
       const sc = sceneById.get(st.triggered_by_scene_id);
       if (!sc) return;
-      rawOverlays.push({ character_id: c.character_id, state_index: i, scene: sc });
+      rawOverlays.push({ character_id: c.character_id, state_index: i, scene: sc, at: Number.isFinite(st.triggered_at_time) ? st.triggered_at_time : null });
     });
   }
   for (const o of rawOverlays) {
@@ -161,10 +161,11 @@ function buildLegacyNarrative({ sceneKb, storyline, stance, charDb }) {
         const ts = arr(host.legacy_refs.stance_trigger_ids).map(id => stanceTime.get(id))
           .filter(t => typeof t === 'number' && t >= host.start);
         const t = ts.length ? Math.min(...ts) : host.end;
-        return { t: Math.max(sc.start_time, t), eventId: host.id };
+        return { t: Math.max(sc.start_time, t, o.at ?? -Infinity), eventId: host.id };
       }
     }
-    return { t: sc.start_time, eventId: eventOfScene(sc.scene_id).id };
+    // plot-level scenes run for minutes: an entry may name the exact second inside its scene
+    return { t: Math.max(sc.start_time, o.at ?? -Infinity), eventId: eventOfScene(sc.scene_id).id };
   };
   const placed = rawOverlays.map(o => ({ ...o, ...placeOverlay(o) }));
   placed.sort((a, b) => a.t - b.t

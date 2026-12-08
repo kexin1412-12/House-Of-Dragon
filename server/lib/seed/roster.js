@@ -20,13 +20,17 @@ function buildRoster(charDb, { episode, aliases = {} } = {}) {
   const out = [];
   for (const c of charDb.characters || []) {
     const actor = (c.actor_versions || []).find(a => activeAt(a.active_range, ord));
-    if (!actor) continue;
+    // characters identified by an earlier 拉片 have no actor on record: keep them from the
+    // episode they were first seen in, but never background extras
+    const seen = episodeOrdinal(c.first_seen && c.first_seen.episode);
+    const known = !actor && seen != null && seen <= ord && !(c.tags || []).includes('extra');
+    if (!actor && !known) continue;
     out.push({
       id: c.character_id,
       name_zh: c.display_name_zh,
       name_en: c.canonical_name,
-      actor: actor.actor_name,
-      aliases: aliases[c.character_id] || [],
+      actor: actor ? actor.actor_name : null,
+      aliases: [...new Set([...(c.aliases || []), ...(aliases[c.character_id] || [])])],
     });
   }
   const unknownAlias = Object.keys(aliases).filter(id => !out.some(r => r.id === id));
@@ -37,7 +41,7 @@ function buildRoster(charDb, { episode, aliases = {} } = {}) {
 function rosterText(roster) {
   return roster.map((r) => {
     const names = [r.name_zh, r.name_en, ...r.aliases].filter(Boolean).join(' / ');
-    return `- ${r.id}：${names}；演员 ${r.actor}`;
+    return `- ${r.id}：${names}${r.actor ? `；演员 ${r.actor}` : ''}`;
   }).join('\n');
 }
 

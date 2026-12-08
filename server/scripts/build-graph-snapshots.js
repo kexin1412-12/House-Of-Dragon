@@ -343,6 +343,8 @@ function buildEdges(db, characterIds, config) {
         relation: relZh,
         summary: active.summary_zh || active.summary || null,
         triggered_by_scene_id: active.triggered_by_scene_id || null,
+        triggered_at_time: Number.isFinite(active.triggered_at_time) ? active.triggered_at_time : null,
+        triggered_in_episode: active.triggered_by_scene_id ? (active.from || null) : null,
       });
     }
   }
@@ -445,6 +447,21 @@ function buildSceneFocus(videoId, eligibleIds) {
   const raw = [];
   for (const sc of kb.scenes || []) {
     if (!Array.isArray(sc.characters) || sc.characters.length === 0) continue;
+    // Plot-level scenes (Seed 拉片) run for minutes but carry per-second on-screen intervals:
+    // focus follows whoever holds the screen in each 10 s window instead of one hero per scene.
+    if (sc.characters.some(c => Array.isArray(c.on_screen) && c.on_screen.length)) {
+      const cast = sc.characters.filter(c => c && c.id && eligible.has(c.id) && Array.isArray(c.on_screen));
+      for (let a = sc.start_time; a < sc.end_time; a += 10) {
+        const b = Math.min(sc.end_time, a + 10);
+        let best = null;
+        for (const c of cast) {
+          const cover = c.on_screen.reduce((n, [x, y]) => n + Math.max(0, Math.min(b, y) - Math.max(a, x)), 0);
+          if (cover > 0 && (!best || cover > best.cover)) best = { id: c.id, cover };
+        }
+        if (best) raw.push({ start: a, end: b, hero_id: best.id });
+      }
+      continue;
+    }
     // Pick the character with most screen time in this scene that we know
     // how to render in the family tree.
     const top = sc.characters
@@ -495,9 +512,14 @@ function buildCharEvents(videoId, db, eligibleIds, conflictEdges) {
   const kb = JSON.parse(fs.readFileSync(kbFile, 'utf8'));
   const sceneById = new Map();
   for (const sc of kb.scenes || []) sceneById.set(sc.scene_id, sc);
-  const sceneTime = (sceneId) => {
+  // `at` is the entry's exact second inside its trigger scene, when it names one. Scene ids
+  // repeat across videos (s001… exists in every plot-level KB), so a trigger resolves only
+  // against the episode its entry is keyed to.
+  const sceneTime = (sceneId, at, episode) => {
+    if (episode && kb.episode && episode !== kb.episode) return null;
     const sc = sceneId ? sceneById.get(sceneId) : null;
-    return sc && typeof sc.start_time === 'number' ? sc.start_time : null;
+    if (!sc || typeof sc.start_time !== 'number') return null;
+    return Number.isFinite(at) ? Math.max(sc.start_time, at) : sc.start_time;
   };
 
   const eligible = new Set(eligibleIds);
@@ -506,7 +528,7 @@ function buildCharEvents(videoId, db, eligibleIds, conflictEdges) {
     if (!eligible.has(ch.character_id)) continue;
     for (const entry of ch.state_timeline || []) {
       if (entry.alive !== false || !entry.triggered_by_scene_id) continue;
-      const t = sceneTime(entry.triggered_by_scene_id);
+      const t = sceneTime(entry.triggered_by_scene_id, entry.triggered_at_time, entry.from);
       if (t == null) continue;
       deaths[ch.character_id] = t;
       break;
@@ -517,7 +539,7 @@ function buildCharEvents(videoId, db, eligibleIds, conflictEdges) {
 
   const edge_appears = {};
   for (const e of conflictEdges || []) {
-    const t = sceneTime(e.triggered_by_scene_id);
+    const t = sceneTime(e.triggered_by_scene_id, e.triggered_at_time, e.triggered_in_episode);
     if (t == null) continue;
     edge_appears[`${e.from}|${e.to}`] = t;
   }

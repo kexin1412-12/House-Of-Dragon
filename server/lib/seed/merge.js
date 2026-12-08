@@ -305,6 +305,8 @@ function buildSceneKb(scenes, { meta, cues }) {
     show_id: meta.show_id,
     season: Number(/S(\d+)/.exec(meta.episode)[1]),
     episode: meta.episode,
+    // readers resolve the cursor episode through episode_map; without it retrieval returns nothing
+    episode_map: kbScenes.length ? [{ from_scene: kbScenes[0].scene_id, to_scene: kbScenes[kbScenes.length - 1].scene_id, episode: meta.episode }] : [],
     duration: meta.duration,
     generated_by: 'scripts/seed/run_episode.js',
     generated_at: new Date().toISOString(),

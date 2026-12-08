@@ -154,6 +154,7 @@ test('buildSceneKb numbers scenes and attaches subtitles by overlap', () => {
   assert.equal(kb.scenes[0].subtitles.length, 1);
   assert.equal(kb.scenes[1].subtitles.length, 1);
   assert.equal(kb.season, 1);
+  assert.deepEqual(kb.episode_map, [{ from_scene: 's001', to_scene: 's002', episode: 'S01E05' }]);
 });
 
 test('VIDEO_FACTS_SCHEMA is strict-mode clean (every object closed, every key required)', () => {
@@ -197,6 +198,7 @@ test('storyline times come from scenes; bad relations and backward foreshadow ar
     { setup_scene_id: 's002', payoff_scene_id: 's001', what: 'w', setup_hint: 'h' },
   ], { issues });
   assert.deepEqual(kb.scenes[0].foreshadow.is_setup_for, [{ target_scene: 's002', what: 'w' }]);
+  assert.deepEqual(kb.scenes[1].foreshadow.is_payoff_of, ['s001']);
   assert.deepEqual(issues.map(i => i.kind).sort(), ['foreshadow_rejected', 'storyline_bad_relation', 'storyline_unknown_scene']);
 });
 

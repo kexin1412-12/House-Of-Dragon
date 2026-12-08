@@ -1,0 +1,246 @@
+#!/usr/bin/env node
+// Moves a Seed 拉片 draft into the official KB, carrying over the parts of the old KB that are
+// still better than the draft. Decisions live in the episode config's `promotion` section.
+//
+//   node scripts/seed/promote.js <episode-config.json> --step chars   character DB: guests,
+//        subtitle aliases, old trigger scenes → new scene + exact second
+//   node scripts/seed/promote.js <episode-config.json> --step carry   out/stance.json (old
+//        triggers at corrected times), old scene hotspots → new scenes, riffs old + new
+//   node scripts/seed/promote.js <episode-config.json> --step write   copy drafts + keyframes
+//        into kb/ and client/public, drop this video's riffs from the show-level file
+//
+// The first run snapshots the old files into uploads/seed/<video_id>/legacy/; every step reads
+// the OLD knowledge from that snapshot, so steps can be re-run after kb/ has been overwritten.
+
+const path = require('path');
+const fs = require('fs');
+const kbPaths = require('../../lib/kb-paths');
+
+const SERVER = path.join(__dirname, '..', '..');
+const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const writeJson = (p, v) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, `${JSON.stringify(v, null, 2)}\n`); };
+const r3 = (x) => Math.round(x * 1000) / 1000;
+
+function load(configPath) {
+  const cfg = readJson(path.resolve(SERVER, configPath));
+  const work = path.join(SERVER, 'uploads', 'seed', cfg.video_id);
+  const legacy = path.join(work, 'legacy');
+  const showRiffs = path.join(kbPaths.showDialogueRiffsDir(), `${cfg.show_id}.json`);
+  if (!fs.existsSync(legacy)) {
+    fs.mkdirSync(legacy, { recursive: true });
+    for (const f of fs.readdirSync(kbPaths.videoDir(cfg.video_id))) {
+      if (f.endsWith('.json')) fs.copyFileSync(path.join(kbPaths.videoDir(cfg.video_id), f), path.join(legacy, f));
+    }
+    fs.copyFileSync(kbPaths.charactersDb(cfg.show_id), path.join(legacy, 'characters.json'));
+    if (fs.existsSync(showRiffs)) fs.copyFileSync(showRiffs, path.join(legacy, 'show-dialogue_riffs.json'));
+  }
+  return { cfg, work, legacy, out: (f) => path.join(work, 'out', f), showRiffs, p: cfg.promotion || {} };
+}
+
+// ------------------------------------------------------------------ chars
+function guestRename(ctx) {
+  const map = {};
+  for (const [from, g] of Object.entries(ctx.p.guests || {})) if (g.character_id && g.character_id !== from) map[from] = g.character_id;
+  return map;
+}
+
+// Draft ids → DB ids everywhere under out/ and in the cached analysis (ids are unique JSON
+// string tokens, so a token replace is exact).
+function renameTokens(ctx, map) {
+  if (!Object.keys(map).length) return 0;
+  let n = 0;
+  for (const dir of ['out', 'raw']) {
+    const d = path.join(ctx.work, dir);
+    for (const f of fs.existsSync(d) ? fs.readdirSync(d) : []) {
+      if (!f.endsWith('.json')) continue;
+      const file = path.join(d, f);
+      const before = fs.readFileSync(file, 'utf8');
+      let after = before;
+      for (const [from, to] of Object.entries(map)) after = after.split(`"${from}"`).join(`"${to}"`).split(`${from}=`).join(`${to}=`);
+      if (after !== before) { fs.writeFileSync(file, after); n++; }
+    }
+  }
+  return n;
+}
+
+function stepChars(ctx) {
+  const { cfg, p } = ctx;
+  const renamed = renameTokens(ctx, guestRename(ctx));
+  const supp = readJson(ctx.out('characters.supplement.json'));
+  const db = readJson(path.join(ctx.legacy, 'characters.json'));
+  const byId = new Map(db.characters.map(c => [c.character_id, c]));
+  const report = { renamed_files: renamed, added: [], aliases: [], triggers: [], dropped_triggers: [] };
+
+  // 1. guests → characters
+  for (const g of supp.characters) {
+    const over = Object.values(p.guests || {}).find(x => x.character_id === g.character_id) || (p.guests || {})[g.character_id] || {};
+    if (byId.has(g.character_id)) continue;
+    const named = !!over.display_name_zh;
+    const entry = {
+      character_id: g.character_id,
+      canonical_name: over.canonical_name || null,
+      display_name_zh: over.display_name_zh || g.label_zh,
+      short_identity_zh: g.label_zh,
+      house: over.house !== undefined ? over.house : null,
+      tags: over.tags || ['extra', 'guest'],
+      aliases: over.aliases || [],
+      // no actor on record yet; first_seen keeps the character on later episodes' rosters
+      actor_versions: [],
+      state_timeline: [],
+      first_seen: g.first_seen,
+      name_revealed_at: named ? g.name_revealed_at : null,
+      identity_evidence_zh: g.evidence,
+      source: g.source,
+    };
+    db.characters.push(entry);
+    byId.set(entry.character_id, entry);
+    report.added.push(`${entry.character_id}（${entry.display_name_zh}）`);
+  }
+
+  // 2. subtitle spellings as aliases
+  for (const [id, list] of Object.entries(cfg.subtitle_aliases || {})) {
+    const c = byId.get(id);
+    if (!c) continue;
+    const merged = [...new Set([...(c.aliases || []), ...list])];
+    if (merged.length !== (c.aliases || []).length) { c.aliases = merged; report.aliases.push(`${id}: ${list.join('、')}`); }
+  }
+
+  // 3. old trigger scenes → new scene + exact second
+  const anchors = p.trigger_anchors || {};
+  const drops = new Set((p.drop_triggers || []).map(d => d.legacy));
+  const fix = (entry, kind, id) => {
+    const legacyId = entry.triggered_by_legacy_scene_id || entry.triggered_by_scene_id;
+    if (!legacyId) return;
+    if (drops.has(legacyId)) {
+      delete entry.triggered_by_scene_id;
+      report.dropped_triggers.push(`${kind} ${id} (${legacyId})`);
+      return;
+    }
+    if (entry.from !== cfg.episode) return;
+    const o = (p.trigger_overrides || []).find(x => x.kind === kind && x.id === id && x.legacy === legacyId) || anchors[legacyId];
+    if (!o) throw new Error(`no anchor for ${kind} ${id} trigger ${legacyId}`);
+    entry.triggered_by_scene_id = o.scene;
+    entry.triggered_at_time = o.t;
+    entry.triggered_by_legacy_scene_id = legacyId;
+    report.triggers.push(`${kind} ${id}: ${legacyId} → ${o.scene} @ ${o.t}`);
+  };
+  for (const c of db.characters) {
+    (c.state_timeline || []).forEach(e => fix(e, 'state', c.character_id));
+    (c.motivations_timeline || []).forEach(e => fix(e, 'motiv', c.character_id));
+  }
+  for (const r of db.relationships || []) (r.timeline || []).forEach(e => fix(e, 'rel', `${r.source}>${r.target}`));
+
+  writeJson(kbPaths.charactersDb(cfg.show_id), db);
+  writeJson(path.join(ctx.work, 'review', 'promotion-characters.json'), report);
+  console.log(`chars: +${report.added.length} characters, aliases on ${report.aliases.length}, ${report.triggers.length} triggers re-anchored, ${report.dropped_triggers.length} dropped; ${renamed} draft files re-keyed`);
+}
+
+// ------------------------------------------------------------------ carry
+function sceneAtTime(scenes, t) {
+  return scenes.find(s => s.start_time <= t && t < s.end_time) || null;
+}
+
+function stepCarry(ctx) {
+  const { cfg, p } = ctx;
+  const sceneKb = readJson(ctx.out('scene.json'));
+  const scenes = sceneKb.scenes;
+  const report = { stance: [], symbols_kept: 0, symbols_dropped: [], riffs_legacy: 0, riffs_new: 0, riffs_dropped: [] };
+
+  // stance: the old hand-written triggers, each moved to the second its content has aired
+  const oldStance = readJson(path.join(ctx.legacy, 'stance.json'));
+  const anchors = p.stance_anchors || {};
+  const triggers = oldStance.triggers.map((t) => {
+    const ts = anchors[t.trigger_id];
+    if (!Number.isFinite(ts)) throw new Error(`no stance anchor for ${t.trigger_id}`);
+    const sc = sceneAtTime(scenes, ts);
+    if (!sc) throw new Error(`stance anchor ${t.trigger_id}@${ts} is in no scene`);
+    if (ts !== t.timestamp) report.stance.push(`${t.trigger_id}: ${t.timestamp} → ${ts}`);
+    return { ...t, timestamp: ts, scene_id: sc.scene_id };
+  }).sort((a, b) => a.timestamp - b.timestamp);
+  writeJson(ctx.out('stance.json'), { ...oldStance, _notes: [...(oldStance._notes || []), '时间戳已按 Seed 拉片的场景证据重新校准（scripts/seed/promote.js）。'], triggers });
+
+  // scene hotspots: old per-shot symbols → the new scene containing that shot, shown at the
+  // shot's second; anything that sat in a non-story scene (title sequence) is dropped
+  const oldScenes = readJson(path.join(ctx.legacy, 'scene.json')).scenes;
+  for (const s of scenes) s.symbols = [];
+  for (const o of oldScenes) {
+    for (const sym of o.symbols || []) {
+      const sc = sceneAtTime(scenes, o.start_time);
+      if (!sc || sc.scene_type !== 'story') {
+        report.symbols_dropped.push(`${sym.symbol_id} @ ${o.start_time}（${sc ? sc.title : '无场景'}）`);
+        continue;
+      }
+      const prev = sc.symbols.find(x => x.symbol_id === sym.symbol_id);
+      if (prev) { (prev.also_at = prev.also_at || []).push(r3(o.start_time)); continue; }
+      sc.symbols.push({ ...sym, evidence_t: r3(o.start_time), legacy_scene_id: o.scene_id, source: sym.source || 'legacy_scene_hotspot' });
+      report.symbols_kept++;
+    }
+  }
+  writeJson(ctx.out('scene.json'), sceneKb);
+  // hotspots live inside scene.json for this video (hotspot tools read and write them there)
+  if (fs.existsSync(ctx.out('symbols.json'))) fs.renameSync(ctx.out('symbols.json'), ctx.out('symbols.analysis-draft.json'));
+
+  // riffs: old curated ones stay; new ones are added unless they quote the same moment
+  const draftPath = fs.existsSync(ctx.out('dialogue_riffs.analysis-draft.json')) ? ctx.out('dialogue_riffs.analysis-draft.json') : ctx.out('dialogue_riffs.json');
+  const draft = readJson(draftPath);
+  if (draftPath === ctx.out('dialogue_riffs.json')) fs.copyFileSync(draftPath, ctx.out('dialogue_riffs.analysis-draft.json'));
+  const legacyShow = path.join(ctx.legacy, 'show-dialogue_riffs.json');
+  const oldRiffs = fs.existsSync(legacyShow) ? readJson(legacyShow).riffs.filter(r => r.video_id === cfg.video_id) : [];
+  const fresh = draft.riffs.filter((r) => {
+    const clash = oldRiffs.find(o => Math.abs(o.anchor.start_time - r.anchor.start_time) <= 20);
+    if (clash) report.riffs_dropped.push(`${r.riff_id}（与 ${clash.riff_id} 是同一处）`);
+    return !clash;
+  });
+  report.riffs_legacy = oldRiffs.length;
+  report.riffs_new = fresh.length;
+  writeJson(ctx.out('dialogue_riffs.json'), {
+    ...draft,
+    _notes: ['旧的人工台词解读保留；Seed 拉片 + 深度分析新增的台词解读没有英文原句和互动数据。'],
+    riffs: [...oldRiffs, ...fresh].sort((a, b) => a.anchor.start_time - b.anchor.start_time),
+  });
+  writeJson(path.join(ctx.work, 'review', 'promotion-carry.json'), report);
+  console.log(`carry: stance ${triggers.length} (${report.stance.length} re-timed); hotspots kept ${report.symbols_kept}, dropped ${report.symbols_dropped.length}; riffs ${oldRiffs.length} old + ${fresh.length} new (${report.riffs_dropped.length} duplicates dropped)`);
+}
+
+// ------------------------------------------------------------------ write
+function stepWrite(ctx) {
+  const { cfg } = ctx;
+  const dir = kbPaths.videoDir(cfg.video_id);
+  const files = ['scene.json', 'storyline.json', 'stance.json', 'dialogue_riffs.json', 'narrative.json', 'objects.json'];
+  for (const f of files) {
+    if (!fs.existsSync(ctx.out(f))) throw new Error(`write: draft ${f} is missing`);
+    fs.copyFileSync(ctx.out(f), path.join(dir, f));
+  }
+  // keyframes: served from server/kb/frames in dev and from client/public in deploys
+  const src = path.join(ctx.work, 'out', 'frames', cfg.video_id);
+  let frames = 0;
+  for (const dest of [path.join(kbPaths.KB_ROOT, 'frames', cfg.video_id), path.join(SERVER, '..', 'client', 'public', 'kb', 'frames', cfg.video_id)]) {
+    fs.mkdirSync(dest, { recursive: true });
+    for (const f of fs.readdirSync(src)) { fs.copyFileSync(path.join(src, f), path.join(dest, f)); frames++; }
+  }
+  // this video's riffs now live in its own file
+  let moved = 0;
+  if (fs.existsSync(ctx.showRiffs)) {
+    const show = readJson(ctx.showRiffs);
+    const keep = show.riffs.filter(r => r.video_id !== cfg.video_id);
+    moved = show.riffs.length - keep.length;
+    if (moved) writeJson(ctx.showRiffs, { ...show, riffs: keep });
+  }
+  console.log(`write: ${files.length} files → ${path.relative(SERVER, dir)}; ${frames / 2} keyframes × 2 locations; ${moved} riffs moved out of the show-level file`);
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  const i = args.indexOf('--step');
+  const step = i >= 0 ? args[i + 1] : null;
+  const config = args.find((a, k) => !a.startsWith('--') && k !== i + 1);
+  const steps = { chars: stepChars, carry: stepCarry, write: stepWrite };
+  if (!config || !steps[step]) {
+    console.error('usage: node scripts/seed/promote.js <episode-config.json> --step chars|carry|write');
+    process.exit(1);
+  }
+  steps[step](load(config));
+}
+
+if (require.main === module) main();
+module.exports = { renameTokens, sceneAtTime };

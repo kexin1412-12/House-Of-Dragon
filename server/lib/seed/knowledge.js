@@ -170,7 +170,8 @@ function applyForeshadow(sceneKb, links, { issues }) {
       continue;
     }
     a.foreshadow.is_setup_for.push({ target_scene: b.scene_id, what: l.what });
-    b.foreshadow.is_payoff_of.push({ source_scene: a.scene_id, what: l.what });
+    // agent.js resolves is_payoff_of entries as plain scene ids
+    if (!b.foreshadow.is_payoff_of.includes(a.scene_id)) b.foreshadow.is_payoff_of.push(a.scene_id);
     if (!a.foreshadow.setup_hint) a.foreshadow.setup_hint = l.setup_hint;
   }
 }

@@ -40,5 +40,197 @@
     "viserys_targaryen": [
       "韦赛里斯"
     ]
+  },
+  "promotion": {
+    "_notes": [
+      "把草稿并入正式库时的人工决定：角色库补充、旧触发点的新锚点、旧立场点的新时间。",
+      "时间都是整集秒数，取自 Seed 的逐秒证据或字幕。"
+    ],
+    "guests": {
+      "guest_jie_luo_royce": {
+        "character_id": "gerold_royce",
+        "display_name_zh": "杰洛·罗伊斯",
+        "canonical_name": "Gerold Royce",
+        "house": "Royce",
+        "aliases": [
+          "杰洛",
+          "杰洛爵士"
+        ],
+        "tags": [
+          "supporting",
+          "guest"
+        ]
+      },
+      "guest_lan_na_er_velaryon": {
+        "character_id": "laena_velaryon",
+        "display_name_zh": "兰娜尔·瓦列利安",
+        "canonical_name": "Laena Velaryon",
+        "house": "Velaryon",
+        "aliases": [
+          "兰娜尔",
+          "兰娜尔小姐"
+        ],
+        "tags": [
+          "supporting",
+          "guest"
+        ]
+      },
+      "guest_ou_wei_er_maester": {
+        "character_id": "maester_orwyle",
+        "display_name_zh": "欧维尔学士",
+        "canonical_name": "Orwyle",
+        "house": null,
+        "aliases": [
+          "欧维尔"
+        ],
+        "tags": [
+          "supporting",
+          "guest"
+        ]
+      },
+      "guest_mei_luo_si_grand_maester": {
+        "character_id": "grand_maester_mellos",
+        "display_name_zh": "梅罗斯大学士",
+        "canonical_name": "Mellos",
+        "house": null,
+        "aliases": [
+          "梅罗斯",
+          "大学士"
+        ],
+        "tags": [
+          "supporting",
+          "guest"
+        ]
+      },
+      "guest_jie_sen_lan_ni_si_te": {
+        "character_id": "jason_lannister",
+        "display_name_zh": "杰森·兰尼斯特",
+        "canonical_name": "Jason Lannister",
+        "house": "Lannister",
+        "aliases": [
+          "杰森",
+          "杰森大人"
+        ],
+        "tags": [
+          "supporting",
+          "guest"
+        ]
+      },
+      "guest_lan_ni_si_te_member": {
+        "character_id": "guest_lannister_kin"
+      },
+      "guest_ke_li_si_brother": {
+        "character_id": "guest_corlys_brother",
+        "house": "Velaryon"
+      },
+      "guest_recheck_s3_2": {
+        "character_id": "guest_velaryon_attendant",
+        "house": "Velaryon"
+      },
+      "guest_alicent_uncle": {
+        "house": "Hightower"
+      },
+      "guest_kingsguard_captain": {
+        "house": null
+      }
+    },
+    "trigger_anchors": {
+      "s10": {
+        "scene": "s004",
+        "t": 290.1,
+        "why": "雷娅之死在隘口一场结尾才成立；旧锚点是片头里的血迹镜头"
+      },
+      "s109": {
+        "scene": "s006",
+        "t": 362.3,
+        "why": "奥托披旅行斗篷出现在雨门"
+      },
+      "s123": {
+        "scene": "s008",
+        "t": 569
+      },
+      "s146": {
+        "scene": "s009",
+        "t": 692
+      },
+      "s231": {
+        "scene": "s012",
+        "t": 1148
+      },
+      "s454": {
+        "scene": "s025",
+        "t": 2557,
+        "why": "拉里斯点破绿色含义之后"
+      },
+      "s509": {
+        "scene": "s033",
+        "t": 3224,
+        "why": "耳语发生在截舞一场；旧锚点是戴蒙鼓掌的镜头"
+      },
+      "s550": {
+        "scene": "s024",
+        "t": 2421.8,
+        "why": "戴蒙入场；旧锚点落在之后的婚宴场"
+      },
+      "s661": {
+        "scene": "s034",
+        "t": 3307.5
+      },
+      "s680": {
+        "scene": "s035",
+        "t": 3462.3,
+        "why": "“结为夫妻”说出口；旧锚点落在宣誓之前"
+      }
+    },
+    "trigger_overrides": [
+      {
+        "kind": "state",
+        "id": "joffrey_lonmouth",
+        "legacy": "s661",
+        "scene": "s034",
+        "t": 3337,
+        "why": "乔弗里被打死的那一秒"
+      },
+      {
+        "kind": "rel",
+        "id": "criston_cole>joffrey_lonmouth",
+        "legacy": "s661",
+        "scene": "s034",
+        "t": 3337
+      },
+      {
+        "kind": "rel",
+        "id": "criston_cole>laenor_velaryon",
+        "legacy": "s661",
+        "scene": "s034",
+        "t": 3337
+      },
+      {
+        "kind": "rel",
+        "id": "criston_cole>alicent_hightower",
+        "legacy": "s661",
+        "scene": "s035",
+        "t": 3482,
+        "why": "阿莉森特在鱼梁木下拦住他"
+      }
+    ],
+    "drop_triggers": [
+      {
+        "legacy": "s548",
+        "why": "S01E08 的死亡状态被挂在本集的场景上"
+      }
+    ],
+    "stance_anchors": {
+      "s1e5_daemon_kills_rhea": 290.1,
+      "s1e5_otto_warns_alicent": 504.8,
+      "s1e5_tides_open_marriage": 1152.6,
+      "s1e5_criston_proposal": 1678.9,
+      "s1e5_alicent_questions_cole": 1979.8,
+      "s1e5_green_dress_arrival": 2563,
+      "s1e5_daemon_disrupts": 3229.7,
+      "s1e5_rhaenys_observes": 3243,
+      "s1e5_bloody_wedding": 3478,
+      "s1e5_godswood_suicide": 3494.5
+    }
   }
 }
