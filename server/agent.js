@@ -1132,6 +1132,42 @@ function register(app) {
     });
   });
 
+  // 空状态下给观众的 2–3 个“此刻能问的问题”。不调模型：只用知识库里播到当前秒为止
+  // 已经成立的东西 —— 刚结束的节拍、此刻在画面里的人、已经出现还没解开的疑问。
+  app.get('/api/agent/suggestions', (req, res) => {
+    const { videoId, t } = req.query;
+    const kb = loadKB(videoId);
+    if (!kb) return res.json({ has_kb: false, suggestions: [] });
+    const cursorTime = normalizeTime(t);
+    const raw = currentSceneRaw(kb, cursorTime);
+    const scene = currentScene(kb, cursorTime);
+    const out = [];
+    const push = (text, kind) => { if (text && out.length < 3 && !out.some(x => x.text === text)) out.push({ text, kind }); };
+    const cursor = charactersLib.cursorAtTime(kb, cursorTime);
+    const db = getCharacterDb(kb.show_id);
+    const shortName = (id) => String((charactersLib.findCharacter(db, id) || {}).display_name_zh || '').split('·')[0];
+
+    const doneBeats = (scene && scene.beats) || [];
+    const lastBeat = doneBeats[doneBeats.length - 1];
+    if (lastBeat) push(`刚才“${lastBeat.title.replace(/[“”"]/g, '')}”这一段是什么意思？`, 'beat');
+
+    const onNow = (raw && onScreenAt(raw, cursorTime)) || [];
+    const lead = onNow.map(shortName).filter(Boolean)[0];
+    if (lead) push(`${lead}现在在想什么？`, 'character');
+    if (onNow.length >= 2) {
+      const [a, b] = onNow.map(shortName).filter(Boolean);
+      if (a && b) push(`${a}和${b}现在是什么关系？`, 'relation');
+    }
+
+    if (cursor) {
+      const { getNarrativeAt } = require('./lib/narrative');
+      const open = getNarrativeAt(videoId, { show_id: kb.show_id, video_id: kb.video_id, episode: cursor, cursorTime }).questions || [];
+      const latest = open[open.length - 1];
+      if (latest && latest.question) push(latest.question, 'open_question');
+    }
+    res.json({ has_kb: true, scene_id: scene ? scene.scene_id : null, beat_count: doneBeats.length, suggestions: out });
+  });
+
   app.post('/api/agent/chat', async (req, res) => {
     const { videoId } = req.body || {};
     const kb = loadKB(videoId);

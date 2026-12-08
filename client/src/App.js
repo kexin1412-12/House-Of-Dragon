@@ -727,6 +727,22 @@ function TencentPlayer({
       .catch(() => setHasRiffs(false));
   }, [aiKb]);
   const [aiSending, setAiSending] = useState(false);
+  // 空状态里“这一刻可以问”的问题：跟着播放位置换，开始对话后就不再取。
+  const [aiSuggestions, setAiSuggestions] = useState([]);
+  useEffect(() => {
+    if (!aiKb || aiMessages.length > 0) { setAiSuggestions([]); return undefined; }
+    let alive = true;
+    const load = () => {
+      const t = Math.floor(videoRef.current?.currentTime || 0);
+      fetch(`${API}/api/agent/suggestions?videoId=${encodeURIComponent(aiKb)}&t=${t}`)
+        .then(r => r.json())
+        .then(d => { if (alive) setAiSuggestions(Array.isArray(d.suggestions) ? d.suggestions : []); })
+        .catch(() => {});
+    };
+    load();
+    const id = setInterval(load, 8000);
+    return () => { alive = false; clearInterval(id); };
+  }, [aiKb, aiMessages.length]);
   const [aiOnScreenChars, setAiOnScreenChars] = useState([]);
   const [aiHoveredCharId, setAiHoveredCharId] = useState(null);
   const [aiFirstTimeChars, setAiFirstTimeChars] = useState({}); // { charId: timestamp }
@@ -1098,10 +1114,19 @@ function TencentPlayer({
     setAiMessages(prev => [
       ...prev,
       { role: 'user', text: q, t },
-      { role: 'agent', text: '', source: 'loading', t, streaming: true },
+      { role: 'agent', text: '', source: 'loading', t, streaming: true, startedAt: Date.now() },
     ]);
     setAiInput('');
     setAiSending(true);
+    // 失败时显示给观众的话 + 让“重试”知道重发哪一句
+    const failed = { text: '这次没连上。', source: 'error', retryQuestion: q };
+    let finished = false;
+    let gotText = false;
+    // 一分钟没有任何动静就主动断开，换成“没连上 + 重试”，不让人一直干等
+    const STALL_MS = 60000;
+    const abort = new AbortController();
+    let stallTimer = null;
+    const armStall = () => { clearTimeout(stallTimer); stallTimer = setTimeout(() => abort.abort(), STALL_MS); };
 
     // 严格打字机：每 18ms 吐 1 个字。即使后端把整段一次性 flush 过来，
     // 前端仍然按"敲字"节奏呈现，不会出现"等几秒然后全砸出来"。
@@ -1128,6 +1153,7 @@ function TencentPlayer({
     };
     const appendDelta = (delta) => {
       if (!delta) return;
+      gotText = true;
       queue += delta;
       if (!typing) tick();
     };
@@ -1135,6 +1161,7 @@ function TencentPlayer({
     // finalize 等到队列真正排空 + 当前 tick 不在跑了，再把消息标记为
     // streaming=false（这时光标 / loading 才真正消失）。
     const finalizeMsg = (patch) => {
+      finished = true;
       const apply = () => {
         setAiMessages(prev => {
           const copy = prev.slice();
@@ -1178,8 +1205,10 @@ function TencentPlayer({
         .filter(m => (m.role === 'user' && m.text) || (m.role === 'agent' && m.text && !m.streaming))
         .slice(-6)
         .map(m => ({ role: m.role, text: m.text, t: m.t }));
+      armStall();
       const resp = await fetch(`${API}/api/agent/chat/stream`, {
         method: 'POST',
+        signal: abort.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           videoId: aiKb || null,
@@ -1206,6 +1235,7 @@ function TencentPlayer({
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
+        armStall();
         buffer += decoder.decode(value, { stream: true });
 
         // SSE events are delimited by a blank line.
@@ -1229,13 +1259,19 @@ function TencentPlayer({
             if (data.source) source = data.source;
             if (data.provider) provider = data.provider;
             if (data.model) model = data.model;
-            finalizeMsg({ source, provider, model, t: meta.cursor_time });
+            // 服务端出错且一个字都没给：当作失败，给重试
+            if (source === 'error' && !gotText) finalizeMsg(failed);
+            else finalizeMsg({ source, provider, model, t: meta.cursor_time });
           }
         }
       }
+      // 连接正常结束却没收到结束标记：不能让“思考中”一直挂着
+      if (!finished) finalizeMsg(gotText ? { source: 'llm_partial_error', t: meta.cursor_time } : failed);
     } catch {
-      finalizeMsg({ text: '流式请求失败，检查后端是否启动。', source: 'error' });
+      // 已经出来的字留着，只在末尾提示断了；一个字都没有才整条换成失败提示
+      finalizeMsg(gotText ? { source: 'llm_partial_error', retryQuestion: q } : failed);
     } finally {
+      clearTimeout(stallTimer);
       setAiSending(false);
     }
   }
@@ -1788,6 +1824,7 @@ function TencentPlayer({
                     <AgentPanel
                       episodeLabel={episodeConfig.railLabel}
                       quickQuestions={episodeConfig.quickQuestions}
+                      suggestions={aiSuggestions}
                       messages={aiMessages}
                       input={aiInput}
                       setInput={setAiInput}
@@ -2055,6 +2092,7 @@ function TencentPlayer({
               <AgentPanel
                 episodeLabel={episodeConfig.railLabel}
                 quickQuestions={episodeConfig.quickQuestions}
+                suggestions={aiSuggestions}
                 messages={aiMessages}
                 input={aiInput}
                 setInput={setAiInput}
@@ -2303,7 +2341,25 @@ const DEPTH_OPTIONS = [
 /* DE 风格 · 一行叙事（user / agent） —— 不要气泡，平面文本流。
    user：  你 — "..."           (你=白米色加粗 / 引文=暖灰斜体)
    agent：导演注分层标注（[事实]暖灰 / [解读]灰蓝 / [关联]琥珀） */
-function DELine({ message }) {
+// 等回答时按已等的时间换一句话，免得长时间只有一个“思考中”。
+const WAIT_STAGES = [
+  { after: 0, text: '正在看这一幕…' },
+  { after: 4000, text: '正在翻这一集的资料…' },
+  { after: 11000, text: '正在组织回答…' },
+  { after: 22000, text: '还在想，比平时久一点…' },
+];
+function WaitingLine({ startedAt }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  const waited = now - (startedAt || now);
+  const stage = [...WAIT_STAGES].reverse().find(s => waited >= s.after) || WAIT_STAGES[0];
+  return <span className="de-thinking">{stage.text}</span>;
+}
+
+function DELine({ message, onRetry, canRetry = true }) {
   const m = message;
   if (m.role === 'user') {
     return (
@@ -2319,11 +2375,19 @@ function DELine({ message }) {
   return (
     <div className="de-line de-line-agent">
       <div className="de-body de-body-agent">
-        {showThinking && <span className="de-thinking">思考中…</span>}
+        {showThinking && <WaitingLine startedAt={m.startedAt} />}
         {segs.map((s, i) => (
           <p key={i} className={`de-seg de-seg-${s.kind}`}>{s.text}</p>
         ))}
         {m.streaming && m.text && <span className="de-cursor">▍</span>}
+        {!m.streaming && m.retryQuestion && onRetry && (
+          <p className="de-retry">
+            {m.source === 'llm_partial_error' && <span className="de-retry-note">回答到这里断了。</span>}
+            <button type="button" className="de-retry-btn" disabled={!canRetry} onClick={() => onRetry(m.retryQuestion)}>
+              再试一次
+            </button>
+          </p>
+        )}
       </div>
     </div>
   );
@@ -2342,6 +2406,7 @@ function AgentPanel({
   onExitSpeculation,
   episodeLabel = 'EP',
   quickQuestions = QUICK_QUESTIONS,
+  suggestions = [],
 }) {
   const weighted = depth === 'deep';
   const inSpeculation = !!speculationThread;
@@ -2400,12 +2465,27 @@ function AgentPanel({
 
       {/* 上半区：纯阅读，纵向叙事流 —— scrollbar 走 .tx-agent-log（DE 风格 4px 细金线） */}
       <div ref={logRef} className="tx-agent-log tx-agent-de-log">
-        {messages.length === 0 && (
+        {messages.length === 0 && (suggestions.length > 0 ? (
+          <div className="tx-agent-de-empty tx-agent-de-suggest">
+            <span className="tx-agent-de-suggest-lead">这一刻可以问：</span>
+            {suggestions.map(sg => (
+              <button
+                key={sg.text}
+                type="button"
+                className="tx-agent-de-suggest-item"
+                onClick={() => !sending && onSubmit(sg.text)}
+                disabled={sending}
+              >{sg.text}</button>
+            ))}
+          </div>
+        ) : (
           <div className="tx-agent-de-empty">
             随时问点什么，比如<em>"这个镜头什么意思"</em>、<em>"她为什么沉默"</em>
           </div>
-        )}
-        {messages.map((m, i) => <DELine key={i} message={m} />)}
+        ))}
+        {messages.map((m, i) => (
+          <DELine key={i} message={m} onRetry={onSubmit} canRetry={!sending} />
+        ))}
       </div>
 
       {/* 下半区：决策位 —— 深度档 + 编号选项 + 自由输入 */}

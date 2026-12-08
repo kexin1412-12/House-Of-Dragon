@@ -1222,12 +1222,23 @@ body {
 }
 
 .tx-agent-de-empty {
-  color: rgba(212, 196, 168, 0.42);
-  font-size: 12.5px; line-height: 1.7;
+  color: rgba(212, 196, 168, 0.64);
+  font-size: 13.5px; line-height: 1.7;
   margin-top: 24px; text-align: left; font-style: italic;
   letter-spacing: 0.02em;
 }
-.tx-agent-de-empty em { font-style: italic; color: rgba(232, 200, 150, 0.7); }
+.tx-agent-de-empty em { font-style: italic; color: rgba(232, 200, 150, 0.82); }
+/* 空状态：这一刻可以问的问题，点一下就发 */
+.tx-agent-de-suggest { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-style: normal; }
+.tx-agent-de-suggest-lead { font-size: 12px; letter-spacing: 0.08em; color: rgba(232, 200, 150, 0.6); }
+.tx-agent-de-suggest-item {
+  padding: 2px 0; background: transparent; border: 0; border-bottom: 1px solid rgba(232, 200, 150, 0.22);
+  color: #e6d8bf; font-family: inherit; font-size: 14px; line-height: 1.6; text-align: left; cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.tx-agent-de-suggest-item:hover:not(:disabled) { color: #fff3dc; border-bottom-color: rgba(232, 200, 150, 0.7); }
+.tx-agent-de-suggest-item:focus-visible { outline: 1px solid rgba(232, 200, 150, 0.7); outline-offset: 3px; }
+.tx-agent-de-suggest-item:disabled { opacity: 0.45; cursor: default; }
 
 /* "你的立场推演" 入口行 —— 投过票 + 可推演的场景才出现 */
 .tx-agent-de-spec {
@@ -1297,7 +1308,7 @@ body {
 
 /* DE 一行叙事行（不要 background / border / shadow） */
 .de-line {
-  font-size: 13px; line-height: 1.72;
+  font-size: 14px; line-height: 1.75;
   letter-spacing: 0.02em;
   /* 蒙版变浅后给所有正文加一道浓黑投影，避免在亮画面上字飘掉 */
   text-shadow: 0 1px 2px rgba(0,0,0,0.85), 0 0 6px rgba(0,0,0,0.5);
@@ -1338,7 +1349,18 @@ body {
   border-top: none;
 }
 
-.de-thinking { color: rgba(232, 200, 150, 0.5); font-style: italic; }
+.de-thinking { color: rgba(232, 200, 150, 0.72); font-style: italic; }
+/* 失败后的重试：一行字 + 一个不抢眼的按钮 */
+.de-retry { margin: 8px 0 0; display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.de-retry-note { color: rgba(212, 196, 168, 0.7); }
+.de-retry-btn {
+  padding: 3px 12px; background: transparent; cursor: pointer;
+  color: #e8954d; border: 1px solid rgba(232, 149, 77, 0.55); border-radius: 12px;
+  font-family: 'Noto Sans SC', system-ui, sans-serif; font-size: 12.5px; letter-spacing: 0.06em;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.de-retry-btn:hover:not(:disabled) { color: #f5b06d; border-color: #f5b06d; }
+.de-retry-btn:disabled { opacity: 0.4; cursor: default; }
 .de-cursor {
   display: inline-block; margin-left: 4px;
   color: #c9a87a;
@@ -1414,11 +1436,12 @@ body {
 .tx-agent-de-chip {
   padding: 4px 11px;
   background: transparent;
-  color: rgba(212, 196, 168, 0.78);
-  border: 1px solid rgba(212, 196, 168, 0.22);
+  color: rgba(226, 212, 186, 0.92);
+  border: 1px solid rgba(212, 196, 168, 0.32);
   border-radius: 12px;
   font-family: 'Noto Serif SC', 'Songti SC', serif;
-  font-size: 12px; letter-spacing: 0.02em;
+  font-size: 13px; letter-spacing: 0.02em;
+  white-space: nowrap; flex-shrink: 0;
   cursor: pointer;
   transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
 }
@@ -1453,7 +1476,7 @@ body {
   background: transparent;
   color: #f5e8d4;
   font-family: 'Noto Serif SC', 'Songti SC', serif;
-  font-size: 13px;
+  font-size: 14px; min-width: 0;
   border-bottom: 1px solid rgba(232, 200, 150, 0.32);
   transition: border-color 0.15s ease;
 }
@@ -1466,8 +1489,9 @@ body {
   background: transparent; border: 0;
   color: #e8954d;
   font-family: 'Noto Sans SC', system-ui, sans-serif;
-  font-size: 12px; font-weight: 600; letter-spacing: 0.16em;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.16em;
   padding: 4px 8px; cursor: pointer;
+  white-space: nowrap; flex-shrink: 0;
   transition: color 0.15s ease;
 }
 .tx-agent-de-send:hover:not(:disabled) { color: #f5b06d; }
@@ -3250,3 +3274,30 @@ body {
 .meme-toggle.is-off .meme-toggle-spark { color: rgba(255, 255, 255, 0.35); }
 
 /* 鼠标 idle 时由 .tx-player-toolbar 整体淡出，不需要再单独写 .meme-toggle */
+
+/* ─── AI 面板 · 窄屏 ───────────────────────────────────────────
+   单栏布局里面板不再锁在视口内：把“深度 / 快捷问题 / 输入框”这一块吸在屏幕底部，
+   问题不用滑到页面最下面才能打字；快捷问题收成一行横向滑动。 */
+@media (max-width: 900px) {
+  .tx-agent-de { padding: 16px 16px 0; }
+  .tx-agent-de-rail { display: none; }
+  .tx-agent-de-log { min-height: 160px; padding-bottom: 16px; }
+  .tx-agent-de-decision {
+    position: sticky; bottom: 0; z-index: 3;
+    margin: 0 -16px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: #0d0c0a;
+    border-top: 1px solid rgba(232, 200, 150, 0.14);
+  }
+  /* 反馈悬浮按钮抬到吸底输入区上方，别压住“清空” */
+  .tx-floating { bottom: 168px; }
+  .tx-agent-de-depth { margin-bottom: 8px; }
+  .tx-agent-de-chips {
+    flex-wrap: nowrap; overflow-x: auto; margin-bottom: 6px; padding-bottom: 2px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .tx-agent-de-chips::-webkit-scrollbar { display: none; }
+  .tx-agent-de-input { padding-top: 6px; margin-top: 0; }
+  .tx-agent-de-input input { font-size: 16px; }   /* 小于 16px 时 iOS 聚焦会放大页面 */
+  .tx-nav { scrollbar-width: none; }
+  .tx-nav::-webkit-scrollbar { display: none; }
+}
