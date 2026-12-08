@@ -28,7 +28,7 @@
   width: 100%;
   padding: 22px 22px 20px;
   background: #14110c;
-  border: 1px solid rgba(243, 201, 122, 0.22);
+  border: 1px solid rgba(106, 156, 255, 0.22);
   border-radius: 14px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
   animation: msc-pop 160ms ease;
@@ -65,9 +65,9 @@
   align-self: center;
   padding: 3px 12px;
   border-radius: 999px;
-  background: rgba(243, 201, 122, 0.12);
-  border: 1px solid rgba(243, 201, 122, 0.3);
-  color: #f3c97a;
+  background: rgba(106, 156, 255, 0.12);
+  border: 1px solid rgba(106, 156, 255, 0.3);
+  color: #6a9cff;
   font-size: 12px;
   letter-spacing: 0.5px;
 }
@@ -112,13 +112,13 @@
   transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
 }
 .msc-btn:hover {
-  color: #f3c97a;
-  border-color: rgba(243, 201, 122, 0.5);
-  background: rgba(243, 201, 122, 0.06);
+  color: #6a9cff;
+  border-color: rgba(106, 156, 255, 0.5);
+  background: rgba(106, 156, 255, 0.06);
 }
 
 .msc-btn-primary {
-  background: linear-gradient(180deg, #f3c97a, #e0b160);
+  background: linear-gradient(180deg, #6a9cff, #6a9cff);
   border: 0;
   color: #1a1208;
   font-weight: 600;

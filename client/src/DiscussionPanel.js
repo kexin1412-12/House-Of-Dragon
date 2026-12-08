@@ -86,7 +86,7 @@ export default function DiscussionPanel({ videoId }) {
             <div key={c.comment_id} className={`dp-item${c.mine ? ' is-mine' : ''}`}>
               <span
                 className="dp-avatar"
-                style={{ background: c.mine ? '#e0b160' : avatarColor(c.author) }}
+                style={{ background: c.mine ? '#2f6fed' : avatarColor(c.author) }}
               >
                 {initialOf(c.author)}
               </span>

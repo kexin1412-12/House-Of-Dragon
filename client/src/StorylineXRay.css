@@ -1,11 +1,11 @@
 /* Storyline X-Ray 外壳 —— 沿用 RelationshipGraph 的色板，HUD 位置与之一致 */
 
 .sx-root {
-  --sx-ink: #e8e6df;
-  --sx-ink-soft: #a9a69d;
-  --sx-ink-dim: #6b6960;
-  --sx-gold: #ffffff;
-  --sx-gold-soft: rgba(255, 255, 255, 0.55);
+  --sx-ink: var(--c-ink);
+  --sx-ink-soft: rgb(var(--c-ink-rgb) / 0.8);
+  --sx-ink-dim: rgb(var(--c-ink-rgb) / 0.6);
+  --sx-gold: var(--c-ink);
+  --sx-gold-soft: rgb(var(--c-ink-rgb) / 0.385);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 .sx-root *, .sx-root *::before, .sx-root *::after { box-sizing: border-box; }
@@ -18,8 +18,8 @@
 .sx-hud-icon {
   position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
   width: 44px; height: 56px;
-  background: linear-gradient(160deg, rgba(20, 14, 10, 0.78), rgba(20, 14, 10, 0.55));
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: linear-gradient(160deg, rgb(var(--c-bg-rgb) / 0.78), rgb(var(--c-bg-rgb) / 0.55));
+  border: 1px solid rgb(var(--c-ink-rgb) / 0.48);
   border-radius: 8px;
   color: var(--sx-ink);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -31,7 +31,7 @@
 .sx-hud-icon:hover {
   border-color: var(--sx-gold-soft);
   transform: translateY(-50%) translateX(-2px);
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 12px rgb(var(--c-ink-rgb) / 0.044);
 }
 .sx-hud-icon svg { width: 22px; height: 22px; }
 .sx-hud-icon-label {
@@ -45,7 +45,7 @@
 }
 .sx-scrim {
   position: absolute; inset: 0;
-  background: rgba(8, 4, 4, 0.36);
+  background: rgb(var(--c-bg-rgb) / 0.36);
   backdrop-filter: blur(2px);
 }
 .sx-panel {
@@ -53,9 +53,9 @@
   display: flex; flex-direction: column;
   background:
     radial-gradient(ellipse at top right,
-      rgba(20, 14, 10, 0.32) 0%,
-      rgba(8, 4, 4, 0.78) 60%,
-      rgba(8, 4, 4, 0.92) 100%);
+      rgb(var(--c-bg-rgb) / 0.32) 0%,
+      rgb(var(--c-bg-rgb) / 0.78) 60%,
+      rgb(var(--c-bg-rgb) / 0.92) 100%);
   color: var(--sx-ink);
   animation: sxPanelIn .26s cubic-bezier(.2, .7, .2, 1);
 }
@@ -79,19 +79,19 @@
   min-height: 540px;
   max-width: 1600px;
   margin: 0 auto;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgb(var(--c-ink-rgb) / 0.33);
   border-radius: 10px;
   /* 暖灰棕基底：比页面 #0d0e14 亮一档，跟 HotD 烛火/羊皮调一致；
      右上角微聚光，让面板读起来像一张浮起的卡片，而不是融进页面的黑洞 */
   background:
     radial-gradient(ellipse at 85% -10%,
-      rgba(58, 40, 24, 0.55) 0%,
-      rgba(28, 20, 14, 0.92) 55%,
-      rgba(20, 14, 10, 0.98) 100%),
-    #1a130d;
+      rgb(var(--c-surface2-rgb) / 0.55) 0%,
+      rgb(var(--c-surface-rgb) / 0.92) 55%,
+      rgb(var(--c-bg-rgb) / 0.98) 100%),
+    var(--c-surface);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.06) inset,
-    0 18px 40px rgba(0, 0, 0, 0.45);
+    0 1px 0 rgb(var(--c-ink-rgb) / 0.012) inset,
+    0 18px 40px rgb(var(--c-ink-rgb) / 0.126);
   overflow: hidden;            /* 圆角裁切顶栏 */
   animation: sxPanelIn .22s cubic-bezier(.2, .7, .2, 1);
   transition: min-height .25s ease;
@@ -120,7 +120,7 @@
   position: absolute;
   top: 16px; left: 50px; right: 50px;
   height: 1px;
-  background: rgba(255, 255, 255, 0.28);
+  background: rgb(var(--c-ink-rgb) / 0.196);
   pointer-events: none;
 }
 .sx-strip-cards {
@@ -132,7 +132,7 @@
 }
 .sx-strip-cards::-webkit-scrollbar { height: 6px; }
 .sx-strip-cards::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.22); border-radius: 3px;
+  background: rgb(var(--c-ink-rgb) / 0.154); border-radius: 3px;
 }
 
 .sx-strip-card {
@@ -143,8 +143,8 @@
   grid-template-columns: 78px 1fr;
   gap: 12px;
   padding: 10px 12px;
-  background: rgba(20, 14, 10, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgb(var(--c-bg-rgb) / 0.62);
+  border: 1px solid rgb(var(--c-ink-rgb) / 0.27);
   border-radius: 8px;
   color: var(--sx-ink);
   cursor: pointer;
@@ -153,14 +153,14 @@
   font-family: inherit;
 }
 .sx-strip-card:hover {
-  background: rgba(46, 30, 14, 0.78);
-  border-color: rgba(255, 255, 255, 0.55);
+  background: rgb(var(--c-surface2-rgb) / 0.78);
+  border-color: rgb(var(--c-ink-rgb) / 0.5);
   transform: translateY(-1px);
 }
 .sx-strip-card.is-current {
   border-color: var(--sx-gold);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45),
-              0 0 18px rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 0 1px rgb(var(--c-ink-rgb) / 0.09),
+              0 0 18px rgb(var(--c-ink-rgb) / 0.036);
 }
 .sx-strip-card.is-watched .sx-strip-card-thumb {
   filter: brightness(0.7) saturate(0.8);
@@ -173,7 +173,7 @@
   width: 100%;
   text-align: center;
   font-size: 11px; letter-spacing: 1.5px;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgb(var(--c-ink-rgb) / 0.78);
   font-feature-settings: 'tnum';
 }
 .sx-strip-card-num::after {
@@ -182,25 +182,25 @@
   margin: 4px auto 0;
   width: 7px; height: 7px;
   border-radius: 50%;
-  background: rgba(20, 14, 10, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgb(var(--c-bg-rgb) / 0.95);
+  border: 1px solid rgb(var(--c-ink-rgb) / 0.5);
 }
 .sx-strip-card.is-current .sx-strip-card-num { color: var(--sx-gold); }
 .sx-strip-card.is-current .sx-strip-card-num::after {
   background: var(--sx-gold);
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 6px rgb(var(--c-ink-rgb) / 0.17);
 }
 
 .sx-strip-card-thumb {
   width: 78px; height: 56px;
   object-fit: cover;
   border-radius: 4px;
-  background: rgba(20, 14, 10, 0.85);
+  background: rgb(var(--c-bg-rgb) / 0.85);
   display: block;
 }
 .sx-strip-card-thumb.is-placeholder {
-  background: linear-gradient(135deg, rgba(46, 30, 14, 0.6), rgba(20, 14, 10, 0.9));
-  border: 1px dashed rgba(255, 255, 255, 0.22);
+  background: linear-gradient(135deg, rgb(var(--c-surface2-rgb) / 0.6), rgb(var(--c-bg-rgb) / 0.9));
+  border: 1px dashed rgb(var(--c-ink-rgb) / 0.33);
 }
 
 .sx-strip-card-body {
@@ -218,7 +218,7 @@
   flex: 1 1 auto; min-width: 0;
 }
 .sx-strip-card-time {
-  font-size: 11px; color: rgba(255, 255, 255, 0.7);
+  font-size: 11px; color: rgb(var(--c-ink-rgb) / 0.7);
   font-feature-settings: 'tnum';
   flex-shrink: 0;
 }
@@ -235,7 +235,7 @@
 .sx-topbar-toggle {
   display: inline-flex; align-items: center; gap: 6px;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgb(var(--c-ink-rgb) / 0.5);
   color: var(--sx-ink);
   padding: 6px 14px;
   border-radius: 18px;
@@ -245,7 +245,7 @@
   transition: background .14s ease, border-color .14s ease;
 }
 .sx-topbar-toggle:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgb(var(--c-ink-rgb) / 0.084);
   border-color: var(--sx-gold-soft);
 }
 .sx-topbar-toggle-caret {
@@ -263,9 +263,9 @@
   height: 84px;
   padding: 0 22px;
   background: linear-gradient(to bottom,
-    rgba(14, 10, 6, 0.88) 0%,
-    rgba(20, 14, 10, 0.42) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    rgb(var(--c-bg-rgb) / 0.88) 0%,
+    rgb(var(--c-bg-rgb) / 0.42) 100%);
+  border-bottom: 1px solid rgb(var(--c-ink-rgb) / 0.33);
   z-index: 4;
   flex-shrink: 0;
 }
@@ -319,7 +319,7 @@
 .sx-tab:hover .sx-tab-icon { opacity: 0.95; }
 .sx-tab.is-active .sx-tab-icon {
   opacity: 1;
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.45));
+  filter: drop-shadow(0 0 4px rgb(var(--c-ink-rgb) / 0.09));
 }
 .sx-topbar-right {
   display: flex; align-items: center; gap: 10px;
@@ -334,20 +334,20 @@
 .sx-completion-bar {
   display: inline-block;
   width: 86px; height: 5px;
-  background: rgba(232, 230, 223, 0.12);
+  background: rgb(var(--c-ink-rgb) / 0.084);
   border-radius: 3px;
   overflow: hidden;
 }
 .sx-completion-bar-fill {
   display: block; height: 100%;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0.62), var(--sx-gold));
+  background: linear-gradient(to right, rgb(var(--c-ink-rgb) / 0.434), var(--sx-gold));
   transition: width .35s ease;
 }
 /* inline 模式的展开/收起按钮 —— 替代 close × */
 .sx-topbar-toggle {
   appearance: none;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgb(var(--c-ink-rgb) / 0.42);
   color: var(--sx-ink-soft);
   padding: 5px 10px 5px 8px;
   font-size: 12px; line-height: 1;
@@ -360,8 +360,8 @@
 }
 .sx-topbar-toggle:hover {
   color: var(--sx-gold);
-  border-color: rgba(255, 255, 255, 0.6);
-  background: rgba(255, 255, 255, 0.06);
+  border-color: rgb(var(--c-ink-rgb) / 0.5);
+  background: rgb(var(--c-ink-rgb) / 0.042);
 }
 .sx-topbar-toggle-caret {
   display: inline-block;
@@ -384,7 +384,7 @@
   cursor: pointer; border-radius: 50%;
   margin-left: 8px;
 }
-.sx-topbar-close:hover { color: var(--sx-ink); background: rgba(232, 230, 223, 0.08); }
+.sx-topbar-close:hover { color: var(--sx-ink); background: rgb(var(--c-ink-rgb) / 0.056); }
 
 /* ─── Tab body container ───────────────────────────────────────────── */
 .sx-body {
