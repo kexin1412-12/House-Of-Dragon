@@ -46,6 +46,9 @@ function characterTerms(character) {
     character.display_name_zh,
     character.canonical_name,
     ...(Array.isArray(character.aliases) ? character.aliases : []),
+    // nicknames / titles known from outside the aired subtitles: enough to tell who the user
+    // means, but never handed to the model as something to say (see lib/seed/names.js)
+    ...(Array.isArray(character.match_terms) ? character.match_terms : []),
   ].filter(Boolean);
   // Only derive the given/personal name. Shared family names are lore-level
   // mentions and must not resolve to every character in the same family.

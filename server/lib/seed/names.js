@@ -63,7 +63,7 @@ function verifyNames(doc, { cues, sceneKb, characterIds }) {
     if (!known(id, label)) continue;
     const short = String(e.zh).split('·')[0];
     const ev = locate(e, label, short);
-    if (ev) standard.push({ id, zh: e.zh, was: e.was || [], evidence: ev });
+    if (ev) standard.push({ id, zh: e.zh, was: e.was || [], family_was: e.family_was || {}, evidence: ev });
   }
   const aka = [];
   for (const e of doc.also_known_as || []) {
@@ -111,6 +111,11 @@ function applyNames(db, verified, { episode }) {
       c.display_name_zh = s.zh;
     }
     n.standard_evidence = { episode, ...s.evidence };
+    // other spellings of the family name map to the family name, not to the given name
+    db.name_replacements = db.name_replacements || [];
+    for (const [from, to] of Object.entries(s.family_was || {})) {
+      if (!db.name_replacements.some(p => p[0] === from)) db.name_replacements.push([from, to]);
+    }
   }
   for (const a of verified.aka) {
     const n = namesOf(byId.get(a.id));
@@ -134,9 +139,68 @@ function applyNames(db, verified, { episode }) {
   db.address_terms.sort((x, y) => String(x.first_at.episode).localeCompare(String(y.first_at.episode)) || x.first_at.t - y.first_at.t);
 }
 
+// Names collected from the web (wikis, official pages), per show. An entry is kept only with a
+// source URL and a quote from that page that contains the term. They never become something
+// the assistant is told to say:
+//   transliteration / english_variant / full_name → names.transliterations + aliases (matching
+//     and spelling normalization); skipped when the spelling already belongs to someone else
+//   nickname / title → names.web + match_terms (recognising who a user means). A web nickname
+//     has no "first aired" time, so the name sheet never shows it; it becomes showable only
+//     when a later episode's subtitles carry it and it is collected there with its line.
+function applyWebNames(db, webDoc) {
+  const report = { kept: 0, rejected: [] };
+  const owner = new Map();
+  for (const c of db.characters) {
+    for (const t of [String(c.display_name_zh || '').split('·')[0], ...(c.aliases || [])]) if (t) owner.set(norm(t), c.character_id);
+  }
+  const byId = new Map(db.characters.map(c => [c.character_id, c]));
+  for (const [id, list] of Object.entries(webDoc.characters || {})) {
+    const c = byId.get(id);
+    if (!c) { report.rejected.push(`${id}: not in the character DB`); continue; }
+    c.names = c.names || { transliterations: [], also_known_as: [] };
+    c.names.transliterations = c.names.transliterations || [];
+    c.names.web = [];
+    const short = String(c.display_name_zh || '').split('·')[0];
+    for (const e of list || []) {
+      const text = String(e.text || '').trim();
+      const label = `${id} "${text}"`;
+      if (text.length < 2) { report.rejected.push(`${label}: too short`); continue; }
+      if (!/^https?:\/\//.test(e.source_url || '')) { report.rejected.push(`${label}: no source URL`); continue; }
+      if (!norm(e.source_quote).toLowerCase().includes(norm(text).toLowerCase())) { report.rejected.push(`${label}: the quote does not contain the term`); continue; }
+      if (text === c.display_name_zh || text === short) continue;
+      const taken = owner.get(norm(text));
+      if (taken && taken !== id) { report.rejected.push(`${label}: already a name of ${taken}`); continue; }
+      const isSpelling = ['transliteration', 'english_variant', 'full_name'].includes(e.kind);
+      if (isSpelling && e.lang === 'zh') {
+        // the given-name part is what recurs in running text
+        const given = text.split('·')[0];
+        const clash = owner.get(norm(given));
+        // a spelling that is part of another name (蒙德 inside 魏蒙德) or of the standard
+        // itself (兰娜 inside 兰娜尔) would corrupt text when used for normalization
+        const partOfAnother = db.characters.some(o => [String(o.display_name_zh || '').split('·')[0], ...((o.names && o.names.transliterations) || [])]
+          .some(n => n && n !== given && n.includes(given)));
+        if (given.length >= 2 && given !== short && !partOfAnother && !(clash && clash !== id) && !c.names.transliterations.includes(given)) {
+          c.names.transliterations.push(given);
+          owner.set(norm(given), id);
+        }
+      }
+      owner.set(norm(text), id);
+      c.names.web.push({
+        text, lang: e.lang || null, kind: e.kind, applies_from: e.applies_from || 'unknown',
+        in_show: e.in_show === undefined ? 'unknown' : e.in_show, source_url: e.source_url, source_quote: e.source_quote,
+      });
+      report.kept++;
+    }
+    const spellings = c.names.web.filter(x => ['transliteration', 'english_variant', 'full_name'].includes(x.kind)).map(x => x.text);
+    c.aliases = [...new Set([...(c.aliases || []), ...c.names.transliterations, ...spellings])].filter(x => x && x !== c.display_name_zh);
+    c.match_terms = [...new Set(c.names.web.filter(x => ['nickname', 'title'].includes(x.kind)).map(x => x.text))];
+  }
+  return report;
+}
+
 // Other spellings → the standard short name, longest first so 阿莉森特 wins over a prefix.
 function transliterationMap(db) {
-  const pairs = [];
+  const pairs = [...(db.name_replacements || []).map(p => [p[0], p[1]])];
   for (const c of db.characters || []) {
     const short = String(c.display_name_zh || '').split('·')[0];
     for (const w of (c.names && c.names.transliterations) || []) if (w && short && w !== short) pairs.push([w, short]);
@@ -147,7 +211,7 @@ function transliterationMap(db) {
 // Keys whose strings are verbatim source text (subtitles, quotes, the name tables themselves).
 const VERBATIM_KEYS = new Set([
   'subtitles', 'key_dialogue', 'quote', 'cue_text', 'line', 'subtitle_zh', 'subtitle_en', 'highlight',
-  'aliases', 'names', 'address_terms', 'transliterations', 'also_known_as', 'evidence_zh', 'identity_evidence_zh',
+  'aliases', 'names', 'address_terms', 'match_terms', 'name_replacements', 'transliterations', 'also_known_as', 'evidence_zh', 'identity_evidence_zh',
   'character_id', 'id', 'scene_id', 'keyframe', 'symbol_id', 'object_key', 'trigger_id', 'node_id', 'riff_id',
 ]);
 
@@ -183,4 +247,4 @@ function normalizeNames(value, pairs) {
   return changed;
 }
 
-module.exports = { verifyNames, applyNames, transliterationMap, normalizeNames, findCue };
+module.exports = { verifyNames, applyNames, applyWebNames, transliterationMap, normalizeNames, findCue };

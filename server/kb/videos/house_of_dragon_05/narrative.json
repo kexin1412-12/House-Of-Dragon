@@ -1539,7 +1539,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "韦赛里斯携队伍抵达高潮城时，兰尼诺·瓦列利安与乔佛里·乔佛里正在院中比剑。",
+      "statement": "韦赛里斯携队伍抵达高潮城时，兰尼诺·瓦列利安与乔佛里·隆莫斯正在院中比剑。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_003"
@@ -2395,7 +2395,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "兰尼诺·瓦列利安与乔佛里·乔佛里在海边沙丘草丛中亲吻亲热。",
+      "statement": "兰尼诺·瓦列利安与乔佛里·隆莫斯在海边沙丘草丛中亲吻亲热。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_005"
@@ -3991,7 +3991,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "乔佛里·乔佛里向值守的克里斯顿·科尔自报身份，并提议互相保护并保守秘密。",
+      "statement": "乔佛里·隆莫斯向值守的克里斯顿·科尔自报身份，并提议互相保护并保守秘密。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_010"
@@ -4019,7 +4019,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "乔佛里·乔佛里表示自己很珍爱兰尼诺爵士。",
+      "statement": "乔佛里·隆莫斯表示自己很珍爱兰尼诺爵士。",
       "speaker_id": "joffrey_lonmouth",
       "about_event_ids": [
         "ev_010"
@@ -4047,7 +4047,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "乔佛里·乔佛里表示他知道克里斯顿·科尔很珍爱雷妮拉公主。",
+      "statement": "乔佛里·隆莫斯表示他知道克里斯顿·科尔很珍爱雷妮拉公主。",
       "speaker_id": "joffrey_lonmouth",
       "about_event_ids": [
         "ev_010"
@@ -4075,7 +4075,7 @@
       "status": "proposed",
       "source": "model",
       "type": "stated",
-      "statement": "乔佛里·乔佛里认为如果秘密得以保守，他们都会安全无虞。",
+      "statement": "乔佛里·隆莫斯认为如果秘密得以保守，他们都会安全无虞。",
       "speaker_id": "joffrey_lonmouth",
       "about_event_ids": [
         "ev_010"
@@ -4215,7 +4215,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "婚宴现场发生混乱，克里斯顿·科尔将乔佛里·乔佛里按在地上暴打。",
+      "statement": "婚宴现场发生混乱，克里斯顿·科尔将乔佛里·隆莫斯按在地上暴打。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_010"
@@ -4243,7 +4243,7 @@
       "status": "proposed",
       "source": "model",
       "type": "observed",
-      "statement": "兰尼诺·瓦列利安试图阻止克里斯顿·科尔殴打乔佛里·乔佛里。",
+      "statement": "兰尼诺·瓦列利安试图阻止克里斯顿·科尔殴打乔佛里·隆莫斯。",
       "speaker_id": null,
       "about_event_ids": [
         "ev_010"
@@ -5287,7 +5287,7 @@
       "id": "q_005",
       "status": "proposed",
       "source": "model",
-      "question": "克里斯顿·科尔为何突然暴打乔佛里·乔佛里？",
+      "question": "克里斯顿·科尔为何突然暴打乔佛里·隆莫斯？",
       "related_event_ids": [
         "ev_010"
       ],

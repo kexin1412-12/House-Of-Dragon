@@ -13,8 +13,10 @@
     "rhea_royce": { "zh": "雷娅·罗伊斯", "was": ["瑞亚", "蕾雅"], "quote": "雷娅罗伊斯夫人过世了", "t": 879 },
     "alicent_hightower": { "zh": "阿莉森·海塔尔", "was": ["阿莉森特", "亚莉森"], "quote": "那个时候就快到了,阿莉森", "t": 451 },
     "rhaenys_targaryen": { "zh": "雷妮丝·坦格利安", "was": ["蕾妮丝"], "quote": "其妻雷妮丝坦格利安公主", "t": 2332 },
-    "joffrey_lonmouth": { "zh": "乔佛里·隆莫斯", "was": ["乔弗里", "朗茅斯"], "quote": "我是乔佛里隆莫斯爵士", "t": 3087 },
+    "joffrey_lonmouth": { "zh": "乔佛里·隆莫斯", "was": ["乔弗里"], "family_was": { "朗茅斯": "隆莫斯" }, "quote": "我是乔佛里隆莫斯爵士", "t": 3087 },
     "guest_alicent_uncle": { "zh": "霍伯特·海塔尔", "was": [], "quote": "海塔尔家族及其领主霍伯特海塔尔", "t": 2213 },
+    "meleys": { "zh": "梅丽亚斯", "was": ["梅蕾斯"], "source": "on_screen_text", "quote": "梅丽亚斯——雷妮丝的龙", "t": 2178 },
+    "seasmoke": { "zh": "海烟", "was": ["海雾"], "source": "on_screen_text", "quote": "海烟——兰尼诺的龙", "t": 2178 },
     "guest_corlys_brother": { "zh": "魏蒙德·瓦列利安", "was": [], "source": "on_screen_text", "quote": "魏蒙德·瓦列利安，科利斯的弟弟", "t": 2484 }
   },
   "also_known_as": [
@@ -80,10 +82,7 @@
 
     { "id": "guest_alicent_uncle", "text": "南境灯塔", "kind": "称号", "quote": "南境灯塔,学城守护者", "t": 2217 },
     { "id": "guest_alicent_uncle", "text": "学城守护者", "kind": "称号", "quote": "南境灯塔,学城守护者", "t": 2217 },
-    { "id": "guest_alicent_uncle", "text": "旧镇之声", "kind": "称号", "quote": "旧镇之声", "t": 2220 },
-
-    { "id": "meleys", "text": "梅丽亚斯", "kind": "译名", "source": "on_screen_text", "quote": "梅丽亚斯——雷妮丝的龙", "t": 2178 },
-    { "id": "seasmoke", "text": "海烟", "kind": "译名", "source": "on_screen_text", "quote": "海烟——兰尼诺的龙", "t": 2178 }
+    { "id": "guest_alicent_uncle", "text": "旧镇之声", "kind": "称号", "quote": "旧镇之声", "t": 2220 }
   ],
   "address": [
     { "from": "gerold_royce", "to": "rhea_royce", "term": "雷娅夫人", "kind": "尊称", "quote": "早上好,雷娅夫人", "t": 118 },

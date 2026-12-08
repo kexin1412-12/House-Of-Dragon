@@ -447,3 +447,38 @@ test('name sheet only shows what has aired by the cursor', () => {
   assert.equal(nameSheet(db, ['joffrey'], 'S01E06', 0)[0].also_known_as[0], '热吻骑士');
   assert.deepEqual(nameSheet(db, ['joffrey'], 'S01E04', 5000), []);
 });
+
+test('web names: need a URL and a quote, spellings join matching, nicknames stay match-only', () => {
+  const db = { characters: [
+    { character_id: 'daemon', display_name_zh: '戴蒙·坦格利安', aliases: ['戴蒙'] },
+    { character_id: 'ormund', display_name_zh: '奥蒙德·海塔尔', aliases: [] },
+    { character_id: 'vaemond', display_name_zh: '魏蒙德·瓦列利安', aliases: [] },
+    { character_id: 'laena', display_name_zh: '兰娜尔·瓦列利安', aliases: [] },
+  ] };
+  const e = (text, kind, over) => ({ text, lang: 'zh', kind, applies_from: 'unknown', in_show: true, source_url: 'https://example.org/p', source_quote: `……${text}……`, ...over });
+  const rep = NM.applyWebNames(db, { characters: {
+    daemon: [e('丹蒙·坦格利安', 'transliteration'), e('浪荡王子', 'nickname'), e('拥王者', 'nickname', { source_quote: '没有这个词' }), e('黑心', 'nickname', { source_url: '' })],
+    ormund: [e('蒙德·海塔尔', 'transliteration')],
+    laena: [e('兰娜·瓦列利安', 'transliteration')],
+    nobody: [e('x先生', 'nickname')],
+  } });
+  assert.equal(rep.kept, 4);
+  assert.equal(rep.rejected.length, 3);
+  const daemon = db.characters[0];
+  assert.deepEqual(daemon.names.transliterations, ['丹蒙']);
+  assert.ok(daemon.aliases.includes('丹蒙') && daemon.aliases.includes('丹蒙·坦格利安'));
+  assert.deepEqual(daemon.match_terms, ['浪荡王子']);
+  assert.ok(!daemon.aliases.includes('浪荡王子'), 'a web nickname is never an alias the model is shown');
+  assert.deepEqual(db.characters[1].names.transliterations, [], '蒙德 is part of 魏蒙德');
+  assert.deepEqual(db.characters[3].names.transliterations, [], '兰娜 is part of the standard 兰娜尔');
+  const { nameSheet } = require('../lib/characters');
+  assert.deepEqual(nameSheet(db, ['daemon'], 'S03E08', 9999), [], 'no first-aired time, so never on the name sheet');
+});
+
+test('a family-name spelling maps to the family name', () => {
+  const db = { characters: [{ character_id: 'joffrey', display_name_zh: '乔弗里·朗茅斯', tags: ['supporting'] }] };
+  NM.applyNames(db, { standard: [{ id: 'joffrey', zh: '乔佛里·隆莫斯', was: ['乔弗里'], family_was: { 朗茅斯: '隆莫斯' }, evidence: { source: 'subtitle', t: 1, srt_index: 0, quote: 'q' } }], aka: [], address: [] }, { episode: 'S01E05' });
+  const doc = { a: '乔弗里·朗茅斯被打死' };
+  NM.normalizeNames(doc, NM.transliterationMap(db));
+  assert.equal(doc.a, '乔佛里·隆莫斯被打死');
+});

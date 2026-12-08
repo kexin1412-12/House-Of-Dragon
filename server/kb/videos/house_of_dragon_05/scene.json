@@ -6323,7 +6323,7 @@
       "symbols": [
         {
           "symbol_id": "laenor_agreement",
-          "evidence_in_frame": "兰诺侧头看向雷妮拉，雷妮拉低头，但台词显示兰诺正在向雷妮拉表明理解和承诺，这是一种非言语的契约达成。",
+          "evidence_in_frame": "兰尼诺侧头看向雷妮拉，雷妮拉低头，但台词显示兰尼诺正在向雷妮拉表明理解和承诺，这是一种非言语的契约达成。",
           "confidence": "high",
           "evidence_t": 1079.62,
           "legacy_scene_id": "s225",
@@ -14088,7 +14088,7 @@
             "costume"
           ],
           "confidence": "medium",
-          "note": "红棕发、织花礼服，结合人物名单与后续注视兰尼诺的镜头判断为乔佛里·乔佛里。",
+          "note": "红棕发、织花礼服，结合人物名单与后续注视兰尼诺的镜头判断为乔佛里·隆莫斯。",
           "interval_precision_sec": 1
         },
         {
@@ -18990,7 +18990,7 @@
               "joffrey_lonmouth",
               "criston_cole"
             ],
-            "basis": "乔佛里·乔佛里（被克里斯顿压在地上殴打，面部出血并挣扎惨叫。）",
+            "basis": "乔佛里·隆莫斯（被克里斯顿压在地上殴打，面部出血并挣扎惨叫。）",
             "meaning_revealed_at": 3281.713,
             "reveal_srt_index": null,
             "confidence": "high",
@@ -19244,7 +19244,7 @@
       "symbols": [
         {
           "symbol_id": "wedding_chaos",
-          "evidence_in_frame": "婚宴大厅,克里斯顿·科尔(白袍铁卫)步入/冲向乔佛里·乔佛里所在区域,人群尚未察觉,音乐与喧嚣仍未停——婚宴混乱临界帧。",
+          "evidence_in_frame": "婚宴大厅,克里斯顿·科尔(白袍铁卫)步入/冲向乔佛里·隆莫斯所在区域,人群尚未察觉,音乐与喧嚣仍未停——婚宴混乱临界帧。",
           "confidence": "high",
           "bbox": null,
           "evidence_t": 3236.066,

@@ -74,7 +74,9 @@
       ],
       "aliases": [
         "韦赛里斯",
-        "韦赛里斯一世"
+        "韦赛里斯一世",
+        "Viserys of House Targaryen, the First of His Name",
+        "King Viserys I Targaryen"
       ],
       "names": {
         "transliterations": [],
@@ -99,8 +101,70 @@
             },
             "quote": "好好休息,国王陛下,我去拿水蛭"
           }
+        ],
+        "web": [
+          {
+            "text": "“少主”",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "book: on his accession, to distinguish him from the Old King; not cited for the show",
+            "in_show": false,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/韦赛里斯·坦格利安一世",
+            "source_quote": "alias = “少主”"
+          },
+          {
+            "text": "七大王国国王",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "from the start (reigns 103–129 AC)",
+            "in_show": true,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/韦赛里斯·坦格利安一世",
+            "source_quote": "七大王国国王"
+          },
+          {
+            "text": "The Young King",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book only: upon his ascension, to differentiate him from Jaehaerys I \"the Old King\"",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Viserys_I_Targaryen",
+            "source_quote": "Upon his ascension, he was known as the Young King to differentiate him from his predecessor"
+          },
+          {
+            "text": "Viserys the Peaceful",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "posthumous (\"remembered as\"); cited to S1E9",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Viserys_I_Targaryen",
+            "source_quote": "remembered as Viserys the Peaceful, was the fifth king of the Targaryen dynasty"
+          },
+          {
+            "text": "Viserys of House Targaryen, the First of His Name",
+            "lang": "en",
+            "kind": "full_name",
+            "applies_from": "from the start",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Viserys_I_Targaryen",
+            "source_quote": "fullname = Viserys of House Targaryen, the First of His Name"
+          },
+          {
+            "text": "King Viserys I Targaryen",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "韦赛里斯·坦格利安一世国王（King Viserys I Targaryen）"
+          }
         ]
-      }
+      },
+      "match_terms": [
+        "“少主”",
+        "七大王国国王",
+        "The Young King",
+        "Viserys the Peaceful"
+      ]
     },
     {
       "character_id": "rhaenyra_targaryen",
@@ -208,7 +272,9 @@
       "aliases": [
         "雷妮拉",
         "雷尼拉",
-        "雷妮拉公主"
+        "雷妮拉公主",
+        "雷妮拉·坦格利安一世",
+        "Rhaenyra of House Targaryen, the First of Her Name"
       ],
       "names": {
         "transliterations": [
@@ -252,8 +318,300 @@
           "t": 3456.998,
           "srt_index": 520,
           "quote": "与坦格利安家族的雷妮拉"
-        }
-      }
+        },
+        "web": [
+          {
+            "text": "雷妮拉·坦格利安一世",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "after she claims the crown (Dance of the Dragons; end of S1)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/雷妮拉·坦格利安",
+            "source_quote": "fullname = 雷妮拉·坦格利安一世"
+          },
+          {
+            "text": "王国之光",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "when she was young (from the start; show cites S1E3)",
+            "in_show": true,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/雷妮拉·坦格利安",
+            "source_quote": "年轻时雷妮拉广受爱戴，人们称她为“王国之光”"
+          },
+          {
+            "text": "半载女王",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "book: after her short rule in King's Landing during the Dance (late; season 3+ territory)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/雷妮拉·坦格利安",
+            "source_quote": "她短暂的统治时间也使她获得了“半载女王”（Half-Year Queen）的外号"
+          },
+          {
+            "text": "半年女王",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "after fleeing King's Landing six months after taking the Iron Throne (late in the Dance)",
+            "in_show": "unknown",
+            "source_url": "https://zh.wikipedia.org/zh-cn/坦格利安家族",
+            "source_quote": "不得不在登上铁王座仅六个月后就逃离君临，因此被称作“半年女王”"
+          },
+          {
+            "text": "龙石岛婊子",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "insult used by her enemies during the Dance; show cites S2E4 for the English form",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/雷妮拉·坦格利安",
+            "source_quote": "alias = 王国之光 / 半载女王 / 龙石岛婊子"
+          },
+          {
+            "text": "长奶子的梅葛王",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "book: after she takes King's Landing and her harsh rule (late in the Dance)",
+            "in_show": false,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/雷妮拉·坦格利安",
+            "source_quote": "民众开始嘲弄她为“长奶子的梅葛王”（King Maegor with Teats）"
+          },
+          {
+            "text": "梅葛的奶子",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "book: short form of the above, after she takes King's Landing",
+            "in_show": false,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/雷妮拉·坦格利安",
+            "source_quote": "或短称“梅葛的奶子”（Maegor's Teats）"
+          },
+          {
+            "text": "龙石岛公主",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "when named heir (book: 105 AC; show: S1E1)",
+            "in_show": true,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/雷妮拉·坦格利安",
+            "source_quote": "韦赛里斯立她为“龙石岛公主”，把她当做王储培养"
+          },
+          {
+            "text": "七大王国女王",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "self-proclaimed after Viserys's death (S1E10 onward)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "自封七大王国女王。她是韦赛里斯·坦格利安一世国王和爱玛·艾林王后的女儿"
+          },
+          {
+            "text": "黑色女王",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "Chinese rendering taken from the S1E10 episode title \"The Black Queen\"; the page does not itself attach it to her (fandom lists \"The Black Queen\" as her AKA from S1E10)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳集數列表",
+            "source_quote": "黑色女王The Black Queen"
+          },
+          {
+            "text": "残忍的雷妮拉",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "S2E2 episode title \"Rhaenyra the Cruel\" (season 2)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳集數列表",
+            "source_quote": "残忍的雷妮拉Rhaenyra the Cruel"
+          },
+          {
+            "text": "The Realm's Delight",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "when she was young; show cites S1E3",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenyra_Targaryen",
+            "source_quote": "AKA = The Realm's Delight / The Prince That Was Promised / The Black Queen"
+          },
+          {
+            "text": "The Half-Year Queen",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book: later, after she is overthrown in King's Landing",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Rhaenyra_Targaryen",
+            "source_quote": "cheered as the Realm's Delight when she was young, and later called the Half-Year Queen"
+          },
+          {
+            "text": "The Black Queen",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "from S1E10 (after her coronation)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenyra_Targaryen",
+            "source_quote": "The Prince That Was Promised / The Black Queen / Rhaenyra the Cruel"
+          },
+          {
+            "text": "The Prince That Was Promised",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "cited to S1E8",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenyra_Targaryen",
+            "source_quote": "The Realm's Delight / The Prince That Was Promised"
+          },
+          {
+            "text": "Rhaenyra the Cruel",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 2 (S2E2)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenyra_Targaryen",
+            "source_quote": "The Black Queen / Rhaenyra the Cruel / Rhaenyra the Monstrous"
+          },
+          {
+            "text": "Rhaenyra the Monstrous",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 2 (S2E2)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenyra_Targaryen",
+            "source_quote": "Rhaenyra the Cruel / Rhaenyra the Monstrous"
+          },
+          {
+            "text": "The Whore of Dragonstone",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 2 (S2E4); also a book alias",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenyra_Targaryen",
+            "source_quote": "Rhaenyra the Monstrous / The Whore of Dragonstone / Rhaenyra the Pretender"
+          },
+          {
+            "text": "Rhaenyra the Pretender",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 2 (S2E6); also a book alias",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenyra_Targaryen",
+            "source_quote": "The Whore of Dragonstone / Rhaenyra the Pretender"
+          },
+          {
+            "text": "The Dragon Queen",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 3 (S3E1); also a book alias",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenyra_Targaryen",
+            "source_quote": "Rhaenyra the Pretender / The Dragon Queen / The Queen of Bastards"
+          },
+          {
+            "text": "The Queen of Bastards",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 3 (S3E4)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenyra_Targaryen",
+            "source_quote": "The Dragon Queen / The Queen of Bastards / The Queen of Dragons"
+          },
+          {
+            "text": "The Queen of Dragons",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 3 (S3E5)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenyra_Targaryen",
+            "source_quote": "The Queen of Bastards / The Queen of Dragons / Rhaenyra the Chosen"
+          },
+          {
+            "text": "Rhaenyra the Chosen",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 3 (S3E8)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenyra_Targaryen",
+            "source_quote": "The Queen of Dragons / Rhaenyra the Chosen"
+          },
+          {
+            "text": "King Maegor with teats",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book only: during her rule of King's Landing",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Rhaenyra_Targaryen",
+            "source_quote": "The whore of Dragonstone / King Maegor with teats / The Half-Year Queen"
+          },
+          {
+            "text": "The bitch queen",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book alias; timing not stated in the infobox",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Rhaenyra_Targaryen",
+            "source_quote": "The dragon queen / The bitch queen"
+          },
+          {
+            "text": "Rhaenyra of House Targaryen, the First of Her Name",
+            "lang": "en",
+            "kind": "full_name",
+            "applies_from": "after she claims the crown",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Rhaenyra_Targaryen",
+            "source_quote": "fullname = Rhaenyra of House Targaryen, the First of Her Name"
+          },
+          {
+            "text": "Princess of Dragonstone",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "from S1E1 (named heir)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenyra_Targaryen",
+            "source_quote": "Titles = Princess of Dragonstone"
+          },
+          {
+            "text": "Queen of the Andals and the Rhoynar and the First Men",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "claimant from S1E10",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenyra_Targaryen",
+            "source_quote": "Queen of the Andals and the Rhoynar and the First Men"
+          },
+          {
+            "text": "Lady of the Seven Kingdoms",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "claimant from S1E10",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenyra_Targaryen",
+            "source_quote": "Lady of the Seven Kingdoms"
+          }
+        ]
+      },
+      "match_terms": [
+        "王国之光",
+        "半载女王",
+        "半年女王",
+        "龙石岛婊子",
+        "长奶子的梅葛王",
+        "梅葛的奶子",
+        "龙石岛公主",
+        "七大王国女王",
+        "黑色女王",
+        "残忍的雷妮拉",
+        "The Realm's Delight",
+        "The Half-Year Queen",
+        "The Black Queen",
+        "The Prince That Was Promised",
+        "Rhaenyra the Cruel",
+        "Rhaenyra the Monstrous",
+        "The Whore of Dragonstone",
+        "Rhaenyra the Pretender",
+        "The Dragon Queen",
+        "The Queen of Bastards",
+        "The Queen of Dragons",
+        "Rhaenyra the Chosen",
+        "King Maegor with teats",
+        "The bitch queen",
+        "Princess of Dragonstone",
+        "Queen of the Andals and the Rhoynar and the First Men",
+        "Lady of the Seven Kingdoms"
+      ]
     },
     {
       "character_id": "daemon_targaryen",
@@ -319,10 +677,174 @@
             },
             "quote": "坦格利安王子 / 富有魅力的骑士和龙骑士"
           }
+        ],
+        "web": [
+          {
+            "text": "浪荡王子",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "from the start (character epithet; S1E2 episode title); fandom cites in-dialogue use only in S3E2",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "因其行为莫测而被称为“浪荡王子”"
+          },
+          {
+            "text": "游侠王子",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "book-wiki rendering of \"The Rogue Prince\" (also the novella title)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/戴蒙·坦格利安",
+            "source_quote": "Alias = 跳蚤窝之王 / 都城王子 / 游侠王子"
+          },
+          {
+            "text": "都城王子",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "while Commander of the City Watch (S1E1)",
+            "in_show": true,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/戴蒙·坦格利安",
+            "source_quote": "他被朋友们称作“都城王子”（Prince of the City）"
+          },
+          {
+            "text": "跳蚤窝之王",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "while Commander of the City Watch (show: S1E1 script only)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/戴蒙·坦格利安",
+            "source_quote": "平民则爱叫他为“跳蚤窝之王”（Lord Flea Bottom）"
+          },
+          {
+            "text": "狭海之王",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "after winning the Stepstones war (S1E3–E4); he gives up the crown in S1E4",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "后赢得战争，并被授予“狭海之王”的称号"
+          },
+          {
+            "text": "狭海与石阶列岛之王",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "book form: crowned during the Stepstones war",
+            "in_show": false,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/戴蒙·坦格利安",
+            "source_quote": "并加冕为“狭海与石阶列岛之王”（King of Stepstones and the Narrow Sea）"
+          },
+          {
+            "text": "戴蒙·坦格利安亲王",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "戴蒙·坦格利安亲王（Prince / King Consort Daemon Targaryen）"
+          },
+          {
+            "text": "The Rogue Prince",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "character epithet; fandom cites S3E2 for on-screen use (S1E2 is titled \"The Rogue Prince\")",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Daemon_Targaryen",
+            "source_quote": "AKA = Prince of the City / Lord of Flea Bottom / The Rogue Prince"
+          },
+          {
+            "text": "Prince of the City",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "S1E1 (while commanding the gold cloaks)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Daemon_Targaryen",
+            "source_quote": "AKA = Prince of the City"
+          },
+          {
+            "text": "Lord of Flea Bottom",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "S1E1 (cited to the script only)",
+            "in_show": "unknown",
+            "source_url": "https://gameofthrones.fandom.com/wiki/Daemon_Targaryen",
+            "source_quote": "Prince of the City / Lord of Flea Bottom"
+          },
+          {
+            "text": "Lord Flea Bottom",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book form of the above",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Daemon_Targaryen",
+            "source_quote": "Alias = Prince of the City / Lord Flea Bottom / The rogue prince"
+          },
+          {
+            "text": "King of the Narrow Sea",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "cited to S1E4; formerly",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Daemon_Targaryen",
+            "source_quote": "King of the Narrow Sea"
+          },
+          {
+            "text": "King of the Stepstones and the Narrow Sea",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "book form: during the Stepstones war",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Daemon_Targaryen",
+            "source_quote": "King of the Stepstones and the Narrow Sea"
+          },
+          {
+            "text": "Commander of the City Watch",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "S1E1; formerly afterwards",
+            "in_show": true,
+            "source_url": "https://awoiaf.westeros.org/index.php/Daemon_Targaryen",
+            "source_quote": "Commander of the City Watch / Master of coin / Master of laws"
+          },
+          {
+            "text": "King Consort",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "season 2 (S2E2), disputed",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Daemon_Targaryen",
+            "source_quote": "King Consort"
+          },
+          {
+            "text": "Prince Daemon",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://awoiaf.westeros.org/index.php/Daemon_Targaryen",
+            "source_quote": "Prince Daemon as commander of the gold cloaks"
+          }
         ]
       },
       "aliases": [
-        "戴蒙"
+        "戴蒙",
+        "戴蒙·坦格利安亲王",
+        "Prince Daemon"
+      ],
+      "match_terms": [
+        "浪荡王子",
+        "游侠王子",
+        "都城王子",
+        "跳蚤窝之王",
+        "狭海之王",
+        "狭海与石阶列岛之王",
+        "The Rogue Prince",
+        "Prince of the City",
+        "Lord of Flea Bottom",
+        "Lord Flea Bottom",
+        "King of the Narrow Sea",
+        "King of the Stepstones and the Narrow Sea",
+        "Commander of the City Watch",
+        "King Consort"
       ]
     },
     {
@@ -413,12 +935,16 @@
       "aliases": [
         "阿莉森",
         "阿莉森特",
-        "亚莉森"
+        "亚莉森",
+        "艾莉森",
+        "亚莉森·海塔尔",
+        "Queen Alicent Hightower"
       ],
       "names": {
         "transliterations": [
           "阿莉森特",
-          "亚莉森"
+          "亚莉森",
+          "艾莉森"
         ],
         "also_known_as": [
           {
@@ -438,8 +964,99 @@
           "t": 450.7,
           "srt_index": 39,
           "quote": "那个时候就快到了,阿莉森"
-        }
-      }
+        },
+        "web": [
+          {
+            "text": "亚莉森·海塔尔",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant, zh.wikipedia)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "亚莉森·海塔尔（Alicent Hightower；成年版由奥利维亚·库克饰演"
+          },
+          {
+            "text": "艾莉森",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant seen on the Chinese ASOIAF wiki)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/雷妮拉·坦格利安",
+            "source_quote": "相反她的继母艾莉森王后比她年长一倍，却依旧苗条迷人"
+          },
+          {
+            "text": "阿莉森王后",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "after marrying Viserys (S1E2–E3 onward)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "阿莉森王后的父亲，曾作为国王之手辅佐过"
+          },
+          {
+            "text": "太后",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "after Viserys's death (S1E9 onward; fandom cites S2E2 for \"Queen Dowager\")",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "韦赛里斯·坦格利安一世国王的第二任妻子，后成为七大王国太后"
+          },
+          {
+            "text": "The Queen in Chains",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book only: after Rhaenyra takes King's Landing (late in the Dance)",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Alicent_Hightower",
+            "source_quote": "Alias = The Queen in Chains"
+          },
+          {
+            "text": "Dowager Queen",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "after Viserys's death",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "Queen / Dowager Queen Alicent Hightower"
+          },
+          {
+            "text": "Queen Dowager",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "cited to S2E2",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Alicent_Hightower",
+            "source_quote": "Queen Dowager"
+          },
+          {
+            "text": "Queen Regent",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "season 2, formerly (cited to S2E5)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Alicent_Hightower",
+            "source_quote": "Titles = Queen Regent"
+          },
+          {
+            "text": "Queen Alicent Hightower",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "after marrying Viserys",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Alicent_Hightower",
+            "source_quote": "Queen Alicent Hightower is the second wife of King Viserys I Targaryen"
+          }
+        ]
+      },
+      "match_terms": [
+        "阿莉森王后",
+        "太后",
+        "The Queen in Chains",
+        "Dowager Queen",
+        "Queen Dowager",
+        "Queen Regent"
+      ]
     },
     {
       "character_id": "otto_hightower",
@@ -501,11 +1118,45 @@
             },
             "quote": "奥托爵士的事真令人遗憾"
           }
+        ],
+        "web": [
+          {
+            "text": "奥托·海塔尔爵士",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "奥托·海塔尔爵士（Ser Otto Hightower）阿莉森王后的父亲"
+          },
+          {
+            "text": "御前首相",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "alternative Chinese rendering of Hand of the King (book wiki)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/克里斯顿·科尔",
+            "source_quote": "国王不满他的外祖父兼御前首相奥托·海塔尔爵士无力对付黑党"
+          },
+          {
+            "text": "Ser Otto Hightower",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Otto_Hightower",
+            "source_quote": "Ser Otto Hightower was a knight of House Hightower"
+          }
         ]
       },
       "aliases": [
         "奥托",
-        "奥托爵士"
+        "奥托爵士",
+        "奥托·海塔尔爵士",
+        "Ser Otto Hightower"
+      ],
+      "match_terms": [
+        "御前首相"
       ]
     },
     {
@@ -551,7 +1202,9 @@
         }
       ],
       "names": {
-        "transliterations": [],
+        "transliterations": [
+          "科里斯"
+        ],
         "also_known_as": [
           {
             "text": "科利斯大人",
@@ -603,12 +1256,146 @@
             },
             "quote": "海蛇、潮汛之主、潮头岛伯爵"
           }
+        ],
+        "web": [
+          {
+            "text": "科利斯·瓦列利昂",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant, zh.wikipedia)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "科利斯·瓦列利昂（Corlys Velaryon；由史提夫·陶森特饰演）绰号“海蛇”"
+          },
+          {
+            "text": "科利斯·瓦列里昂",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant, zh.wikipedia show article)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "真实身份是科利斯·瓦列里昂的私生子"
+          },
+          {
+            "text": "科里斯",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant on the Chinese ASOIAF wiki)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/瓦列利安家族",
+            "source_quote": "科里斯伯爵最年长的侄子"
+          },
+          {
+            "text": "海蛇",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "from the start (show cites S1E2)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "绰号“海蛇”，潮头岛伯爵、瓦列利昂家族族长"
+          },
+          {
+            "text": "老海蛇",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "informal fan/recap usage (season 3 recap article)",
+            "in_show": "unknown",
+            "source_url": "https://c.m.163.com/news/a/L3ONIBTC0517MKRP.html",
+            "source_quote": "对面的77岁老海蛇表示对此毫无兴趣"
+          },
+          {
+            "text": "潮汐之主",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "Chinese rendering taken from the S1E8 episode title \"The Lord of the Tides\"; the page does not itself attach it to Corlys (fandom lists Lord of the Tides for him from S1E1)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳集數列表",
+            "source_quote": "潮汐之主The Lord of the Tides"
+          },
+          {
+            "text": "女王之手",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "season 2 (after Rhaenys's death; fandom cites S2E5)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "后来在雷妮拉·坦格利安女王领导的黑党会议中担任女王之手"
+          },
+          {
+            "text": "The Sea Snake",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "from the start (show cites S1E2)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Corlys_Velaryon",
+            "source_quote": "known as the Sea Snake, is the head of House Velaryon"
+          },
+          {
+            "text": "The Snake",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book only (cited to the aftermath of the Dance)",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Corlys_Velaryon",
+            "source_quote": "Alias = The Sea Snake / The Snake"
+          },
+          {
+            "text": "Lord admiral",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "formerly (cited to a behind-the-scenes video)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Corlys_Velaryon",
+            "source_quote": "Lord admiral"
+          },
+          {
+            "text": "Hand of the Queen",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "season 2 (S2E5)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Corlys_Velaryon",
+            "source_quote": "Hand of the Queen on the Black Council of Rhaenyra Targaryen"
+          },
+          {
+            "text": "Lord Regent",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "book only: after the Dance (regency of Aegon III)",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Corlys_Velaryon",
+            "source_quote": "Hand of the Queen / Lord Regent"
+          },
+          {
+            "text": "Lord Corlys Velaryon",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "科利斯·瓦列利安伯爵（Lord Corlys Velaryon）"
+          }
         ]
       },
       "aliases": [
         "科利斯",
         "科利斯大人",
-        "海蛇"
+        "海蛇",
+        "科里斯",
+        "科利斯·瓦列利昂",
+        "科利斯·瓦列里昂",
+        "Lord Corlys Velaryon"
+      ],
+      "match_terms": [
+        "海蛇",
+        "老海蛇",
+        "潮汐之主",
+        "女王之手",
+        "The Sea Snake",
+        "The Snake",
+        "Lord admiral",
+        "Hand of the Queen",
+        "Lord Regent"
       ]
     },
     {
@@ -647,7 +1434,10 @@
       "aliases": [
         "雷妮丝",
         "蕾妮丝",
-        "雷妮丝公主"
+        "雷妮丝公主",
+        "雷妮丝·瓦列利安",
+        "Rhaenys Velaryon",
+        "Princess Rhaenys Targaryen"
       ],
       "names": {
         "transliterations": [
@@ -671,8 +1461,79 @@
           "t": 2332.499,
           "srt_index": 378,
           "quote": "其妻雷妮丝坦格利安公主"
-        }
-      }
+        },
+        "web": [
+          {
+            "text": "无冕女王",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "from the start (after losing the Great Council of 101 AC; show S1E1)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "外号“无冕女王”，是韦赛里斯·坦格利安一世国王的堂姐"
+          },
+          {
+            "text": "雷妮丝·瓦列利安",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "married name, from the start (zh.wikipedia photo caption)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "夏娃·贝斯（雷妮丝·瓦列利安）"
+          },
+          {
+            "text": "雷妮丝公主",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "瓦列利安家族族长，雷妮丝公主的丈夫"
+          },
+          {
+            "text": "The Queen Who Never Was",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "from the start (S1E1)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenys_Targaryen_(daughter_of_Aemon)",
+            "source_quote": "AKA = The Queen Who Never Was / Rhaenys Velaryon"
+          },
+          {
+            "text": "Rhaenys Velaryon",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "married name; source episode not stated",
+            "in_show": "unknown",
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhaenys_Targaryen_(daughter_of_Aemon)",
+            "source_quote": "also known as Rhaenys Velaryon and the Queen Who Never Was"
+          },
+          {
+            "text": "Lady Velaryon",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "book alias, after her marriage to Corlys",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Rhaenys_Targaryen_(daughter_of_Aemon)",
+            "source_quote": "Alias = The Queen Who Never Was / Lady Velaryon"
+          },
+          {
+            "text": "Princess Rhaenys Targaryen",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "雷妮丝·坦格利安公主（Princess Rhaenys Targaryen）"
+          }
+        ]
+      },
+      "match_terms": [
+        "无冕女王",
+        "雷妮丝公主",
+        "The Queen Who Never Was",
+        "Lady Velaryon"
+      ]
     },
     {
       "character_id": "criston_cole",
@@ -713,7 +1574,7 @@
           "title_en": "Kingsguard Knight",
           "political_role_zh": "在王室婚宴上当众杀人，从公主守卫者跌入私愤暴徒",
           "alive": true,
-          "safe_summary_zh": "因雷妮拉拒绝私奔积压的羞愤在婚宴上爆发，对乔佛里·乔佛里施以致命暴打。",
+          "safe_summary_zh": "因雷妮拉拒绝私奔积压的羞愤在婚宴上爆发，对乔佛里·隆莫斯施以致命暴打。",
           "triggered_by_scene_id": "s034",
           "triggered_by_change": "moral_breakdown",
           "evidence_zh": "s661 deep_reading：御林铁卫在王室婚宴上当众杀人，礼法系统在仪式中心被碾过……克里斯顿本人也在这一帧黑化完成。",
@@ -774,12 +1635,76 @@
             },
             "quote": "你继续担任我的誓忠守卫者"
           }
+        ],
+        "web": [
+          {
+            "text": "拥王者",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "earned by crowning Aegon II (S1E9); fandom cites on-screen use in S2E4",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "用征服者伊耿的王冠为伊耿二世加冕，此举为他带来“拥王者”的称号"
+          },
+          {
+            "text": "克里斯顿·科尔爵士",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "克里斯顿·科尔爵士（Ser Criston Cole）"
+          },
+          {
+            "text": "Kingmaker",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "earned by crowning Aegon II; show cites S2E4",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Criston_Cole",
+            "source_quote": "also known as the Kingmaker, was a knight of House Cole"
+          },
+          {
+            "text": "Criston the Kingmaker",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book form; after crowning Aegon II",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Criston_Cole",
+            "source_quote": "Alias = Criston the Kingmaker / Kingmaker"
+          },
+          {
+            "text": "Lord Commander of the Kingsguard",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "show: S1E9",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Criston_Cole",
+            "source_quote": "Lord Commander of the Kingsguard"
+          },
+          {
+            "text": "Ser Criston Cole",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Criston_Cole",
+            "source_quote": "Ser Criston Cole, also known as the Kingmaker"
+          }
         ]
       },
       "aliases": [
         "克里斯顿",
         "克里斯顿爵士",
-        "克里斯顿科尔爵士"
+        "克里斯顿科尔爵士",
+        "克里斯顿·科尔爵士",
+        "Ser Criston Cole"
+      ],
+      "match_terms": [
+        "拥王者",
+        "Kingmaker",
+        "Criston the Kingmaker",
+        "Lord Commander of the Kingsguard"
       ]
     },
     {
@@ -837,12 +1762,96 @@
             },
             "quote": "碎骨人、莱昂诺的长子"
           }
+        ],
+        "web": [
+          {
+            "text": "哈尔温·史壮",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant, zh.wikipedia)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "哈尔温·史壮（Harwin Strong；由瑞恩·科尔饰演，第1季）绰号“断骨者”"
+          },
+          {
+            "text": "断骨者",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "from his introduction (show cites S1E3)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "绰号“断骨者”，都城守备队司令，号称七国之中最强壮的骑士"
+          },
+          {
+            "text": "骨断者",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "book: alternative form (Brokenbones)",
+            "in_show": false,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/哈尔温·斯壮",
+            "source_quote": "Alias = 断骨者（Breakbones） / 骨断者（Brokenbones）"
+          },
+          {
+            "text": "都城守备队队长",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "book: a captain of the City Watch",
+            "in_show": false,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/哈尔温·斯壮",
+            "source_quote": "Title = 爵士 / 都城守备队队长"
+          },
+          {
+            "text": "Breakbones",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "show cites S1E3",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Harwin_Strong",
+            "source_quote": "popularly called Breakbones, was a knight of House Strong"
+          },
+          {
+            "text": "Brokenbones",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book only alternative",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Harwin_Strong",
+            "source_quote": "Alias = Breakbones / Brokenbones"
+          },
+          {
+            "text": "Lord Commander of the City Watch",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "show (character guide); formerly",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Harwin_Strong",
+            "source_quote": "Lord Commander of the City Watch"
+          },
+          {
+            "text": "Ser Harwin Strong",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "show cites \"Ser\" from S1E4",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Harwin_Strong",
+            "source_quote": "Ser Harwin Strong, popularly called Breakbones"
+          }
         ]
       },
       "aliases": [
         "哈尔温",
         "哈尔温爵士",
-        "碎骨人"
+        "碎骨人",
+        "哈尔温·史壮",
+        "Ser Harwin Strong"
+      ],
+      "match_terms": [
+        "断骨者",
+        "骨断者",
+        "都城守备队队长",
+        "Breakbones",
+        "Brokenbones",
+        "Lord Commander of the City Watch"
       ]
     },
     {
@@ -909,12 +1918,136 @@
             },
             "quote": "拉里斯·斯壮，弯足，莱昂诺的次子"
           }
+        ],
+        "web": [
+          {
+            "text": "拉里斯·史壮",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant, zh.wikipedia)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "拉里斯·史壮（Larys Strong；由马修·尼德姆饰演）绰号“弯足”"
+          },
+          {
+            "text": "弯足",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "from his introduction (birth defect); fandom cites \"Larys Clubfoot\" on screen in S2E3",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "绰号“弯足”，红堡的告解师"
+          },
+          {
+            "text": "“弯腿”拉里斯",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "book-wiki rendering of Larys Clubfoot",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/拉里斯·斯壮",
+            "source_quote": "又称“弯腿”拉里斯，是韦赛里斯一世与伊耿二世统治时期的赫伦堡伯爵与情报总管"
+          },
+          {
+            "text": "“弯脚”拉里斯",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "zh.wikipedia House Targaryen article rendering",
+            "in_show": "unknown",
+            "source_url": "https://zh.wikipedia.org/zh-cn/坦格利安家族",
+            "source_quote": "绿党情报总管“弯脚”拉里斯·斯壮在民间造谣煽动"
+          },
+          {
+            "text": "告解师",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "show: Lord Confessor (fandom cites S1E9)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "红堡的告解师，后来在伊耿·坦格利安二世国王领导的御前会议中担任情报总管"
+          },
+          {
+            "text": "情报总管",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "season 2 (S2E3) in the show",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "后来在伊耿·坦格利安二世国王领导的御前会议中担任情报总管"
+          },
+          {
+            "text": "The Clubfoot",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "from his introduction (character guide)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Larys_Strong",
+            "source_quote": "called the Clubfoot due to his pronounced birth defect"
+          },
+          {
+            "text": "Larys Clubfoot",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "show cites S2E3",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Larys_Strong",
+            "source_quote": "AKA = The Clubfoot / Larys Clubfoot"
+          },
+          {
+            "text": "Larys the Clubfoot",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book form",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Larys_Strong",
+            "source_quote": "Alias = Larys the Clubfoot / Larys Clubfoot / The Clubfoot"
+          },
+          {
+            "text": "Lord Confessor",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "show cites S1E9",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Larys_Strong",
+            "source_quote": "Lord of Harrenhal / Lord Confessor"
+          },
+          {
+            "text": "Master of Whisperers",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "season 2 (S2E3)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Larys_Strong",
+            "source_quote": "Lord Confessor / Master of Whisperers"
+          },
+          {
+            "text": "Lord Larys Strong",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "after inheriting Harrenhal",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "拉里斯·史壮伯爵（Lord Larys Strong）"
+          }
         ]
       },
       "aliases": [
         "拉里斯",
         "拉里斯大人",
-        "弯足"
+        "弯足",
+        "拉里斯·史壮",
+        "Lord Larys Strong"
+      ],
+      "match_terms": [
+        "弯足",
+        "“弯腿”拉里斯",
+        "“弯脚”拉里斯",
+        "告解师",
+        "情报总管",
+        "The Clubfoot",
+        "Larys Clubfoot",
+        "Larys the Clubfoot",
+        "Lord Confessor",
+        "Master of Whisperers"
       ]
     },
     {
@@ -973,12 +2106,35 @@
             },
             "quote": "我想不出有谁比你更适合 / 担任国王之手一职"
           }
+        ],
+        "web": [
+          {
+            "text": "莱昂诺·史壮",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant, zh.wikipedia)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "莱昂诺·史壮（Lyonel Strong；由加文·斯派克（Gavin Spokes）饰演，第1季）"
+          },
+          {
+            "text": "Lord Lyonel Strong",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Lyonel_Strong",
+            "source_quote": "Lord Lyonel Strong was the Lord of Harrenhal"
+          }
         ]
       },
       "aliases": [
         "莱昂诺",
-        "莱昂诺大人"
-      ]
+        "莱昂诺大人",
+        "莱昂诺·史壮",
+        "Lord Lyonel Strong"
+      ],
+      "match_terms": []
     },
     {
       "character_id": "mysaria",
@@ -1020,6 +2176,109 @@
           "alive": true,
           "safe_summary_zh": "S03E01 中与雷妮拉同处龙石岛封闭空间，功能上补足信息、安抚和现实判断。"
         }
+      ],
+      "names": {
+        "transliterations": [
+          "弥赛丽亚",
+          "梅莎丽亚"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "弥赛丽亚",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant, zh.wikipedia character list)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "弥赛丽亚（Mysaria；由水野索诺亚饰演）绰号“白虫”"
+          },
+          {
+            "text": "梅莎丽亚",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant, zh.wikipedia show article and NetEase recap)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "水野索诺亚 饰演 梅莎丽亚（Mysaria）"
+          },
+          {
+            "text": "白虫",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "after leaving Daemon and building her spy network in King's Landing (show cites S1E4)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "绰号“白虫”，来自远东夷地的前妓院舞女"
+          },
+          {
+            "text": "The White Worm",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "show cites S1E4",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Mysaria",
+            "source_quote": "Under the alias of the White Worm, she leads a network of spies"
+          },
+          {
+            "text": "Misery",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book alias (\"Misery, the White Worm\")",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Mysaria",
+            "source_quote": "Alias = Misery, the White Worm / Lady Misery / Lady Mysaria"
+          },
+          {
+            "text": "Lady Misery",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book: during Rhaenyra's rule (late in the Dance)",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Mysaria",
+            "source_quote": "Mysaria, also called Lady Misery, was a dancer from Lys"
+          },
+          {
+            "text": "Lady Mysaria",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "book: during Rhaenyra's rule",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Mysaria",
+            "source_quote": "Lady Misery / Lady Mysaria"
+          },
+          {
+            "text": "Lady Mysaria of Dragonstone",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "S1E2 (Daemon's false betrothal announcement)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Mysaria",
+            "source_quote": "AKA = Lady Mysaria of Dragonstone / The White Worm"
+          },
+          {
+            "text": "Mistress of Whisperers",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "season 3 in the show (S3E3; formerly by S3E8); unofficial in the book",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Mysaria",
+            "source_quote": "She later becomes the Mistress of Whisperers of Queen Rhaenyra Targaryen"
+          }
+        ]
+      },
+      "aliases": [
+        "弥赛丽亚",
+        "梅莎丽亚",
+        "Lady Mysaria",
+        "Lady Mysaria of Dragonstone"
+      ],
+      "match_terms": [
+        "白虫",
+        "The White Worm",
+        "Misery",
+        "Lady Misery",
+        "Mistress of Whisperers"
       ]
     },
     {
@@ -1063,6 +2322,116 @@
           "alive": true,
           "safe_summary_zh": "S03E01 中以信使身份隐藏行踪，被守卫识破后成为绿党追查焦点。"
         }
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "伊耿·坦格利安二世",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "as king (from S1E9); name-order variant",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "伊耿·坦格利安二世（Aegon II Targaryen；成年版由汤姆·格林-卡尼饰演"
+          },
+          {
+            "text": "伊耿·坦格利安王子",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "before his coronation (S1E3–E9)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "伊耿·坦格利安王子（Prince Aegon Targaryen）／伊耿·坦格利安二世国王"
+          },
+          {
+            "text": "大伊耿",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "to distinguish him from his same-named nephew (after Rhaenyra's son Aegon is born)",
+            "in_show": "unknown",
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "为与同名的外甥相区别因此也称“大伊耿”（Aegon the Elder）"
+          },
+          {
+            "text": "成年伊耿",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "book: used in Gyldayn's history",
+            "in_show": false,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/伊耿·坦格利安二世",
+            "source_quote": "伊耿二世被称为“成年伊耿”（Aegon the Elder）"
+          },
+          {
+            "text": "篡夺者伊耿",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "used by the blacks during the Dance (show cites S2E2 for the English form)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/伊耿·坦格利安二世",
+            "source_quote": "敌对的黑党在血龙狂舞期间称他作“篡夺者伊耿”（Aegon the Usurper）"
+          },
+          {
+            "text": "Aegon the Elder",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book: to distinguish him from Aegon the Younger",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Aegon_II_Targaryen",
+            "source_quote": "Aegon II Targaryen, also known as Aegon the Elder"
+          },
+          {
+            "text": "Aegon the Usurper",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 2 (S2E2); used by the blacks",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Aegon_II_Targaryen",
+            "source_quote": "AKA = Aegon the Magnanimous / Aegon the Usurper"
+          },
+          {
+            "text": "Aegon the Magnanimous",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 2 (S2E1)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Aegon_II_Targaryen",
+            "source_quote": "AKA = Aegon the Magnanimous"
+          },
+          {
+            "text": "Aegon Targaryen the Second of His Name",
+            "lang": "en",
+            "kind": "full_name",
+            "applies_from": "as king",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Aegon_II_Targaryen",
+            "source_quote": "fullname = Aegon Targaryen the Second of His Name"
+          },
+          {
+            "text": "Prince Aegon Targaryen",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "before his coronation",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "Prince Aegon Targaryen"
+          }
+        ]
+      },
+      "aliases": [
+        "伊耿·坦格利安二世",
+        "伊耿·坦格利安王子",
+        "Aegon Targaryen the Second of His Name",
+        "Prince Aegon Targaryen"
+      ],
+      "match_terms": [
+        "大伊耿",
+        "成年伊耿",
+        "篡夺者伊耿",
+        "Aegon the Elder",
+        "Aegon the Usurper",
+        "Aegon the Magnanimous"
       ]
     },
     {
@@ -1106,6 +2475,109 @@
           "alive": true,
           "safe_summary_zh": "S03E01 中围绕伊耿失踪展开追查，其龙瓦格哈尔成为众人等待或畏惧的力量。"
         }
+      ],
+      "names": {
+        "transliterations": [
+          "伊蒙德"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "伊蒙德·坦格利安",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (standard spelling on zh.wikipedia and the Chinese ASOIAF wiki)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "伊蒙德·坦格利安（Aemond Targaryen；成年版由伊旺·米切尔饰演"
+          },
+          {
+            "text": "独眼伊蒙德",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "after losing his eye (S1E7); fandom cites on-screen use in S2E5",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "又被称为“独眼伊蒙德”，是韦赛里斯·坦格利安一世国王和亚莉森·海塔尔王后的次子"
+          },
+          {
+            "text": "弑亲者伊蒙德",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "after killing Lucerys (S1E10); fandom cites on-screen use in S3E5",
+            "in_show": true,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/伊蒙德·坦格利安",
+            "source_quote": "或“弑亲者伊蒙德”（Aemond the Kinslayer）是历史上一位坦格利安家族成员"
+          },
+          {
+            "text": "摄政王",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "season 2: while Aegon II recovers after Rook's Rest (S2E5)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "伊蒙德则在他康复期间被委任为摄政王"
+          },
+          {
+            "text": "伊蒙德·坦格利安王子",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "from his introduction",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "伊蒙德·坦格利安王子（Prince Aemond Targaryen）"
+          },
+          {
+            "text": "Aemond One-Eye",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "after losing his eye; show cites S2E5",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Aemond_Targaryen",
+            "source_quote": "also known as Aemond One-Eye, is the second son and third child of King Viserys I"
+          },
+          {
+            "text": "Aemond the Kinslayer",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "after killing Lucerys; show cites S3E5",
+            "in_show": true,
+            "source_url": "https://awoiaf.westeros.org/index.php/Aemond_Targaryen",
+            "source_quote": "and later as Aemond the Kinslayer, was a member of House Targaryen"
+          },
+          {
+            "text": "Prince Regent",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "season 2 (S2E5); nominally as of S3E2",
+            "in_show": true,
+            "source_url": "https://awoiaf.westeros.org/index.php/Aemond_Targaryen",
+            "source_quote": "Protector of the Realm / Prince Regent"
+          },
+          {
+            "text": "Prince Aemond Targaryen",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from his introduction",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Aemond_Targaryen",
+            "source_quote": "Prince Aemond Targaryen, also known as Aemond One-Eye"
+          }
+        ]
+      },
+      "aliases": [
+        "伊蒙德",
+        "伊蒙德·坦格利安",
+        "伊蒙德·坦格利安王子",
+        "Prince Aemond Targaryen"
+      ],
+      "match_terms": [
+        "独眼伊蒙德",
+        "弑亲者伊蒙德",
+        "摄政王",
+        "Aemond One-Eye",
+        "Aemond the Kinslayer",
+        "Prince Regent"
       ]
     },
     {
@@ -1149,6 +2621,69 @@
           "alive": true,
           "safe_summary_zh": "S03E01 中处于绿党宫廷线，与阿莉森共同承受战争阴影。"
         }
+      ],
+      "names": {
+        "transliterations": [
+          "海伦娜"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "海伦娜·坦格利安",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (standard spelling on zh.wikipedia and the Chinese ASOIAF wiki)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "海伦娜·坦格利安（Helaena Targaryen；成年版由菲娅·萨班饰演"
+          },
+          {
+            "text": "海伦娜·坦格利安公主",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "before Aegon II's coronation",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "海伦娜·坦格利安公主／王后（Princess / Queen Helaena Targaryen）"
+          },
+          {
+            "text": "海伦娜·坦格利安王后",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "after Aegon II's coronation (S1E9)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "海伦娜·坦格利安王后"
+          },
+          {
+            "text": "Queen Helaena Targaryen",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "after Aegon II's coronation (S1E9)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Helaena_Targaryen",
+            "source_quote": "Queen Helaena Targaryen was the daughter of King Viserys I Targaryen"
+          },
+          {
+            "text": "Queen Consort",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "S1E9",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Helaena_Targaryen",
+            "source_quote": "Queen Consort"
+          }
+        ]
+      },
+      "aliases": [
+        "海伦娜",
+        "海伦娜·坦格利安",
+        "海伦娜·坦格利安公主",
+        "海伦娜·坦格利安王后",
+        "Queen Helaena Targaryen"
+      ],
+      "match_terms": [
+        "Queen Consort"
       ]
     },
     {
@@ -1161,7 +2696,69 @@
         "dragon"
       ],
       "actor_versions": [],
-      "state_timeline": []
+      "state_timeline": [],
+      "names": {
+        "transliterations": [
+          "科拉克休"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "科拉克休",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "驾驭的龙是“嗜血巨虫”科拉克休（\"Blood Wyrm\" Caraxes）"
+          },
+          {
+            "text": "嗜血巨虫",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "from the start (epithet predates the series)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "又名“嗜血巨虫”（\"Blood Wyrm\"），一条拥有血红色鳞片的成年公龙，由戴蒙·坦格利安亲王骑乘"
+          },
+          {
+            "text": "血虫",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "from the start (epithet predates the series)",
+            "in_show": true,
+            "source_url": "https://baike.baidu.com/item/科拉克休",
+            "source_quote": "是一只被称作“血虫”的精瘦红龙，拥有庞大的体型和丰富的战斗经历，也被称为“嗜血巨虫”"
+          },
+          {
+            "text": "The Blood Wyrm",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "from the start; AWOIAF says the Dragonkeepers nicknamed him so when he was young, under his first rider Aemon",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Caraxes",
+            "source_quote": "AKA = The Blood Wyrm{{Guideref|Caraxes}} ... he is known as the Blood Wyrm for his red scales."
+          },
+          {
+            "text": "Karakses",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start (High Valyrian form of the name)",
+            "in_show": "unknown",
+            "source_url": "https://gameofthrones.fandom.com/wiki/Caraxes",
+            "source_quote": "Caraxes{{Note|High Valyrian: Karakses}}"
+          }
+        ]
+      },
+      "aliases": [
+        "科拉克休",
+        "Karakses"
+      ],
+      "match_terms": [
+        "嗜血巨虫",
+        "血虫",
+        "The Blood Wyrm"
+      ]
     },
     {
       "character_id": "syrax",
@@ -1173,7 +2770,38 @@
         "dragon"
       ],
       "actor_versions": [],
-      "state_timeline": []
+      "state_timeline": [],
+      "names": {
+        "transliterations": [
+          "叙拉克斯"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "叙拉克斯",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "她是一名驭龙者，驾驭的龙是叙拉克斯（Syrax）"
+          },
+          {
+            "text": "Syraks",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start (High Valyrian form of the name)",
+            "in_show": "unknown",
+            "source_url": "https://gameofthrones.fandom.com/wiki/Syrax",
+            "source_quote": "Syrax{{Note|High Valyrian: Syraks}}"
+          }
+        ]
+      },
+      "aliases": [
+        "叙拉克斯",
+        "Syraks"
+      ],
+      "match_terms": []
     },
     {
       "character_id": "vhagar",
@@ -1185,12 +2813,52 @@
         "dragon"
       ],
       "actor_versions": [],
-      "state_timeline": []
+      "state_timeline": [],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "众龙女王",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "unknown",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "又名“众龙女王”（\"Queen of All Dragons\"），一条拥有深翡翠鳞片的古老母龙"
+          },
+          {
+            "text": "Queen of All Dragons",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "unknown",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Vhagar",
+            "source_quote": "Vhagar, called the Queen of All Dragons, is the dragon ridden by Visenya Targaryen during Aegon's Conquest."
+          },
+          {
+            "text": "Vagar",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start (High Valyrian form of the name)",
+            "in_show": "unknown",
+            "source_url": "https://gameofthrones.fandom.com/wiki/Vhagar",
+            "source_quote": "Vhagar,{{Note|High Valyrian: Vagar}}"
+          }
+        ]
+      },
+      "aliases": [
+        "Vagar"
+      ],
+      "match_terms": [
+        "众龙女王",
+        "Queen of All Dragons"
+      ]
     },
     {
       "character_id": "meleys",
       "canonical_name": "Meleys",
-      "display_name_zh": "梅蕾斯",
+      "display_name_zh": "梅丽亚斯",
       "short_identity_zh": "红色女王，雷妮丝的龙",
       "house": "dragon",
       "tags": [
@@ -1199,22 +2867,64 @@
       "actor_versions": [],
       "state_timeline": [],
       "names": {
-        "transliterations": [],
-        "also_known_as": [
+        "transliterations": [
+          "梅蕾斯",
+          "梅里亚斯"
+        ],
+        "also_known_as": [],
+        "standard_evidence": {
+          "episode": "S01E05",
+          "source": "on_screen_text",
+          "t": 2177.813,
+          "quote": "梅丽亚斯——雷妮丝的龙"
+        },
+        "web": [
           {
-            "text": "梅丽亚斯",
-            "kind": "译名",
-            "source": "on_screen_text",
-            "first_at": {
-              "episode": "S01E05",
-              "t": 2177.813
-            },
-            "quote": "梅丽亚斯——雷妮丝的龙"
+            "text": "梅里亚斯",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "from the start",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/梅丽亚斯",
+            "source_quote": "雷妮丝骑在梅里亚斯的背上"
+          },
+          {
+            "text": "红女王",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "from the start (named for her scarlet scales)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "又名“红女王”（\"Red Queen\"），一条拥有猩红色鳞片的成年母龙"
+          },
+          {
+            "text": "The Red Queen",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Meleys",
+            "source_quote": "AKA = The Red Queen{{Guideref|Meleys}} ... Meleys, called the Red Queen, was a dragon of House Targaryen"
+          },
+          {
+            "text": "Meles",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start (High Valyrian form of the name)",
+            "in_show": "unknown",
+            "source_url": "https://gameofthrones.fandom.com/wiki/Meleys",
+            "source_quote": "Meleys,{{Note|High Valyrian: Meles}}"
           }
         ]
       },
       "aliases": [
-        "梅丽亚斯"
+        "梅蕾斯",
+        "梅里亚斯",
+        "Meles"
+      ],
+      "match_terms": [
+        "红女王",
+        "The Red Queen"
       ]
     },
     {
@@ -1227,7 +2937,90 @@
         "dragon"
       ],
       "actor_versions": [],
-      "state_timeline": []
+      "state_timeline": [],
+      "names": {
+        "transliterations": [
+          "阳炎",
+          "太阳火"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "阳炎",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "驾驭的龙是“金亮的”阳炎（Sunfyre the Golden）"
+          },
+          {
+            "text": "太阳火",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "from the start",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/月舞",
+            "source_quote": "相对太阳火的庞大和笨重，月舞的轻快带来了一定的优势"
+          },
+          {
+            "text": "金亮的阳炎",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "又名“金亮的阳炎”（\"Sunfyre the Golden\"），一条拥有金色鳞片的年轻公龙"
+          },
+          {
+            "text": "伊耿国王的荣耀",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "unknown (book alias)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/阳炎",
+            "source_quote": "Alias = “金亮的”阳炎<br>伊耿国王的荣耀"
+          },
+          {
+            "text": "Sunfyre the Golden",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Sunfyre",
+            "source_quote": "Sunfyre, also known as Sunfyre the Golden, is a dragon bred by House Targaryen."
+          },
+          {
+            "text": "King Aegon's glory",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "unknown (book alias)",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Sunfyre",
+            "source_quote": "Alias = Sunfyre the Golden<br>King Aegon's glory"
+          },
+          {
+            "text": "Vēsperzys",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start (High Valyrian form of the name)",
+            "in_show": "unknown",
+            "source_url": "https://gameofthrones.fandom.com/wiki/Sunfyre",
+            "source_quote": "High Valyrian: {{HV|Sun}}{{HV|Fire}} Vēsperzys"
+          }
+        ]
+      },
+      "aliases": [
+        "阳炎",
+        "太阳火",
+        "Vēsperzys"
+      ],
+      "match_terms": [
+        "金亮的阳炎",
+        "伊耿国王的荣耀",
+        "Sunfyre the Golden",
+        "King Aegon's glory"
+      ]
     },
     {
       "character_id": "dreamfyre",
@@ -1239,12 +3032,31 @@
         "dragon"
       ],
       "actor_versions": [],
-      "state_timeline": []
+      "state_timeline": [],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "Ēdrurzys",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start (High Valyrian form of the name)",
+            "in_show": "unknown",
+            "source_url": "https://gameofthrones.fandom.com/wiki/Dreamfyre",
+            "source_quote": "Dreamfyre{{Note|High Valyrian: Ēdrurzys}} is a dragon bred by House Targaryen."
+          }
+        ]
+      },
+      "aliases": [
+        "Ēdrurzys"
+      ],
+      "match_terms": []
     },
     {
       "character_id": "seasmoke",
       "canonical_name": "Seasmoke",
-      "display_name_zh": "海雾",
+      "display_name_zh": "海烟",
       "short_identity_zh": "银灰色，劳琳诺的龙",
       "house": "dragon",
       "tags": [
@@ -1253,23 +3065,33 @@
       "actor_versions": [],
       "state_timeline": [],
       "names": {
-        "transliterations": [],
-        "also_known_as": [
+        "transliterations": [
+          "海雾"
+        ],
+        "also_known_as": [],
+        "standard_evidence": {
+          "episode": "S01E05",
+          "source": "on_screen_text",
+          "t": 2177.813,
+          "quote": "海烟——兰尼诺的龙"
+        },
+        "web": [
           {
-            "text": "海烟",
-            "kind": "译名",
-            "source": "on_screen_text",
-            "first_at": {
-              "episode": "S01E05",
-              "t": 2177.813
-            },
-            "quote": "海烟——兰尼诺的龙"
+            "text": "Embrōrbar",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start (High Valyrian form of the name)",
+            "in_show": "unknown",
+            "source_url": "https://gameofthrones.fandom.com/wiki/Seasmoke",
+            "source_quote": "Seasmoke{{Note|High Valyrian: Embrōrbar}} is a dragon bred by House Targaryen."
           }
         ]
       },
       "aliases": [
-        "海烟"
-      ]
+        "海雾",
+        "Embrōrbar"
+      ],
+      "match_terms": []
     },
     {
       "character_id": "laenor_velaryon",
@@ -1299,7 +3121,7 @@
           "to": "S01E04",
           "title_zh": "潮头岛继承人",
           "alive": true,
-          "safe_summary_zh": "瓦列利安家族继承人，与情人乔佛里·乔佛里维持秘密关系。"
+          "safe_summary_zh": "瓦列利安家族继承人，与情人乔佛里·隆莫斯维持秘密关系。"
         },
         {
           "from": "S01E05",
@@ -1319,11 +3141,17 @@
       "aliases": [
         "兰尼诺",
         "莱诺",
-        "兰尼诺爵士"
+        "兰尼诺爵士",
+        "兰诺",
+        "兰诺·瓦列利昂",
+        "兰诺·瓦列利安",
+        "兰诺·瓦列利昂爵士",
+        "Ser Laenor Velaryon"
       ],
       "names": {
         "transliterations": [
-          "莱诺"
+          "莱诺",
+          "兰诺"
         ],
         "also_known_as": [
           {
@@ -1363,8 +3191,58 @@
           "t": 2336.336,
           "srt_index": 379,
           "quote": "及他们的儿子和继承人 / 兰尼诺瓦列利安爵士"
-        }
-      }
+        },
+        "web": [
+          {
+            "text": "兰诺·瓦列利昂",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant, zh.wikipedia character list)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "兰诺·瓦列利昂（Laenor Velaryon；成年版由约翰·马克米连"
+          },
+          {
+            "text": "兰诺·瓦列利安",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant, zh.wikipedia show article)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "雷妮拉公主与兰诺·瓦列利安的长子"
+          },
+          {
+            "text": "兰诺·瓦列利昂爵士",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "as an adult knight (show cites \"Ser\" from S1E4)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "兰诺·瓦列利昂爵士和后来的叔叔戴蒙·坦格利安亲王的妻子"
+          },
+          {
+            "text": "Ser Laenor Velaryon",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "show cites \"Ser\" from S1E4",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Laenor_Velaryon",
+            "source_quote": "Ser Laenor Velaryon is the son and first-born child of Lord Corlys Velaryon"
+          },
+          {
+            "text": "Prince consort",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "after marrying Rhaenyra (S1E5); formerly",
+            "in_show": true,
+            "source_url": "https://awoiaf.westeros.org/index.php/Laenor_Velaryon",
+            "source_quote": "Title = Ser / Prince consort"
+          }
+        ]
+      },
+      "match_terms": [
+        "Prince consort"
+      ]
     },
     {
       "character_id": "joffrey_lonmouth",
@@ -1414,15 +3292,14 @@
         "乔佛里",
         "隆莫斯",
         "乔弗里",
-        "朗茅斯",
         "乔佛里爵士",
         "乔佛里隆莫斯爵士",
-        "热吻骑士"
+        "热吻骑士",
+        "Ser Joffrey Lonmouth"
       ],
       "names": {
         "transliterations": [
-          "乔弗里",
-          "朗茅斯"
+          "乔弗里"
         ],
         "also_known_as": [
           {
@@ -1462,8 +3339,41 @@
           "t": 3086.961,
           "srt_index": 464,
           "quote": "我是乔佛里隆莫斯爵士"
-        }
-      }
+        },
+        "web": [
+          {
+            "text": "热吻骑士",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "from his introduction (S1E5)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "人称“热吻骑士”，瓦列利昂家族的剑之誓言"
+          },
+          {
+            "text": "The Knight of Kisses",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "from his introduction (S1E5)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Joffrey_Lonmouth",
+            "source_quote": "called the Knight of Kisses, was a knight of House Lonmouth"
+          },
+          {
+            "text": "Ser Joffrey Lonmouth",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "S1E5",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Joffrey_Lonmouth",
+            "source_quote": "Ser Joffrey Lonmouth, called the Knight of Kisses"
+          }
+        ]
+      },
+      "match_terms": [
+        "热吻骑士",
+        "The Knight of Kisses"
+      ]
     },
     {
       "character_id": "rhea_royce",
@@ -1513,7 +3423,9 @@
         "雷娅夫人",
         "瑞亚",
         "蕾雅",
-        "雷娅罗伊斯夫人"
+        "雷娅罗伊斯夫人",
+        "雷娅·罗伊斯夫人",
+        "Lady Rhea Royce"
       ],
       "names": {
         "transliterations": [
@@ -1548,8 +3460,80 @@
           "t": 879.462,
           "srt_index": 105,
           "quote": "雷娅罗伊斯夫人过世了"
-        }
-      }
+        },
+        "web": [
+          {
+            "text": "青铜贱人",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "Daemon's insult for her, from the start (show: S1E1)",
+            "in_show": true,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/雷娅·罗伊斯",
+            "source_quote": "他嘲笑罗伊斯家族古老的青铜铠甲，称她为青铜贱人"
+          },
+          {
+            "text": "符石城夫人",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "book: Lady of Runestone, from the start",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/雷娅·罗伊斯",
+            "source_quote": "是符石城夫人。她是戴蒙·坦格利安的第一任妻子"
+          },
+          {
+            "text": "符石城继承人",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "show: heir to Runestone, from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "符石城继承人，与戴蒙·坦格利安亲王分居的第一任妻子"
+          },
+          {
+            "text": "雷娅·罗伊斯夫人",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "雷娅·罗伊斯夫人的堂哥"
+          },
+          {
+            "text": "Bronze bitch",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "Daemon's insult, S1E1",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhea_Royce",
+            "source_quote": "AKA = Bronze bitch"
+          },
+          {
+            "text": "Lady of Runestone",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "book: from the start",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Rhea_Royce",
+            "source_quote": "Rhea Royce was the Lady of Runestone and the head of House Royce"
+          },
+          {
+            "text": "Lady Rhea Royce",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start (S1E1)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Rhea_Royce",
+            "source_quote": "Lady Rhea Royce was a member of House Royce and heir to Runestone"
+          }
+        ]
+      },
+      "match_terms": [
+        "青铜贱人",
+        "符石城夫人",
+        "符石城继承人",
+        "Bronze bitch",
+        "Lady of Runestone"
+      ]
     },
     {
       "character_id": "jacaerys_velaryon",
@@ -1583,6 +3567,116 @@
           "alive": true,
           "safe_summary_zh": "雷妮拉的长子，骑乘沃马克斯。在 S03E01 中阻止雷妮拉亲征，又在喉道海战中参战。"
         }
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "杰卡里斯·瓦列利昂",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "她为第一任丈夫兰诺生下杰卡里斯·瓦列利昂王子、路斯里斯·瓦列利昂王子和乔佛里·瓦列利昂王子"
+          },
+          {
+            "text": "小杰",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "from his first appearance (childhood pet name; show wiki cites season 1 episode 6)",
+            "in_show": true,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/杰卡里斯·瓦列利安",
+            "source_quote": "杰卡里斯·瓦列利安王子，小名小杰，是雷妮拉·坦格利安公主与她的第一任丈夫兰尼诺·瓦列利安的第一个孩子"
+          },
+          {
+            "text": "Jace",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 1 episode 6 (ref HOTD106)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Jacaerys_Velaryon",
+            "source_quote": "AKA = Jace{{Ref|HOTD106}}<br>Jacaerys Targaryen{{Ref|HOTD106}}<br>Lord Strong{{Ref|HOTD107}}"
+          },
+          {
+            "text": "Jacaerys \"Jace\" Velaryon",
+            "lang": "en",
+            "kind": "full_name",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "杰卡里斯·“小杰”·瓦列利昂（Jacaerys \"Jace\" Velaryon；"
+          },
+          {
+            "text": "Jacaerys Targaryen",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "season 1 (refs HOTD105/106): the name he is expected to take on acceding to the throne",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Jacaerys_Velaryon",
+            "source_quote": "Jacaerys is expected to take the name \"Jacaerys Targaryen\" upon acceding to the throne."
+          },
+          {
+            "text": "Lord Strong",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 1 episode 7 (ref HOTD107); taunt about his rumoured parentage",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Jacaerys_Velaryon",
+            "source_quote": "AKA = Jace{{Ref|HOTD106}}<br>Jacaerys Targaryen{{Ref|HOTD106}}<br>Lord Strong{{Ref|HOTD107}}"
+          },
+          {
+            "text": "Jacaerys \"Strong\"",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "unknown (book alias, Fire & Blood 'The Red Dragon and the Gold')",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Jacaerys_Velaryon",
+            "source_quote": "Alias = Jace<br>Jacaerys \"Strong\""
+          },
+          {
+            "text": "龙石岛亲王",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "when Rhaenyra is crowned queen at the start of the Dance (book)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/杰卡里斯·瓦列利安",
+            "source_quote": "当雷妮拉加冕为女王时，她封杰卡里斯为龙石岛亲王和铁王座的继承人"
+          },
+          {
+            "text": "Prince",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "season 1 episode 6 (ref HOTD106)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Jacaerys_Velaryon",
+            "source_quote": "Titles = Prince{{Ref|HOTD106}}"
+          },
+          {
+            "text": "Jakaerys Velarion",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start (High Valyrian form of the name)",
+            "in_show": "unknown",
+            "source_url": "https://gameofthrones.fandom.com/wiki/Jacaerys_Velaryon",
+            "source_quote": "Prince Jacaerys Velaryon,{{Note|High Valyrian: Jakaerys Velarion}} nicknamed Jace"
+          }
+        ]
+      },
+      "aliases": [
+        "杰卡里斯·瓦列利昂",
+        "Jacaerys \"Jace\" Velaryon",
+        "Jacaerys Targaryen",
+        "Jakaerys Velarion"
+      ],
+      "match_terms": [
+        "小杰",
+        "Jace",
+        "Lord Strong",
+        "Jacaerys \"Strong\"",
+        "龙石岛亲王",
+        "Prince"
       ]
     },
     {
@@ -1591,7 +3685,11 @@
       "display_name_zh": "贝妮拉·坦格利安",
       "aliases": [
         "贝拉",
-        "Baela"
+        "Baela",
+        "贝菈",
+        "贝拉·坦格利安",
+        "Baela Velaryon",
+        "Baelā Targārien"
       ],
       "short_identity_zh": "戴蒙之女，龙骑士",
       "house": "Targaryen",
@@ -1621,6 +3719,63 @@
           "alive": true,
           "safe_summary_zh": "戴蒙的女儿，骑乘月舞。在 S03E01 喉道海战中支援科利斯舰队。"
         }
+      ],
+      "names": {
+        "transliterations": [
+          "贝拉",
+          "贝菈"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "贝拉·坦格利安",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "贝拉·坦格利安（Baela Targaryen；年轻版由贝瑟妮·安东尼亚饰演"
+          },
+          {
+            "text": "贝菈",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://baike.baidu.com/item/偷羊贼",
+            "source_quote": "攻击了包括友军在内的目标，并追击贝菈与杰卡里斯，间接导致杰卡里斯战死"
+          },
+          {
+            "text": "Baela Velaryon",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "after the Dance, under the regency of Aegon III (book, Fire & Blood 'Under the Regents')",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Baela_Targaryen",
+            "source_quote": "Lady Baela Targaryen, also known as Baela Velaryon, was a daughter of Prince Daemon Targaryen and Lady Laena Velaryon."
+          },
+          {
+            "text": "贝拉·坦格利安小姐",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "他的第二任妻子兰娜为他生下贝拉·坦格利安小姐和雷娜·坦格利安小姐"
+          },
+          {
+            "text": "Baelā Targārien",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start (High Valyrian form of the name)",
+            "in_show": "unknown",
+            "source_url": "https://gameofthrones.fandom.com/wiki/Baela_Targaryen",
+            "source_quote": "Lady Baela Targaryen{{Note|High Valyrian: Baelā Targārien}} is the eldest daughter of Daemon Targaryen and Laena Velaryon."
+          }
+        ]
+      },
+      "match_terms": [
+        "贝拉·坦格利安小姐"
       ]
     },
     {
@@ -1655,6 +3810,88 @@
           "alive": true,
           "safe_summary_zh": "戴蒙的女儿。S03E01 中在雾谷尝试驯服偷羊贼，并在后段参与海战。"
         }
+      ],
+      "names": {
+        "transliterations": [
+          "雷娜"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "雷娜·坦格利安",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "雷娜·坦格利安（Rhaena Targaryen；年轻版由菲比·坎贝尔"
+          },
+          {
+            "text": "雷娜",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "from the start",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/雷妮亚·坦格利安(戴蒙之女)",
+            "source_quote": "雷妮亚·坦格利安，又譯雷娜，是历史上一位坦格利安家族成员"
+          },
+          {
+            "text": "潘托斯的雷妮亚",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "unknown (book alias; she was born in Pentos)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/雷妮亚·坦格利安(戴蒙之女)",
+            "source_quote": "她又称为“潘托斯的雷妮亚”（Rhaena of Pentos）"
+          },
+          {
+            "text": "Rhaena of Pentos",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "unknown (book alias, Fire & Blood 'The Red Dragon and the Gold')",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Rhaena_Targaryen_(daughter_of_Daemon)",
+            "source_quote": "Lady Rhaena Targaryen, also known as Rhaena of Pentos and Rhaena Corbray, was one of the twin daughters"
+          },
+          {
+            "text": "Rhaena Corbray",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "after the Dance, by marriage (book, Fire & Blood 'Under the Regents')",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Rhaena_Targaryen_(daughter_of_Daemon)",
+            "source_quote": "Lady Rhaena Targaryen, also known as Rhaena of Pentos and Rhaena Corbray, was one of the twin daughters"
+          },
+          {
+            "text": "Rhae",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "unknown (book, Fire & Blood 'Under the Regents - The Hooded Hand')",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Rhaena_Targaryen_(daughter_of_Daemon)",
+            "source_quote": "Alias = Rhaena of Pentos<br>Rhae<br>Rhaena Corbray<br>Dragon Twin"
+          },
+          {
+            "text": "雷娜·坦格利安小姐",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "她是戴蒙·坦格利安亲王的第二任妻子，也是贝拉·坦格利安小姐和雷娜·坦格利安小姐的母亲"
+          }
+        ]
+      },
+      "aliases": [
+        "雷娜",
+        "雷娜·坦格利安",
+        "Rhaena Corbray"
+      ],
+      "match_terms": [
+        "潘托斯的雷妮亚",
+        "Rhaena of Pentos",
+        "Rhae",
+        "雷娜·坦格利安小姐"
       ]
     },
     {
@@ -1688,6 +3925,58 @@
           "alive": true,
           "safe_summary_zh": "在 S03E01 与科利斯同船，见证喉道伏击并参与舰队应战。"
         }
+      ],
+      "names": {
+        "transliterations": [
+          "船壳镇的亚当"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "船壳镇的亚当",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "season 2 (first appearance)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "船壳镇的亚当（Addam of Hull；由克林顿·利伯蒂"
+          },
+          {
+            "text": "亚当·瓦列利安",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "after legitimization during the Dance (book); in the show Corlys asks Rhaenyra to legitimize him in season 3",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/亚当·瓦列利安",
+            "source_quote": "亚当·瓦列利安爵士是来自潮头岛的合法化私生子。他原名是Addam of Hull。"
+          },
+          {
+            "text": "Addam Velaryon",
+            "lang": "en",
+            "kind": "full_name",
+            "applies_from": "after legitimization during the Dance (book)",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Addam_Velaryon",
+            "source_quote": "Addam Velaryon, born Addam of Hull, was a legitimized bastard from Driftmark of dragonseed descent"
+          },
+          {
+            "text": "亚当·瓦列利安爵士",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "during the Dance, after knighting (book)",
+            "in_show": "unknown",
+            "source_url": "https://baike.baidu.com/item/血龙狂舞",
+            "source_quote": "决定拘捕其馀两位庶出龙骑士，蓖麻与亚当·瓦列利安爵士"
+          }
+        ]
+      },
+      "aliases": [
+        "船壳镇的亚当",
+        "亚当·瓦列利安",
+        "Addam Velaryon"
+      ],
+      "match_terms": [
+        "亚当·瓦列利安爵士"
       ]
     },
     {
@@ -1721,6 +4010,138 @@
           "alive": true,
           "safe_summary_zh": "在 S03E01 与科利斯共饮并交谈，处在瓦列利安舰队叙事线中。"
         }
+      ],
+      "names": {
+        "transliterations": [
+          "船壳镇的埃林"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "船壳镇的埃林",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "season 2 (first appearance)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "船壳镇的埃林（Alyn of Hull；由阿布巴卡尔·萨利姆饰演）"
+          },
+          {
+            "text": "埃林·瓦列利安",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "after legitimization (book); in the show Corlys names him heir and asks for legitimization in season 3",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/埃林·瓦列利安",
+            "source_quote": "埃林·瓦列利安，是历史上瓦列利安家族的一位赫赫有名的领袖和航海家。他又被称为橡木拳。"
+          },
+          {
+            "text": "Alyn Velaryon",
+            "lang": "en",
+            "kind": "full_name",
+            "applies_from": "after legitimization (book)",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Alyn_Velaryon",
+            "source_quote": "Alyn Velaryon, born Alyn of Hull and later called Alyn Oakenfist, was Lord of the Tides, Master of Driftmark"
+          },
+          {
+            "text": "橡木拳",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "later in life, after the Dance (book only so far)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/埃林·瓦列利安",
+            "source_quote": "他又被称为橡木拳。"
+          },
+          {
+            "text": "奥肯菲",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "book only; early mistranslation of Oakenfist in the Chinese edition of book 4",
+            "in_show": false,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/埃林·瓦列利安",
+            "source_quote": "中文版卷四在初版时被译者误作为人名音译为“奥肯菲”"
+          },
+          {
+            "text": "海将军",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "unknown (book alias)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/埃林·瓦列利安",
+            "source_quote": "Alias = 橡木拳 <br> 海将军"
+          },
+          {
+            "text": "Oakenfist",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "later in life, after the Dance (book)",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Alyn_Velaryon",
+            "source_quote": "Alyn Velaryon, born Alyn of Hull and later called Alyn Oakenfist"
+          },
+          {
+            "text": "Alyn Oakenfist",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "later in life, after the Dance (book)",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Alyn_Velaryon",
+            "source_quote": "Alyn Velaryon, born Alyn of Hull and later called Alyn Oakenfist, was Lord of the Tides"
+          },
+          {
+            "text": "Lord Oakenfist",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "later in life, after the Dance (book, cited to A Feast for Crows)",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Alyn_Velaryon",
+            "source_quote": "Alyn Oakenfist<br>Alyn the Oakenfist<br>Lord Oakenfist<br>Hero of the Stepstones"
+          },
+          {
+            "text": "Hero of the Stepstones",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "after the Dance (book, Fire & Blood 'The Voyage of Alyn Oakenfist')",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Alyn_Velaryon",
+            "source_quote": "Alyn Oakenfist<br>Alyn the Oakenfist<br>Lord Oakenfist<br>Hero of the Stepstones"
+          },
+          {
+            "text": "Master of ships",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "after the Dance (book)",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Alyn_Velaryon",
+            "source_quote": "Title = Ser<br>Lord of the Tides<br>Master of Driftmark<br>Admiral<br>Master of ships"
+          },
+          {
+            "text": "Acting Hand of the Queen",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "season 3 episode 4 (ref HOTD304)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Alyn_of_Hull",
+            "source_quote": "Titles = Ser{{Ref|HOTD307}}<br>Acting Hand of the Queen{{Ref|HOTD304}}"
+          }
+        ]
+      },
+      "aliases": [
+        "船壳镇的埃林",
+        "埃林·瓦列利安",
+        "Alyn Velaryon"
+      ],
+      "match_terms": [
+        "橡木拳",
+        "奥肯菲",
+        "海将军",
+        "Oakenfist",
+        "Alyn Oakenfist",
+        "Lord Oakenfist",
+        "Hero of the Stepstones",
+        "Master of ships",
+        "Acting Hand of the Queen"
       ]
     },
     {
@@ -1755,6 +4176,115 @@
           "alive": true,
           "safe_summary_zh": "S03E01 中反复谈及自己的出身、龙血与巨龙，把龙视为越过贵族秩序的权力凭证。"
         }
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "“白发”乌尔夫",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "season 2 in the show listing; in the book he starts calling himself this after the Battle of the Gullet",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "“白发”乌尔夫（Ulf White；由汤姆·班奈特"
+          },
+          {
+            "text": "“醉鬼”乌尔夫",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "unknown (book alias)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/“白发”乌尔夫",
+            "source_quote": "也被称为“白发”乌尔夫和“醉鬼”乌尔夫，是一位“龙种”"
+          },
+          {
+            "text": "Ulf the White",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 3 episode 3 (ref HOTD303) in the show; book alias during the Dance",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Ulf_White",
+            "source_quote": "Ulf the Dragonlord{{Ref|HOTD207}}<br>Ulf the Dragonseed{{Ref|HOTD301}}<br>Ulf the White{{Ref|HOTD303}}"
+          },
+          {
+            "text": "Ulf the Sot",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "unknown (book alias, Fire & Blood 'The Red Dragon and the Gold')",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Ulf_White",
+            "source_quote": "Ulf White, also known as Ulf the White and Ulf the Sot, was a dragonseed who became a dragonrider"
+          },
+          {
+            "text": "Ulf the Dragonlord",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 2 episode 7 (ref HOTD207), after he claims Silverwing",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Ulf_White",
+            "source_quote": "AKA = Ulf the Dragonlord{{Ref|HOTD207}}"
+          },
+          {
+            "text": "Ulf the Dragonseed",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 3 episode 1 (ref HOTD301)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Ulf_White",
+            "source_quote": "Ulf the Dragonlord{{Ref|HOTD207}}<br>Ulf the Dragonseed{{Ref|HOTD301}}"
+          },
+          {
+            "text": "Ulf the Dragonrider",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 3 episode 8 (ref HOTD308)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Ulf_White",
+            "source_quote": "Ulf the White{{Ref|HOTD303}}<br>Ulf the Dragonrider{{Ref|HOTD308}}"
+          },
+          {
+            "text": "Lord (claimant)",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "season 3 episode 8 (ref HOTD308)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Ulf_White",
+            "source_quote": "Titles = Ser{{Ref|HOTD303}}<br>Lord (claimant){{Ref|HOTD308}}"
+          },
+          {
+            "text": "Lord of Bitterbridge",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "130 AC, after defecting to the greens at Tumbleton (book)",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Ulf_White",
+            "source_quote": "Prince Daeron Targaryen named Ulf as Lord of Bitterbridge, but Ulf desired to receive Highgarden as his seat"
+          },
+          {
+            "text": "苦桥公爵",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "after defecting to the greens at Tumbleton (book)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/“白发”乌尔夫",
+            "source_quote": "Title = 骑士<br>苦桥公爵"
+          }
+        ]
+      },
+      "aliases": [],
+      "match_terms": [
+        "“白发”乌尔夫",
+        "“醉鬼”乌尔夫",
+        "Ulf the White",
+        "Ulf the Sot",
+        "Ulf the Dragonlord",
+        "Ulf the Dragonseed",
+        "Ulf the Dragonrider",
+        "Lord (claimant)",
+        "Lord of Bitterbridge",
+        "苦桥公爵"
       ]
     },
     {
@@ -1789,6 +4319,108 @@
           "alive": true,
           "safe_summary_zh": "S03E01 中与乌尔夫等人讨论命令、封赏和是否等待瓦格哈尔。"
         }
+      ],
+      "names": {
+        "transliterations": [
+          "修夫"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "“铁锤”修夫",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "season 2 in the show listing; in the book he takes the name after the Battle of the Gullet",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "“铁锤”修夫（Hugh Hammer；由基兰·贝"
+          },
+          {
+            "text": "修夫",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "season 2 (first appearance)",
+            "in_show": true,
+            "source_url": "https://baike.baidu.com/item/权力的游戏前传：龙族",
+            "source_quote": "基兰·比尤 饰 修夫"
+          },
+          {
+            "text": "“铁锤”大人",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "unknown (book alias)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/“铁锤”修夫",
+            "source_quote": "人称“铁锤”修夫、“铁锤”大人和“铁锤”骑士"
+          },
+          {
+            "text": "“铁锤”骑士",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "unknown (book alias; after he is knighted)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/“铁锤”修夫",
+            "source_quote": "人称“铁锤”修夫、“铁锤”大人和“铁锤”骑士"
+          },
+          {
+            "text": "Hugh the Hammer",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "season 3 episode 3 (ref HOTD303): the name he chooses when Rhaenyra knights him",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Hugh_Hammer",
+            "source_quote": "AKA = Hugh the Hammer{{Ref|HOTD303}} ... about to be named as a knight by Rhaenyra he chooses to go by \"the Hammer\""
+          },
+          {
+            "text": "Hard Hugh",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book (Fire & Blood 'The Red Dragon and the Gold'); show wiki lists it only under the book",
+            "in_show": false,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Hugh_Hammer",
+            "source_quote": "In Fire & Blood, Hugh Hammer, also known as Hugh the Hammer or Hard Hugh, was the bastard son of a blacksmith"
+          },
+          {
+            "text": "Lord Hammer",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "unknown (book alias, Fire & Blood 'Rhaenyra Triumphant')",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Hugh_Hammer",
+            "source_quote": "Hugh Hammer, called Hugh the Hammer, Hard Hugh, and Lord Hammer, was a dragonseed who became a dragonrider"
+          },
+          {
+            "text": "Hard Hugh Hammer",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "unknown (book alias, Fire & Blood 'Rhaenyra Triumphant')",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Hugh_Hammer",
+            "source_quote": "Lord Hammer<br>Hard Hugh Hammer"
+          },
+          {
+            "text": "Hugh the Blacksmith",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "season 2 (press usage before he gains a dragon)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "House of the Dragon Season 2: Hugh the Blacksmith explained. Dexerto. June 24, 2024"
+          }
+        ]
+      },
+      "aliases": [
+        "修夫",
+        "Hugh the Blacksmith"
+      ],
+      "match_terms": [
+        "“铁锤”修夫",
+        "“铁锤”大人",
+        "“铁锤”骑士",
+        "Hugh the Hammer",
+        "Hard Hugh",
+        "Lord Hammer",
+        "Hard Hugh Hammer"
       ]
     },
     {
@@ -1822,6 +4454,59 @@
           "alive": true,
           "safe_summary_zh": "S03E01 中突然出现在佣兵面前，警告他们已经错过战争。"
         }
+      ],
+      "names": {
+        "transliterations": [
+          "亚丽"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "亚丽·河文",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "season 2 (first appearance)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "亚丽·河文（Alys Rivers；由盖儿·兰金饰演）"
+          },
+          {
+            "text": "巫女王",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "late in / after the Dance (book: ruling Harrenhal in 132 AC)",
+            "in_show": "unknown",
+            "source_url": "https://baike.baidu.com/item/亚丽·河文",
+            "source_quote": "在血龙狂舞后期，她自称“巫女王”，并声称怀有伊蒙德的孩子且其子是王位继承人"
+          },
+          {
+            "text": "Witch queen",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "after the Dance, during the regency of Aegon III (book, 'The Hooded Hand')",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Alys_Rivers",
+            "source_quote": "Alias = Witch queen ... she was considered a witch queen by some"
+          },
+          {
+            "text": "Queen",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "unknown",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Alys_Rivers",
+            "source_quote": "Titles = Queen"
+          }
+        ]
+      },
+      "aliases": [
+        "亚丽",
+        "亚丽·河文"
+      ],
+      "match_terms": [
+        "巫女王",
+        "Witch queen",
+        "Queen"
       ]
     },
     {
@@ -1845,7 +4530,26 @@
           "alive": true,
           "safe_summary_zh": "杰卡里斯骑乘的巨龙，在喉道海战中遭遇重创。"
         }
-      ]
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "Vermaks",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start (High Valyrian form of the name)",
+            "in_show": "unknown",
+            "source_url": "https://gameofthrones.fandom.com/wiki/Vermax",
+            "source_quote": "Vermax{{Note|High Valyrian: Vermaks}}"
+          }
+        ]
+      },
+      "aliases": [
+        "Vermaks"
+      ],
+      "match_terms": []
     },
     {
       "character_id": "moondancer",
@@ -1868,7 +4572,26 @@
           "alive": true,
           "safe_summary_zh": "贝妮拉骑乘的巨龙，在喉道海战中多次俯冲攻击敌舰。"
         }
-      ]
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "Hūrlilio",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start (High Valyrian form of the name)",
+            "in_show": "unknown",
+            "source_url": "https://gameofthrones.fandom.com/wiki/Moondancer",
+            "source_quote": "Moondancer{{Note|High Valyrian: Hūrlilio}} is one of the dragons that belongs to House Targaryen."
+          }
+        ]
+      },
+      "aliases": [
+        "Hūrlilio"
+      ],
+      "match_terms": []
     },
     {
       "character_id": "sheepstealer",
@@ -1891,7 +4614,26 @@
           "alive": true,
           "safe_summary_zh": "S03E01 中被雷妮亚尝试驯服，仍保留明显野性。"
         }
-      ]
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "Biāllaodio",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "name first cited to season 3 episode 1 on the show wiki (High Valyrian form)",
+            "in_show": "unknown",
+            "source_url": "https://gameofthrones.fandom.com/wiki/Sheepstealer",
+            "source_quote": "Sheepstealer{{Ref|HOTD301}}{{Note|High Valyrian: Biāllaodio}} is a wild dragon residing in the Vale"
+          }
+        ]
+      },
+      "aliases": [
+        "Biāllaodio"
+      ],
+      "match_terms": []
     },
     {
       "character_id": "tyland_lannister",
@@ -1925,6 +4667,59 @@
           "alive": true,
           "safe_summary_zh": "S03E01 中从宫廷权力网络进入喉道战局，身份从官员被重新放到战场压力下检验。"
         }
+      ],
+      "names": {
+        "transliterations": [
+          "泰兰德"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "泰兰德·兰尼斯特",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant in a succession box on the Chinese ASOIAF wiki)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/克里斯顿·科尔",
+            "source_quote": "最终是泰兰德·兰尼斯特"
+          },
+          {
+            "text": "泰兰·兰尼斯特爵士",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "from his introduction",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "泰兰·兰尼斯特爵士（Ser Tyland Lannister）"
+          },
+          {
+            "text": "The Hooded Hand",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book only: later, as Hand to Aegon III after the Dance",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Tyland_Lannister",
+            "source_quote": "Tyland Lannister, later called the Hooded Hand, was a knight from House Lannister"
+          },
+          {
+            "text": "Ser Tyland Lannister",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from his introduction",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Tyland_Lannister",
+            "source_quote": "Ser Tyland Lannister is a knight of House Lannister"
+          }
+        ]
+      },
+      "aliases": [
+        "泰兰德",
+        "泰兰德·兰尼斯特",
+        "泰兰·兰尼斯特爵士",
+        "Ser Tyland Lannister"
+      ],
+      "match_terms": [
+        "The Hooded Hand"
       ]
     },
     {
@@ -1934,7 +4729,11 @@
       "aliases": [
         "洛哈",
         "洛哈尔",
-        "Lohar"
+        "Lohar",
+        "沙拉克",
+        "沙拉葛",
+        "沙拉克·洛哈",
+        "沙拉葛·洛赫"
       ],
       "gender_zh": "女性",
       "pronoun_zh": "她",
@@ -1966,6 +4765,55 @@
           "alive": true,
           "safe_summary_zh": "S03E01 中率三女儿王国舰队进入喉道，主动攻击瓦列利安舰队。"
         }
+      ],
+      "names": {
+        "transliterations": [
+          "沙拉克",
+          "沙拉葛"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "沙拉克·洛哈",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "season 2 (first appearance, episode 8)",
+            "in_show": true,
+            "source_url": "https://baike.baidu.com/item/权力的游戏前传：龙族",
+            "source_quote": "阿比盖尔·索恩 饰 沙拉克·洛哈"
+          },
+          {
+            "text": "沙拉葛·洛赫",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "book (Battle of the Gullet)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/血龙狂舞",
+            "source_quote": "派遣沙拉葛·洛赫（Sharako Lohar）率90艘战舰突袭瓦列利安舰队"
+          },
+          {
+            "text": "Admiral Lohar",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "season 2 episode 8 (ref HOTD208)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Sharako_Lohar",
+            "source_quote": "Admiral Lohar challenges Tyland to a mud-wrestling match before agreeing to sail with him."
+          },
+          {
+            "text": "Admiral",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "from first appearance (commander of the Triarchy fleet)",
+            "in_show": true,
+            "source_url": "https://awoiaf.westeros.org/index.php/Sharako_Lohar",
+            "source_quote": "Title = Admiral ... Sharako Lohar was a Lysene admiral for the Triarchy."
+          }
+        ]
+      },
+      "match_terms": [
+        "Admiral Lohar",
+        "Admiral"
       ]
     },
     {
@@ -2000,6 +4848,81 @@
           "alive": true,
           "safe_summary_zh": "S03E01 中处在海塔尔军营与绿党军事线，常承担现实提醒和道德质询功能。"
         }
+      ],
+      "names": {
+        "transliterations": [
+          "加尔温",
+          "格温"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "加尔温·海塔尔",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "season 1 episode 1 (first appearance)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "加尔温·海塔尔（Gwayne Hightower；由弗雷迪·福克斯饰演"
+          },
+          {
+            "text": "格温·海塔尔",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "unknown",
+            "in_show": true,
+            "source_url": "https://baike.baidu.com/item/奥蒙德·海塔尔",
+            "source_quote": "奥蒙德是阿莉森·海塔尔太后和格温·海塔尔的堂弟，身份为旧镇的领主"
+          },
+          {
+            "text": "Ser Gwayne Hightower",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "season 1 episode 1 (ref HOTD101)",
+            "in_show": true,
+            "source_url": "https://baike.baidu.com/item/加尔温·海塔尔",
+            "source_quote": "加尔温·海塔尔（Ser Gwayne Hightower），奇幻动作剧《龙之家族》中的角色"
+          },
+          {
+            "text": "加尔温·海塔尔爵士",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "她在骑龙巡逻时发现克里斯顿·科尔爵士和加尔温·海塔尔爵士正率领一支军队进入王领"
+          },
+          {
+            "text": "都城守备队的副司令",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "at the start of the Dance (book only; second-in-command of the City Watch)",
+            "in_show": false,
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/加尔温·海塔尔",
+            "source_quote": "他加入了都城守备队，在血龙狂舞时他是都城守备队的副司令"
+          },
+          {
+            "text": "金袍军副队长",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "book only (per Baidu Baike: '原著中')",
+            "in_show": false,
+            "source_url": "https://baike.baidu.com/item/加尔温·海塔尔",
+            "source_quote": "原著中其则在君临比武大会被克里斯顿·科尔击下马，后任金袍军副队长"
+          }
+        ]
+      },
+      "aliases": [
+        "加尔温",
+        "格温",
+        "加尔温·海塔尔",
+        "格温·海塔尔"
+      ],
+      "match_terms": [
+        "Ser Gwayne Hightower",
+        "加尔温·海塔尔爵士",
+        "都城守备队的副司令",
+        "金袍军副队长"
       ]
     },
     {
@@ -2034,6 +4957,116 @@
           "alive": true,
           "safe_summary_zh": "S03E01 中作为海塔尔军队的新军事视点进入故事，强调秩序、身份和军纪。"
         }
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "蒙德·海塔尔",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "season 3 (first on-screen appearance); book name form",
+            "in_show": true,
+            "source_url": "https://baike.baidu.com/item/权力的游戏前传：龙族第三季",
+            "source_quote": "詹姆斯·诺顿 饰 蒙德·海塔尔"
+          },
+          {
+            "text": "蒙德",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "season 3",
+            "in_show": true,
+            "source_url": "https://baike.baidu.com/item/加尔温·海塔尔",
+            "source_quote": "转投族长蒙德（奥蒙德·海塔尔）；投奔蒙德后遭到蒙德嘲弄"
+          },
+          {
+            "text": "Lord of the Hightower",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "holds it during the Dance (book)",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Ormund_Hightower",
+            "source_quote": "Ormund Hightower was the Lord of the Hightower and the head of House Hightower during the Dance of the Dragons."
+          },
+          {
+            "text": "Defender of Oldtown",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "unknown (book, hereditary Hightower style)",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Ormund_Hightower",
+            "source_quote": "Beacon of the South<br>Defender of Oldtown<br>Defender of the Citadel<br>Lord of Oldtown"
+          },
+          {
+            "text": "Lord of the Port",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "unknown (book, hereditary Hightower style)",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Ormund_Hightower",
+            "source_quote": "Lord of the Hightower<br>Lord of the Port<br>Voice of Oldtown"
+          },
+          {
+            "text": "海港之主",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "unknown (book, hereditary Hightower style)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/蒙德·海塔尔",
+            "source_quote": "Title = 旧镇之音<br>海港之主<br>参天塔伯爵<br>学城的守护者<br>南境之灯塔"
+          },
+          {
+            "text": "学城的守护者",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "unknown (book, hereditary Hightower style)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/蒙德·海塔尔",
+            "source_quote": "Title = 旧镇之音<br>海港之主<br>参天塔伯爵<br>学城的守护者<br>南境之灯塔"
+          },
+          {
+            "text": "南境之灯塔",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "unknown (book, hereditary Hightower style)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/蒙德·海塔尔",
+            "source_quote": "Title = 旧镇之音<br>海港之主<br>参天塔伯爵<br>学城的守护者<br>南境之灯塔"
+          },
+          {
+            "text": "旧镇的领主",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "season 3",
+            "in_show": true,
+            "source_url": "https://baike.baidu.com/item/奥蒙德·海塔尔",
+            "source_quote": "他是奥托·海塔尔的侄子、阿莉森·海塔尔的堂弟，身份为旧镇的领主"
+          },
+          {
+            "text": "奥蒙德·海塔尔伯爵",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "season 3 (trailer, April 2026)",
+            "in_show": true,
+            "source_url": "https://baike.baidu.com/item/奥蒙德·海塔尔",
+            "source_quote": "2026年4月发布的第三季预告片也确认了詹姆斯·诺顿饰演的奥蒙德·海塔尔伯爵登场"
+          }
+        ]
+      },
+      "aliases": [
+        "蒙德·海塔尔"
+      ],
+      "match_terms": [
+        "蒙德",
+        "Lord of the Hightower",
+        "Defender of Oldtown",
+        "Lord of the Port",
+        "海港之主",
+        "学城的守护者",
+        "南境之灯塔",
+        "旧镇的领主",
+        "奥蒙德·海塔尔伯爵"
       ]
     },
     {
@@ -2068,6 +5101,85 @@
           "alive": true,
           "safe_summary_zh": "S03E01 河间地线中，年轻但握有政治合法性，用领主身份制衡戴蒙。"
         }
+      ],
+      "names": {
+        "transliterations": [],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "Ser Oscar Tully",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "season 2 episode 4 (ref HOTD204)",
+            "in_show": true,
+            "source_url": "https://baike.baidu.com/item/奥斯卡·徒利",
+            "source_quote": "由英国演员阿奇·巴恩斯饰演，剧中头衔为“Ser Oscar Tully”"
+          },
+          {
+            "text": "Lord of Riverrun",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "season 2 (ref HOTD206), after his grandfather Grover dies; show only - in the book his brother Kermit is lord",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Oscar_Tully",
+            "source_quote": "Titles = Ser{{Ref|HOTD204}}<br>Lord of Riverrun{{Ref|HOTD206}}<br>Lord Paramount of the Riverlands{{Ref|HOTD206}}"
+          },
+          {
+            "text": "Lord Paramount of the Riverlands",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "season 2 (ref HOTD206), after his grandfather Grover dies; show only",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Oscar_Tully",
+            "source_quote": "Lord Oscar Tully is the head of House Tully and Lord Paramount of the Riverlands during the Dance of the Dragons."
+          },
+          {
+            "text": "奔流城公爵",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "season 2, after his grandfather Grover dies",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "徒利家族族长、奔流城公爵和三叉戟河统治者。他是奔流城公爵格罗佛·徒利的孙子。"
+          },
+          {
+            "text": "三叉戟河统治者",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "season 2, after his grandfather Grover dies",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "徒利家族族长、奔流城公爵和三叉戟河统治者。"
+          },
+          {
+            "text": "河间地领主",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "season 2 episode 7 per Baidu Baike, after his grandfather dies",
+            "in_show": true,
+            "source_url": "https://baike.baidu.com/item/奥斯卡·徒利",
+            "source_quote": "第二季第7集中，祖父去世后，奥斯卡·徒利成为河间地领主"
+          },
+          {
+            "text": "Commander of the Stormbreakers",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "after the Dance (book only; free company he founds)",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Oscar_Tully",
+            "source_quote": "Title = Ser<br>Commander of the Stormbreakers"
+          }
+        ]
+      },
+      "aliases": [],
+      "match_terms": [
+        "Ser Oscar Tully",
+        "Lord of Riverrun",
+        "Lord Paramount of the Riverlands",
+        "奔流城公爵",
+        "三叉戟河统治者",
+        "河间地领主",
+        "Commander of the Stormbreakers"
       ]
     },
     {
@@ -2102,6 +5214,101 @@
           "alive": true,
           "safe_summary_zh": "S03E01 河间地与北境军线中，以冬狼军领袖身份进入战局。"
         }
+      ],
+      "names": {
+        "transliterations": [
+          "罗德利克",
+          "罗德瑞克"
+        ],
+        "also_known_as": [],
+        "web": [
+          {
+            "text": "罗德利克·达斯丁",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "book name form",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/罗德利克·达斯丁",
+            "source_quote": "罗德利克·达斯丁，绰号Roddy the Ruin，来自达斯丁家族的荒冢屯伯爵"
+          },
+          {
+            "text": "罗德瑞克·达斯丁",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "season 3 (first on-screen appearance)",
+            "in_show": true,
+            "source_url": "https://baike.baidu.com/item/权力的游戏前传：龙族第三季",
+            "source_quote": "汤米·弗拉纳根 饰 罗德瑞克·达斯丁"
+          },
+          {
+            "text": "Roddy the Ruin",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "unknown; in the book the name is renowned by the battles of the Lakeshore and the stony ridge",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Roderick_Dustin",
+            "source_quote": "Roderick Dustin, known as Roddy the Ruin, was the Lord of Barrowton and the head of House Dustin"
+          },
+          {
+            "text": "“毁灭者”罗德里",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "season 3",
+            "in_show": true,
+            "source_url": "https://baike.baidu.com/item/奥蒙德·海塔尔",
+            "source_quote": "虚构了其与“毁灭者”罗德里的决斗细节及最终被巨龙杀死的结局"
+          },
+          {
+            "text": "“老朽”罗德",
+            "lang": "zh",
+            "kind": "nickname",
+            "applies_from": "season 3 (episode 5 context)",
+            "in_show": true,
+            "source_url": "https://baike.baidu.com/item/奥斯卡·徒利",
+            "source_quote": "罗德瑞克·达斯丁是冬狼军领袖“老朽”罗德，与奥斯卡在河间地共同率军"
+          },
+          {
+            "text": "Lord of Barrowton",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "holds it throughout the Dance (book)",
+            "in_show": "unknown",
+            "source_url": "https://awoiaf.westeros.org/index.php/Roderick_Dustin",
+            "source_quote": "Roderick Dustin, known as Roddy the Ruin, was the Lord of Barrowton and the head of House Dustin"
+          },
+          {
+            "text": "荒冢屯伯爵",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "holds it throughout the Dance (book)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/罗德利克·达斯丁",
+            "source_quote": "罗德利克·达斯丁，绰号Roddy the Ruin，来自达斯丁家族的荒冢屯伯爵"
+          },
+          {
+            "text": "Lord Roderick Dustin",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "season 3",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Roderick_Dustin",
+            "source_quote": "Lord Roderick Dustin was the head of House Dustin during the Dance of the Dragons."
+          }
+        ]
+      },
+      "aliases": [
+        "罗德利克",
+        "罗德瑞克",
+        "罗德利克·达斯丁",
+        "罗德瑞克·达斯丁"
+      ],
+      "match_terms": [
+        "Roddy the Ruin",
+        "“毁灭者”罗德里",
+        "“老朽”罗德",
+        "Lord of Barrowton",
+        "荒冢屯伯爵",
+        "Lord Roderick Dustin"
       ]
     },
     {
@@ -2117,7 +5324,10 @@
       "aliases": [
         "杰洛",
         "杰洛爵士",
-        "符石城的杰洛罗伊斯爵士"
+        "符石城的杰洛罗伊斯爵士",
+        "杰拉德",
+        "杰拉德·罗伊斯",
+        "Ser Gerold Royce"
       ],
       "actor_versions": [],
       "state_timeline": [],
@@ -2132,7 +5342,9 @@
       "identity_evidence_zh": "s003中雷娅称其为堂兄，他邀约雷娅同行狩猎；s023字幕#370称其为杰洛爵士，他提及雷娅夫人过世并询问王室能否帮助罗伊斯家族；s030字幕#418自报为符石城的杰洛罗伊斯爵士，#420表明为雷娅的堂兄，指责戴蒙与雷娅之死有关。",
       "source": "seed_identity",
       "names": {
-        "transliterations": [],
+        "transliterations": [
+          "杰拉德"
+        ],
         "also_known_as": [
           {
             "text": "杰洛爵士",
@@ -2154,8 +5366,29 @@
             },
             "quote": "符石城的杰洛罗伊斯爵士"
           }
+        ],
+        "web": [
+          {
+            "text": "杰拉德·罗伊斯",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant, zh.wikipedia)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "杰拉德·罗伊斯（Gerold Royce；由欧文·奥克肖特（Owen Oakeshott）饰演，第1季）"
+          },
+          {
+            "text": "Ser Gerold Royce",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "S1E5 (show-only character)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Gerold_Royce",
+            "source_quote": "Ser Gerold Royce is a knight of House Royce"
+          }
         ]
-      }
+      },
+      "match_terms": []
     },
     {
       "character_id": "laena_velaryon",
@@ -2169,7 +5402,11 @@
       ],
       "aliases": [
         "兰娜尔",
-        "兰娜尔小姐"
+        "兰娜尔小姐",
+        "兰娜·瓦列利昂",
+        "兰娜·瓦列利安",
+        "兰娜·瓦列利昂夫人",
+        "Lady Laena Velaryon"
       ],
       "actor_versions": [],
       "state_timeline": [],
@@ -2196,8 +5433,58 @@
             },
             "quote": "这是什么意思,兰娜尔小姐?"
           }
+        ],
+        "web": [
+          {
+            "text": "兰娜·瓦列利昂",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant, zh.wikipedia character list)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "兰娜·瓦列利昂（Laena Velaryon；成年版由南娜·波隆戴尔"
+          },
+          {
+            "text": "兰娜·瓦列利安",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant, zh.wikipedia show article)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "后来拥有曾属于兰娜·瓦列利安的母龙瓦格哈尔"
+          },
+          {
+            "text": "兰娜·瓦列利昂夫人",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "after marrying Daemon (S1E6); \"小姐\" before",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "兰娜·瓦列利昂夫人的葬礼之后"
+          },
+          {
+            "text": "兰娜小姐",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "as a child / before marriage (S1E2)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/浪蕩王子",
+            "source_quote": "建议韦赛里斯与他们十二岁的女儿兰娜小姐"
+          },
+          {
+            "text": "Lady Laena Velaryon",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from her introduction",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Laena_Velaryon",
+            "source_quote": "Lady Laena Velaryon was the daughter and second-born child of Corlys Velaryon"
+          }
         ]
-      }
+      },
+      "match_terms": [
+        "兰娜小姐"
+      ]
     },
     {
       "character_id": "guest_warship_attendant",
@@ -2315,7 +5602,9 @@
         "guest"
       ],
       "aliases": [
-        "欧维尔"
+        "欧维尔",
+        "欧维尔大学士",
+        "Grand Maester Orwyle"
       ],
       "actor_versions": [],
       "state_timeline": [],
@@ -2330,7 +5619,9 @@
       "identity_evidence_zh": "s020中为黑人学士，着浅色兜帽学士袍，向大学士进言并展示私自调配的新草药膏，字幕#323称其为欧维尔，后将助眠药瓶交给莱昂诺·斯壮。",
       "source": "seed_identity",
       "names": {
-        "transliterations": [],
+        "transliterations": [
+          "欧维尔大学士"
+        ],
         "also_known_as": [
           {
             "text": "欧维尔",
@@ -2342,8 +5633,50 @@
             },
             "quote": "没那个必要,欧维尔"
           }
+        ],
+        "web": [
+          {
+            "text": "欧维尔大学士",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "after succeeding Mellos (show cites Grand Maester from S1E6); a maester before that",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "欧维尔大学士（Grand Maester Orwyle）"
+          },
+          {
+            "text": "Grand Maester Orwyle",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from S1E6",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "Grand Maester Orwyle"
+          },
+          {
+            "text": "Old Wyl",
+            "lang": "en",
+            "kind": "nickname",
+            "applies_from": "book only (cited to the regency after the Dance)",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Orwyle",
+            "source_quote": "Alias = Old Wyl"
+          },
+          {
+            "text": "Archmaester",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "book only: before becoming Grand Maester",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Orwyle",
+            "source_quote": "Orwyle was an archmaester of the Citadel who became Grand Maester"
+          }
         ]
-      }
+      },
+      "match_terms": [
+        "Old Wyl",
+        "Archmaester"
+      ]
     },
     {
       "character_id": "grand_maester_mellos",
@@ -2357,7 +5690,9 @@
       ],
       "aliases": [
         "梅罗斯",
-        "大学士"
+        "大学士",
+        "Grand Maester Mellos",
+        "Mellos"
       ],
       "actor_versions": [],
       "state_timeline": [],
@@ -2394,8 +5729,38 @@
             },
             "quote": "恕我冒昧,大学士"
           }
+        ],
+        "web": [
+          {
+            "text": "梅罗斯",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (bare name, without the title)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "梅罗斯（Mellos；由大卫·霍罗维奇"
+          },
+          {
+            "text": "Grand Maester Mellos",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start (S1E1)",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Mellos",
+            "source_quote": "Grand Maester Mellos was the Grand Maester on the Small Council"
+          },
+          {
+            "text": "Mellos",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from the start",
+            "in_show": true,
+            "source_url": "https://awoiaf.westeros.org/index.php/Mellos",
+            "source_quote": "Mellos was a Grand Maester during the reign of King Viserys I Targaryen"
+          }
         ]
-      }
+      },
+      "match_terms": []
     },
     {
       "character_id": "guest_bedchamber_servant",
@@ -2451,7 +5816,9 @@
       ],
       "aliases": [
         "杰森",
-        "杰森大人"
+        "杰森大人",
+        "杰森·兰尼斯特公爵",
+        "Lord Jason Lannister"
       ],
       "actor_versions": [],
       "state_timeline": [],
@@ -2508,8 +5875,110 @@
             },
             "quote": "西境公爵及凯岩城领主"
           }
+        ],
+        "web": [
+          {
+            "text": "凯岩城公爵",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "from his introduction (S1E3)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "兰尼斯特家族族长、凯岩城公爵和西境守护者"
+          },
+          {
+            "text": "西境守护者",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "from his introduction",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "凯岩城公爵和西境守护者"
+          },
+          {
+            "text": "西境守护",
+            "lang": "zh",
+            "kind": "title",
+            "applies_from": "from his introduction (shorter rendering)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "哥哥杰森是凯岩城公爵和西境守护"
+          },
+          {
+            "text": "杰森·兰尼斯特公爵",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "from his introduction",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳",
+            "source_quote": "杰森·兰尼斯特公爵（Lord Jason Lannister）"
+          },
+          {
+            "text": "Lord of Casterly Rock",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "from his introduction",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Jason_Lannister",
+            "source_quote": "Lord of Casterly Rock, and Warden of the West during the reigns of Viserys I and Aegon II"
+          },
+          {
+            "text": "Warden of the West",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "from his introduction",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Jason_Lannister",
+            "source_quote": "Warden of the West during the reigns of Viserys I and Aegon II"
+          },
+          {
+            "text": "Lord Paramount of the West",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "cited to S1E5",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Jason_Lannister",
+            "source_quote": "Titles = Lord Paramount of the West / Master of Casterly Rock"
+          },
+          {
+            "text": "Master of Casterly Rock",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "cited to S1E5",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Jason_Lannister",
+            "source_quote": "Lord Paramount of the West / Master of Casterly Rock"
+          },
+          {
+            "text": "Shield of Lannisport",
+            "lang": "en",
+            "kind": "title",
+            "applies_from": "book only",
+            "in_show": false,
+            "source_url": "https://awoiaf.westeros.org/index.php/Jason_Lannister",
+            "source_quote": "the Shield of Lannisport, the Warden of the West"
+          },
+          {
+            "text": "Lord Jason Lannister",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from his introduction",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Jason_Lannister",
+            "source_quote": "Lord Jason Lannister was the head of House Lannister"
+          }
         ]
-      }
+      },
+      "match_terms": [
+        "凯岩城公爵",
+        "西境守护者",
+        "西境守护",
+        "Lord of Casterly Rock",
+        "Warden of the West",
+        "Lord Paramount of the West",
+        "Master of Casterly Rock",
+        "Shield of Lannisport"
+      ]
     },
     {
       "character_id": "guest_lannister_kin",
@@ -2543,7 +6012,9 @@
         "supporting"
       ],
       "aliases": [
-        "霍伯特"
+        "霍伯特",
+        "霍伯特·海塔尔伯爵",
+        "Lord Hobert Hightower"
       ],
       "actor_versions": [],
       "state_timeline": [],
@@ -2597,8 +6068,29 @@
           "t": 2213.129,
           "srt_index": 352,
           "quote": "海塔尔家族及其领主霍伯特海塔尔"
-        }
-      }
+        },
+        "web": [
+          {
+            "text": "霍伯特·海塔尔伯爵",
+            "lang": "zh",
+            "kind": "full_name",
+            "applies_from": "from the start (show version: Otto's elder brother)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "哥哥霍伯特·海塔尔伯爵经常给予他压力"
+          },
+          {
+            "text": "Lord Hobert Hightower",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "show version",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Hobert_Hightower",
+            "source_quote": "Lord Hobert Hightower was the head of House Hightower"
+          }
+        ]
+      },
+      "match_terms": []
     },
     {
       "character_id": "guest_corlys_brother",
@@ -2611,7 +6103,11 @@
         "supporting"
       ],
       "aliases": [
-        "魏蒙德"
+        "魏蒙德",
+        "瓦蒙德",
+        "魏蒙德·瓦列利昂",
+        "瓦蒙德·瓦列利安",
+        "Ser Vaemond Velaryon"
       ],
       "actor_versions": [],
       "state_timeline": [],
@@ -2626,15 +6122,47 @@
       "identity_evidence_zh": "s025画面字幕标注其为魏蒙德·瓦列利安，科利斯的弟弟，坐在瓦列利安家属席中央。",
       "source": "seed_identity",
       "names": {
-        "transliterations": [],
+        "transliterations": [
+          "瓦蒙德"
+        ],
         "also_known_as": [],
         "standard_evidence": {
           "episode": "S01E05",
           "source": "on_screen_text",
           "t": 2483.813,
           "quote": "魏蒙德·瓦列利安，科利斯的弟弟"
-        }
-      }
+        },
+        "web": [
+          {
+            "text": "魏蒙德·瓦列利昂",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant, zh.wikipedia)",
+            "in_show": true,
+            "source_url": "https://zh.wikipedia.org/zh-cn/龍族前傳角色列表",
+            "source_quote": "魏蒙德·瓦列利昂（Vaemond Velaryon；由威尔·强森"
+          },
+          {
+            "text": "瓦蒙德·瓦列利安",
+            "lang": "zh",
+            "kind": "transliteration",
+            "applies_from": "n/a (spelling variant on the Chinese ASOIAF wiki)",
+            "in_show": "unknown",
+            "source_url": "https://asoiaf.fandom.com/zh/wiki/瓦列利安家族",
+            "source_quote": "瓦蒙德·瓦列利安（Vaemond Velaryon），科里斯伯爵最年长的侄子"
+          },
+          {
+            "text": "Ser Vaemond Velaryon",
+            "lang": "en",
+            "kind": "english_variant",
+            "applies_from": "from his introduction",
+            "in_show": true,
+            "source_url": "https://gameofthrones.fandom.com/wiki/Vaemond_Velaryon",
+            "source_quote": "Ser Vaemond Velaryon was a knight of House Velaryon"
+          }
+        ]
+      },
+      "match_terms": []
     },
     {
       "character_id": "guest_wedding_guest_woman",
@@ -3159,7 +6687,7 @@
           "relation_zh": "母子 / 权力恐惧",
           "relation_en": "mother-son-power-fear",
           "relation_kind": "blood",
-          "summary_zh": "阿莉森面对伊蒙德时混杂亲情、恐惧、厌恶与政治判断。"
+          "summary_zh": "阿莉森面对艾蒙德时混杂亲情、恐惧、厌恶与政治判断。"
         }
       ]
     },
@@ -3555,7 +7083,7 @@
           "relation_en": "killer-victim",
           "relation_kind": "enemy",
           "intensity_delta": -3,
-          "summary_zh": "克里斯顿在婚宴上当众殴打致死乔佛里·乔佛里。",
+          "summary_zh": "克里斯顿在婚宴上当众殴打致死乔佛里·隆莫斯。",
           "triggered_by_scene_id": "s034",
           "triggered_by_change": "relation_created",
           "evidence_zh": "s661 deep_reading：御林铁卫在王室婚礼上将人当众打死。",
@@ -3785,7 +7313,7 @@
           "relation_zh": "女王与情报顾问",
           "relation_en": "queen-advisor",
           "relation_kind": "ally",
-          "summary_zh": "弥赛丽亚为雷妮拉提供信息、平民网络和现实判断。"
+          "summary_zh": "米莎莉娅为雷妮拉提供信息、平民网络和现实判断。"
         }
       ]
     },
@@ -3890,6 +7418,12 @@
   ],
   "s3_character_expansion_at": "2026-07-15T01:55:43.644Z",
   "s3_reference_expansion_at": "2026-07-15T03:02:22.472Z",
+  "name_replacements": [
+    [
+      "朗茅斯",
+      "隆莫斯"
+    ]
+  ],
   "address_terms": [
     {
       "from": "gerold_royce",

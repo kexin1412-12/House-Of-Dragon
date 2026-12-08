@@ -17,7 +17,7 @@ const fs = require('fs');
 const kbPaths = require('../../lib/kb-paths');
 const { applyBeats } = require('../../lib/seed/beats');
 const { parseSrt } = require('../../lib/srt');
-const { verifyNames, applyNames, transliterationMap, normalizeNames } = require('../../lib/seed/names');
+const { verifyNames, applyNames, applyWebNames, transliterationMap, normalizeNames } = require('../../lib/seed/names');
 
 const SERVER = path.join(__dirname, '..', '..');
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -144,6 +144,11 @@ function stepChars(ctx) {
     });
     if (verified.errors.length) throw new Error(`names file has entries that are not in the subtitles:\n  ${verified.errors.join('\n  ')}`);
     applyNames(db, verified, { episode: cfg.episode });
+    // names collected from the web for the whole show (matching only, never shown)
+    const webPath = path.join(SERVER, 'scripts', 'seed', 'names', `${cfg.show_id}.web.json`);
+    const web = fs.existsSync(webPath) ? applyWebNames(db, readJson(webPath)) : null;
+    if (web) writeJson(path.join(ctx.work, 'review', 'web-names-rejected.json'), web.rejected);
+    report.web_names = web ? { kept: web.kept, rejected: web.rejected.length } : null;
     const fixed = normalizeNames(db, transliterationMap(db));
     report.names = { standard: verified.standard.length, also_known_as: verified.aka.length, address: verified.address.length, db_strings_normalized: fixed };
   }
@@ -151,7 +156,8 @@ function stepChars(ctx) {
   writeJson(kbPaths.charactersDb(cfg.show_id), db);
   writeJson(path.join(ctx.work, 'review', 'promotion-characters.json'), report);
   console.log(`chars: +${report.added.length} characters, aliases on ${report.aliases.length}, ${report.triggers.length} triggers re-anchored, ${report.dropped_triggers.length} dropped; ${renamed} draft files re-keyed`
-    + (report.names ? `; names: ${report.names.standard} standard, ${report.names.also_known_as} other names, ${report.names.address} address terms, ${report.names.db_strings_normalized} DB strings normalized` : ''));
+    + (report.names ? `; names: ${report.names.standard} standard, ${report.names.also_known_as} other names, ${report.names.address} address terms, ${report.names.db_strings_normalized} DB strings normalized` : '')
+    + (report.web_names ? `; web names kept ${report.web_names.kept}, rejected ${report.web_names.rejected}` : ''));
 }
 
 // ------------------------------------------------------------------ carry

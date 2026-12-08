@@ -133,7 +133,7 @@
       "lineage_x": 6,
       "companion": {
         "character_id": "seasmoke",
-        "display_name": "海雾",
+        "display_name": "海烟",
         "short_identity": "银灰色，劳琳诺的龙",
         "bond_relation": "龙骑士",
         "portrait_url": "/kb/characters/dragon_refs/seasmoke.png"
@@ -156,7 +156,7 @@
       "lineage_x": 7,
       "companion": {
         "character_id": "meleys",
-        "display_name": "梅蕾斯",
+        "display_name": "梅丽亚斯",
         "short_identity": "红色女王，雷妮丝的龙",
         "bond_relation": "龙骑士",
         "portrait_url": "/kb/characters/dragon_refs/meleys.png"
@@ -685,7 +685,7 @@
       "to": "joffrey_lonmouth",
       "kind": "enemy",
       "relation": "凶手",
-      "summary": "克里斯顿在婚宴上当众殴打致死乔佛里·乔佛里。",
+      "summary": "克里斯顿在婚宴上当众殴打致死乔佛里·隆莫斯。",
       "triggered_by_scene_id": "s034",
       "triggered_at_time": 3337,
       "triggered_in_episode": "S01E05"
