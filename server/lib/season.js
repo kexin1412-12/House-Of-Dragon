@@ -247,6 +247,8 @@ function enrichEpisodeFromKB(ep, kb) {
   });
 
   const manualEvents = (ep.key_events || []).map(e => ({ ...e }));
+  const plotScenes = kb.scenes.filter(s => s.analysis_source === 'seed_video_v1' && s.scene_type === 'story'
+    && s.narrative && Number(s.narrative.importance) >= 0.7 && s.plot && s.plot.fact);
 
   // 把 "MM:SS" 解析成秒数；非法/null → null
   const parseTs = (t) => {
@@ -323,6 +325,16 @@ function enrichEpisodeFromKB(ep, kb) {
       from_kb: true,
       scene_id: sc.scene_id,
     });
+  }
+
+  // Plot-level KBs (Seed 拉片) have no per-shot deep_reading. Their high-importance scenes become
+  // key events instead: the scene's objective fact, stamped at the scene's END because the fact
+  // describes the whole scene. A scene that already holds a hand-written event is left to it.
+  const stamp = (sec) => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec) % 60).padStart(2, '0')}`;
+  for (const sc of plotScenes) {
+    const covered = manualSecs.some(ms => ms != null && ms >= sc.start_time - TS_TOLERANCE_SEC && ms <= sc.end_time + TS_TOLERANCE_SEC);
+    if (covered) continue;
+    extras.push({ t: stamp(sc.end_time), crit: false, text: `${sc.title}：${sc.plot.fact}`, from_kb: true, scene_id: sc.scene_id });
   }
 
   return {

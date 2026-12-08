@@ -77,10 +77,22 @@ async function main() {
     const response = await client.embeddings.create({ model: EMBEDDING_MODEL, input: texts });
     return response.data.sort((a, b) => a.index - b.index).map(item => item.embedding);
   };
-  await embedMissing(merged, { embedBatchFn, batchSize: 64 });
+  // Chunk text and timing are worth shipping even when the embedding API is unavailable: dense
+  // search skips chunks without a vector, lexical search and the temporal filter still use
+  // them, and the next run embeds whatever is still missing.
+  let embedError = null;
+  try {
+    await embedMissing(merged, { embedBatchFn, batchSize: 64 });
+  } catch (err) {
+    embedError = err;
+  }
+  const pending = merged.filter(c => c.embedding == null).length;
 
   fs.writeFileSync(outPath, JSON.stringify(merged));
   console.error(`index: +${added.length} ~${updated.length} -${deleted.length}, total ${merged.length} → ${outPath}`);
+  if (embedError) {
+    console.error(`WARN embeddings unavailable (${String(embedError.message).slice(0, 120)}): ${pending} chunks have no vector yet; re-run to fill them`);
+  }
 }
 if (require.main === module) main();
 module.exports = { gatherNarrativeChunks, gatherEpisodeTimes };

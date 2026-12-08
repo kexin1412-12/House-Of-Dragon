@@ -176,9 +176,45 @@ function stepCarry(ctx) {
       report.symbols_kept++;
     }
   }
-  writeJson(ctx.out('scene.json'), sceneKb);
   // hotspots live inside scene.json for this video (hotspot tools read and write them there)
   if (fs.existsSync(ctx.out('symbols.json'))) fs.renameSync(ctx.out('symbols.json'), ctx.out('symbols.analysis-draft.json'));
+  // symbols from the deep analysis are fused in, not swapped in: one that names a concept the
+  // old hotspots already have lends that hotspot its reading (same scene) or adds an occurrence
+  // under the old id; a new concept becomes a new hotspot
+  report.symbols_fused = [];
+  report.symbols_added = [];
+  const analysisPath = ctx.out('symbols.analysis-draft.json');
+  if (fs.existsSync(analysisPath)) {
+    const draftSym = readJson(analysisPath);
+    const mergeMap = p.symbol_merge || {};
+    const byScene = new Map(scenes.map(s => [s.scene_id, s]));
+    for (const ds of draftSym.scenes || []) {
+      const sc = byScene.get(ds.scene_id);
+      if (!sc) continue;
+      for (const sym of ds.symbols || []) {
+        const id = mergeMap[sym.symbol_id] || sym.symbol_id;
+        const analysis = (draftSym.symbol_analysis || {})[sym.symbol_id] || {};
+        const reading = {
+          deep_reading: sym.deep_reading, meaning_zh: sym.meaning_zh, viewer_takeaway: sym.viewer_takeaway,
+          selection_basis: analysis.selection_basis || null, expressive_function: analysis.expressive_function || null,
+        };
+        const prev = sc.symbols.find(x => x.symbol_id === id);
+        if (prev) {
+          for (const [k, v] of Object.entries(reading)) if (v && !prev[k]) prev[k] = v;
+          prev.reading_source = 'kb_analysis';
+          report.symbols_fused.push(`${ds.scene_id} ${sym.symbol_id} → ${id}`);
+        } else {
+          sc.symbols.push({
+            symbol_id: id, confidence: sym.confidence, evidence_in_frame: sym.evidence_in_frame, evidence_t: r3(sym.evidence_t),
+            category: sym.category, ...reading, bbox: null, source: 'kb_analysis',
+          });
+          report.symbols_added.push(`${ds.scene_id} ${id}`);
+        }
+      }
+      sc.symbols.sort((a, b) => a.evidence_t - b.evidence_t);
+    }
+  }
+  writeJson(ctx.out('scene.json'), sceneKb);
 
   // riffs: old curated ones stay; new ones are added unless they quote the same moment
   const draftPath = fs.existsSync(ctx.out('dialogue_riffs.analysis-draft.json')) ? ctx.out('dialogue_riffs.analysis-draft.json') : ctx.out('dialogue_riffs.json');
@@ -199,7 +235,7 @@ function stepCarry(ctx) {
     riffs: [...oldRiffs, ...fresh].sort((a, b) => a.anchor.start_time - b.anchor.start_time),
   });
   writeJson(path.join(ctx.work, 'review', 'promotion-carry.json'), report);
-  console.log(`carry: stance ${triggers.length} (${report.stance.length} re-timed); hotspots kept ${report.symbols_kept}, dropped ${report.symbols_dropped.length}; riffs ${oldRiffs.length} old + ${fresh.length} new (${report.riffs_dropped.length} duplicates dropped)`);
+  console.log(`carry: stance ${triggers.length} (${report.stance.length} re-timed); hotspots kept ${report.symbols_kept}, dropped ${report.symbols_dropped.length}, fused ${report.symbols_fused.length}, added ${report.symbols_added.length}; riffs ${oldRiffs.length} old + ${fresh.length} new (${report.riffs_dropped.length} duplicates dropped)`);
 }
 
 // ------------------------------------------------------------------ write

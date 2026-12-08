@@ -231,6 +231,12 @@
       "s1e5_rhaenys_observes": 3243,
       "s1e5_bloody_wedding": 3478,
       "s1e5_godswood_suicide": 3494.5
+    },
+    "symbol_merge": {
+      "_note": "深度分析产出的符号并入旧热点：同一概念并到旧 symbol_id 上（补它的解读），新概念直接新增。",
+      "alicent_green_dress": "hightower_green",
+      "blood_and_rat": "mouse_after_wedding",
+      "criston_white_cloak": null
     }
   }
 }
