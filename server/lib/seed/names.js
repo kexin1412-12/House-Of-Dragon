@@ -65,6 +65,12 @@ function verifyNames(doc, { cues, sceneKb, characterIds, shortNames = null }) {
     const ev = locate(e, label, short);
     if (ev) standard.push({ id, zh: e.zh, was: e.was || [], family_was: e.family_was || {}, evidence: ev });
   }
+  // people the subtitles only mention: a minimal entry so the name resolves
+  const mentioned = [];
+  for (const e of doc.mentioned || []) {
+    const ev = locate(e, `mentioned ${e.id}`, String(e.zh).split('·')[0]);
+    if (ev) { mentioned.push({ id: e.id, zh: e.zh, evidence: ev }); characterIds.add(e.id); }
+  }
   const aka = [];
   for (const e of doc.also_known_as || []) {
     const label = `also_known_as ${e.id} "${e.text}"`;
@@ -88,11 +94,19 @@ function verifyNames(doc, { cues, sceneKb, characterIds, shortNames = null }) {
     const ev = locate(e, label, e.term);
     if (ev) address.push({ from: e.from, to: e.to, term: e.term, kind: e.kind || null, evidence: ev });
   }
-  return { standard, aka, address, errors };
+  return { standard, aka, address, mentioned, errors };
 }
 
 // Merges verified items into the character DB (mutates). Idempotent.
 function applyNames(db, verified, { episode, recorded = null }) {
+  for (const m of verified.mentioned || []) {
+    if (db.characters.some(c => c.character_id === m.id)) continue;
+    db.characters.push({
+      character_id: m.id, canonical_name: null, display_name_zh: m.zh, short_identity_zh: null, house: null,
+      tags: ['mentioned'], aliases: [], actor_versions: [], state_timeline: [],
+      first_seen: null, first_mentioned: { episode, t: m.evidence.t }, identity_evidence_zh: m.evidence.quote, source: 'subtitle',
+    });
+  }
   const byId = new Map(db.characters.map(c => [c.character_id, c]));
   const at = (ev) => ({ episode, t: Number.isFinite(ev.first_t) ? ev.first_t : ev.t });
   const namesOf = (c) => {

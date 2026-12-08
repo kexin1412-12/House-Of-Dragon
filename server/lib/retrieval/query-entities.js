@@ -58,7 +58,50 @@ function characterTerms(character) {
   return [...new Set([...base, ...personalNames].filter(value => String(value).length >= 2))];
 }
 
-function matchQueryCharacters(query, characterDb) {
+// Index-based matching: every substring of the query is looked up in the name index (a map,
+// so the cost depends on the query length, not on the size of the character DB), and each hit
+// is resolved AS OF the cursor — a name that has not aired yet does not resolve, a name that
+// several people share resolves only when exactly one of them is present, a closed name
+// resolves to who it used to mean. Returns [] when there is no index or nothing resolves.
+function matchQueryByIndex(query, characterDb, { episode = null, cursorTime = null, present = [] } = {}) {
+  const { characterGraph } = require('../characters');
+  const { resolveName, norm } = require('../names/temporal');
+  const graph = characterGraph(characterDb);
+  if (!graph) return [];
+  const q = norm(query);
+  const hits = [];
+  const maxLen = Math.min(24, q.length);
+  for (let len = maxLen; len >= 2; len--) {
+    for (let i = 0; i + len <= q.length; i++) {
+      const key = q.slice(i, i + len);
+      if (!graph.index.byKey.has(key)) continue;
+      // a longer hit covering this span already speaks for it (魏蒙德 over 蒙德)
+      if (hits.some(h => h.i <= i && i + len <= h.i + h.len)) continue;
+      hits.push({ i, len, key });
+    }
+  }
+  const at = episode ? { episode, t: Number.isFinite(cursorTime) ? cursorTime : 0 } : null;
+  const byChar = new Map();
+  for (const h of hits) {
+    const term = graph.index.byKey.get(h.key)[0].term;
+    const r = resolveName(graph.index, term, { at, present });
+    if (!['unique', 'by_presence', 'former'].includes(r.status)) continue;
+    const c = (characterDb.characters || []).find(x => x.character_id === r.character_id);
+    if (!c) continue;
+    const prev = byChar.get(r.character_id) || { characterId: r.character_id, terms: new Set([c.display_name_zh, String(c.display_name_zh || '').split('·')[0]].filter(Boolean)), match: 'index', confidence: 3, resolved: [] };
+    prev.terms.add(term);
+    prev.resolved.push({ term, status: r.status, unaired: !!r.unaired });
+    byChar.set(r.character_id, prev);
+  }
+  return [...byChar.values()].map(m => ({ ...m, terms: [...m.terms] }));
+}
+
+function matchQueryCharacters(query, characterDb, context) {
+  // the name index first; the spelling heuristics below only when it finds nobody
+  // (a typo, or 妮/尼-style variants nobody has recorded)
+  const indexed = matchQueryByIndex(query, characterDb, context || {});
+  if (indexed.length) return indexed;
+
   const normalizedQuery = compact(query);
   const transliteratedQuery = normalizeTransliteration(query);
   const matches = [];
@@ -107,5 +150,6 @@ module.exports = {
   editDistance,
   fuzzyCjkMention,
   matchQueryCharacters,
+  matchQueryByIndex,
   inferKnowledgeTypes,
 };

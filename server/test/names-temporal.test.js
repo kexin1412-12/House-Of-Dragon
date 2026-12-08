@@ -141,3 +141,21 @@ test('character lookups cut off at the exact second inside the episode', () => {
   assert.equal(C.relationAt(d, 'criston', 'rhaenyra', 'S01E05', 1500).relation.relation_zh, '卫士公主');
   assert.equal(C.resolveName(d, '公主', { cursor: 'S01E05', cursorTime: 1500, speaker: 'criston' }).character_id, 'rhaenyra');
 });
+
+test('query matching goes through the index and respects the cursor', () => {
+  const { matchQueryCharacters, matchQueryByIndex } = require('../lib/retrieval/query-entities');
+  const d = db();
+  T.closeByEvents(d, { episode: 'S01E05' });
+  const ids = (q, ctx) => matchQueryByIndex(q, d, ctx).map(m => m.characterId).sort();
+  assert.deepEqual(ids('国王之手是谁', { episode: 'S01E05', cursorTime: 300 }), [], 'not said on screen yet');
+  assert.deepEqual(ids('国王之手是谁', { episode: 'S01E05', cursorTime: 900 }), ['lyonel']);
+  assert.deepEqual(ids('御前首相去哪了', { episode: 'S01E05', cursorTime: 900 }), ['otto'], 'a closed title still says who it was');
+  assert.deepEqual(ids('公主为什么拒绝', { episode: 'S01E05', cursorTime: 3000 }), [], 'two princesses, no context');
+  assert.deepEqual(ids('公主为什么拒绝', { episode: 'S01E05', cursorTime: 3000, present: ['rhaenyra', 'criston'] }), ['rhaenyra']);
+  assert.deepEqual(ids('克里斯托和拥王者', { episode: 'S01E05', cursorTime: 10 }), ['criston']);
+  const m = matchQueryByIndex('雷妮拉怎么看兰尼诺', d, { episode: 'S01E05', cursorTime: 10 });
+  assert.deepEqual(m.map(x => x.characterId).sort(), ['laenor', 'rhaenyra']);
+  assert.ok(m[0].terms.length >= 2 && m[0].match === 'index');
+  // nothing in the index: the spelling heuristics still run
+  assert.deepEqual(matchQueryCharacters('雷尼拉呢', d, { episode: 'S01E05', cursorTime: 10 }).map(x => x.characterId), ['rhaenyra']);
+});

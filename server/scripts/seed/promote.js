@@ -134,6 +134,18 @@ function stepChars(ctx) {
   }
   for (const r of db.relationships || []) (r.timeline || []).forEach(e => fix(e, 'rel', `${r.source}>${r.target}`));
 
+  // 3b. relationship entries that lack a time, or describe later events, get an anchor
+  report.relation_patches = [];
+  for (const rp of p.relation_patches || []) {
+    const rel = (db.relationships || []).find(r => r.source === rp.source && r.target === rp.target);
+    const entry = rel && rel.timeline.find(e => e.from === cfg.episode && e.relation_zh === rp.relation_zh && !Number.isFinite(e.triggered_at_time));
+    if (!entry) throw new Error(`relation patch ${rp.source}>${rp.target} "${rp.relation_zh}" matches no untimed ${cfg.episode} entry`);
+    entry.triggered_by_scene_id = rp.scene;
+    entry.triggered_at_time = rp.t;
+    if (rp.summary_zh) { entry.summary_zh_original = entry.summary_zh; entry.summary_zh = rp.summary_zh; }
+    report.relation_patches.push(`${rp.source}>${rp.target} ${rp.relation_zh} @ ${rp.t}`);
+  }
+
   // 4. names: standard spellings, other names and who-calls-whom, each checked against the
   // subtitles / recorded on-screen text before it is merged
   const namesPath = path.join(SERVER, 'scripts', 'seed', 'episodes', `${cfg.video_id}.names.json`);
@@ -291,6 +303,21 @@ function stepWrite(ctx) {
     const doc = readJson(ctx.out(f));
     normalized += normalizeNames(doc, pairs);
     writeJson(path.join(dir, f), doc);
+  }
+  // the season file's hand-written entry for this episode: standard spellings, and key-event
+  // times moved to the second the event airs
+  const seasonNo = Number(/S(\d+)/.exec(cfg.episode)[1]);
+  const seasonPath = path.join(kbPaths.seasonsDir(), `${cfg.show_id}.season-${seasonNo}.json`);
+  if (fs.existsSync(seasonPath)) {
+    const season = readJson(seasonPath);
+    const ep = (season.episodes || []).find(e => e.video_id === cfg.video_id);
+    if (ep) {
+      normalized += normalizeNames(ep, pairs);
+      const moves = ctx.p.season_key_event_times || {};
+      for (const ev of ep.key_events || []) if (typeof moves[ev.t] === 'string') ev.t = moves[ev.t];
+      (ep.key_events || []).sort((a, b) => String(a.t).localeCompare(String(b.t)));
+      writeJson(seasonPath, season);
+    }
   }
   // keyframes: served from server/kb/frames in dev and from client/public in deploys
   const src = path.join(ctx.work, 'out', 'frames', cfg.video_id);

@@ -3,6 +3,7 @@
     "本集里每个人被怎么称呼。人工从字幕和画面文字（姓名牌）整理，没有调用模型接口。",
     "每一条都带原文 quote 和时间 t（整集秒数）；写入角色库前由代码逐条核对：字幕来源必须能在该时间附近的字幕里找到 quote，画面文字来源必须能在拉片记录的画面文字里找到。找不到就报错，不写入。",
     "standard 是显示用的标准写法，以本集字幕为准。also_known_as 是这个人自己的其他叫法；address 是“谁对谁怎么称呼”，有方向。",
+    "mentioned 是字幕里只被提到、没有作为可识别人物出场的人：按字幕原文建一个最小条目，只为让这个名字能被认出来，不补任何字幕以外的信息。",
     "kind：译名（同一名字的其他写法，只用于匹配）／全名／尊称／外号／称号／职位／戏称／蔑称／亲属称呼／直呼其名。"
   ],
   "video_id": "house_of_dragon_05",
@@ -19,13 +20,19 @@
     "seasmoke": { "zh": "海烟", "was": ["海雾"], "source": "on_screen_text", "quote": "海烟——兰尼诺的龙", "t": 2178 },
     "guest_corlys_brother": { "zh": "魏蒙德·瓦列利安", "was": [], "source": "on_screen_text", "quote": "魏蒙德·瓦列利安，科利斯的弟弟", "t": 2484 }
   },
+  "mentioned": [
+    { "id": "mentioned_jaehaerys_king", "zh": "杰赫里斯国王", "quote": "您延续了杰赫里斯国王的传承", "t": 2096 },
+    { "id": "mentioned_lady_jeyne", "zh": "简妮夫人", "quote": "亲自向简妮夫人呈请", "t": 2912 },
+    { "id": "mentioned_lynesse_hightower", "zh": "琳妮丝·海塔尔夫人", "quote": "及琳妮丝海塔尔夫人", "t": 2222 }
+  ],
   "also_known_as": [
     { "id": "viserys_targaryen", "text": "韦赛里斯一世", "kind": "全名", "quote": "国王陛下韦赛里斯一世", "t": 2193 },
-    { "id": "viserys_targaryen", "text": "国王陛下", "kind": "尊称", "quote": "好好休息,国王陛下,我去拿水蛭", "t": 1983 },
+    { "id": "viserys_targaryen", "text": "国王陛下", "kind": "尊称", "quote": "是国王陛下抬举我", "t": 855 },
+    { "id": "viserys_targaryen", "text": "国王", "kind": "职位", "singular": true, "quote": "这是国王的决定", "t": 379 },
 
     { "id": "rhaenyra_targaryen", "text": "雷妮拉公主", "kind": "尊称", "quote": "雷妮拉公主结为百年之好", "t": 927 },
     { "id": "rhaenyra_targaryen", "text": "继承人", "kind": "称号", "quote": "我的继承人", "t": 2654 },
-    { "id": "rhaenyra_targaryen", "text": "未来的女王", "kind": "称号", "quote": "你们未来的女王", "t": 2656 },
+    { "id": "rhaenyra_targaryen", "text": "未来的女王", "kind": "称号", "quote": "我女儿是未来的女王", "t": 2250 },
 
     { "id": "daemon_targaryen", "text": "坦格利安王子", "kind": "尊称", "quote": "坦格利安王子", "t": 3017 },
 
@@ -71,7 +78,7 @@
     { "id": "laena_velaryon", "text": "兰娜尔小姐", "kind": "尊称", "quote": "这是什么意思,兰娜尔小姐?", "t": 569 },
 
     { "id": "grand_maester_mellos", "text": "梅罗斯", "kind": "直呼其名", "quote": "快叫学士来,去叫梅罗斯", "t": 1701 },
-    { "id": "grand_maester_mellos", "text": "大学士", "kind": "职位", "quote": "恕我冒昧,大学士", "t": 1987 },
+    { "id": "grand_maester_mellos", "text": "大学士", "kind": "职位", "quote": "大学士送了一杯茶去公主的卧房", "t": 694 },
 
     { "id": "maester_orwyle", "text": "欧维尔", "kind": "直呼其名", "quote": "没那个必要,欧维尔", "t": 1996 },
 

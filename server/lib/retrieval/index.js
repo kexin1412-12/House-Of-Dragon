@@ -109,7 +109,9 @@ async function retrieve(params = {}) {
 
   const byId = new Map(eligible.map(c => [c.id, c]));
   const normalizedContextIds = normalizeCharacterIds(characterIds);
-  const entityMatches = matchQueryCharacters(query, loadCharacterDb(showId));
+  const entityMatches = matchQueryCharacters(query, loadCharacterDb(showId), {
+    episode: cursor && cursor.episode, cursorTime: cursor && cursor.cursorTime, present: normalizedContextIds,
+  });
   const queryCharacterIds = entityMatches.map(match => match.characterId);
   const queryEntityTerms = entityMatches.flatMap(match => match.terms);
   const nameKeys = [...characterNames, ...characterAliases, ...normalizedContextIds, ...queryEntityTerms];

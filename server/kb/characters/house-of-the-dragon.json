@@ -102,10 +102,26 @@
             "source": "subtitle",
             "first_at": {
               "episode": "S01E05",
-              "t": 1982.691
+              "t": 855.355
             },
             "valid_until": null,
-            "quote": "好好休息,国王陛下,我去拿水蛭",
+            "quote": "是国王陛下抬举我",
+            "recorded": {
+              "source": "house_of_dragon_05.names.json",
+              "date": "2026-12-08"
+            }
+          },
+          {
+            "text": "国王",
+            "kind": "职位",
+            "singular": true,
+            "source": "subtitle",
+            "first_at": {
+              "episode": "S01E05",
+              "t": 378.503
+            },
+            "valid_until": null,
+            "quote": "这是国王的决定",
             "recorded": {
               "source": "house_of_dragon_05.names.json",
               "date": "2026-12-08"
@@ -327,10 +343,10 @@
             "source": "subtitle",
             "first_at": {
               "episode": "S01E05",
-              "t": 2656.114
+              "t": 2249.916
             },
             "valid_until": null,
-            "quote": "你们未来的女王",
+            "quote": "我女儿是未来的女王",
             "recorded": {
               "source": "house_of_dragon_05.names.json",
               "date": "2026-12-08"
@@ -5906,10 +5922,10 @@
             "source": "subtitle",
             "first_at": {
               "episode": "S01E05",
-              "t": 1987.07
+              "t": 693.651
             },
             "valid_until": null,
-            "quote": "恕我冒昧,大学士",
+            "quote": "大学士送了一杯茶去公主的卧房",
             "recorded": {
               "source": "house_of_dragon_05.names.json",
               "date": "2026-12-08"
@@ -6468,6 +6484,66 @@
       "name_revealed_at": null,
       "identity_evidence_zh": "该人物为白发男性，身着黑色长外衣，陪同兰娜尔走下台阶后，背手站立在兰娜尔身后。",
       "source": "seed_video_recheck"
+    },
+    {
+      "character_id": "mentioned_jaehaerys_king",
+      "canonical_name": null,
+      "display_name_zh": "杰赫里斯国王",
+      "short_identity_zh": null,
+      "house": null,
+      "tags": [
+        "mentioned"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": null,
+      "first_mentioned": {
+        "episode": "S01E05",
+        "t": 2096.179
+      },
+      "identity_evidence_zh": "您延续了杰赫里斯国王的传承",
+      "source": "subtitle"
+    },
+    {
+      "character_id": "mentioned_lady_jeyne",
+      "canonical_name": null,
+      "display_name_zh": "简妮夫人",
+      "short_identity_zh": null,
+      "house": null,
+      "tags": [
+        "mentioned"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": null,
+      "first_mentioned": {
+        "episode": "S01E05",
+        "t": 2911.911
+      },
+      "identity_evidence_zh": "我打算飞去鹰巢城 / 亲自向简妮夫人呈请",
+      "source": "subtitle"
+    },
+    {
+      "character_id": "mentioned_lynesse_hightower",
+      "canonical_name": null,
+      "display_name_zh": "琳妮丝·海塔尔夫人",
+      "short_identity_zh": null,
+      "house": null,
+      "tags": [
+        "mentioned"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": null,
+      "first_mentioned": {
+        "episode": "S01E05",
+        "t": 2221.846
+      },
+      "identity_evidence_zh": "及琳妮丝海塔尔夫人",
+      "source": "subtitle"
     }
   ],
   "relationships": [
@@ -6813,8 +6889,11 @@
           "to": "S01E04",
           "relation_zh": "决裂",
           "relation_en": "rival",
-          "summary_zh": "私情破裂后倒向阿莉森一方，自此对她抱有近乎扭曲的恨意。",
-          "relation_kind": "enemy"
+          "summary_zh": "雷妮拉拒绝私奔，两人的私情破裂。",
+          "relation_kind": "enemy",
+          "triggered_by_scene_id": "s015",
+          "triggered_at_time": 1678.9,
+          "summary_zh_original": "私情破裂后倒向阿莉森一方，自此对她抱有近乎扭曲的恨意。"
         },
         {
           "from": "S01E05",

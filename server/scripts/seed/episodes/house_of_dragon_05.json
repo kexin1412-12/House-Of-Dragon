@@ -237,6 +237,24 @@
       "alicent_green_dress": "hightower_green",
       "blood_and_rat": "mouse_after_wedding",
       "criston_white_cloak": null
+    },
+    "relation_patches": [
+      {
+        "source": "criston_cole",
+        "target": "rhaenyra_targaryen",
+        "relation_zh": "决裂",
+        "scene": "s015",
+        "t": 1678.9,
+        "summary_zh": "雷妮拉拒绝私奔，两人的私情破裂。",
+        "why": "原条目没有时间，从本集第 0 秒就生效；原描述里“倒向阿莉森一方”是 58 分钟之后的事。原文保留在 summary_zh_original。"
+      }
+    ],
+    "season_key_event_times": {
+      "_why": "季时间线上手写关键事件的时间跟着旧的镜头锚点走，有几条早于事件本身（杀妻挂在片头 0:42）。",
+      "00:42": "04:50",
+      "55:07": "55:37",
+      "56:07": "57:42",
+      "56:45": "58:26"
     }
   }
 }
