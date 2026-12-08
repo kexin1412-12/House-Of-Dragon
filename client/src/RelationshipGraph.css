@@ -2,28 +2,28 @@
 
 /* ─── Namespace root (color tokens, fonts) ───────────────────────── */
 .rg-root {
-  --rg-ink: var(--c-ink);
-  --rg-ink-soft: rgb(var(--c-ink-rgb) / 0.8);
-  --rg-ink-dim: rgb(var(--c-ink-rgb) / 0.6);
-  --rg-gold: var(--c-accent);
-  --rg-gold-soft: rgb(var(--c-accent-rgb) / 0.55);
+  --rg-ink: #e8e6df;
+  --rg-ink-soft: #a9a69d;
+  --rg-ink-dim: #6b6960;
+  --rg-gold: #d4af37;
+  --rg-gold-soft: rgba(212, 175, 55, 0.55);
   --rg-scan: #6cb7ff;
 
   --rg-rel-blood:    #6b8db5;
-  --rg-rel-marriage: var(--c-accent);
+  --rg-rel-marriage: #d4af37;
   --rg-rel-ally:     #4ade80;
-  --rg-rel-friend:   var(--c-accent);
+  --rg-rel-friend:   #ffb15a;
   --rg-rel-enemy:    #ff5255;
   --rg-rel-secret:   #c98aff;
 
   /* yellow pill (family-tree kin label, matches reference posters) */
-  --rg-pill-bg:    var(--c-accent);
-  --rg-pill-text:  #ffffff;
-  --rg-pill-edge:  var(--c-accent);
+  --rg-pill-bg:    #c79b3a;
+  --rg-pill-text:  #1a0d0a;
+  --rg-pill-edge:  #f5d177;
 
   /* red epithet badge */
-  --rg-epi-bg:    #f6e9ea;
-  --rg-epi-text:  var(--c-ink);
+  --rg-epi-bg:    #6e1417;
+  --rg-epi-text:  #ffe2c4;
 
   --rg-serif:   'Noto Serif SC', 'Songti SC', 'STSong', serif;
   --rg-display: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
@@ -51,17 +51,17 @@
   transform: translateY(-50%);
   width: 44px; height: 44px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  background: rgb(var(--c-bg-rgb) / 0.55);
+  background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgb(var(--c-ink-rgb) / 0.33);
-  color: var(--c-ink); cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff; cursor: pointer;
   pointer-events: auto;
   transition: background .15s, transform .15s, border-color .15s;
 }
-.rg-hud-icon:hover { background: rgb(var(--c-accent-rgb) / 0.6); }
+.rg-hud-icon:hover { background: rgba(232, 149, 77, 0.6); }
 .rg-hud-icon svg { width: 20px; height: 20px; color: currentColor; }
-.rg-hud-icon.has-news { box-shadow: 0 0 0 1px rgb(var(--c-accent-rgb) / 0.248), 0 0 18px rgb(var(--c-accent-rgb) / 0.158); }
+.rg-hud-icon.has-news { box-shadow: 0 0 0 1px rgba(212,175,55,.55), 0 0 18px rgba(212,175,55,.35); }
 /* 旁标：默认隐藏，hover 浮出（与对谈/解说图标同款交互） */
 .rg-hud-icon-label {
   position: absolute;
@@ -72,12 +72,12 @@
   font-size: 11px;
   letter-spacing: 0.42em;
   text-transform: uppercase;
-  color: rgb(var(--c-ink-rgb) / 0.68);
+  color: rgba(216, 200, 168, 0.85);
   opacity: 0;
   transition: opacity 0.3s ease, right 0.3s ease;
   pointer-events: none;
   white-space: nowrap;
-  text-shadow: 0 1px 3px rgb(var(--c-ink-rgb) / 0.238);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
 }
 .rg-hud-icon:hover .rg-hud-icon-label { opacity: 1; right: 60px; }
 
@@ -107,11 +107,11 @@
   min-width: 420px;
   background:
     linear-gradient(to left,
-      rgb(var(--c-bg-rgb) / 0.62) 0%,
-      rgb(var(--c-bg-rgb) / 0.42) 35%,
-      rgb(var(--c-bg-rgb) / 0.18) 75%,
-      rgb(var(--c-bg-rgb) / 0) 100%);
-  border-left: 1px solid rgb(var(--c-accent-rgb) / 0.18);
+      rgba(8, 4, 4, 0.62) 0%,
+      rgba(8, 4, 4, 0.42) 35%,
+      rgba(8, 4, 4, 0.18) 75%,
+      rgba(8, 4, 4, 0) 100%);
+  border-left: 1px solid rgba(212, 175, 55, 0.18);
   display: flex; flex-direction: column;
   overflow: hidden;
   overscroll-behavior: contain;
@@ -144,9 +144,9 @@
 .rg-scan-line {
   position: absolute; left: -2%; right: -2%; height: 80px; pointer-events: none;
   background: linear-gradient(180deg,
-    transparent 0%, rgba(108, 183, 255, 0) 20%,
-    rgba(108, 183, 255, 0.18) 48%, rgba(108, 183, 255, 0.55) 50%, rgba(108, 183, 255, 0.18) 52%,
-    rgba(108, 183, 255, 0) 80%, transparent 100%);
+    transparent 0%, rgba(108,183,255,0) 20%,
+    rgba(108,183,255,.18) 48%, rgba(108,183,255,.55) 50%, rgba(108,183,255,.18) 52%,
+    rgba(108,183,255,0) 80%, transparent 100%);
   filter: blur(.4px); top: -80px; opacity: 0;
   animation: rg-scan 720ms cubic-bezier(.2,.7,.2,1) forwards;
   z-index: 5;
@@ -163,17 +163,17 @@
   width: 36px; height: 36px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   color: var(--rg-ink);
-  background: rgb(var(--c-bg-rgb) / 0.55);
+  background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgb(var(--c-accent-rgb) / 0.4);
+  border: 1px solid rgba(212, 175, 55, 0.40);
   font-size: 20px; line-height: 1; font-weight: 300;
   z-index: 6;
   transition: all .2s ease;
 }
 .rg-close:hover {
   color: var(--rg-gold);
-  background: rgb(var(--c-bg-rgb) / 0.75);
+  background: rgba(0, 0, 0, 0.75);
   border-color: var(--rg-gold);
   transform: rotate(90deg);
 }
@@ -188,19 +188,19 @@
   font-family: var(--rg-serif);
   font-size: 17px; font-weight: 600; letter-spacing: 0.06em;
   color: var(--rg-ink);
-  text-shadow: 0 0 10px rgb(var(--c-accent-rgb) / 0.113), 0 1px 4px rgb(var(--c-ink-rgb) / 0.252);
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.25), 0 1px 4px rgba(0,0,0,0.9);
 }
 .rg-tree-subtitle-zh {
   margin-left: 6px;
   font-weight: 500; letter-spacing: 0.08em;
-  color: var(--c-accent);
+  color: #f5d177;
 }
 .rg-tree-title-en {
   font-family: var(--rg-display);
   font-size: 11px; letter-spacing: 0.36em;
   color: var(--rg-gold);
   display: flex; gap: 14px; align-items: baseline;
-  text-shadow: 0 1px 3px rgb(var(--c-ink-rgb) / 0.238);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.85);
 }
 .rg-tree-subtitle-en { font-size: 9.5px; opacity: 0.72; letter-spacing: 0.30em; }
 
@@ -212,15 +212,15 @@
 .rg-zoom-controls button {
   width: 32px; height: 32px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  background: rgb(var(--c-bg-rgb) / 0.55);
-  border: 1px solid rgb(var(--c-accent-rgb) / 0.35);
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(212, 175, 55, 0.35);
   color: var(--rg-ink-soft);
   font-size: 16px; line-height: 1;
   transition: all .2s ease;
   backdrop-filter: blur(4px);
 }
 .rg-zoom-controls button:hover {
-  background: rgb(var(--c-accent-rgb) / 0.18);
+  background: rgba(212, 175, 55, 0.18);
   color: var(--rg-gold);
   border-color: var(--rg-gold);
 }
@@ -247,7 +247,7 @@
 .rg-error {
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;
-  color: #a12b36; font-size: 13px; letter-spacing: .08em;
+  color: #e08a92; font-size: 13px; letter-spacing: .08em;
   font-family: var(--rg-serif);
 }
 
@@ -265,34 +265,34 @@
 .rg-node image { pointer-events: none; }
 
 .rg-portrait-ring {
-  fill: var(--c-surface);
-  stroke: rgb(var(--c-accent-rgb) / 0.85);
+  fill: #1a0a0a;
+  stroke: rgba(212, 175, 55, 0.85);
   stroke-width: 1.6;
   transition: stroke .25s ease, filter .25s ease, stroke-width .25s ease;
 }
 .rg-node:hover .rg-portrait-ring {
-  stroke: var(--c-accent);
-  filter: drop-shadow(0 0 14px rgb(var(--c-accent-rgb) / 0.248));
+  stroke: #f5d177;
+  filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.55));
 }
 .rg-node.is-highlighted .rg-portrait-ring {
-  stroke: var(--c-accent);
+  stroke: #ffd966;
   stroke-width: 3;
-  filter: drop-shadow(0 0 22px rgb(var(--c-accent-rgb) / 0.383));
+  filter: drop-shadow(0 0 22px rgba(255, 217, 102, 0.85));
 }
 /* Time-driven focus: pulses to draw the eye, but doesn't block interaction
    like the click-highlight does. */
 .rg-node.is-focused .rg-portrait-ring {
-  stroke: var(--c-accent);
+  stroke: #f5d177;
   stroke-width: 2.6;
   animation: rg-focus-pulse 2.4s ease-in-out infinite;
 }
 @keyframes rg-focus-pulse {
-  0%, 100% { filter: drop-shadow(0 0 8px rgb(var(--c-accent-rgb) / 0.203)); }
-  50%      { filter: drop-shadow(0 0 22px rgb(var(--c-accent-rgb) / 0.427)); }
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(245, 209, 119, 0.45)); }
+  50%      { filter: drop-shadow(0 0 22px rgba(245, 209, 119, 0.95)); }
 }
 .rg-node.is-dead { opacity: 0.55; }
 .rg-node.is-dead image { filter: grayscale(82%) brightness(0.75); }
-.rg-node.is-dead .rg-portrait-ring { stroke: rgb(var(--c-accent-rgb) / 0.4); }
+.rg-node.is-dead .rg-portrait-ring { stroke: rgba(212, 175, 55, 0.4); }
 
 /* Dimmed: a non-involved character while a conflict line is showing.
    Drops opacity so the red conflict line drawn ABOVE this layer reads
@@ -302,31 +302,31 @@
   transition: opacity .25s ease;
 }
 .rg-node.is-dimmed image { filter: grayscale(45%) brightness(0.78); }
-.rg-node.is-dimmed .rg-portrait-ring { stroke: rgb(var(--c-accent-rgb) / 0.18); }
+.rg-node.is-dimmed .rg-portrait-ring { stroke: rgba(212, 175, 55, 0.18); }
 .rg-node:not(.is-dimmed) {
   transition: opacity .25s ease;
 }
 
 .rg-name-zh {
-  fill: rgb(var(--c-ink-rgb) / 0.75);
+  fill: #f1efe8;
   font-family: var(--rg-serif);
   font-size: 13px; font-weight: 500; letter-spacing: .04em;
   text-anchor: middle;
-  paint-order: stroke; stroke: var(--c-line); stroke-width: 3; stroke-linejoin: round;
+  paint-order: stroke; stroke: #0a0606; stroke-width: 3; stroke-linejoin: round;
 }
 .rg-name-en {
-  fill: var(--c-accent);
+  fill: #c79b3a;
   font-family: var(--rg-display);
   font-size: 9px; letter-spacing: .26em;
   text-anchor: middle; opacity: 0.86;
-  paint-order: stroke; stroke: var(--c-line); stroke-width: 2.2; stroke-linejoin: round;
+  paint-order: stroke; stroke: #0a0606; stroke-width: 2.2; stroke-linejoin: round;
 }
 .rg-died {
   fill: #c8857a;
   font-family: var(--rg-display);
   font-size: 9px; letter-spacing: .22em;
   text-anchor: middle;
-  paint-order: stroke; stroke: var(--c-line); stroke-width: 2.5; stroke-linejoin: round;
+  paint-order: stroke; stroke: #0a0606; stroke-width: 2.5; stroke-linejoin: round;
 }
 .rg-initial {
   fill: var(--rg-ink); font-family: var(--rg-display);
@@ -336,9 +336,9 @@
 /* Red epithet badge above the portrait ("浪荡王子" / "王国之光" …) */
 .rg-epithet rect {
   fill: var(--rg-epi-bg);
-  stroke: rgb(var(--c-accent-rgb) / 0.35);
+  stroke: rgba(255, 220, 180, 0.35);
   stroke-width: 0.8;
-  filter: drop-shadow(0 1px 2px rgb(var(--c-ink-rgb) / 0.21));
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.75));
 }
 .rg-epithet text {
   fill: var(--rg-epi-text);
@@ -349,14 +349,14 @@
 
 /* ─── SVG: kin edges ──────────────────────────────────────────── */
 .rg-kin line {
-  stroke: rgb(var(--c-accent-rgb) / 0.78);
+  stroke: rgba(245, 209, 119, 0.78);
   stroke-width: 1.8;
   stroke-linecap: round;
   fill: none;
 }
 .rg-kin-marriage line { stroke: var(--rg-pill-edge); }
-.rg-kin-sibling line  { stroke: rgb(var(--c-accent-rgb) / 0.65); stroke-width: 1.4; }
-.rg-kin-parent line   { stroke: rgb(var(--c-accent-rgb) / 0.78); }
+.rg-kin-sibling line  { stroke: rgba(245, 209, 119, 0.65); stroke-width: 1.4; }
+.rg-kin-parent line   { stroke: rgba(245, 209, 119, 0.78); }
 
 /* 选中某角色后，跟他无关的亲缘 / 婚姻 / 兄弟 / 父子边变暗 ——
    跟节点 .rg-node.is-dimmed 同样的 0.22 不透明度对齐。 */
@@ -377,7 +377,7 @@
   fill: var(--rg-pill-bg);
   stroke: var(--rg-pill-edge);
   stroke-width: 0.8;
-  filter: drop-shadow(0 1px 2px rgb(var(--c-ink-rgb) / 0.168));
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6));
 }
 .rg-pill text {
   fill: var(--rg-pill-text);
@@ -399,14 +399,14 @@
 .rg-conf-blood  line { stroke: var(--rg-rel-blood); stroke-dasharray: 4 4; }
 
 .rg-conf-label rect {
-  fill: rgb(var(--c-bg-rgb) / 0.92);
+  fill: rgba(10, 6, 6, 0.92);
   stroke: currentColor;
   stroke-width: 0.8;
 }
 .rg-conf-label text {
   font-family: var(--rg-serif);
   font-size: 11px; font-weight: 500; letter-spacing: .06em;
-  paint-order: stroke; stroke: var(--c-line); stroke-width: 2.4; stroke-linejoin: round;
+  paint-order: stroke; stroke: #0a0606; stroke-width: 2.4; stroke-linejoin: round;
 }
 .rg-conf-enemy  .rg-conf-label text,
 .rg-conf-enemy  .rg-conf-label rect { color: var(--rg-rel-enemy);  fill: var(--rg-rel-enemy); }
@@ -418,7 +418,7 @@
 .rg-conf-secret .rg-conf-label rect { color: var(--rg-rel-secret); fill: var(--rg-rel-secret); }
 .rg-conf-blood  .rg-conf-label text,
 .rg-conf-blood  .rg-conf-label rect { color: var(--rg-rel-blood);  fill: var(--rg-rel-blood); }
-.rg-conf .rg-conf-label rect { fill: rgb(var(--c-bg-rgb) / 0.92); }
+.rg-conf .rg-conf-label rect { fill: rgba(10, 6, 6, 0.92); }
 .rg-conf .rg-conf-label text { fill: currentColor; }
 
 /* Edge whose triggering scene hasn't played yet — same shape & color so
@@ -431,31 +431,31 @@
   filter: none;
 }
 .rg-conf.is-future .rg-conf-label { opacity: 0.55; }
-.rg-conf.is-future .rg-conf-label rect { fill: rgb(var(--c-bg-rgb) / 0.7); }
+.rg-conf.is-future .rg-conf-label rect { fill: rgba(10, 6, 6, 0.7); }
 
 /* ─── Companion (dragon attached to its rider) ────────────────── */
 .rg-companion { pointer-events: none; }
 .rg-companion-bg {
-  fill: var(--c-surface);
-  stroke: rgb(var(--c-accent-rgb) / 0.5);
+  fill: #1a1410;
+  stroke: rgba(212, 175, 55, 0.5);
   stroke-width: 1;
 }
 .rg-companion-glyph path {
   fill: none;
-  stroke: rgb(var(--c-accent-rgb) / 0.78);
+  stroke: rgba(212, 175, 55, 0.78);
   stroke-width: 1.1;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 .rg-companion-glyph circle {
-  fill: rgb(var(--c-accent-rgb) / 0.85);
+  fill: rgba(212, 175, 55, 0.85);
   stroke: none;
 }
 .rg-companion-name {
-  fill: rgb(var(--c-accent-rgb) / 0.65);
+  fill: rgba(255, 220, 180, 0.65);
   font-family: var(--rg-serif);
   font-size: 9px; text-anchor: middle; letter-spacing: .04em;
-  paint-order: stroke; stroke: var(--c-line); stroke-width: 2; stroke-linejoin: round;
+  paint-order: stroke; stroke: #0a0606; stroke-width: 2; stroke-linejoin: round;
 }
 
 /* ─── Compact viewport (mobile) ──────────────────────────────── */
@@ -475,10 +475,10 @@
   max-width: 90%;
   z-index: 10;
   background: linear-gradient(to left,
-    rgb(var(--c-bg-rgb) / 0.94) 0%,
-    rgb(var(--c-bg-rgb) / 0.88) 65%,
-    rgb(var(--c-bg-rgb) / 0.78) 100%);
-  border-left: 1px solid rgb(var(--c-accent-rgb) / 0.28);
+    rgba(8, 4, 4, 0.94) 0%,
+    rgba(8, 4, 4, 0.88) 65%,
+    rgba(8, 4, 4, 0.78) 100%);
+  border-left: 1px solid rgba(212, 175, 55, 0.28);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   display: flex; flex-direction: column;
@@ -500,16 +500,16 @@
   position: absolute; top: 10px; right: 10px;
   width: 30px; height: 30px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  color: var(--rg-ink, var(--c-ink));
-  background: rgb(var(--c-bg-rgb) / 0.45);
-  border: 1px solid rgb(var(--c-accent-rgb) / 0.3);
+  color: var(--rg-ink, #f1efe8);
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(212, 175, 55, 0.30);
   font-size: 18px; line-height: 1;
   transition: all .2s ease;
 }
 .rg-profile-close:hover {
-  color: var(--rg-gold, rgb(var(--c-ink-rgb) / 0.68));
-  background: rgb(var(--c-bg-rgb) / 0.7);
-  border-color: var(--rg-gold, var(--c-accent));
+  color: var(--rg-gold, #d4af37);
+  background: rgba(0, 0, 0, 0.7);
+  border-color: var(--rg-gold, #d4af37);
   transform: rotate(90deg);
 }
 
@@ -520,9 +520,9 @@
   border-radius: 12px;
   overflow: hidden;
   margin-top: 4px;
-  border: 1px solid rgb(var(--c-accent-rgb) / 0.22);
-  background: var(--c-bg);
-  box-shadow: 0 18px 40px rgb(var(--c-ink-rgb) / 0.154);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background: #0d0a09;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.55);
 }
 .rg-profile-portrait img {
   width: 100%; height: 100%; object-fit: cover; display: block;
@@ -531,12 +531,12 @@
   width: 100%; height: 100%;
   display: flex; align-items: center; justify-content: center;
   font-family: var(--rg-serif, 'Noto Serif SC', serif);
-  font-size: 96px; color: rgb(var(--c-ink-rgb) / 0.6);
+  font-size: 96px; color: rgba(212, 175, 55, 0.55);
 }
 .rg-profile-dead-band {
   position: absolute; left: 0; right: 0; bottom: 0;
-  background: linear-gradient(to top, rgb(var(--c-bg-rgb) / 0.85) 0%, transparent 100%);
-  color: rgb(var(--c-ink-rgb) / 0.78);
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+  color: rgba(255,255,255,0.78);
   font-size: 11px; letter-spacing: 0.2em; text-align: center;
   padding: 26px 0 8px;
 }
@@ -545,13 +545,13 @@
   margin-top: 16px;
   font-family: var(--rg-serif, 'Noto Serif SC', serif);
   font-size: 22px; font-weight: 600; letter-spacing: 0.05em;
-  color: var(--rg-ink, var(--c-ink));
+  color: var(--rg-ink, #f1efe8);
 }
 .rg-profile-name-en {
   margin-top: 4px;
   font-family: var(--rg-display, 'Cinzel', serif);
   font-size: 11px; letter-spacing: 0.32em;
-  color: var(--rg-gold, rgb(var(--c-ink-rgb) / 0.68));
+  color: var(--rg-gold, #d4af37);
   text-transform: uppercase;
 }
 
@@ -564,9 +564,9 @@
   display: inline-block;
   font-size: 11px; letter-spacing: 0.08em;
   padding: 3px 10px; border-radius: 999px;
-  border: 1px solid rgb(var(--c-accent-rgb) / 0.3);
-  color: rgb(var(--c-ink-rgb) / 0.85);
-  background: rgb(var(--c-accent-rgb) / 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.30);
+  color: rgba(241, 239, 232, 0.85);
+  background: rgba(212, 175, 55, 0.06);
 }
 .rg-profile-house-tag {
   font-family: var(--rg-display, 'Cinzel', serif);
@@ -578,18 +578,18 @@
 .rg-profile-section {
   margin-top: 18px;
   padding-top: 14px;
-  border-top: 1px solid rgb(var(--c-accent-rgb) / 0.14);
+  border-top: 1px solid rgba(212, 175, 55, 0.14);
 }
 .rg-profile-section-label {
   font-family: var(--rg-display, 'Cinzel', serif);
   font-size: 10px; letter-spacing: 0.32em;
-  color: var(--rg-gold, rgb(var(--c-ink-rgb) / 0.68));
+  color: var(--rg-gold, #d4af37);
   text-transform: uppercase;
   margin-bottom: 6px;
 }
 .rg-profile-section-body {
   font-size: 13px; line-height: 1.65;
-  color: rgb(var(--c-ink-rgb) / 0.88);
+  color: rgba(241, 239, 232, 0.88);
 }
 
 .rg-profile-companion {
@@ -599,28 +599,28 @@
   width: 56px; height: 56px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid rgb(var(--c-accent-rgb) / 0.3);
-  background: var(--c-bg);
+  border: 1px solid rgba(212, 175, 55, 0.30);
+  background: #0d0a09;
 }
 .rg-profile-companion-name {
   font-family: var(--rg-serif, 'Noto Serif SC', serif);
   font-size: 14px; font-weight: 600;
-  color: var(--rg-ink, var(--c-ink));
+  color: var(--rg-ink, #f1efe8);
 }
 .rg-profile-companion-identity {
   margin-top: 2px;
   font-size: 12px; line-height: 1.45;
-  color: rgb(var(--c-ink-rgb) / 0.7);
+  color: rgba(241, 239, 232, 0.7);
 }
 
 .rg-profile-headline {
   margin-top: 14px;
   padding: 10px 12px;
-  border-left: 2px solid var(--rg-gold, var(--c-accent));
-  background: rgb(var(--c-accent-rgb) / 0.05);
+  border-left: 2px solid var(--rg-gold, #d4af37);
+  background: rgba(212, 175, 55, 0.05);
   font-family: var(--rg-serif, 'Noto Serif SC', serif);
   font-size: 13.5px; font-weight: 500; line-height: 1.6;
-  color: rgb(var(--c-ink-rgb) / 0.95);
+  color: rgba(241, 239, 232, 0.95);
   letter-spacing: 0.02em;
 }
 
@@ -639,7 +639,7 @@
   position: relative;
   padding: 0 0 0 16px;
   font-size: 12.5px; line-height: 1.55;
-  color: rgb(var(--c-ink-rgb) / 0.85);
+  color: rgba(241, 239, 232, 0.85);
 }
 .rg-profile-arc li::before {
   content: '';
@@ -647,13 +647,13 @@
   left: 0; top: 8px;
   width: 6px; height: 6px;
   border-radius: 50%;
-  background: var(--rg-gold, var(--c-accent));
+  background: var(--rg-gold, #d4af37);
   opacity: 0.65;
 }
 
 .rg-profile-book-note {
   font-style: italic;
-  color: rgb(var(--c-ink-rgb) / 0.78);
+  color: rgba(241, 239, 232, 0.78);
   font-size: 12.5px;
 }
 
@@ -662,9 +662,9 @@
   border-radius: 6px;
   background: linear-gradient(
     90deg,
-    rgb(var(--c-ink-rgb) / 0.021) 0%,
-    rgb(var(--c-ink-rgb) / 0.056) 50%,
-    rgb(var(--c-ink-rgb) / 0.021) 100%
+    rgba(255,255,255,0.03) 0%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.03) 100%
   );
   background-size: 200% 100%;
   animation: rg-skel 1.4s ease-in-out infinite;
@@ -676,7 +676,7 @@
 
 .rg-profile-error {
   font-size: 12px;
-  color: rgba(179, 25, 25, 0.85);
+  color: rgba(248, 113, 113, 0.85);
   background: rgba(248, 113, 113, 0.08);
   border: 1px solid rgba(248, 113, 113, 0.2);
   border-radius: 4px;

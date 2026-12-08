@@ -6,31 +6,31 @@
   height: 100%;
   overflow-y: auto;
   padding: 4px 12px 24px;
-  color: var(--c-ink);
+  color: #ddd;
   font-size: 13px;
 }
 
 .mp-empty {
   padding: 24px 16px;
-  color: rgb(var(--c-ink-rgb) / 0.6);
+  color: rgba(255, 255, 255, 0.4);
   font-size: 13px;
   text-align: center;
 }
 
 .mp-header {
   padding: 8px 4px 16px;
-  color: rgb(var(--c-ink-rgb) / 0.6);
+  color: rgba(255, 255, 255, 0.55);
   font-size: 12px;
 }
 
 .mp-header strong {
-  color: var(--c-accent);
+  color: #f3c97a;
   font-weight: 600;
 }
 
 .mp-header-fav {
   margin-left: 4px;
-  color: rgba(179, 25, 65, 0.85);
+  color: rgba(255, 122, 156, 0.85);
 }
 
 .mp-list {
@@ -41,8 +41,8 @@
 
 .mp-item {
   position: relative;
-  background: rgb(var(--c-ink-rgb) / 0.021);
-  border: 1px solid rgb(var(--c-ink-rgb) / 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 6px;
   overflow: hidden;
   transition: border-color 120ms ease, background 120ms ease;
@@ -59,10 +59,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(var(--c-bg-rgb) / 0.7);
-  border: 1px solid rgb(var(--c-accent-rgb) / 0.3);
+  background: rgba(20, 16, 10, 0.7);
+  border: 1px solid rgba(243, 201, 122, 0.3);
   border-radius: 6px;
-  color: rgb(var(--c-accent-rgb) / 0.85);
+  color: rgba(243, 201, 122, 0.85);
   font-size: 13px;
   line-height: 1;
   cursor: pointer;
@@ -71,17 +71,17 @@
 }
 .mp-item:hover .mp-item-share { opacity: 1; }
 .mp-item-share:hover {
-  background: rgb(var(--c-accent-rgb) / 0.16);
-  border-color: rgb(var(--c-accent-rgb) / 0.6);
+  background: rgba(243, 201, 122, 0.16);
+  border-color: rgba(243, 201, 122, 0.6);
 }
 
 .mp-item:hover {
-  border-color: rgb(var(--c-accent-rgb) / 0.3);
+  border-color: rgba(243, 201, 122, 0.3);
 }
 
 .mp-item.is-open {
-  border-color: rgb(var(--c-accent-rgb) / 0.55);
-  background: rgb(var(--c-accent-rgb) / 0.04);
+  border-color: rgba(243, 201, 122, 0.55);
+  background: rgba(243, 201, 122, 0.04);
 }
 
 .mp-item-head {
@@ -102,8 +102,8 @@
   flex: 0 0 22px;
   height: 22px;
   border-radius: 50%;
-  background: rgb(var(--c-accent-rgb) / 0.15);
-  color: var(--c-accent);
+  background: rgba(243, 201, 122, 0.15);
+  color: #f3c97a;
   font-size: 11px;
   display: flex;
   align-items: center;
@@ -121,7 +121,7 @@
   height: 48px;
   object-fit: cover;
   border-radius: 4px;
-  background: var(--c-bg);
+  background: #111;
 }
 
 .mp-item-fav-badge {
@@ -132,11 +132,11 @@
   height: 18px;
   border-radius: 50%;
   background: #ff5b8a;
-  color: var(--c-ink);
+  color: #fff;
   font-size: 11px;
   line-height: 18px;
   text-align: center;
-  box-shadow: 0 1px 4px rgb(var(--c-ink-rgb) / 0.112);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 .mp-item-body {
@@ -146,7 +146,7 @@
 
 .mp-item-quote {
   font-size: 13px;
-  color: var(--c-ink);
+  color: #f0e6d2;
   line-height: 1.35;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -160,19 +160,19 @@
   gap: 8px;
   margin-top: 6px;
   font-size: 11px;
-  color: rgb(var(--c-ink-rgb) / 0.6);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .mp-item-time {
-  color: var(--c-accent);
+  color: #f3c97a;
   font-variant-numeric: tabular-nums;
 }
 
 .mp-tag {
   padding: 2px 6px;
   border-radius: 999px;
-  background: rgb(var(--c-accent-rgb) / 0.12);
-  color: rgb(var(--c-accent-rgb) / 0.85);
+  background: rgba(243, 201, 122, 0.12);
+  color: rgba(243, 201, 122, 0.85);
   font-size: 10px;
 }
 
@@ -180,36 +180,36 @@
 
 .mp-item-detail {
   padding: 4px 14px 14px;
-  border-top: 1px solid rgb(var(--c-accent-rgb) / 0.15);
+  border-top: 1px solid rgba(243, 201, 122, 0.15);
   font-size: 13px;
   line-height: 1.55;
-  color: var(--c-ink);
+  color: #d8d8d8;
 }
 
 .mp-detail-quote {
   margin: 12px 0;
   padding-left: 10px;
-  border-left: 2px solid rgb(var(--c-accent-rgb) / 0.55);
+  border-left: 2px solid rgba(243, 201, 122, 0.55);
 }
 
 .mp-detail-quote-en {
   font-style: italic;
-  color: var(--c-ink);
+  color: #f0e6d2;
   font-size: 13px;
 }
 
 .mp-detail-quote-zh {
   margin-top: 4px;
-  color: rgb(var(--c-ink-rgb) / 0.7);
+  color: rgba(255, 255, 255, 0.7);
   font-size: 12px;
 }
 
 .mp-detail-punch {
   margin: 12px 0;
   padding: 10px 12px;
-  background: rgb(var(--c-accent-rgb) / 0.06);
+  background: rgba(243, 201, 122, 0.06);
   border-radius: 4px;
-  color: var(--c-ink);
+  color: #f0e6d2;
   font-size: 13px;
 }
 
@@ -221,19 +221,19 @@
   margin: 0 0 6px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--c-accent);
+  color: #f3c97a;
   letter-spacing: 0.5px;
 }
 
 .mp-detail-section p {
   margin: 0;
-  color: rgb(var(--c-ink-rgb) / 0.78);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .mp-detail-section ul {
   margin: 0;
   padding-left: 18px;
-  color: rgb(var(--c-ink-rgb) / 0.72);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .mp-detail-section li {
@@ -250,8 +250,8 @@
   appearance: none;
   border: 0;
   padding: 7px 14px;
-  background: linear-gradient(180deg, var(--c-accent), var(--c-accent));
-  color: #ffffff;
+  background: linear-gradient(180deg, #f3c97a, #e0b160);
+  color: #1a1208;
   font-size: 12px;
   font-weight: 600;
   border-radius: 4px;
@@ -266,8 +266,8 @@
   appearance: none;
   padding: 7px 14px;
   background: transparent;
-  border: 1px solid rgb(var(--c-ink-rgb) / 0.27);
-  color: rgb(var(--c-ink-rgb) / 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.7);
   font-size: 12px;
   border-radius: 4px;
   cursor: pointer;
@@ -275,13 +275,13 @@
 }
 
 .mp-detail-fav:hover {
-  color: #b31941;
+  color: #ff8aa8;
   border-color: rgba(255, 138, 168, 0.5);
   background: rgba(255, 138, 168, 0.06);
 }
 
 .mp-detail-fav.is-on {
-  color: #b31945;
+  color: #ff5b8a;
   border-color: rgba(255, 91, 138, 0.55);
   background: rgba(255, 91, 138, 0.1);
 }
@@ -292,7 +292,7 @@
   margin-top: 4px;
   margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgb(var(--c-ink-rgb) / 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .mp-lore-toggle {
@@ -305,7 +305,7 @@
   gap: 8px;
   padding: 10px 4px;
   cursor: pointer;
-  color: rgb(var(--c-ink-rgb) / 0.85);
+  color: rgba(255, 255, 255, 0.85);
   font-size: 14px;
   font-weight: 500;
   text-align: left;
@@ -314,12 +314,12 @@
 }
 
 .mp-lore-toggle:hover {
-  color: var(--c-ink);
-  background: rgb(var(--c-ink-rgb) / 0.028);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .mp-lore-toggle.is-open {
-  color: var(--c-ink);
+  color: #fff;
 }
 
 .mp-lore-toggle-icon {
@@ -327,16 +327,16 @@
   display: inline-flex;
   align-items: center; justify-content: center;
   width: 18px; height: 18px;
-  color: rgb(var(--c-ink-rgb) / 0.78);
+  color: rgba(255, 255, 255, 0.78);
 }
 .mp-lore-toggle-icon svg { width: 100%; height: 100%; display: block; }
-.mp-lore-toggle.is-open .mp-lore-toggle-icon { color: var(--c-ink); }
+.mp-lore-toggle.is-open .mp-lore-toggle-icon { color: #fff; }
 
 .mp-lore-caret {
   display: inline-block;
   width: 14px;
   font-size: 12px;
-  color: rgb(var(--c-ink-rgb) / 0.6);
+  color: rgba(255, 255, 255, 0.5);
   text-align: center;
   margin-left: auto;       /* 推到最右 */
 }
@@ -350,8 +350,8 @@
   flex: 0 0 auto;
   padding: 1px 8px;
   border-radius: 999px;
-  background: rgb(var(--c-ink-rgb) / 0.056);
-  color: rgb(var(--c-ink-rgb) / 0.78);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.78);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
@@ -371,15 +371,15 @@
 
 .mp-lore-group-toggle {
   appearance: none;
-  border: 1px solid rgb(var(--c-ink-rgb) / 0.15);
-  background: rgb(var(--c-bg-rgb) / 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(20, 18, 16, 0.6);
   width: 100%;
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 12px 14px;
   cursor: pointer;
-  color: rgb(var(--c-ink-rgb) / 0.78);
+  color: rgba(255, 255, 255, 0.78);
   font-size: 13px;
   text-align: left;
   border-radius: 8px;
@@ -387,14 +387,14 @@
 }
 
 .mp-lore-group-toggle:hover {
-  color: rgb(var(--c-ink-rgb) / 0.95);
-  border-color: rgb(var(--c-ink-rgb) / 0.3);
-  background: rgb(var(--c-surface-rgb) / 0.7);
+  color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(28, 26, 24, 0.7);
 }
 
 .mp-lore-group.is-open .mp-lore-group-toggle {
-  color: rgb(var(--c-ink-rgb) / 0.95);
-  border-color: rgb(var(--c-ink-rgb) / 0.33);
+  color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 /* 左侧 icon tile —— 中性暗底 + 白调描边 */
@@ -404,9 +404,9 @@
   align-items: center; justify-content: center;
   width: 44px; height: 44px;
   border-radius: 10px;
-  background: rgb(var(--c-ink-rgb) / 0.028);
-  border: 1px solid rgb(var(--c-ink-rgb) / 0.15);
-  color: rgb(var(--c-ink-rgb) / 0.78);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.78);
   transition: color 120ms ease, border-color 120ms ease;
 }
 .mp-lore-group-icon svg {
@@ -415,8 +415,8 @@
 }
 .mp-lore-group-toggle:hover .mp-lore-group-icon,
 .mp-lore-group.is-open .mp-lore-group-icon {
-  color: var(--c-ink);
-  border-color: rgb(var(--c-ink-rgb) / 0.33);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 /* 标题 + 副标题双行块 */
@@ -429,13 +429,13 @@
 .mp-lore-group-label {
   font-size: 14px;
   font-weight: 500;
-  color: rgb(var(--c-ink-rgb) / 0.92);
+  color: rgba(255, 255, 255, 0.92);
   letter-spacing: 0.3px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .mp-lore-group-subtitle {
   font-size: 11.5px;
-  color: rgb(var(--c-ink-rgb) / 0.6);
+  color: rgba(255, 255, 255, 0.42);
   letter-spacing: 0.2px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
@@ -445,20 +445,20 @@
   flex: 0 0 auto;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgb(var(--c-ink-rgb) / 0.042);
-  color: rgb(var(--c-ink-rgb) / 0.65);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.65);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
 .mp-lore-group-caret {
   flex: 0 0 auto;
   width: 16px; text-align: center;
-  color: rgb(var(--c-ink-rgb) / 0.6);
+  color: rgba(255, 255, 255, 0.4);
   font-size: 12px;
   transition: transform 140ms ease;
 }
 .mp-lore-group.is-open .mp-lore-group-caret {
-  color: rgb(var(--c-ink-rgb) / 0.85);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .mp-lore-cards {
@@ -467,27 +467,27 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  border-left: 1px solid rgb(var(--c-accent-rgb) / 0.12);
+  border-left: 1px solid rgba(243, 201, 122, 0.12);
   padding-left: 10px;
 }
 
 /* ─── 三级：单卡 ─────────────────── */
 
 .mp-lore-card {
-  background: rgb(var(--c-ink-rgb) / 0.017);
-  border: 1px solid rgb(var(--c-ink-rgb) / 0.1);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 5px;
   padding: 9px 11px;
   transition: border-color 120ms ease, background 120ms ease;
 }
 
 .mp-lore-card:hover {
-  border-color: rgb(var(--c-accent-rgb) / 0.22);
+  border-color: rgba(243, 201, 122, 0.22);
 }
 
 .mp-lore-card.is-open {
-  border-color: rgb(var(--c-accent-rgb) / 0.5);
-  background: rgb(var(--c-accent-rgb) / 0.04);
+  border-color: rgba(243, 201, 122, 0.5);
+  background: rgba(243, 201, 122, 0.04);
 }
 
 .mp-lore-card-title {
@@ -495,14 +495,14 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  color: var(--c-ink);
+  color: #f0e6d2;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
 }
 
 .mp-lore-card-title-en {
-  color: rgb(var(--c-accent-rgb) / 0.75);
+  color: rgba(243, 201, 122, 0.55);
   font-weight: 400;
   font-size: 11px;
   letter-spacing: 0.3px;
@@ -514,7 +514,7 @@
 
 .mp-lore-card-summary {
   margin-top: 5px;
-  color: rgb(var(--c-ink-rgb) / 0.72);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 12.5px;
   line-height: 1.55;
 }
@@ -525,26 +525,26 @@
   border: 0;
   margin-top: 6px;
   padding: 0;
-  color: var(--c-accent);
+  color: #f3c97a;
   font-size: 11.5px;
   cursor: pointer;
   letter-spacing: 0.2px;
 }
 
 .mp-lore-detail-link:hover {
-  color: var(--c-ink);
+  color: #ffe0a8;
   text-decoration: underline;
 }
 
 .mp-lore-card-detail {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid rgb(var(--c-accent-rgb) / 0.18);
+  border-top: 1px solid rgba(243, 201, 122, 0.18);
 }
 
 .mp-lore-card-body {
   margin: 0;
-  color: rgb(var(--c-ink-rgb) / 0.82);
+  color: rgba(255, 255, 255, 0.82);
   font-size: 12.5px;
   line-height: 1.65;
   text-align: justify;
@@ -553,24 +553,24 @@
 .mp-lore-see-also {
   margin-top: 10px;
   padding: 8px 10px;
-  background: rgb(var(--c-accent-rgb) / 0.05);
+  background: rgba(243, 201, 122, 0.05);
   border-radius: 4px;
-  color: rgb(var(--c-ink-rgb) / 0.65);
+  color: rgba(255, 255, 255, 0.65);
   font-size: 11.5px;
   line-height: 1.55;
 }
 
 .mp-lore-see-also-label {
-  color: var(--c-accent);
+  color: #f3c97a;
   margin-right: 4px;
 }
 
 .mp-lore-see-also-sep {
-  color: rgb(var(--c-accent-rgb) / 0.75);
+  color: rgba(243, 201, 122, 0.4);
 }
 
 .mp-lore-see-also-item {
-  color: rgb(var(--c-ink-rgb) / 0.78);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .mp-lore-collapse-link {
@@ -579,25 +579,25 @@
   border: 0;
   margin-top: 10px;
   padding: 0;
-  color: rgb(var(--c-ink-rgb) / 0.6);
+  color: rgba(255, 255, 255, 0.45);
   font-size: 11px;
   cursor: pointer;
 }
 
 .mp-lore-collapse-link:hover {
-  color: rgb(var(--c-ink-rgb) / 0.75);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 /* ─── tag 语义色（默认琥珀走 .mp-tag；这里只加非金色覆盖） ───── */
 
 .mp-tag.tone-violet {
   background: rgba(140, 107, 212, 0.16);
-  color: rgba(74, 37, 167, 0.92);
+  color: rgba(184, 164, 235, 0.92);
 }
 
 .mp-tag.tone-steel {
   background: rgba(90, 134, 194, 0.15);
-  color: rgba(51, 95, 153, 0.92);
+  color: rgba(155, 184, 222, 0.92);
 }
 
 /* ─── 社交层：反应键 / 分享 / viewer notes ───────────────── */
@@ -626,24 +626,24 @@
   justify-content: center;
   gap: 6px;
   padding: 9px 10px;
-  background: rgb(var(--c-ink-rgb) / 0.021);
-  border: 1px solid rgb(var(--c-ink-rgb) / 0.15);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
-  color: rgb(var(--c-ink-rgb) / 0.72);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 12.5px;
   cursor: pointer;
   transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
 }
 
 .mp-react:hover {
-  color: var(--c-ink);
-  border-color: rgb(var(--c-accent-rgb) / 0.4);
+  color: #fff;
+  border-color: rgba(243, 201, 122, 0.4);
 }
 
 .mp-react.is-on {
-  color: var(--c-accent);
-  background: rgb(var(--c-accent-rgb) / 0.08);
-  border-color: rgb(var(--c-accent-rgb) / 0.5);
+  color: #f3c97a;
+  background: rgba(243, 201, 122, 0.08);
+  border-color: rgba(243, 201, 122, 0.5);
 }
 
 .mp-react.is-on::after {
@@ -654,7 +654,7 @@
   bottom: 4px;
   height: 2px;
   border-radius: 2px;
-  background: var(--c-accent);
+  background: #f3c97a;
 }
 
 .mp-react-ic {
@@ -665,35 +665,35 @@
 .mp-react-ic svg { width: 100%; height: 100%; display: block; }
 
 .mp-react-n {
-  color: rgb(var(--c-ink-rgb) / 0.6);
+  color: rgba(255, 255, 255, 0.5);
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
 }
-.mp-react.is-on .mp-react-n { color: rgb(var(--c-accent-rgb) / 0.85); }
+.mp-react.is-on .mp-react-n { color: rgba(243, 201, 122, 0.85); }
 
 /* 分享键——跟 fav 同款描边风，hover 走金 */
 .mp-social-share {
   appearance: none;
   padding: 7px 14px;
   background: transparent;
-  border: 1px solid rgb(var(--c-ink-rgb) / 0.27);
-  color: rgb(var(--c-ink-rgb) / 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.7);
   font-size: 12px;
   border-radius: 4px;
   cursor: pointer;
   transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
 }
 .mp-social-share:hover {
-  color: var(--c-accent);
-  border-color: rgb(var(--c-accent-rgb) / 0.5);
-  background: rgb(var(--c-accent-rgb) / 0.06);
+  color: #f3c97a;
+  border-color: rgba(243, 201, 122, 0.5);
+  background: rgba(243, 201, 122, 0.06);
 }
 
 /* ── viewer notes ── */
 .mp-notes {
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px solid rgb(var(--c-ink-rgb) / 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .mp-notes-head {
@@ -704,14 +704,14 @@
 }
 
 .mp-notes-title {
-  color: rgb(var(--c-ink-rgb) / 0.78);
+  color: rgba(255, 255, 255, 0.78);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.3px;
 }
 
 .mp-notes-count {
-  color: rgb(var(--c-ink-rgb) / 0.6);
+  color: rgba(255, 255, 255, 0.45);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
@@ -735,7 +735,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--c-ink);
+  color: #fff;
   font-size: 13px;
   font-weight: 600;
 }
@@ -753,18 +753,18 @@
 }
 
 .mp-note-author {
-  color: rgb(var(--c-ink-rgb) / 0.82);
+  color: rgba(255, 255, 255, 0.82);
   font-size: 12.5px;
   font-weight: 500;
 }
 
 .mp-note-time {
-  color: rgb(var(--c-ink-rgb) / 0.6);
+  color: rgba(255, 255, 255, 0.4);
   font-size: 11px;
 }
 
 .mp-note-text {
-  color: rgb(var(--c-ink-rgb) / 0.72);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 12.5px;
   line-height: 1.6;
   display: -webkit-box;
@@ -785,13 +785,13 @@
   padding: 0;
   background: transparent;
   border: 0;
-  color: var(--c-accent);
+  color: #f3c97a;
   font-size: 11.5px;
   cursor: pointer;
   letter-spacing: 0.2px;
 }
 .mp-note-more:hover {
-  color: var(--c-ink);
+  color: #ffe0a8;
   text-decoration: underline;
 }
 
@@ -803,29 +803,29 @@
   align-items: center;
   gap: 5px;
   background: transparent;
-  border: 1px solid rgb(var(--c-ink-rgb) / 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
-  color: rgb(var(--c-ink-rgb) / 0.6);
+  color: rgba(255, 255, 255, 0.55);
   font-size: 11px;
   cursor: pointer;
   font-variant-numeric: tabular-nums;
   transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
 }
 .mp-note-up:hover {
-  color: rgb(var(--c-ink-rgb) / 0.85);
-  border-color: rgb(var(--c-ink-rgb) / 0.375);
+  color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 .mp-note-up.is-on {
-  color: var(--c-accent);
-  border-color: rgb(var(--c-accent-rgb) / 0.5);
-  background: rgb(var(--c-accent-rgb) / 0.08);
+  color: #f3c97a;
+  border-color: rgba(243, 201, 122, 0.5);
+  background: rgba(243, 201, 122, 0.08);
 }
 .mp-note-up-ic {
   font-size: 9px;
   line-height: 1;
 }
 
-.mp-note.is-mine .mp-note-avatar { color: #ffffff; }
+.mp-note.is-mine .mp-note-avatar { color: #1a1208; }
 
 /* ── add your note ── */
 .mp-note-add {
@@ -834,17 +834,17 @@
   margin-top: 14px;
   padding: 10px;
   background: transparent;
-  border: 1px dashed rgb(var(--c-ink-rgb) / 0.27);
+  border: 1px dashed rgba(255, 255, 255, 0.18);
   border-radius: 6px;
-  color: rgb(var(--c-ink-rgb) / 0.6);
+  color: rgba(255, 255, 255, 0.5);
   font-size: 12.5px;
   cursor: pointer;
   text-align: center;
   transition: color 120ms ease, border-color 120ms ease;
 }
 .mp-note-add:hover {
-  color: rgb(var(--c-accent-rgb) / 0.9);
-  border-color: rgb(var(--c-accent-rgb) / 0.4);
+  color: rgba(243, 201, 122, 0.9);
+  border-color: rgba(243, 201, 122, 0.4);
 }
 
 .mp-note-compose { margin-top: 14px; }
@@ -854,18 +854,18 @@
   box-sizing: border-box;
   resize: vertical;
   padding: 10px;
-  background: rgb(var(--c-ink-rgb) / 0.028);
-  border: 1px solid rgb(var(--c-accent-rgb) / 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(243, 201, 122, 0.35);
   border-radius: 6px;
-  color: var(--c-ink);
+  color: #eee;
   font-size: 12.5px;
   line-height: 1.55;
   font-family: inherit;
 }
-.mp-note-input::placeholder { color: rgb(var(--c-ink-rgb) / 0.5); }
+.mp-note-input::placeholder { color: rgba(255, 255, 255, 0.35); }
 .mp-note-input:focus {
   outline: none;
-  border-color: rgb(var(--c-accent-rgb) / 0.6);
+  border-color: rgba(243, 201, 122, 0.6);
 }
 
 .mp-note-compose-actions {
@@ -879,21 +879,21 @@
   appearance: none;
   padding: 6px 14px;
   background: transparent;
-  border: 1px solid rgb(var(--c-ink-rgb) / 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 4px;
-  color: rgb(var(--c-ink-rgb) / 0.6);
+  color: rgba(255, 255, 255, 0.6);
   font-size: 12px;
   cursor: pointer;
 }
-.mp-note-cancel:hover { color: rgb(var(--c-ink-rgb) / 0.85); }
+.mp-note-cancel:hover { color: rgba(255, 255, 255, 0.85); }
 
 .mp-note-submit {
   appearance: none;
   padding: 6px 16px;
-  background: linear-gradient(180deg, var(--c-accent), var(--c-accent));
+  background: linear-gradient(180deg, #f3c97a, #e0b160);
   border: 0;
   border-radius: 4px;
-  color: #ffffff;
+  color: #1a1208;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;

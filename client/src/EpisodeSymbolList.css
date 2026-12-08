@@ -1,12 +1,12 @@
 /* EpisodeSymbolList — 嵌在 StorylineXRay 的第三个 tab 里，沿用 sx- 色板 */
 
 .esl-root {
-  --esl-ink: var(--c-ink);
-  --esl-ink-soft: rgb(var(--c-ink-rgb) / 0.8);
-  --esl-ink-dim: rgb(var(--c-ink-rgb) / 0.6);
-  --esl-gold: var(--c-accent);
-  --esl-gold-soft: rgb(var(--c-accent-rgb) / 0.55);
-  --esl-rule: rgb(var(--c-accent-rgb) / 0.16);
+  --esl-ink: #e8e6df;
+  --esl-ink-soft: #a9a69d;
+  --esl-ink-dim: #6b6960;
+  --esl-gold: #d4af37;
+  --esl-gold-soft: rgba(212, 175, 55, 0.55);
+  --esl-rule: rgba(212, 175, 55, 0.16);
   height: 100%;
   display: flex; flex-direction: column;
   color: var(--esl-ink);
@@ -22,7 +22,7 @@
   font-size: 13px;
   letter-spacing: 0.3px;
 }
-.esl-error { color: #8d3f3f; }
+.esl-error { color: #b66; }
 
 /* ─── header (blurb + completion) ─── */
 .esl-header {
@@ -98,7 +98,7 @@
   list-style: none;
 }
 .esl-list::-webkit-scrollbar { width: 4px; }
-.esl-list::-webkit-scrollbar-thumb { background: rgb(var(--c-accent-rgb) / 0.18); border-radius: 2px; }
+.esl-list::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.18); border-radius: 2px; }
 
 .esl-item {
   display: grid;
@@ -106,19 +106,19 @@
   align-items: start;
   gap: 12px;
   padding: 14px 28px;
-  border-bottom: 1px solid rgb(var(--c-accent-rgb) / 0.06);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.06);
   cursor: pointer;
   transition: background .14s ease;
 }
 .esl-item:hover {
-  background: rgb(var(--c-accent-rgb) / 0.05);
+  background: rgba(212, 175, 55, 0.05);
 }
 .esl-item.is-upcoming {
   opacity: 0.55;
 }
 .esl-item.is-upcoming:hover {
   opacity: 0.85;
-  background: rgb(var(--c-accent-rgb) / 0.04);
+  background: rgba(212, 175, 55, 0.04);
 }
 
 .esl-cat {
@@ -127,11 +127,11 @@
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
 }
-.esl-cat-color_code { color: rgb(var(--c-ink-rgb) / 0.68); }
-.esl-cat-omission   { color: rgb(var(--c-ink-rgb) / 0.68); }
-.esl-cat-editing    { color: rgb(var(--c-ink-rgb) / 0.68); }
-.esl-cat-micro_signal { color: rgb(var(--c-ink-rgb) / 0.8); }
-.esl-cat-lore       { color: rgb(var(--c-ink-rgb) / 0.8); }
+.esl-cat-color_code { color: #c9a85d; }
+.esl-cat-omission   { color: #8e8a7d; }
+.esl-cat-editing    { color: #b59a4d; }
+.esl-cat-micro_signal { color: #d2b56a; }
+.esl-cat-lore       { color: #e0c279; }
 
 .esl-time {
   font-size: 12px; letter-spacing: 0.5px;

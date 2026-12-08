@@ -527,7 +527,7 @@ function MemeSocial({ riff, onJump }) {
             <div key={n.note_id} className={`mp-note${n.mine ? ' is-mine' : ''}`}>
               <span
                 className="mp-note-avatar"
-                style={{ background: n.mine ? '#2f6fed' : avatarColor(n.author) }}
+                style={{ background: n.mine ? '#e0b160' : avatarColor(n.author) }}
               >
                 {noteInitial(n.author)}
               </span>

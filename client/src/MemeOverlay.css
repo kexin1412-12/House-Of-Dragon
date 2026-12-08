@@ -52,11 +52,11 @@
 .mo-highlight {
   position: relative;
   display: inline;
-  color: #6a9cff;
+  color: #f3c97a;
   text-shadow:
-    0 0 6px rgba(106, 156, 255, 0.35),
+    0 0 6px rgba(243, 201, 122, 0.35),
     0 1px 4px rgba(0, 0, 0, 0.85);
-  border-bottom: 1px dotted rgba(106, 156, 255, 0.55);
+  border-bottom: 1px dotted rgba(243, 201, 122, 0.55);
   padding-bottom: 1px;
   cursor: help;
   pointer-events: auto;
@@ -64,11 +64,11 @@
 }
 
 .mo-highlight:hover {
-  color: #6a9cff;
+  color: #ffd98a;
   text-shadow:
-    0 0 12px rgba(106, 156, 255, 0.55),
+    0 0 12px rgba(255, 217, 138, 0.55),
     0 1px 4px rgba(0, 0, 0, 0.9);
-  border-bottom-color: rgba(106, 156, 255, 0.9);
+  border-bottom-color: rgba(255, 217, 138, 0.9);
   border-bottom-style: solid;
 }
 
@@ -82,7 +82,7 @@
   padding: 14px 16px;
   background: rgba(20, 16, 10, 0.96);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(106, 156, 255, 0.35);
+  border: 1px solid rgba(243, 201, 122, 0.35);
   border-radius: 8px;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
   pointer-events: auto;
@@ -106,7 +106,7 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #6a9cff;
+  color: #f3c97a;
   font-weight: 600;
   margin-bottom: 8px;
   letter-spacing: 0.5px;
@@ -150,7 +150,7 @@
   background: transparent;
   border: 0;
   padding: 0;
-  color: #6a9cff;
+  color: #f3c97a;
   font-size: 12px;
   cursor: pointer;
 }
@@ -170,10 +170,10 @@
 .mo-popover-share {
   appearance: none;
   background: transparent;
-  border: 1px solid rgba(106, 156, 255, 0.4);
+  border: 1px solid rgba(243, 201, 122, 0.4);
   border-radius: 4px;
   padding: 4px 9px;
-  color: #6a9cff;
+  color: #f3c97a;
   font-size: 12px;
   white-space: nowrap;
   cursor: pointer;
@@ -186,6 +186,6 @@
 }
 
 .mo-popover-share:hover {
-  background: rgba(106, 156, 255, 0.12);
-  border-color: rgba(106, 156, 255, 0.7);
+  background: rgba(243, 201, 122, 0.12);
+  border-color: rgba(243, 201, 122, 0.7);
 }
