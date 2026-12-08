@@ -173,11 +173,16 @@ export default function App() {
 
   useEffect(() => { fetchVideos(); }, [fetchVideos]);
 
-  const heroEpisodes = [...videos].sort((a, b) => {
-    const tagA = videoEpisodeTag(a) || '';
-    const tagB = videoEpisodeTag(b) || '';
-    return tagA.localeCompare(tagB, undefined, { numeric: true }) || String(a.name || '').localeCompare(String(b.name || ''));
-  });
+  // 选集只列能认出是哪一集的视频：没有集数信息的文件（如 02.mp4）不进选集，
+  // 同一集的重复文件只留一个（优先留带剧集标题的那个）。
+  const heroEpisodes = Object.values(
+    videos.reduce((byTag, video) => {
+      const tag = videoEpisodeTag(video);
+      if (!tag) return byTag;
+      if (!byTag[tag] || (!byTag[tag].episodeTitle && video.episodeTitle)) byTag[tag] = video;
+      return byTag;
+    }, {})
+  ).sort((a, b) => videoEpisodeTag(a).localeCompare(videoEpisodeTag(b), undefined, { numeric: true }));
   const heroPreview = featured || heroEpisodes[heroEpisodes.length - 1] || videos[videos.length - 1];
   const enterPlayer = () => {
     if (!heroPreview) return;
