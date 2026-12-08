@@ -68,10 +68,12 @@
           "political_role_zh": null,
           "alive": false,
           "safe_summary_zh": "S01E08 在病榻上逝世；他临终前最后一句话被阿莉森特误读为指定阿伊耿继位，绿党据此政变。",
-          "triggered_by_scene_id": "s548",
           "triggered_by_change": "death",
           "evidence_zh": "韦赛里斯长期被麻风症折磨，剧中他在Driftmark争端裁决后病情加剧，于S01E08临终床畔留下'梦中之子'的遗言，被阿莉森特误听为指定 Aegon —— 这一帧后绿党加速准备政变。"
         }
+      ],
+      "aliases": [
+        "韦赛里斯"
       ]
     },
     {
@@ -132,9 +134,11 @@
           "political_role_zh": "通过血泊婚礼与瓦列利安家族绑定；其婚事开局即被血涂改",
           "alive": true,
           "safe_summary_zh": "在血泊残局中与莱诺·瓦列利安完成割手交血礼，婚事完成但其象征意义已坍塌。",
-          "triggered_by_scene_id": "s680",
+          "triggered_by_scene_id": "s035",
           "triggered_by_change": "title_added",
-          "evidence_zh": "s680 deep_reading：婚礼在血泊中草草完成……仪式被压到能压的最短——但还是必须做完。"
+          "evidence_zh": "s680 deep_reading：婚礼在血泊中草草完成……仪式被压到能压的最短——但还是必须做完。",
+          "triggered_at_time": 3462.3,
+          "triggered_by_legacy_scene_id": "s680"
         },
         {
           "from": "S03E01",
@@ -151,23 +155,32 @@
           "from": "S01E05",
           "to": "S01E04",
           "motivation_zh": "认清自己在父亲眼中已是'要被止损的丑闻'，不再为政治婚姻保留浪漫幻想，准备以清醒交易心态进入婚姻",
-          "triggered_by_scene_id": "s146",
-          "evidence_zh": "s146 deep_reading：她已经知道在父亲眼里自己就是'要被止损的丑闻'，她没有理由再为一段政治婚姻保留浪漫幻想。"
+          "triggered_by_scene_id": "s009",
+          "evidence_zh": "s146 deep_reading：她已经知道在父亲眼里自己就是'要被止损的丑闻'，她没有理由再为一段政治婚姻保留浪漫幻想。",
+          "triggered_at_time": 692,
+          "triggered_by_legacy_scene_id": "s146"
         },
         {
           "from": "S01E05",
           "to": "S01E04",
           "motivation_zh": "接受'政治婚姻+各自情人各自留'的协作模式，把婚姻视为可执行的工程问题",
-          "triggered_by_scene_id": "s231",
-          "evidence_zh": "s231 deep_reading：'perform our duty / each of us dines as we see fit' 是他们自己写出的协议……不是爱，是协作。"
+          "triggered_by_scene_id": "s012",
+          "evidence_zh": "s231 deep_reading：'perform our duty / each of us dines as we see fit' 是他们自己写出的协议……不是爱，是协作。",
+          "triggered_at_time": 1148,
+          "triggered_by_legacy_scene_id": "s231"
         },
         {
           "from": "S01E05",
           "to": null,
           "motivation_zh": "戴蒙的耳语在公开仪式内部撕开私人裂口；雷妮拉默认接受'戴蒙永远在场'的事实",
-          "triggered_by_scene_id": "s509",
-          "evidence_zh": "s509 deep_reading：真正改变雷妮拉轨迹的不是戴蒙说的内容，而是戴蒙能在这个场合说这种话本身——她在那一刻接受了'戴蒙永远在场'。"
+          "triggered_by_scene_id": "s033",
+          "evidence_zh": "s509 deep_reading：真正改变雷妮拉轨迹的不是戴蒙说的内容，而是戴蒙能在这个场合说这种话本身——她在那一刻接受了'戴蒙永远在场'。",
+          "triggered_at_time": 3224,
+          "triggered_by_legacy_scene_id": "s509"
         }
+      ],
+      "aliases": [
+        "雷妮拉"
       ]
     },
     {
@@ -280,9 +293,11 @@
           "political_role_zh": "公开宣告归入海塔尔家族一侧；'绿党'诞生时刻的当事人",
           "alive": true,
           "safe_summary_zh": "在雷妮拉婚宴上身穿海塔尔祖母绿独自迟到入场——告别韦赛里斯—雷妮拉父女轴线。",
-          "triggered_by_scene_id": "s454",
+          "triggered_by_scene_id": "s025",
           "triggered_by_change": "political_realignment",
-          "evidence_zh": "s454 deep_reading：阿莉森特此前一直依附韦赛里斯—雷妮拉的'国王—继承人'轴线……今晚她决意用最公开的仪式当众告别这个轴线，把自己重新归入'我父亲奥托被赶走的那个家族'一侧——绿党由此诞生。"
+          "evidence_zh": "s454 deep_reading：阿莉森特此前一直依附韦赛里斯—雷妮拉的'国王—继承人'轴线……今晚她决意用最公开的仪式当众告别这个轴线，把自己重新归入'我父亲奥托被赶走的那个家族'一侧——绿党由此诞生。",
+          "triggered_at_time": 2557,
+          "triggered_by_legacy_scene_id": "s454"
         },
         {
           "from": "S03E01",
@@ -299,9 +314,14 @@
           "from": "S01E05",
           "to": null,
           "motivation_zh": "把海塔尔家族重新推回权力轴线；替被革职的父亲奥托做政治反弹",
-          "triggered_by_scene_id": "s454",
-          "evidence_zh": "s454 deep_reading：女儿用一袭绿衣替父亲把宣战书递回到国王面前。"
+          "triggered_by_scene_id": "s025",
+          "evidence_zh": "s454 deep_reading：女儿用一袭绿衣替父亲把宣战书递回到国王面前。",
+          "triggered_at_time": 2557,
+          "triggered_by_legacy_scene_id": "s454"
         }
+      ],
+      "aliases": [
+        "阿莉森"
       ]
     },
     {
@@ -344,9 +364,11 @@
           "political_role_zh": "被韦赛里斯解职的前任'手'，海塔尔家族在朝堂失去最高代言人",
           "alive": true,
           "safe_summary_zh": "因如实禀报雷妮拉与戴蒙夜游烟柳事被韦赛里斯反革职，无宣告无饯行式离任。",
-          "triggered_by_scene_id": "s109",
+          "triggered_by_scene_id": "s006",
           "triggered_by_change": "title_revoked",
-          "evidence_zh": "s109 deep_reading：韦赛里斯因奥托如实禀报雷妮拉与戴蒙夜游烟柳之事，反将奥托革职。"
+          "evidence_zh": "s109 deep_reading：韦赛里斯因奥托如实禀报雷妮拉与戴蒙夜游烟柳之事，反将奥托革职。",
+          "triggered_at_time": 362.3,
+          "triggered_by_legacy_scene_id": "s109"
         }
       ]
     },
@@ -425,6 +447,9 @@
           "alive": true,
           "safe_summary_zh": "曾经的王位最有力竞争者，被大议会以性别理由排除。嫁给科利斯·瓦列利安。"
         }
+      ],
+      "aliases": [
+        "雷妮丝"
       ]
     },
     {
@@ -467,9 +492,11 @@
           "political_role_zh": "在王室婚宴上当众杀人，从公主守卫者跌入私愤暴徒",
           "alive": true,
           "safe_summary_zh": "因雷妮拉拒绝私奔积压的羞愤在婚宴上爆发，对乔弗里·朗茅斯施以致命暴打。",
-          "triggered_by_scene_id": "s661",
+          "triggered_by_scene_id": "s034",
           "triggered_by_change": "moral_breakdown",
-          "evidence_zh": "s661 deep_reading：御林铁卫在王室婚宴上当众杀人，礼法系统在仪式中心被碾过……克里斯顿本人也在这一帧黑化完成。"
+          "evidence_zh": "s661 deep_reading：御林铁卫在王室婚宴上当众杀人，礼法系统在仪式中心被碾过……克里斯顿本人也在这一帧黑化完成。",
+          "triggered_at_time": 3307.5,
+          "triggered_by_legacy_scene_id": "s661"
         },
         {
           "from": "S03E01",
@@ -486,8 +513,10 @@
           "from": "S01E05",
           "to": null,
           "motivation_zh": "对雷妮拉的私人忠诚转向私愤投射；为后续投靠绿党铺设动机",
-          "triggered_by_scene_id": "s661",
-          "evidence_zh": "s661 deep_reading：克里斯顿对绿党的忠诚都是从这摊血开始计算的。"
+          "triggered_by_scene_id": "s034",
+          "evidence_zh": "s661 deep_reading：克里斯顿对绿党的忠诚都是从这摊血开始计算的。",
+          "triggered_at_time": 3307.5,
+          "triggered_by_legacy_scene_id": "s661"
         }
       ]
     },
@@ -893,10 +922,15 @@
           "political_role_zh": null,
           "alive": true,
           "safe_summary_zh": "在情人乔弗里被杀的同夜与雷妮拉完成婚礼。",
-          "triggered_by_scene_id": "s680",
+          "triggered_by_scene_id": "s035",
           "triggered_by_change": "title_added",
-          "evidence_zh": "s680 deep_reading：雷妮拉与莱诺在已沾血的宴厅一侧完成割手交血礼。"
+          "evidence_zh": "s680 deep_reading：雷妮拉与莱诺在已沾血的宴厅一侧完成割手交血礼。",
+          "triggered_at_time": 3462.3,
+          "triggered_by_legacy_scene_id": "s680"
         }
+      ],
+      "aliases": [
+        "兰尼诺"
       ]
     },
     {
@@ -936,10 +970,16 @@
           "political_role_zh": null,
           "alive": false,
           "safe_summary_zh": "S01E05 婚宴上被克里斯顿·科尔当众殴打致死。",
-          "triggered_by_scene_id": "s661",
+          "triggered_by_scene_id": "s034",
           "triggered_by_change": "death",
-          "evidence_zh": "s661 deep_reading：克里斯顿·科尔失控以拳/铠甲反复击打乔弗里·朗茅斯。"
+          "evidence_zh": "s661 deep_reading：克里斯顿·科尔失控以拳/铠甲反复击打乔弗里·朗茅斯。",
+          "triggered_at_time": 3337,
+          "triggered_by_legacy_scene_id": "s661"
         }
+      ],
+      "aliases": [
+        "乔佛里",
+        "隆莫斯"
       ]
     },
     {
@@ -978,10 +1018,16 @@
           "political_role_zh": null,
           "alive": false,
           "safe_summary_zh": "S01E05 冷开场被戴蒙以伪装坠马的方式杀害；蒙太奇拍法让暴行被遮蔽但已成既成事实。",
-          "triggered_by_scene_id": "s10",
+          "triggered_by_scene_id": "s004",
           "triggered_by_change": "death",
-          "evidence_zh": "s10 deep_reading：HBO 用蒙太奇取代正面拍杀戮……戴蒙刚杀了瑞亚……血已经出来了。"
+          "evidence_zh": "s10 deep_reading：HBO 用蒙太奇取代正面拍杀戮……戴蒙刚杀了瑞亚……血已经出来了。",
+          "triggered_at_time": 290.1,
+          "triggered_by_legacy_scene_id": "s10"
         }
+      ],
+      "aliases": [
+        "雷娅",
+        "雷娅夫人"
       ]
     },
     {
@@ -1536,6 +1582,434 @@
           "safe_summary_zh": "S03E01 河间地与北境军线中，以冬狼军领袖身份进入战局。"
         }
       ]
+    },
+    {
+      "character_id": "gerold_royce",
+      "canonical_name": "Gerold Royce",
+      "display_name_zh": "杰洛·罗伊斯",
+      "short_identity_zh": "雷娅的堂兄，罗伊斯爵士",
+      "house": "Royce",
+      "tags": [
+        "supporting",
+        "guest"
+      ],
+      "aliases": [
+        "杰洛",
+        "杰洛爵士"
+      ],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 104.5
+      },
+      "name_revealed_at": {
+        "episode": "S01E05",
+        "t": 2298.798
+      },
+      "identity_evidence_zh": "s003中雷娅称其为堂兄，他邀约雷娅同行狩猎；s023字幕#370称其为杰洛爵士，他提及雷娅夫人过世并询问王室能否帮助罗伊斯家族；s030字幕#418自报为符石城的杰洛罗伊斯爵士，#420表明为雷娅的堂兄，指责戴蒙与雷娅之死有关。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "laena_velaryon",
+      "canonical_name": "Laena Velaryon",
+      "display_name_zh": "兰娜尔·瓦列利安",
+      "short_identity_zh": "科利斯之女，兰娜尔小姐",
+      "house": "Velaryon",
+      "tags": [
+        "supporting",
+        "guest"
+      ],
+      "aliases": [
+        "兰娜尔",
+        "兰娜尔小姐"
+      ],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 522.731
+      },
+      "name_revealed_at": {
+        "episode": "S01E05",
+        "t": 569.444
+      },
+      "identity_evidence_zh": "s008中她在高潮城迎接韦赛里斯，字幕#44称其为兰娜尔小姐，画面标注为科利斯与雷妮丝之女，她说明科利斯已在九壁堂恭候；s010中她称雷妮拉为表姐，邀请其一同查看早膳。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "guest_warship_attendant",
+      "canonical_name": null,
+      "display_name_zh": "坦格利安战船侍从",
+      "short_identity_zh": "坦格利安战船侍从",
+      "house": null,
+      "tags": [
+        "extra",
+        "guest"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 290.146
+      },
+      "name_revealed_at": null,
+      "identity_evidence_zh": "s005中在悬挂坦格利安纹章的战船上，穿红色长衣，为韦赛里斯等人提来雕纹金属罐。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "guest_red_keep_messenger",
+      "canonical_name": null,
+      "display_name_zh": "红堡传令侍者",
+      "short_identity_zh": "红堡传令侍者",
+      "house": null,
+      "tags": [
+        "extra",
+        "guest"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 1708.813
+      },
+      "name_revealed_at": null,
+      "identity_evidence_zh": "s017中穿红色长外套，在红堡螺旋石梯向克里斯顿·科尔传话，告知其王后召见。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "guest_queen_house_nurse",
+      "canonical_name": null,
+      "display_name_zh": "王后宫乳母",
+      "short_identity_zh": "王后宫乳母",
+      "house": null,
+      "tags": [
+        "extra",
+        "guest"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 1732.813
+      },
+      "name_revealed_at": null,
+      "identity_evidence_zh": "s018中在阿莉森特的寝宫向王后通报克里斯顿抵达，随后接过婴儿抱走，着红色上衣、米色裙与浅色软帽。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "guest_queen_house_maid",
+      "canonical_name": null,
+      "display_name_zh": "王后宫年轻侍女",
+      "short_identity_zh": "王后宫年轻侍女",
+      "house": null,
+      "tags": [
+        "extra",
+        "guest"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 1732.813
+      },
+      "name_revealed_at": null,
+      "identity_evidence_zh": "s018中在阿莉森特寝宫侍立，后在门边合上房门，着深红色长裙、戴浅色小帽。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "guest_queen_house_baby",
+      "canonical_name": null,
+      "display_name_zh": "王后宫襁褓婴儿",
+      "short_identity_zh": "王后宫襁褓婴儿",
+      "house": null,
+      "tags": [
+        "extra",
+        "guest"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 1732.813
+      },
+      "name_revealed_at": null,
+      "identity_evidence_zh": "s018中身着白色襁褓、戴软帽，被阿莉森特抱着，后交给乳母抱走，身份未明确。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "maester_orwyle",
+      "canonical_name": "Orwyle",
+      "display_name_zh": "欧维尔学士",
+      "short_identity_zh": "学士欧维尔",
+      "house": null,
+      "tags": [
+        "supporting",
+        "guest"
+      ],
+      "aliases": [
+        "欧维尔"
+      ],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 1979.813
+      },
+      "name_revealed_at": {
+        "episode": "S01E05",
+        "t": 1996.496
+      },
+      "identity_evidence_zh": "s020中为黑人学士，着浅色兜帽学士袍，向大学士进言并展示私自调配的新草药膏，字幕#323称其为欧维尔，后将助眠药瓶交给莱昂诺·斯壮。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "grand_maester_mellos",
+      "canonical_name": "Mellos",
+      "display_name_zh": "梅罗斯大学士",
+      "short_identity_zh": "大学士梅罗斯",
+      "house": null,
+      "tags": [
+        "supporting",
+        "guest"
+      ],
+      "aliases": [
+        "梅罗斯",
+        "大学士"
+      ],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 1979.813
+      },
+      "name_revealed_at": {
+        "episode": "S01E05",
+        "t": 1701.076
+      },
+      "identity_evidence_zh": "s016字幕#275传唤梅罗斯；s020画面字幕标注其为梅罗斯大学士，着浅色兜帽学士袍，安排水蛭为韦赛里斯治疗，维护既有疗法后离开。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "guest_bedchamber_servant",
+      "canonical_name": null,
+      "display_name_zh": "寝宫仆从",
+      "short_identity_zh": "寝宫仆从",
+      "house": null,
+      "tags": [
+        "extra",
+        "guest"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 1979.813
+      },
+      "name_revealed_at": null,
+      "identity_evidence_zh": "s020中在韦赛里斯寝宫门边等候，为学士开门，着暗红色衣物，面部不清。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "guest_kingsguard_captain",
+      "canonical_name": null,
+      "display_name_zh": "御林铁卫队长",
+      "short_identity_zh": "御林铁卫队长",
+      "house": null,
+      "tags": [
+        "extra",
+        "guest"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 2161.813
+      },
+      "name_revealed_at": null,
+      "identity_evidence_zh": "s021中以画外音宣布韦赛里斯一世的旨意与王室婚礼庆典开始；s022画面铭牌标注其为哈罗德·维斯特林，御林铁卫队长，身着精致铠甲在大厅门口通报家族与头衔；s024中以画外音通报瓦列利安家族成员的头衔。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "jason_lannister",
+      "canonical_name": "Jason Lannister",
+      "display_name_zh": "杰森·兰尼斯特",
+      "short_identity_zh": "兰尼斯特家族族长",
+      "house": "Lannister",
+      "tags": [
+        "supporting",
+        "guest"
+      ],
+      "aliases": [
+        "杰森",
+        "杰森大人"
+      ],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 2203.213
+      },
+      "name_revealed_at": {
+        "episode": "S01E05",
+        "t": 2203.411
+      },
+      "identity_evidence_zh": "s022字幕#350通报其为兰尼斯特家族族长、杰森兰尼斯特，身着红色礼服入场，向韦赛里斯与雷妮拉道贺并寒暄；s024中在婚宴烛火旁随众鼓掌。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "guest_lannister_kin",
+      "canonical_name": null,
+      "display_name_zh": "兰尼斯特家族成员",
+      "short_identity_zh": "兰尼斯特家族成员",
+      "house": null,
+      "tags": [
+        "extra",
+        "guest"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 2203.213
+      },
+      "name_revealed_at": null,
+      "identity_evidence_zh": "s022画面铭牌标注其为泰兰·兰尼斯特，身着黑金礼服随兰尼斯特队伍入场。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "guest_alicent_uncle",
+      "canonical_name": null,
+      "display_name_zh": "阿莉森特的伯父",
+      "short_identity_zh": "阿莉森特的伯父",
+      "house": "Hightower",
+      "tags": [
+        "extra",
+        "guest"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 2203.213
+      },
+      "name_revealed_at": null,
+      "identity_evidence_zh": "s022字幕#352通报其为海塔尔家族领主霍巴特海塔尔，随家族队伍入场；s027中在席间鼓掌后起身走向阿莉森特；s028中阿莉森特称其为伯父，他向王后行礼并表示旧镇永远支持她。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "guest_corlys_brother",
+      "canonical_name": null,
+      "display_name_zh": "科利斯的弟弟",
+      "short_identity_zh": "科利斯的弟弟",
+      "house": "Velaryon",
+      "tags": [
+        "extra",
+        "guest"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 2421.813
+      },
+      "name_revealed_at": null,
+      "identity_evidence_zh": "s025画面字幕标注其为魏蒙德·瓦列利安，科利斯的弟弟，坐在瓦列利安家属席中央。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "guest_wedding_guest_woman",
+      "canonical_name": null,
+      "display_name_zh": "婚宴贵族女宾",
+      "short_identity_zh": "婚宴贵族女宾",
+      "house": null,
+      "tags": [
+        "extra",
+        "guest"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 2927.713
+      },
+      "name_revealed_at": null,
+      "identity_evidence_zh": "s031中为年轻黑人女性，留白金浓密卷发，着金绿露肩礼服与黄金颈饰，与一年长黑人男性同坐宴桌后起身离开；s032中与戴蒙共舞，对雷娅之死表示遗憾，提及自己的哥哥，并称相关事情或许尚可补救。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "guest_wedding_guest_man",
+      "canonical_name": null,
+      "display_name_zh": "婚宴贵族男宾",
+      "short_identity_zh": "婚宴贵族男宾",
+      "house": null,
+      "tags": [
+        "extra",
+        "guest"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 2927.713
+      },
+      "name_revealed_at": null,
+      "identity_evidence_zh": "s031中为中年黑人男性，留白色短辫，着黑色刺绣礼服，在宴桌进食并与身旁年轻女性交谈。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "guest_wedding_septon",
+      "canonical_name": null,
+      "display_name_zh": "婚礼主持教士",
+      "short_identity_zh": "婚礼主持教士",
+      "house": null,
+      "tags": [
+        "extra",
+        "guest"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 3397.413
+      },
+      "name_revealed_at": null,
+      "identity_evidence_zh": "s036中身着宗教礼服，主持七神婚礼仪式，念诵七神祷文与婚礼誓词。",
+      "source": "seed_identity"
+    },
+    {
+      "character_id": "guest_velaryon_attendant",
+      "canonical_name": null,
+      "display_name_zh": "瓦列利安家族侍从",
+      "short_identity_zh": "瓦列利安家族侍从",
+      "house": "Velaryon",
+      "tags": [
+        "extra",
+        "guest"
+      ],
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [],
+      "first_seen": {
+        "episode": "S01E05",
+        "t": 564.731
+      },
+      "name_revealed_at": null,
+      "identity_evidence_zh": "该人物为白发男性，身着黑色长外衣，陪同兰娜尔走下台阶后，背手站立在兰娜尔身后。",
+      "source": "seed_video_recheck"
     }
   ],
   "relationships": [
@@ -1620,10 +2094,12 @@
           "relation_kind": "enemy",
           "intensity_delta": -2,
           "summary_zh": "在雷妮拉婚宴上身穿海塔尔祖母绿独自迟到——王后用最公开的仪式当众告别国王轴线。",
-          "triggered_by_scene_id": "s454",
+          "triggered_by_scene_id": "s025",
           "triggered_by_change": "relation_strained",
           "evidence_zh": "s454 deep_reading：阿莉森特此前一直依附韦赛里斯—雷妮拉的'国王—继承人'轴线……今晚她决意用最公开的仪式当众告别这个轴线。",
-          "relation_zh_original": "夫妻（政治分立）"
+          "relation_zh_original": "夫妻（政治分立）",
+          "triggered_at_time": 2557,
+          "triggered_by_legacy_scene_id": "s454"
         }
       ]
     },
@@ -1704,10 +2180,12 @@
           "relation_kind": "enemy",
           "intensity_delta": -1,
           "summary_zh": "蕾妮丝在潮头岛迎接仪式上对韦赛里斯施以'不全礼'——海蛇家族用礼节表达不满，蕾妮丝的注视则是冷审视。",
-          "triggered_by_scene_id": "s123",
+          "triggered_by_scene_id": "s008",
           "triggered_by_change": "relation_reaffirmed",
           "evidence_zh": "s123 deep_reading：婚事谈得再漂亮，这家人不会真的承认你这一支的优越性。",
-          "relation_zh_original": "表亲（被踢出体系的人对体系受益者的冷审视）"
+          "relation_zh_original": "表亲（被踢出体系的人对体系受益者的冷审视）",
+          "triggered_at_time": 569,
+          "triggered_by_legacy_scene_id": "s123"
         }
       ]
     },
@@ -1888,10 +2366,12 @@
           "relation_kind": "enemy",
           "intensity_delta": -3,
           "summary_zh": "雷妮拉拒绝私奔后克里斯顿在婚宴当众杀人——他与雷妮拉的私人忠诚关系在这一帧彻底反转。",
-          "triggered_by_scene_id": "s661",
+          "triggered_by_scene_id": "s034",
           "triggered_by_change": "relation_inverted",
           "evidence_zh": "s661 deep_reading：克里斯顿在前段（雷妮拉拒绝与他私奔）+ s509 戴蒙耳语 + s454 阿莉森特绿衣登场……三重压力下，选择把私人羞愤投射到乔弗里身上。",
-          "relation_zh_original": "守护者→失意者→敌对"
+          "relation_zh_original": "守护者→失意者→敌对",
+          "triggered_at_time": 3307.5,
+          "triggered_by_legacy_scene_id": "s661"
         }
       ]
     },
@@ -1915,10 +2395,12 @@
           "relation_kind": "ally",
           "intensity_delta": 2,
           "summary_zh": "克里斯顿黑化完成后转向海塔尔一侧——他对绿党的忠诚从这摊血开始计算。",
-          "triggered_by_scene_id": "s661",
+          "triggered_by_scene_id": "s035",
           "triggered_by_change": "relation_created",
           "evidence_zh": "s661 deep_reading：克里斯顿本人也在这一帧黑化完成，后续他对绿党的忠诚都是从这摊血开始计算的。",
-          "relation_zh_original": "政治盟友（绿党雏形）"
+          "relation_zh_original": "政治盟友（绿党雏形）",
+          "triggered_at_time": 3482,
+          "triggered_by_legacy_scene_id": "s661"
         }
       ]
     },
@@ -2225,9 +2707,11 @@
           "relation_kind": "enemy",
           "intensity_delta": -3,
           "summary_zh": "韦赛里斯因奥托报告雷妮拉与戴蒙夜游烟柳之事反将奥托革职——多年同僚以无宣告无饯行的形式一夜决裂。",
-          "triggered_by_scene_id": "s109",
+          "triggered_by_scene_id": "s006",
           "triggered_by_change": "relation_inverted",
-          "evidence_zh": "s109 deep_reading：韦赛里斯因奥托如实禀报……反将奥托革职……'国王之手'被悄无声息地从权力中心抹掉。"
+          "evidence_zh": "s109 deep_reading：韦赛里斯因奥托如实禀报……反将奥托革职……'国王之手'被悄无声息地从权力中心抹掉。",
+          "triggered_at_time": 362.3,
+          "triggered_by_legacy_scene_id": "s109"
         }
       ]
     },
@@ -2243,10 +2727,12 @@
           "relation_kind": "enemy",
           "intensity_delta": -2,
           "summary_zh": "韦赛里斯派人送月亮茶到龙石岛——父亲在沉默中宣告不再相信女儿。父女间从此再无'我可以问你'的空间。",
-          "triggered_by_scene_id": "s146",
+          "triggered_by_scene_id": "s009",
           "triggered_by_change": "relation_strained",
           "evidence_zh": "s146 deep_reading：他选择用药代替对话，雷妮拉接过药代替解释，两人都用沉默确认彼此的不信任。",
-          "relation_zh_original": "父女（信任崩塌）"
+          "relation_zh_original": "父女（信任崩塌）",
+          "triggered_at_time": 692,
+          "triggered_by_legacy_scene_id": "s146"
         }
       ]
     },
@@ -2262,10 +2748,12 @@
           "relation_kind": "marriage",
           "intensity_delta": 1,
           "summary_zh": "海滩私谈达成协议——婚姻只履行政治义务，私下各过各的；这是整剧最'清醒地不浪漫'的婚姻起点。",
-          "triggered_by_scene_id": "s231",
+          "triggered_by_scene_id": "s012",
           "triggered_by_change": "relation_created",
           "evidence_zh": "s231 deep_reading：'perform our duty / each of us dines as we see fit' 是他们自己写出的协议：履行职责，但口味由我自己来定。",
-          "relation_zh_original": "政治婚约（君子协定：履行职责、各自情人各自留）"
+          "relation_zh_original": "政治婚约（君子协定：履行职责、各自情人各自留）",
+          "triggered_at_time": 1148,
+          "triggered_by_legacy_scene_id": "s231"
         },
         {
           "from": "S01E05",
@@ -2275,10 +2763,12 @@
           "relation_kind": "enemy",
           "intensity_delta": 1,
           "summary_zh": "在乔弗里被杀同夜完成割手交血礼——婚事完成，但 s231 海滩协议的私人维度已被克里斯顿一拳打废。",
-          "triggered_by_scene_id": "s680",
+          "triggered_by_scene_id": "s035",
           "triggered_by_change": "relation_intensified",
           "evidence_zh": "s680 deep_reading：海滩协议——本帧让其当晚作废……婚礼在血泊中草草完成。",
-          "relation_zh_original": "夫妻（政治婚姻，开局即被血涂改）"
+          "relation_zh_original": "夫妻（政治婚姻，开局即被血涂改）",
+          "triggered_at_time": 3462.3,
+          "triggered_by_legacy_scene_id": "s680"
         }
       ]
     },
@@ -2294,10 +2784,12 @@
           "relation_kind": "enemy",
           "intensity_delta": -3,
           "summary_zh": "绿衣登场是阿莉森特把对雷妮拉父女轴线的告别公开化的瞬间——闺蜜→疏离→当众宣战。",
-          "triggered_by_scene_id": "s454",
+          "triggered_by_scene_id": "s025",
           "triggered_by_change": "relation_inverted",
           "evidence_zh": "s454 deep_reading：色码、迟到、独行，三个仪式层面的动作叠加……'绿党'诞生的视觉签字时刻。",
-          "relation_zh_original": "公开政敌"
+          "relation_zh_original": "公开政敌",
+          "triggered_at_time": 2557,
+          "triggered_by_legacy_scene_id": "s454"
         }
       ]
     },
@@ -2313,10 +2805,12 @@
           "relation_kind": "secret",
           "intensity_delta": 2,
           "summary_zh": "戴蒙在婚宴舞池贴近雷妮拉耳边低语——在最公开的场合制造最私密的接触，雷妮拉接受了'戴蒙永远在场'。",
-          "triggered_by_scene_id": "s509",
+          "triggered_by_scene_id": "s033",
           "triggered_by_change": "relation_intensified",
           "evidence_zh": "s509 deep_reading：在所有人能看到的地方说所有人都听不到的话……她在那一刻接受了'戴蒙永远在场'。",
-          "relation_zh_original": "叔侄（私人频道无人能进）"
+          "relation_zh_original": "叔侄（私人频道无人能进）",
+          "triggered_at_time": 3224,
+          "triggered_by_legacy_scene_id": "s509"
         }
       ]
     },
@@ -2332,10 +2826,12 @@
           "relation_kind": "enemy",
           "intensity_delta": -1,
           "summary_zh": "戴蒙到场无报名——韦赛里斯用礼制手段宣告：'你存在但你不被认'，'承认在场不承认身份'的精确羞辱。",
-          "triggered_by_scene_id": "s550",
+          "triggered_by_scene_id": "s024",
           "triggered_by_change": "relation_strained",
           "evidence_zh": "s550 deep_reading：你来了我不能拦，但我不为你正名。",
-          "relation_zh_original": "兄弟（官方不予承认）"
+          "relation_zh_original": "兄弟（官方不予承认）",
+          "triggered_at_time": 2421.8,
+          "triggered_by_legacy_scene_id": "s550"
         }
       ]
     },
@@ -2351,10 +2847,12 @@
           "relation_kind": "enemy",
           "intensity_delta": -3,
           "summary_zh": "克里斯顿在婚宴上当众殴打致死乔弗里·朗茅斯。",
-          "triggered_by_scene_id": "s661",
+          "triggered_by_scene_id": "s034",
           "triggered_by_change": "relation_created",
           "evidence_zh": "s661 deep_reading：御林铁卫在王室婚礼上将人当众打死。",
-          "relation_zh_original": "凶手—被害者"
+          "relation_zh_original": "凶手—被害者",
+          "triggered_at_time": 3337,
+          "triggered_by_legacy_scene_id": "s661"
         }
       ]
     },
@@ -2370,10 +2868,12 @@
           "relation_kind": "enemy",
           "intensity_delta": -3,
           "summary_zh": "克里斯顿是莱诺情人乔弗里的凶手——这层关系将贯穿莱诺余生的痛楚。",
-          "triggered_by_scene_id": "s661",
+          "triggered_by_scene_id": "s034",
           "triggered_by_change": "relation_created",
           "evidence_zh": "s661 deep_reading：乔弗里之死也直接把 s231 海滩协议（政治婚姻+各自情人）在数小时内写废：莱诺这一侧的'各自为政'当晚就报销。",
-          "relation_zh_original": "杀其情人者"
+          "relation_zh_original": "杀其情人者",
+          "triggered_at_time": 3337,
+          "triggered_by_legacy_scene_id": "s661"
         }
       ]
     },
@@ -2389,10 +2889,12 @@
           "relation_kind": "secret",
           "intensity_delta": -3,
           "summary_zh": "戴蒙在 Vale 用伪装坠马的方式谋杀合法妻子瑞亚·罗伊斯——蒙太奇拍法让暴行被遮蔽但已成既成事实。",
-          "triggered_by_scene_id": "s10",
+          "triggered_by_scene_id": "s004",
           "triggered_by_change": "relation_terminated",
           "evidence_zh": "s10 deep_reading：HBO 用蒙太奇取代正面拍杀戮……戴蒙刚杀了瑞亚……血已经出来了。",
-          "relation_zh_original": "杀妻者"
+          "relation_zh_original": "杀妻者",
+          "triggered_at_time": 290.1,
+          "triggered_by_legacy_scene_id": "s10"
         }
       ]
     },

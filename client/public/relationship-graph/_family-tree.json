@@ -476,7 +476,9 @@
       "kind": "blood",
       "relation": "叔侄",
       "summary": "戴蒙是雷尼拉的叔叔。两人之间存在超越正常血亲的张力。",
-      "triggered_by_scene_id": null
+      "triggered_by_scene_id": null,
+      "triggered_at_time": null,
+      "triggered_in_episode": null
     },
     {
       "from": "rhaenyra_targaryen",
@@ -484,7 +486,9 @@
       "kind": "enemy",
       "relation": "关系疏远",
       "summary": "因身份与立场变化关系出现裂痕。",
-      "triggered_by_scene_id": null
+      "triggered_by_scene_id": null,
+      "triggered_at_time": null,
+      "triggered_in_episode": null
     },
     {
       "from": "daemon_targaryen",
@@ -492,7 +496,9 @@
       "kind": "enemy",
       "relation": "政治对立",
       "summary": "戴蒙视奥托为弱化王权的宫廷文官代表；奥托则视戴蒙为最大威胁。",
-      "triggered_by_scene_id": null
+      "triggered_by_scene_id": null,
+      "triggered_at_time": null,
+      "triggered_in_episode": null
     },
     {
       "from": "rhaenys_targaryen",
@@ -500,7 +506,9 @@
       "kind": "enemy",
       "relation": "表亲冷淡",
       "summary": "蕾妮丝在潮头岛迎接仪式上对韦赛里斯施以'不全礼'——海蛇家族用礼节表达不满，蕾妮丝的注视则是冷审视。",
-      "triggered_by_scene_id": "s123"
+      "triggered_by_scene_id": "s008",
+      "triggered_at_time": 569,
+      "triggered_in_episode": "S01E05"
     },
     {
       "from": "rhaenys_targaryen",
@@ -508,7 +516,9 @@
       "kind": "blood",
       "relation": "表姑侄",
       "summary": "同样的\"被跳过\"是雷尼拉的镜子——蕾妮丝是同盟，也是警示。",
-      "triggered_by_scene_id": null
+      "triggered_by_scene_id": null,
+      "triggered_at_time": null,
+      "triggered_in_episode": null
     },
     {
       "from": "corlys_velaryon",
@@ -516,7 +526,9 @@
       "kind": "ally",
       "relation": "关系紧张",
       "summary": "失子之痛 + 战略分歧让同盟出现裂痕。",
-      "triggered_by_scene_id": null
+      "triggered_by_scene_id": null,
+      "triggered_at_time": null,
+      "triggered_in_episode": null
     },
     {
       "from": "corlys_velaryon",
@@ -524,7 +536,9 @@
       "kind": "ally",
       "relation": "政治盟友",
       "summary": "阶梯列岛之战的并肩者；后又因联姻成姻亲。",
-      "triggered_by_scene_id": null
+      "triggered_by_scene_id": null,
+      "triggered_at_time": null,
+      "triggered_in_episode": null
     },
     {
       "from": "rhaenys_targaryen",
@@ -532,7 +546,9 @@
       "kind": "blood",
       "relation": "表亲",
       "summary": "同代坦格利安，对宫廷政治都看得透。",
-      "triggered_by_scene_id": null
+      "triggered_by_scene_id": null,
+      "triggered_at_time": null,
+      "triggered_in_episode": null
     },
     {
       "from": "harwin_strong",
@@ -540,7 +556,9 @@
       "kind": "secret",
       "relation": "私情",
       "summary": "雷尼拉三个儿子的生父（公开身份是公主与驸马劳琳诺的孩子）。",
-      "triggered_by_scene_id": null
+      "triggered_by_scene_id": null,
+      "triggered_at_time": null,
+      "triggered_in_episode": null
     },
     {
       "from": "larys_strong",
@@ -548,7 +566,9 @@
       "kind": "ally",
       "relation": "政治附庸",
       "summary": "靠为王后做\"脏活\"上位——耳目、纵火、刺杀。",
-      "triggered_by_scene_id": null
+      "triggered_by_scene_id": null,
+      "triggered_at_time": null,
+      "triggered_in_episode": null
     },
     {
       "from": "daemon_targaryen",
@@ -556,7 +576,9 @@
       "kind": "secret",
       "relation": "情人",
       "summary": "戴蒙最早的情妇与心腹耳目；后亦成下层人脉网络的入口。",
-      "triggered_by_scene_id": null
+      "triggered_by_scene_id": null,
+      "triggered_at_time": null,
+      "triggered_in_episode": null
     },
     {
       "from": "criston_cole",
@@ -564,7 +586,9 @@
       "kind": "enemy",
       "relation": "敌对",
       "summary": "雷妮拉拒绝私奔后克里斯顿在婚宴当众杀人——他与雷妮拉的私人忠诚关系在这一帧彻底反转。",
-      "triggered_by_scene_id": "s661"
+      "triggered_by_scene_id": "s034",
+      "triggered_at_time": 3307.5,
+      "triggered_in_episode": "S01E05"
     },
     {
       "from": "criston_cole",
@@ -572,7 +596,9 @@
       "kind": "ally",
       "relation": "政治盟友",
       "summary": "克里斯顿黑化完成后转向海塔尔一侧——他对绿党的忠诚从这摊血开始计算。",
-      "triggered_by_scene_id": "s661"
+      "triggered_by_scene_id": "s035",
+      "triggered_at_time": 3482,
+      "triggered_in_episode": "S01E05"
     },
     {
       "from": "aegon_targaryen_ii",
@@ -580,7 +606,9 @@
       "kind": "enemy",
       "relation": "王位之争",
       "summary": "继承权之争公开化；\"绿党\"与\"黑党\"分裂的核心冲突。",
-      "triggered_by_scene_id": null
+      "triggered_by_scene_id": null,
+      "triggered_at_time": null,
+      "triggered_in_episode": null
     },
     {
       "from": "aemond_targaryen",
@@ -588,7 +616,9 @@
       "kind": "enemy",
       "relation": "政治对立",
       "summary": "驯龙夺目事件后裂痕公开；他成为\"绿党\"阵营最锋利的剑。",
-      "triggered_by_scene_id": null
+      "triggered_by_scene_id": null,
+      "triggered_at_time": null,
+      "triggered_in_episode": null
     },
     {
       "from": "helaena_targaryen",
@@ -596,7 +626,9 @@
       "kind": "blood",
       "relation": "同父异母",
       "summary": "同一个父亲。",
-      "triggered_by_scene_id": null
+      "triggered_by_scene_id": null,
+      "triggered_at_time": null,
+      "triggered_in_episode": null
     },
     {
       "from": "viserys_targaryen",
@@ -604,7 +636,9 @@
       "kind": "enemy",
       "relation": "决裂",
       "summary": "韦赛里斯因奥托报告雷妮拉与戴蒙夜游烟柳之事反将奥托革职——多年同僚以无宣告无饯行的形式一夜决裂。",
-      "triggered_by_scene_id": "s109"
+      "triggered_by_scene_id": "s006",
+      "triggered_at_time": 362.3,
+      "triggered_in_episode": "S01E05"
     },
     {
       "from": "viserys_targaryen",
@@ -612,7 +646,9 @@
       "kind": "enemy",
       "relation": "信任破裂",
       "summary": "韦赛里斯派人送月亮茶到龙石岛——父亲在沉默中宣告不再相信女儿。父女间从此再无'我可以问你'的空间。",
-      "triggered_by_scene_id": "s146"
+      "triggered_by_scene_id": "s009",
+      "triggered_at_time": 692,
+      "triggered_in_episode": "S01E05"
     },
     {
       "from": "alicent_hightower",
@@ -620,7 +656,9 @@
       "kind": "enemy",
       "relation": "公开对立",
       "summary": "绿衣登场是阿莉森特把对雷妮拉父女轴线的告别公开化的瞬间——闺蜜→疏离→当众宣战。",
-      "triggered_by_scene_id": "s454"
+      "triggered_by_scene_id": "s025",
+      "triggered_at_time": 2557,
+      "triggered_in_episode": "S01E05"
     },
     {
       "from": "daemon_targaryen",
@@ -628,7 +666,9 @@
       "kind": "secret",
       "relation": "暧昧",
       "summary": "戴蒙在婚宴舞池贴近雷妮拉耳边低语——在最公开的场合制造最私密的接触，雷妮拉接受了'戴蒙永远在场'。",
-      "triggered_by_scene_id": "s509"
+      "triggered_by_scene_id": "s033",
+      "triggered_at_time": 3224,
+      "triggered_in_episode": "S01E05"
     },
     {
       "from": "viserys_targaryen",
@@ -636,7 +676,9 @@
       "kind": "enemy",
       "relation": "兄弟不认",
       "summary": "戴蒙到场无报名——韦赛里斯用礼制手段宣告：'你存在但你不被认'，'承认在场不承认身份'的精确羞辱。",
-      "triggered_by_scene_id": "s550"
+      "triggered_by_scene_id": "s024",
+      "triggered_at_time": 2421.8,
+      "triggered_in_episode": "S01E05"
     },
     {
       "from": "criston_cole",
@@ -644,7 +686,9 @@
       "kind": "enemy",
       "relation": "凶手",
       "summary": "克里斯顿在婚宴上当众殴打致死乔弗里·朗茅斯。",
-      "triggered_by_scene_id": "s661"
+      "triggered_by_scene_id": "s034",
+      "triggered_at_time": 3337,
+      "triggered_in_episode": "S01E05"
     },
     {
       "from": "criston_cole",
@@ -652,7 +696,9 @@
       "kind": "enemy",
       "relation": "杀其情人",
       "summary": "克里斯顿是莱诺情人乔弗里的凶手——这层关系将贯穿莱诺余生的痛楚。",
-      "triggered_by_scene_id": "s661"
+      "triggered_by_scene_id": "s034",
+      "triggered_at_time": 3337,
+      "triggered_in_episode": "S01E05"
     },
     {
       "from": "daemon_targaryen",
@@ -660,7 +706,9 @@
       "kind": "secret",
       "relation": "凶手",
       "summary": "戴蒙在 Vale 用伪装坠马的方式谋杀合法妻子瑞亚·罗伊斯——蒙太奇拍法让暴行被遮蔽但已成既成事实。",
-      "triggered_by_scene_id": "s10"
+      "triggered_by_scene_id": "s004",
+      "triggered_at_time": 290.1,
+      "triggered_in_episode": "S01E05"
     }
   ]
 }

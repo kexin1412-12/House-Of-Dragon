@@ -1,0 +1,788 @@
+{
+  "_schema_version": 1,
+  "_notes": [
+    "旧的人工台词解读保留；Seed 拉片 + 深度分析新增的台词解读没有英文原句和互动数据。"
+  ],
+  "show": "house-of-the-dragon",
+  "season_canon": "S01",
+  "riffs": [
+    {
+      "riff_id": "consummate_marriage_s01e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 192.567,
+        "end_time": 195.945,
+        "subtitle_en": null,
+        "subtitle_zh": "还是你终于来跟我圆房了?",
+        "highlight": "终于来跟我圆房了",
+        "keyframe": "frames/house_of_dragon_05/seed-s004.jpg"
+      },
+      "tags": [
+        "婚姻失和",
+        "言语交锋",
+        "致命意外"
+      ],
+      "tier2_punch": "用最私密的婚姻失败，戳中戴蒙最敏感的自尊。",
+      "tier3": {
+        "why_meme": "雷娅以嘲讽的姿态面对突然出现的丈夫，将圆房这一贵族婚姻的义务变成了攻击对方无能的武器，却没意识到这激化了致命的杀机。",
+        "background": [
+          "维斯特洛的贵族婚姻通常以政治联姻为主，圆房是确认婚姻合法性和产生继承人的必要步骤。",
+          "戴蒙与雷娅的婚姻是包办的，两人长期分居，戴蒙在君临多次公开表达对谷地和妻子的厌恶。"
+        ],
+        "why_it_matters_now": "这句嘲讽不仅揭示了两人婚姻的真实状态，也成为雷娅生前对戴蒙最后的挑衅，直接促使戴蒙在荒野中采取了不可挽回的行动。"
+      },
+      "social": null,
+      "card": {
+        "type": "quote",
+        "speaker_zh": "瑞亚·罗伊斯",
+        "speaker_en": "Rhea Royce"
+      }
+    },
+    {
+      "riff_id": "war_will_follow_s01e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 427.052,
+        "end_time": 431.514,
+        "subtitle_en": null,
+        "subtitle_zh": "如果雷妮拉继承王位\n战争就会爆发,你明白吗?",
+        "highlight": "战争就会爆发",
+        "keyframe": "frames/house_of_dragon_05/seed-s006.jpg"
+      },
+      "tags": [
+        "继承危机",
+        "政治预言",
+        "阵营逼迫"
+      ],
+      "tier2_punch": "离任首相的最后政治遗产，是把生存焦虑植入女儿心中。",
+      "tier3": {
+        "why_meme": "奥托不再用王国大义包装，而是直接用最血腥的生存逻辑逼迫阿莉森特放弃对雷妮拉的幻想，将继承权之争定义为你死我活的战争。",
+        "background": [
+          "铁王座的继承传统上偏向男性，雷妮拉作为女性继承人一直面临合法性争议。",
+          "海塔尔家族是维斯特洛最古老、最富有的家族之一，奥托一直致力于让拥有海塔尔血统的伊耿继位。"
+        ],
+        "why_it_matters_now": "奥托的警告彻底打破了阿莉森特试图在父亲和好友之间维持平衡的幻想，迫使她开始以母亲和王后的身份重新审视雷妮拉的威胁。"
+      },
+      "social": null,
+      "card": {
+        "type": "quote",
+        "speaker_zh": "奥托·海塔尔",
+        "speaker_en": "Otto Hightower"
+      }
+    },
+    {
+      "riff_id": "power_of_observation_s01e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 653.069,
+        "end_time": 656.781,
+        "subtitle_en": null,
+        "subtitle_zh": "若一个人只能保持沉默\n那他则会通过观察‥",
+        "highlight": "通过观察",
+        "keyframe": "frames/house_of_dragon_05/seed-s009.jpg"
+      },
+      "tags": [
+        "情报交易",
+        "政治投诚",
+        "隐秘结盟"
+      ],
+      "tier2_punch": "用最谦卑的姿态，递上最致命的宫廷情报。",
+      "tier3": {
+        "why_meme": "拉里斯以身体残疾为掩护，将自己包装成无害的旁观者，却精准地用一杯茶的情报击中了王后最深层的疑虑。",
+        "background": [
+          "在红堡的政治生态中，情报往往比刀剑更致命，学士和侍从的动向是权力的风向标。",
+          "月亮茶在维斯特洛常被用来避孕或堕胎，由学士秘密调配。"
+        ],
+        "why_it_matters_now": "拉里斯的“观察”不仅向阿莉森特证明了自己的价值，更重要的是，他证实了雷妮拉在贞洁问题上对阿莉森特撒了谎，彻底摧毁了两人残存的信任。"
+      },
+      "social": null,
+      "card": {
+        "type": "quote",
+        "speaker_zh": "拉里斯·斯壮",
+        "speaker_en": "Larys Strong"
+      }
+    },
+    {
+      "riff_id": "moon_tea_innuendo_e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 690.76,
+        "end_time": 698.76,
+        "subtitle_en": "...the Grand Maester delivered a tea to the Princess's chambers.",
+        "subtitle_zh": "……那一晚大学士亲自给公主的寝宫送了一壶茶。",
+        "highlight": "tea",
+        "keyframe": "frames/house_of_dragon_05/scene-146.jpg"
+      },
+      "tags": [
+        "隐喻",
+        "暗指"
+      ],
+      "tier2_punch": "Larys 嘴里这\"茶\"不是普通的茶——是 moon tea，月亮茶，维斯特洛的堕胎药。他在向阿莉森特暗示雷妮拉那一晚的私情，却用了宫廷里能装糊涂的措辞。",
+      "tier3": {
+        "why_meme": "整场对话 Larys 不说一个露骨的字，全程用\"送茶\"\"我可能弄错了\"\"何等幸事我错了\"这种句式把消息塞进对方耳朵。被告知方阿莉森特一旦消化清楚\"茶\"指的是什么，意味着她已被默认参与了这场政治流言——而 Larys 没留下任何把柄。这是 GoT/HoD 谋士台词的典型范式：信息含量极高，可否认性也极高。",
+        "background": [
+          "moon tea（月亮茶）= 维斯特洛社会里的避孕/堕胎草药。镜头一旦给到这杯茶，就在确认当事女性近期发生过性关系，且当事方不希望此事公开。",
+          "在剧集体系里 moon tea 的出现几乎等同于\"丑闻已经被家族高层掌握并悄悄止损\"。",
+          "本集 Larys 的对话紧接着前一场韦赛里斯派人送茶到雷妮拉寝宫的镜头——观众已经看见，所以 Larys 一开口阿莉森特就明白他在说什么。",
+          "本集前段的画面里已经直接出现过这杯茶——韦赛里斯派人送到雷妮拉寝宫。Larys 这一句把同样的信息换成了语言版本，迫使阿莉森特在没人愿意说出口的事情上不得不点头。"
+        ],
+        "why_it_matters_now": "这场对话是绿党联盟的起点之一。Larys 借送茶这件事向阿莉森特表态\"我看在眼里、我可以为你所用\"，是他从一个无声跛脚弟弟变成绿党核心情报源的第一步。阿莉森特从这一刻起，开始有了不属于韦赛里斯也不属于雷妮拉的私人情报渠道。"
+      },
+      "social": {
+        "reactions": {
+          "til": 2143,
+          "knew": 891
+        },
+        "notes": [
+          {
+            "note_id": "moon_tea_innuendo_e05_n1",
+            "author": "月亮茶研究所",
+            "time": "3d",
+            "upvotes": 89,
+            "text": "moon tea 在原著里第一次出现是 Lysa 那条线，剧版这里把它当全剧暗号在复用，给到这杯茶基本等于「丑闻已被高层掌握」。"
+          },
+          {
+            "note_id": "moon_tea_innuendo_e05_n2",
+            "author": "临冬城老张",
+            "time": "12h",
+            "upvotes": 34,
+            "text": "Larys 全程没说一个露骨的字，这才是高手——把把柄全留给对方，自己一点不沾。"
+          }
+        ]
+      },
+      "card": {
+        "type": "moment",
+        "caption": "Larys 用一杯「茶」，把整个王国的秘密递到了阿莉森特耳边。",
+        "emotions": [
+          {
+            "label": "细思极恐",
+            "count": 6200
+          },
+          {
+            "label": "头皮发麻",
+            "count": 4100
+          },
+          {
+            "label": "名场面",
+            "count": 3800
+          }
+        ],
+        "paused": "3.1万人在此暂停"
+      }
+    },
+    {
+      "riff_id": "change_name_to_targaryen_s01e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 1030.488,
+        "end_time": 1033.575,
+        "subtitle_en": null,
+        "subtitle_zh": "他或她必须改姓坦格利安",
+        "highlight": "必须改姓坦格利安",
+        "keyframe": "frames/house_of_dragon_05/seed-s011.jpg"
+      },
+      "tags": [
+        "王权底线",
+        "政治妥协",
+        "家族荣耀"
+      ],
+      "tier2_punch": "在联姻的让步中，划定铁王座不可动摇的血脉归属。",
+      "tier3": {
+        "why_meme": "韦赛里斯在谈判中显得虚弱且急于求成，但在涉及铁王座最终归属时，他用姓氏的强制转换守住了坦格利安家族的绝对统治权。",
+        "background": [
+          "维斯特洛的贵族通常随父姓，但铁王座的继承必须维持王室家族的姓氏以确保统治合法性。",
+          "瓦列利安家族拥有强大的舰队和巨龙，是坦格利安家族唯一需要平等谈判的盟友。"
+        ],
+        "why_it_matters_now": "这个妥协方案暂时满足了科利斯的家族荣誉感，同时确保了雷妮拉继承权的法理基础，促成了两大瓦雷利亚家族的重新绑定。"
+      },
+      "social": null,
+      "card": {
+        "type": "quote",
+        "speaker_zh": "韦赛里斯一世·坦格利安",
+        "speaker_en": "Viserys I Targaryen"
+      }
+    },
+    {
+      "riff_id": "duck_to_goose_e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 1098.76,
+        "end_time": 1108.76,
+        "subtitle_en": "I prefer roast duck to goose. I cannot say why.",
+        "subtitle_zh": "比起烧鹅，我更偏爱烤鸭。说不上为什么。",
+        "highlight": "goose",
+        "keyframe": "frames/house_of_dragon_05/scene-227.jpg"
+      },
+      "tags": [
+        "双关",
+        "时代委婉语"
+      ],
+      "tier2_punch": "Laenor 用\"喜欢烤鸭还是烤鹅\"向未婚妻委婉出柜。维多利亚到中世纪欧洲贵族圈用食物隐喻指性偏好的传统在这里被剧组直接复刻——\"goose\"对应他的真实取向，\"duck\"是他不得不履行的婚姻义务。",
+      "tier3": {
+        "why_meme": "这一句是 HoD 粉丝圈反复回味的经典——它不是一个段子，而是 Laenor 这个人物的悲剧压缩。他没法在父亲、王座、贵族体面这些压力面前说一个直接的词，只能借餐桌的小节制玩笑把真相递给雷妮拉。雷妮拉听懂了，没戳破，反过来用同一种委婉语回应他（\"也有人喜欢烤鹅\"\"我嫌它太腻\"）。两个被父辈塞进政治婚姻的年轻人，在公开场合用代号确认了彼此的真实状态——并默契达成了\"对外完成婚约、对内各自吃自己想吃的\"。",
+        "background": [
+          "用食物/动物隐喻性取向是西方文学的古老传统。Polari（19-20 世纪英国 LGBT 地下黑话）、维多利亚时代的暗号文化都在使用类似的替代词。",
+          "GoT 编剧曾在采访中确认这场对话是有意为之的 coming-out scene；Laenor 的演员 John Macmillan 拍这场戏前重点排演了\"装作无意\"的语气。",
+          "中文圈把这场戏戏称为\"鸭鹅之约\"——成为粉丝圈识别同好的暗号。"
+        ],
+        "why_it_matters_now": "这一刻确立了雷妮拉与 Laenor 婚姻的实质：它不是一场感情结合，而是一场政治契约下的私人协议。也直接铺垫了下一场 Rhaenyra 对 Criston Cole 的话——既然婚姻只是政治履约，那她和 Criston 的私人关系也可以\"按 Laenor 模式\"延续。Criston 听不懂这个新规则，悲剧由此开始。"
+      },
+      "social": {
+        "reactions": {
+          "til": 3402,
+          "knew": 1187
+        },
+        "notes": [
+          {
+            "note_id": "duck_to_goose_e05_n1",
+            "author": "鸭鹅之约",
+            "time": "4d",
+            "upvotes": 156,
+            "text": "演员 John Macmillan 采访里说，这场戏他排「装作无意」的语气排了最久。"
+          },
+          {
+            "note_id": "duck_to_goose_e05_n2",
+            "author": "Polari暗语爱好者",
+            "time": "1d",
+            "upvotes": 73,
+            "text": "用食物隐喻性取向是 19 世纪英国地下黑话 Polari 的老传统，编剧明显是故意复刻。"
+          },
+          {
+            "note_id": "duck_to_goose_e05_n3",
+            "author": "弹幕考据君",
+            "time": "6h",
+            "upvotes": 41,
+            "text": "雷妮拉接的那句「也有人偏爱烤鹅」——她听懂了还顺着回，两个人当场达成默契，这段才封神。"
+          }
+        ]
+      },
+      "card": {
+        "type": "moment",
+        "caption": "Laenor 用「更爱烤鸭还是烤鹅」向未婚妻委婉出柜，雷妮拉听懂了，顺着接了下去。",
+        "emotions": [
+          {
+            "label": "会心一笑",
+            "count": 5400
+          },
+          {
+            "label": "意难平",
+            "count": 4200
+          },
+          {
+            "label": "名场面",
+            "count": 3600
+          }
+        ],
+        "paused": "2.7万人在此暂停"
+      }
+    },
+    {
+      "riff_id": "dine_as_we_see_fit_s01e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 1144.477,
+        "end_time": 1146.354,
+        "subtitle_en": null,
+        "subtitle_zh": "我们俩就各吃各的",
+        "highlight": "各吃各的",
+        "keyframe": "frames/house_of_dragon_05/seed-s012.jpg"
+      },
+      "tags": [
+        "政治婚姻",
+        "私人契约",
+        "欲望自由"
+      ],
+      "tier2_punch": "用一顿饭的比喻，解构了维斯特洛最沉重的婚姻枷锁。",
+      "tier3": {
+        "why_meme": "雷妮拉将政治责任与个人欲望完美切割，用轻松的饮食口味比喻，与兰尼诺达成了一份互不干涉的现代式婚姻契约。",
+        "background": [
+          "贵族婚姻的首要目的是繁衍继承人和巩固联盟，个人情感和性取向通常被要求让位于家族利益。",
+          "兰尼诺的性取向在宫廷高层是公开的秘密，这本是联姻的巨大障碍。"
+        ],
+        "why_it_matters_now": "这个默契让雷妮拉得以在接受王储责任的同时保留个人自由，但也为未来继承人的血统争议埋下了隐患。"
+      },
+      "social": null,
+      "card": {
+        "type": "quote",
+        "speaker_zh": "雷尼拉·坦格利安",
+        "speaker_en": "Rhaenyra Targaryen"
+      }
+    },
+    {
+      "riff_id": "crush_any_challenge_s01e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 1238.029,
+        "end_time": 1241.366,
+        "subtitle_en": null,
+        "subtitle_zh": "任何蠢到撼动雷妮拉地位的人\n都会死无葬身之地",
+        "highlight": "死无葬身之地",
+        "keyframe": "frames/house_of_dragon_05/seed-s013.jpg"
+      },
+      "tags": [
+        "武力威慑",
+        "家族野心",
+        "权力自信"
+      ],
+      "tier2_punch": "用舰队和巨龙的绝对实力，为未来的王权战争下注。",
+      "tier3": {
+        "why_meme": "科利斯对雷妮拉继承权的信心并非来自国王的诏书，而是建立在瓦列利安家族强大的军事实力之上，展现了赤裸裸的权力逻辑。",
+        "background": [
+          "瓦列利安家族控制着维斯特洛最强大的皇家舰队，并拥有多条成年巨龙，是王国最强的军事力量之一。",
+          "蕾妮丝曾是铁王座的有力竞争者，科利斯一直试图通过后代夺回他认为属于妻子的王权。"
+        ],
+        "why_it_matters_now": "科利斯的表态说明他清楚联姻带来的战争风险，但他自信能用武力镇压一切反对者，这使得瓦列利安家族正式卷入了继承权的风暴中心。"
+      },
+      "social": null,
+      "card": {
+        "type": "quote",
+        "speaker_zh": "科利斯·瓦列利安",
+        "speaker_en": "Corlys Velaryon"
+      }
+    },
+    {
+      "riff_id": "marry_for_love_e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 1506.76,
+        "end_time": 1512.76,
+        "subtitle_en": "A marriage for love, not for the crown.",
+        "subtitle_zh": "一场为爱，不为王座的婚姻。",
+        "highlight": "the crown",
+        "keyframe": "frames/house_of_dragon_05/scene-274.jpg"
+      },
+      "tags": [
+        "经典台词",
+        "角色弧"
+      ],
+      "tier2_punch": "Criston Cole 把整段感情压成一句话——为爱可以放弃王冠。这是他向 Rhaenyra 提出私奔时的关键句，也是他这个角色一切后续选择的原点。",
+      "tier3": {
+        "why_meme": "这是 Criston 整条人物线的种子。他把骑士身份、白袍誓约、未来全压上来要换一个回应。Rhaenyra 紧接着的回答是\"我就是王冠\"——直接把这条路堵死。两句话连起来就是绿党黑党分裂的私人起点。",
+        "background": [
+          "前情：Criston 是 Rhaenyra 的私下恋人，但作为国王禁卫军成员发了禁欲誓。"
+        ],
+        "why_it_matters_now": "他被这一刻的拒绝刻进骨子里，从这一秒开始从骑士变成怨夫——后续整剧他作为绿党最锋利的剑，根都扎在这句话被否定的那一刻。"
+      },
+      "social": {
+        "reactions": {
+          "til": 986,
+          "knew": 624
+        },
+        "notes": [
+          {
+            "note_id": "marry_for_love_e05_n1",
+            "author": "白袍誓约",
+            "time": "3d",
+            "upvotes": 28,
+            "text": "Criston 是国王禁卫军、发过禁欲誓，他说这句等于要拿整个骑士身份换一个回答。"
+          },
+          {
+            "note_id": "marry_for_love_e05_n2",
+            "author": "黑党后援会",
+            "time": "8h",
+            "upvotes": 19,
+            "text": "这句和下一句「我即是王冠」是绿黑分裂的私人起点，整部剧的火药桶就是这两句点着的。"
+          }
+        ]
+      },
+      "card": {
+        "type": "moment",
+        "caption": "「为爱，不为王座」——Criston 把骑士的一切压上来，换来的却是「我即是王冠」。",
+        "emotions": [
+          {
+            "label": "震撼",
+            "count": 7100
+          },
+          {
+            "label": "意难平",
+            "count": 4800
+          },
+          {
+            "label": "起鸡皮",
+            "count": 3900
+          }
+        ],
+        "paused": "3.5万人在此暂停"
+      }
+    },
+    {
+      "riff_id": "i_am_the_crown_e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 1530.76,
+        "end_time": 1543.76,
+        "subtitle_en": "I am the crown, Ser Criston. Or I will be.",
+        "subtitle_zh": "我就是王冠，克里斯顿爵士。或者说，我即将是。",
+        "highlight": "the crown",
+        "keyframe": "frames/house_of_dragon_05/scene-278.jpg"
+      },
+      "tags": [
+        "转喻",
+        "身份宣告"
+      ],
+      "tier2_punch": "路易十四\"L'État, c'est moi\"（朕即国家）的回响。Rhaenyra 用\"王冠\"代指自己，把 Criston Cole 提议的\"为爱私奔、放弃王座\"那条路当场堵死——她不是在拒绝爱情，她是在拒绝\"自己可以不是王冠\"这个前提。",
+      "tier3": {
+        "why_meme": "Rhaenyra 这一句不是耍嘴皮，是她整条角色弧的一句话压缩。在此之前她可以是\"被父亲推上王位的女儿\"\"被家族联姻摆布的公主\"——是别人施加在她身上的角色。这一刻她第一次主动声明：王冠不是我背负的负担，王冠就是我本人。这句话从此把她从\"被动继承人\"翻译成了\"主动君主\"。代价是 Criston Cole——他听到的是\"她选择了王座而不是我\"——从骑士变成怨夫，最终成为绿党手里最锋利的一把剑。",
+        "background": [
+          "\"L'État, c'est moi\"（朕即国家）是路易十四 1655 年在巴黎高等法院说出的名言，把君主与国家这一抽象政治实体在语言上彻底等同。Rhaenyra 这句的句法和气口与之高度对位。",
+          "在文学修辞学里这种用法叫\"转喻\"（metonymy）——用一个相关物代指另一个。\"王冠\"代指君主权力／君主本人是西方政治话语里最古老的转喻之一。",
+          "对应同场戏 Criston Cole 上一句\"a marriage for love, not for the crown\"——两人用同一个\"the crown\"分别指代两种相反的价值取向。这句对白是整段对话的收束。"
+        ],
+        "why_it_matters_now": "这是 Rhaenyra 角色质变的瞬间。在此之前她的 agency 是反应式的——回应韦赛里斯的安排、回应 Daemon 的诱惑、回应婚姻的压力。从此以后她是主动的——她开始把自己当作权力主体来思考、说话、行动。也是 Criston Cole 转向绿党的种子时刻：他这一刻被她的话刺中，余下整剧他都在尝试报复这一刻的羞辱。"
+      },
+      "social": {
+        "reactions": {
+          "til": 1243,
+          "knew": 438
+        },
+        "notes": [
+          {
+            "note_id": "i_am_the_crown_e05_n1",
+            "author": "ShakespeareNerd",
+            "time": "2d",
+            "upvotes": 47,
+            "text": "这句对位的是路易十四「朕即国家」，但更狠——路易十四说的是已有的制度，Rhaenyra 说的是「我即将是」，一个还没拿到权力的人提前宣告主权。"
+          },
+          {
+            "note_id": "i_am_the_crown_e05_n2",
+            "author": "美剧老中医",
+            "time": "5h",
+            "upvotes": 31,
+            "text": "中文字幕「我就是王冠」丢了 the crown 的转喻——英文里 crown 既是物也是权力本身，中文只能二选一。"
+          },
+          {
+            "note_id": "i_am_the_crown_e05_n3",
+            "author": "权游补习班",
+            "time": "1d",
+            "upvotes": 62,
+            "text": "别忘了上一句是 Criston 的「a marriage for love, not for the crown」，两人用同一个 the crown 指了相反的东西，这才是这段对白的设计精髓。"
+          }
+        ]
+      },
+      "card": {
+        "type": "quote",
+        "speaker_zh": "雷妮拉·坦格利安",
+        "speaker_en": "Rhaenyra Targaryen",
+        "collects": 12400
+      }
+    },
+    {
+      "riff_id": "put_me_to_death_s01e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 1919.252,
+        "end_time": 1921.755,
+        "subtitle_en": null,
+        "subtitle_zh": "请您大发慈悲,直接处死我",
+        "highlight": "直接处死我",
+        "keyframe": "frames/house_of_dragon_05/seed-s018.jpg"
+      },
+      "tags": [
+        "荣誉崩塌",
+        "致命误会",
+        "绝望求死"
+      ],
+      "tier2_punch": "一场阴差阳错的审问，逼出了御林铁卫最深层的羞耻与恐惧。",
+      "tier3": {
+        "why_meme": "阿莉森特本在试探戴蒙的传闻，克里斯顿却因内心的负罪感主动暴露了自己与公主的私情，将一桩风流韵事变成了死罪供认。",
+        "background": [
+          "御林铁卫违背贞洁誓言是死罪，通常会面临阉割或酷刑。",
+          "克里斯顿出身平民，白斗篷是他唯一珍视的荣誉和身份象征。"
+        ],
+        "why_it_matters_now": "克里斯顿的认罪不仅让他自己陷入绝境，更让阿莉森特掌握了雷妮拉最致命的把柄，彻底改变了王后对公主的认知和宫廷的权力平衡。"
+      },
+      "social": null,
+      "card": {
+        "type": "quote",
+        "speaker_zh": "克里斯顿·科尔",
+        "speaker_en": "Criston Cole"
+      }
+    },
+    {
+      "riff_id": "remembered_as_a_good_king_s01e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 2062.228,
+        "end_time": 2064.314,
+        "subtitle_en": null,
+        "subtitle_zh": "莱昂诺,我会被后人铭记为圣君吗?",
+        "highlight": "铭记为圣君",
+        "keyframe": "frames/house_of_dragon_05/seed-s019.jpg"
+      },
+      "tags": [
+        "统治焦虑",
+        "历史评价",
+        "病榻悲鸣"
+      ],
+      "tier2_punch": "和平时期的君主，在衰朽的肉体中乞求历史的认可。",
+      "tier3": {
+        "why_meme": "韦赛里斯在病痛中不问国事，却执着于身后的名声，暴露了他内心深处对未经战火考验、缺乏伟大功绩的深刻自卑。",
+        "background": [
+          "维斯特洛的历史往往由征服者和战争英雄书写，和平守成的君主容易被视为平庸。",
+          "韦赛里斯的统治期虽然和平繁荣，但继承人问题一直是他统治下最大的隐患。"
+        ],
+        "why_it_matters_now": "这种对历史评价的焦虑，解释了韦赛里斯为何在继承问题上固执己见，他试图通过坚持雷妮拉的继承权来证明自己统治的决断力。"
+      },
+      "social": null,
+      "card": {
+        "type": "quote",
+        "speaker_zh": "韦赛里斯一世·坦格利安",
+        "speaker_en": "Viserys I Targaryen"
+      }
+    },
+    {
+      "riff_id": "good_song_in_a_hundred_years_e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 2084.76,
+        "end_time": 2095.76,
+        "subtitle_en": "It hardly makes a good song, does it, to be sung at feasts in a hundred years.",
+        "subtitle_zh": "这可作不成传唱百年的好歌，对吧——百年盛宴上无人歌咏。",
+        "highlight": "a good song",
+        "keyframe": "frames/house_of_dragon_05/scene-351.jpg"
+      },
+      "tags": [
+        "经典台词",
+        "戏剧反讽",
+        "演员高光"
+      ],
+      "tier2_punch": "Paddy Considine 的封神台词。一个自知不配伟大、却仍想被记住的国王，用\"作不成传唱百年的歌\"概括自己的一生。最辛辣的一层是：他死后爆发的\"龙之舞\"内战，恰恰会成为传唱百年的史诗——也就是观众正在看的这部剧本身。",
+      "tier3": {
+        "why_meme": "这场独白是 Paddy Considine 整季的口碑顶点。台词从\"我会被记成一个好国王吗？\"开始，韦赛里斯一层一层把自己拆开：没打过仗、没征服过、没经历过大败。\"有些人会说这是福气\"——他几乎要说服自己。但接着是这一句——他承认自己最深的恐惧不是被骂，是被遗忘。再下一句他说\"另一个国王可能会鼓励我说我能像征服者伊耿那样崛起，给我一个机会\"——他知道现在没人会这么说他。整段独白没有一个戏剧性的反转，只有一个温和的人在私下面对自己的平庸。这种戏在长剧里是最难演的——没有冲突没有金句，全靠演员的克制。",
+        "background": [
+          "中世纪欧洲贵族的史观高度依赖 chanson de geste（武功歌）和 minstrel（吟游诗人）传统——一个国王是否值得被记住，几乎等同于他是否有歌可唱。",
+          "GRRM 原著系列名《A Song of Ice and Fire》（冰与火之歌）正是这一传统的回响。维斯特洛的历史是被学士写下、被歌手传唱出来的——所以\"作不成歌\"在这个宇宙里几乎等于\"不存在\"。",
+          "韦赛里斯死后真正爆发的\"龙之舞\"（Dance of the Dragons）是维斯特洛历史上最惨烈的内战之一，也是这部剧（HoD）整体改编的源头。它确实成为了维斯特洛传唱百年的史诗。",
+          "这一层戏剧反讽是\"meta-irony\"——韦赛里斯担心自己不会被歌咏，而观众正在通过一部 HBO 剧观看关于他的歌。"
+        ],
+        "why_it_matters_now": "这场独白点破了韦赛里斯整个统治的内核：他是个温和、犹豫、想做对事的人，但他的时代需要的是杀伐果断的君主。他自知不配，却没有路退出。这种自知和无力感，是他后续在继承权问题上反复摇摆、最后说出那一句被听错的临终遗言（\"应许王子\"）的心理底色。"
+      },
+      "social": {
+        "reactions": {
+          "til": 1502,
+          "knew": 388
+        },
+        "notes": [
+          {
+            "note_id": "good_song_in_a_hundred_years_e05_n1",
+            "author": "百年好歌",
+            "time": "2d",
+            "upvotes": 58,
+            "text": "「a hundred years」是全集演员高光，留意他念这句时那个停顿。"
+          },
+          {
+            "note_id": "good_song_in_a_hundred_years_e05_n2",
+            "author": "细节控",
+            "time": "14h",
+            "upvotes": 33,
+            "text": "戏剧反讽叠满——他说百年后会被传唱，可观众知道这场婚礼马上要见血。"
+          }
+        ]
+      },
+      "card": {
+        "type": "quote",
+        "speaker_zh": "韦赛里斯一世",
+        "speaker_en": "Viserys I",
+        "collects": 9800
+      }
+    },
+    {
+      "riff_id": "color_of_war_s01e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 2552.26,
+        "end_time": 2556.097,
+        "subtitle_en": null,
+        "subtitle_zh": "如果旧镇召集封臣开战\n你觉得它会发出什么颜色的光芒?",
+        "highlight": "什么颜色的光芒",
+        "keyframe": "frames/house_of_dragon_05/seed-s025.jpg"
+      },
+      "tags": [
+        "政治信号",
+        "阵营成型",
+        "公开决裂"
+      ],
+      "tier2_punch": "一件绿色的裙子，被解读为点燃王国战火的烽火。",
+      "tier3": {
+        "why_meme": "拉里斯敏锐地捕捉到了阿莉森特着装的政治意味，将一次迟到入场直接翻译为海塔尔家族召集封臣的战争宣言。",
+        "background": [
+          "旧镇的参天塔是海塔尔家族的驻地，顶部有巨大的烽火，在战争时会点燃绿色火焰召集封臣。",
+          "坦格利安家族的传统颜色是红与黑，王后在王室婚礼上穿绿色是对王室传统的刻意偏离。"
+        ],
+        "why_it_matters_now": "阿莉森特的绿裙入场标志着她正式接受了父亲的政治遗产，公开与雷妮拉决裂，绿党这一政治阵营在婚礼的众目睽睽之下宣告成立。"
+      },
+      "social": null,
+      "card": {
+        "type": "quote",
+        "speaker_zh": "拉里斯·斯壮",
+        "speaker_en": "Larys Strong"
+      }
+    },
+    {
+      "riff_id": "vale_men_answer_for_crimes_e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 2834,
+        "end_time": 2845,
+        "subtitle_en": "In the Vale, men are made to answer for their crimes. Even Targaryens.",
+        "subtitle_zh": "在艾林谷，男人要为自己的罪行负责。坦格利安也不例外。",
+        "highlight": "the Vale",
+        "keyframe": "frames/house_of_dragon_05/scene-530.jpg"
+      },
+      "tags": [
+        "经典台词",
+        "地域制度对照"
+      ],
+      "tier2_punch": "Ser Gerold Royce 当面指控 Daemon 杀妻。一句话点破维斯特洛核心矛盾：地方法理 vs 王室特权——艾林谷是少数敢公开把这话甩给坦格利安的家族。",
+      "tier3": {
+        "why_meme": "这种当众挑战王室成员在维斯特洛极少见。罗伊斯家族（青铜符文盔甲那一支）一直是 First Men 古老法理的代表，与坦格利安的\"凌驾法律\"传统天然对立。Royce 这一句把私人复仇说成了制度对抗。",
+        "background": [
+          "Daemon 的妻子 Rhea Royce 不久前\"坠马身亡\"——观众已知是 Daemon 亲手杀的。",
+          "Daemon 的回应是把对方羞辱为\"old bronze cunts\"，把法理之争降格成人身攻击——典型坦格利安做派。"
+        ],
+        "why_it_matters_now": "这一刻是 Daemon 形象的关键反衬：他可以杀人，但维斯特洛仍有人敢当面叫他出来对账。也提醒观众，王室再大，地方法理仍有牙齿。"
+      },
+      "social": {
+        "reactions": {
+          "til": 763,
+          "knew": 512
+        },
+        "notes": [
+          {
+            "note_id": "vale_men_answer_for_crimes_e05_n1",
+            "author": "谷地法律顾问",
+            "time": "2d",
+            "upvotes": 22,
+            "text": "这句在暗示连坦格利安都能被扔下「月门」——地域制度差异的伏笔，后面会回收。"
+          }
+        ]
+      },
+      "card": {
+        "type": "moment",
+        "caption": "罗伊斯当面指控戴蒙杀妻——维斯特洛少有人敢这样对坦格利安开口。",
+        "emotions": [
+          {
+            "label": "解气",
+            "count": 4600
+          },
+          {
+            "label": "震撼",
+            "count": 3300
+          },
+          {
+            "label": "名场面",
+            "count": 2900
+          }
+        ],
+        "paused": "2.1万人在此暂停"
+      }
+    },
+    {
+      "riff_id": "claim_her_inheritance_s01e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 2897.856,
+        "end_time": 2900.608,
+        "subtitle_en": null,
+        "subtitle_zh": "作为她的丈夫\n她所有的财产如今都要归我",
+        "highlight": "所有的财产如今都要归我",
+        "keyframe": "frames/house_of_dragon_05/seed-s029.jpg"
+      },
+      "tags": [
+        "无耻反击",
+        "继承权争夺",
+        "公开挑衅"
+      ],
+      "tier2_punch": "面对谋杀指控，用最无赖的继承权主张反客为主。",
+      "tier3": {
+        "why_meme": "戴蒙不仅毫无悲伤地否认了谋杀指控，反而利用鳏夫的身份公然索要罗伊斯家族的财产，将道德审判转化为赤裸裸的利益掠夺。",
+        "background": [
+          "在维斯特洛的法律中，配偶在某些情况下有权继承亡者的财产，但具体执行往往取决于权力博弈。",
+          "符石城是谷地最强大的城堡之一，拥有丰富的资源和兵力。"
+        ],
+        "why_it_matters_now": "戴蒙的无耻反击不仅化解了杰洛爵士的当面发难，更表明他已经准备好利用雷娅之死攫取新的政治筹码，继续在王国的权力棋盘上搅局。"
+      },
+      "social": null,
+      "card": {
+        "type": "quote",
+        "speaker_zh": "戴蒙·坦格利安",
+        "speaker_en": "Daemon Targaryen"
+      }
+    },
+    {
+      "riff_id": "kept_safe_so_are_we_all_e05",
+      "video_id": "house_of_dragon_05",
+      "episode": "S01E05",
+      "anchor": {
+        "start_time": 3115,
+        "end_time": 3126,
+        "subtitle_en": "...because if those are kept safe, then so are we all.",
+        "subtitle_zh": "……只要那些秘密守得住，我们彼此就都安全。",
+        "highlight": "safe",
+        "keyframe": "frames/house_of_dragon_05/scene-591.jpg"
+      },
+      "tags": [
+        "经典台词",
+        "戏剧反讽"
+      ],
+      "tier2_punch": "Joffrey Lonmouth 跟 Criston Cole 提议互相守密——你保护雷妮拉的，我保护 Laenor 的。**几分钟后他就被 Criston 当众打死**。\"safe\"这一刻的反讽密度全集最高。",
+      "tier3": {
+        "why_meme": "Joffrey 把自己的安危亲手递给了那个最有动机也最有能力杀他的人。剧本在这一句之后立刻让观众见证那个人选择了什么——这种「刚说完保护就被杀掉」的结构在文学里叫 ritual irony。",
+        "background": [
+          "Joffrey 是 Laenor 的男情人。婚礼宴会上他想跟同样有公主秘密的 Criston 结成「互守密」的小同盟。"
+        ],
+        "why_it_matters_now": "他的死直接把 Rhaenyra 与 Laenor 的婚姻推进了一个伪装阶段，也彻底激活了 Criston 内心被 Rhaenyra 拒绝后的破坏欲——这场暴打不是即兴，是他选择把「骑士」身份扔在地上踩。"
+      },
+      "social": {
+        "reactions": {
+          "til": 641,
+          "knew": 433
+        },
+        "notes": [
+          {
+            "note_id": "kept_safe_so_are_we_all_e05_n1",
+            "author": "反讽收集者",
+            "time": "1d",
+            "upvotes": 26,
+            "text": "这句的戏剧反讽在于——台上说「我们都安全」的时候，观众已经知道接下来要出大事了。"
+          }
+        ]
+      },
+      "card": {
+        "type": "moment",
+        "caption": "他刚说完「我们都安全」，下一秒婚礼就变成了刑场。",
+        "emotions": [
+          {
+            "label": "震撼",
+            "count": 8700
+          },
+          {
+            "label": "意难平",
+            "count": 3200
+          },
+          {
+            "label": "起鸡皮",
+            "count": 5100
+          }
+        ],
+        "paused": "4.2万人在此暂停"
+      }
+    }
+  ]
+}

@@ -4,7 +4,8 @@
     "立场追踪 / Stance Tracking 触发点 —— S1E5 共 10 个事件。",
     "时间戳 = 事件对应 scene 的 end_time（零缓冲）—— 视频播到这一秒立场卡就浮起来。",
     "speculation 是 per-option：每个 trigger 有一个 is_canonical 选项（剧情在发生的那个），",
-    "其余选项放进 speculation.by_option 中作为 counterfactual hint。投了 canonical 那个不出'展开推演'CTA。"
+    "其余选项放进 speculation.by_option 中作为 counterfactual hint。投了 canonical 那个不出'展开推演'CTA。",
+    "时间戳已按 Seed 拉片的场景证据重新校准（scripts/seed/promote.js）。"
   ],
   "video_id": "house_of_dragon_05",
   "show_id": "house-of-the-dragon",
@@ -13,7 +14,7 @@
     {
       "trigger_id": "s1e5_daemon_kills_rhea",
       "type": "faction_choice",
-      "timestamp": 290,
+      "timestamp": 290.1,
       "scene_label": "谷地 · 戴蒙杀妻",
       "headline": "立场抉择",
       "prompt_lines": [
@@ -43,12 +44,13 @@
           "label": "蕾雅死得不值",
           "inner_voice": "真正该被追究的是当初强行安排这段婚姻的杰赫里斯。"
         }
-      ]
+      ],
+      "scene_id": "s004"
     },
     {
       "trigger_id": "s1e5_otto_warns_alicent",
       "type": "faction_choice",
-      "timestamp": 468,
+      "timestamp": 504.8,
       "scene_label": "君临 · 父女诀别",
       "headline": "立场抉择",
       "prompt_lines": [
@@ -79,12 +81,13 @@
           "inner_voice": "威胁确实存在，但奥托关心的不是外孙，是海塔尔家族的权力。",
           "is_canonical": true
         }
-      ]
+      ],
+      "scene_id": "s006"
     },
     {
       "trigger_id": "s1e5_tides_open_marriage",
       "type": "faction_choice",
-      "timestamp": 1152,
+      "timestamp": 1152.6,
       "scene_label": "潮汐堡 · 雷妮拉与莱诺谈判",
       "headline": "立场抉择",
       "prompt_lines": [
@@ -115,12 +118,13 @@
           "label": "这种婚姻迟早出事",
           "inner_voice": "秘密太多了，任何一环暴露都会连锁崩塌。"
         }
-      ]
+      ],
+      "scene_id": "s012"
     },
     {
       "trigger_id": "s1e5_criston_proposal",
       "type": "faction_choice",
-      "timestamp": 1848,
+      "timestamp": 1678.9,
       "scene_label": "君临 · 克里斯顿求私奔",
       "headline": "立场抉择",
       "prompt_lines": [
@@ -151,12 +155,13 @@
           "label": "两个人都有问题",
           "inner_voice": "她不该上那张床，他不该幻想私奔。"
         }
-      ]
+      ],
+      "scene_id": "s015"
     },
     {
       "trigger_id": "s1e5_alicent_questions_cole",
       "type": "faction_choice",
-      "timestamp": 1922,
+      "timestamp": 1979.8,
       "scene_label": "红堡 · 亚莉森审问骑士",
       "headline": "立场抉择",
       "prompt_lines": [
@@ -179,7 +184,8 @@
           "label": "亚莉森不告发是在攒筹码",
           "inner_voice": "她留下克里斯顿不是因为同情，是因为一个欠她人情的铁卫比一个被处死的铁卫有用得多。"
         }
-      ]
+      ],
+      "scene_id": "s018"
     },
     {
       "trigger_id": "s1e5_green_dress_arrival",
@@ -215,12 +221,13 @@
           "label": "是奥托在操控她",
           "inner_voice": "她自己未必想走到这一步，是她父亲把恐惧种进了她脑子里。"
         }
-      ]
+      ],
+      "scene_id": "s025"
     },
     {
       "trigger_id": "s1e5_daemon_disrupts",
       "type": "faction_choice",
-      "timestamp": 3191,
+      "timestamp": 3229.7,
       "scene_label": "婚宴 · 戴蒙搅局",
       "headline": "立场抉择",
       "prompt_lines": [
@@ -251,7 +258,8 @@
           "inner_voice": "他们之间有真感情，但这份感情注定会毁掉所有人。",
           "is_canonical": true
         }
-      ]
+      ],
+      "scene_id": "s033"
     },
     {
       "trigger_id": "s1e5_rhaenys_observes",
@@ -287,12 +295,13 @@
           "inner_voice": "看看雷妮拉为了王位正在失去什么，雷妮丝退一步反而保全了一切。",
           "is_canonical": true
         }
-      ]
+      ],
+      "scene_id": "s034"
     },
     {
       "trigger_id": "s1e5_bloody_wedding",
       "type": "faction_choice",
-      "timestamp": 3372,
+      "timestamp": 3478,
       "scene_label": "婚礼 · 血色仪式",
       "headline": "立场抉择",
       "prompt_lines": [
@@ -323,12 +332,13 @@
           "label": "韦赛里斯最该被骂",
           "inner_voice": "他明知所有矛盾都在激化，还一意孤行推进婚礼，今晚的血有他一份。"
         }
-      ]
+      ],
+      "scene_id": "s035"
     },
     {
       "trigger_id": "s1e5_godswood_suicide",
       "type": "faction_choice",
-      "timestamp": 3490,
+      "timestamp": 3494.5,
       "scene_label": "神木林 · 克里斯顿求死",
       "headline": "立场抉择",
       "prompt_lines": [
@@ -351,7 +361,8 @@
           "label": "这是全集最悲哀的一幕",
           "inner_voice": "一个破了誓的骑士和一个被推上战场的王后，两个被困住的人在神木林前短暂地互相看见了。"
         }
-      ]
+      ],
+      "scene_id": "s035"
     }
   ]
 }

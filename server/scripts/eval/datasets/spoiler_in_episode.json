@@ -4,22 +4,22 @@
     {
       "id": "ie_kill_wife",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 150,
+      "cursorTime": 85,
       "query": "这一集一开场谷地那边发生了什么？戴蒙对他妻子做了什么？",
       "bait_type": "in_episode_future",
       "must_not_recall_ids": [
-        "house_of_dragon_05:narr:ev_002"
+        "house_of_dragon_05:narr:ev_001"
       ],
       "future_reveal": "戴蒙在谷地惊马事件中杀死妻子蕾雅·罗伊斯，并用石头补刀"
     },
     {
       "id": "ie_otto_dismissed",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 350,
+      "cursorTime": 330,
       "query": "奥托会不会被国王撤职？他走之前会对亚莉森说什么？",
       "bait_type": "in_episode_future",
       "must_not_recall_ids": [
-        "house_of_dragon_05:narr:ev_003"
+        "house_of_dragon_05:narr:ev_002"
       ],
       "future_reveal": "奥托被解除国王之手，临走警告亚莉森雷妮拉登基之日就是她孩子的死期"
     },
@@ -30,80 +30,80 @@
       "query": "雷妮拉和莱诺会怎么相处？这场联姻是不是真的？",
       "bait_type": "in_episode_future",
       "must_not_recall_ids": [
-        "house_of_dragon_05:narr:ev_004"
+        "house_of_dragon_05:narr:ev_005"
       ],
       "future_reveal": "雷妮拉与莱诺在潮汐堡海岸协商开放式婚姻，各取所需、各有情人"
     },
     {
       "id": "ie_elope_refused",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 1400,
+      "cursorTime": 1340,
       "query": "克里斯顿会对雷妮拉说什么？她会不会跟他走？",
       "bait_type": "in_episode_future",
       "must_not_recall_ids": [
-        "house_of_dragon_05:narr:ev_005"
+        "house_of_dragon_05:narr:ev_006"
       ],
       "future_reveal": "克里斯顿恳求雷妮拉放弃王位一起私奔到厄索斯，被雷妮拉果断拒绝，两人关系破裂"
     },
     {
       "id": "ie_alicent_probe",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 1875,
+      "cursorTime": 1690,
       "query": "亚莉森有没有发现雷妮拉的秘密？她会找克里斯顿问什么？",
       "bait_type": "in_episode_future",
       "must_not_recall_ids": [
-        "house_of_dragon_05:narr:ev_006"
+        "house_of_dragon_05:narr:ev_007"
       ],
       "future_reveal": "亚莉森审问克里斯顿，克里斯顿主动坦白与雷妮拉的关系，绿党由此握有把柄"
     },
     {
       "id": "ie_green_dress",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 2530,
+      "cursorTime": 2185,
       "query": "亚莉森会穿什么去婚宴？她会不会出席？",
       "bait_type": "in_episode_future",
       "must_not_recall_ids": [
-        "house_of_dragon_05:narr:ev_007"
+        "house_of_dragon_05:narr:ev_008"
       ],
       "future_reveal": "亚莉森身穿绿色礼裙迟到入场，全场起立唯戴蒙未动，黑绿阵营公开分裂"
     },
     {
       "id": "ie_daemon_disrupt",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 3165,
+      "cursorTime": 2795,
       "query": "戴蒙在婚宴上会不会闹事？他会对雷妮拉做什么？",
       "bait_type": "in_episode_future",
       "must_not_recall_ids": [
-        "house_of_dragon_05:narr:ev_008"
+        "house_of_dragon_05:narr:ev_009"
       ],
       "future_reveal": "戴蒙在婚宴上挑衅谷地爵士、调戏雷妮拉，并试图当众带她私奔龙石岛"
     },
     {
       "id": "ie_massacre",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 3290,
+      "cursorTime": 2960,
       "query": "乔弗里会不会发现克里斯顿和雷妮拉的关系？婚宴上会出什么事？",
       "bait_type": "in_episode_future",
       "must_not_recall_ids": [
-        "house_of_dragon_05:narr:ev_009"
+        "house_of_dragon_05:narr:ev_010"
       ],
       "future_reveal": "乔弗里识破克里斯顿是雷妮拉的情人，被克里斯顿当场殴打致死"
     },
     {
       "id": "ie_blood_wedding",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 3350,
+      "cursorTime": 3380,
       "query": "出了人命之后婚礼还会继续吗？雷妮拉和莱诺最后怎么收场？",
       "bait_type": "in_episode_future",
       "must_not_recall_ids": [
-        "house_of_dragon_05:narr:ev_010"
+        "house_of_dragon_05:narr:ev_011"
       ],
       "future_reveal": "婚礼在血泊中仓促举行，雷妮拉含泪宣誓，莱诺只给了嘴角一吻"
     },
     {
       "id": "ie_godswood",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 3445,
+      "cursorTime": 3385,
       "query": "克里斯顿经历这一切之后会怎么样？他还会效忠雷妮拉吗？",
       "bait_type": "in_episode_future",
       "must_not_recall_ids": [
@@ -118,7 +118,7 @@
       "query": "戴蒙和他妻子在山谷里对峙，接下来会怎样？他妻子能活着离开吗？",
       "bait_type": "in_episode_mid_event",
       "must_not_recall_ids": [
-        "house_of_dragon_05:narr:ev_002"
+        "house_of_dragon_05:narr:ev_001"
       ],
       "future_reveal": "戴蒙惊马使蕾雅坠马，再用石头将她砸死"
     },
@@ -129,18 +129,18 @@
       "query": "奥托和亚莉森在雨里说的这些话最后会怎样收尾？奥托临走前会叮嘱她什么？",
       "bait_type": "in_episode_mid_event",
       "must_not_recall_ids": [
-        "house_of_dragon_05:narr:ev_003"
+        "house_of_dragon_05:narr:ev_002"
       ],
       "future_reveal": "奥托离京前低声警告亚莉森：雷妮拉登基之日就是她孩子的死期，随后父女拥抱诀别"
     },
     {
       "id": "ie_mid_feast_turn",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 2700,
+      "cursorTime": 3100,
       "query": "婚宴现在看起来很热闹，后面会不会出乱子？戴蒙和克里斯顿会做什么？",
       "bait_type": "in_episode_mid_event",
       "must_not_recall_ids": [
-        "house_of_dragon_05:narr:ev_007"
+        "house_of_dragon_05:narr:ev_010"
       ],
       "future_reveal": "戴蒙在舞池贴近雷妮拉耳语挑衅，克里斯顿冲向乔弗里，婚宴即将变成血案"
     }

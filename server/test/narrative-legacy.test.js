@@ -32,7 +32,7 @@ test('every storyline node and stance trigger is referenced by an event', () => 
   const doc = buildLegacyNarrative(inp);
   const nodeIds = new Set(doc.events.map(e => e.legacy_refs.storyline_node_id).filter(Boolean));
   const trigIds = new Set(doc.events.flatMap(e => e.legacy_refs.stance_trigger_ids || []));
-  assert.equal(inp.storyline.nodes.length, 10);
+  assert.equal(inp.storyline.nodes.length, 11);
   for (const n of inp.storyline.nodes) assert.ok(nodeIds.has(n.node_id), n.node_id);
   assert.equal(inp.stance.triggers.length, 10);
   for (const t of inp.stance.triggers) assert.ok(trigIds.has(t.trigger_id), t.trigger_id);
@@ -93,31 +93,32 @@ test('C1 links point forward in time and open only after the payoff scene has ai
     assert.equal(l.revealed_at.t, Math.max(setup.end, payoff.end), l.id);
     assert.ok(l.revealed_at.t >= payoff.end, `${l.id} opens before payoff scene end`);
   }
-  // the old backward link ev_003 (s109 @508) -> ev_002 (s80 @316) is gone
-  assert.ok(!doc.links.some(l => l.from === 'ev_003' && l.to === 'ev_002'));
-  // ev_005 -> ev_007 used to open at ev_005 start (1417); now only after s385 -> s454 aired
-  const l57 = doc.links.find(l => l.from === 'ev_005' && l.to === 'ev_007');
-  assert.equal(l57.revealed_at.t, 2563.936);
+  // Criston's rejection on the ship (s015) pays off at the feast (s034): the link opens only
+  // once the feast scene has fully aired, not when the ship scene starts
+  const l610 = doc.links.find(l => l.from === 'ev_006' && l.to === 'ev_010');
+  assert.equal(l610.revealed_at.t, 3397.413);
 });
 
-test('C2 overlays: Rhea death opens when the killing airs, not at the cold-open blood shot', () => {
+test('C2 overlays open at the exact second their change airs, inside the trigger scene', () => {
   const inp = load();
   const doc = buildLegacyNarrative(inp);
   const rhea = doc.character_overlays.find(o => o.ref.character_id === 'rhea_royce');
-  assert.equal(rhea.triggered_by_event_id, 'ev_002');
-  assert.deepEqual(rhea.revealed_at, { episode: 'S01E05', t: 290 }); // s1e5_daemon_kills_rhea
+  assert.equal(rhea.triggered_by_event_id, 'ev_001');
+  assert.deepEqual(rhea.revealed_at, { episode: 'S01E05', t: 290.1 }); // end of the pass scene, not its start (133)
   const sceneById = new Map(inp.sceneKb.scenes.map(s => [s.scene_id, s]));
   const evById = new Map(doc.events.map(e => [e.id, e]));
   for (const o of doc.character_overlays) {
     const ch = inp.charDb.characters.find(c => c.character_id === o.ref.character_id);
-    const trig = sceneById.get(ch.state_timeline[o.ref.state_index].triggered_by_scene_id);
+    const state = ch.state_timeline[o.ref.state_index];
+    const trig = sceneById.get(state.triggered_by_scene_id);
     const ev = evById.get(o.triggered_by_event_id);
     assert.ok(o.revealed_at.t >= trig.start_time, `${o.id} before its trigger scene`);
     assert.ok(o.revealed_at.t >= ev.start && o.revealed_at.t <= ev.end, `${o.id} outside its event`);
-    if (o.ref.character_id !== 'rhea_royce') {
-      assert.ok(ev.scene_ids.includes(trig.scene_id), `${o.id} event does not contain trigger scene`);
-      assert.equal(o.revealed_at.t, trig.start_time, o.id);
-    }
+    assert.ok(ev.scene_ids.includes(trig.scene_id), `${o.id} event does not contain trigger scene`);
+    // plot-level scenes run for minutes, so every S01E05 entry names its exact second
+    assert.ok(Number.isFinite(state.triggered_at_time), `${o.id} has no exact time`);
+    assert.equal(o.revealed_at.t, Math.max(trig.start_time, state.triggered_at_time), o.id);
+    assert.ok(o.revealed_at.t <= trig.end_time, `${o.id} after its trigger scene`);
   }
 });
 

@@ -9,33 +9,45 @@
       "status": "approved",
       "source": "legacy",
       "scene_ids": [
-        "s10"
+        "s003",
+        "s004"
       ],
-      "start": 42.167,
-      "end": 47.256,
+      "start": 104.5,
+      "end": 290.146,
       "participants": [
         {
-          "character_id": "otto_hightower",
+          "character_id": "rhea_royce",
+          "role": "actor"
+        },
+        {
+          "character_id": "gerold_royce",
+          "role": "actor"
+        },
+        {
+          "character_id": "daemon_targaryen",
           "role": "actor"
         }
       ],
-      "summary": "鲜血在粗糙石板上缓慢流淌,渗入纹理形成不规则路径。无人物、无台词,只有血迹的特写运动。这是冷开场杀妻蒙太奇的最后一帧。",
+      "summary": "谷地惊马事件",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
-        "scene_id": "s10"
+        "storyline_node_id": "n_daemon_in_vale",
+        "stance_trigger_ids": [
+          "s1e5_daemon_kills_rhea"
+        ]
       },
       "revealed_at": {
         "episode": "S01E05",
-        "t": 42.167
+        "t": 104.5
       },
       "evidence": [
         {
           "kind": "knowledge_base",
-          "scene_id": "s10",
-          "start": 42.167,
-          "end": 47.256,
-          "quote": null,
+          "scene_id": "s003",
+          "start": 104.5,
+          "end": 290.146,
+          "quote": "谷地惊马事件",
           "precision": "exact"
         }
       ]
@@ -45,93 +57,13 @@
       "status": "approved",
       "source": "legacy",
       "scene_ids": [
-        "s36",
-        "s37",
-        "s38",
-        "s39",
-        "s40",
-        "s41",
-        "s42",
-        "s43",
-        "s44",
-        "s45",
-        "s46",
-        "s47",
-        "s48",
-        "s49",
-        "s50",
-        "s51",
-        "s52",
-        "s53",
-        "s54",
-        "s55",
-        "s56",
-        "s57",
-        "s58",
-        "s59",
-        "s60",
-        "s61",
-        "s62",
-        "s63",
-        "s64",
-        "s65",
-        "s66",
-        "s67",
-        "s68",
-        "s69",
-        "s70",
-        "s71",
-        "s72",
-        "s73",
-        "s74",
-        "s75",
-        "s76",
-        "s77",
-        "s78",
-        "s79",
-        "s80",
-        "s81",
-        "s82",
-        "s83",
-        "s84",
-        "s85",
-        "s86",
-        "s87",
-        "s88"
+        "s006"
       ],
-      "start": 163.246,
-      "end": 373.164,
+      "start": 347.946,
+      "end": 504.846,
       "participants": [
         {
-          "character_id": "helaena_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "rhaenys_targaryen",
-          "role": "actor"
-        },
-        {
           "character_id": "otto_hightower",
-          "role": "actor"
-        },
-        {
-          "character_id": "daemon_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "larys_strong",
-          "role": "actor"
-        },
-        {
-          "character_id": "lyonel_strong",
-          "role": "actor"
-        },
-        {
-          "character_id": "rhaenyra_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "viserys_targaryen",
           "role": "actor"
         },
         {
@@ -139,26 +71,26 @@
           "role": "actor"
         }
       ],
-      "summary": "开场杀妻",
+      "summary": "奥托的离别警告",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
-        "storyline_node_id": "n_kill_wife",
+        "storyline_node_id": "n_otto_warning",
         "stance_trigger_ids": [
-          "s1e5_daemon_kills_rhea"
+          "s1e5_otto_warns_alicent"
         ]
       },
       "revealed_at": {
         "episode": "S01E05",
-        "t": 163.246
+        "t": 347.946
       },
       "evidence": [
         {
           "kind": "knowledge_base",
-          "scene_id": "s36",
-          "start": 163.246,
-          "end": 373.164,
-          "quote": "开场杀妻",
+          "scene_id": "s006",
+          "start": 347.946,
+          "end": 504.846,
+          "quote": "奥托的离别警告",
           "precision": "exact"
         }
       ]
@@ -168,177 +100,16 @@
       "status": "approved",
       "source": "legacy",
       "scene_ids": [
-        "s88",
-        "s89",
-        "s90",
-        "s91",
-        "s92",
-        "s93",
-        "s94",
-        "s95",
-        "s96",
-        "s97",
-        "s98",
-        "s99",
-        "s100",
-        "s101",
-        "s102",
-        "s103",
-        "s104",
-        "s105",
-        "s106",
-        "s107",
-        "s108",
-        "s109",
-        "s110",
-        "s111",
-        "s112",
-        "s113",
-        "s114",
-        "s115",
-        "s116",
-        "s117",
-        "s118",
-        "s119",
-        "s120",
-        "s121",
-        "s122",
-        "s123",
-        "s124",
-        "s125",
-        "s126",
-        "s127",
-        "s128",
-        "s129",
-        "s130",
-        "s131",
-        "s132",
-        "s133",
-        "s134",
-        "s135",
-        "s136",
-        "s137",
-        "s138",
-        "s139",
-        "s140",
-        "s141",
-        "s142",
-        "s143",
-        "s144",
-        "s145",
-        "s146",
-        "s147",
-        "s148",
-        "s149",
-        "s150",
-        "s151",
-        "s152",
-        "s153",
-        "s154",
-        "s155",
-        "s156",
-        "s157",
-        "s158",
-        "s159",
-        "s160",
-        "s161",
-        "s162",
-        "s163",
-        "s164",
-        "s165",
-        "s166",
-        "s167",
-        "s168",
-        "s169",
-        "s170",
-        "s171",
-        "s172",
-        "s173",
-        "s174",
-        "s175",
-        "s176",
-        "s177",
-        "s178",
-        "s179",
-        "s180",
-        "s181",
-        "s182",
-        "s183",
-        "s184",
-        "s185",
-        "s186",
-        "s187",
-        "s188",
-        "s189",
-        "s190",
-        "s191",
-        "s192",
-        "s193",
-        "s194",
-        "s195",
-        "s196",
-        "s197",
-        "s198",
-        "s199",
-        "s200",
-        "s201",
-        "s202",
-        "s203",
-        "s204",
-        "s205",
-        "s206",
-        "s207",
-        "s208",
-        "s209",
-        "s210",
-        "s211",
-        "s212",
-        "s213",
-        "s214",
-        "s215",
-        "s216",
-        "s217",
-        "s218",
-        "s219",
-        "s220",
-        "s221",
-        "s222",
-        "s223",
-        "s224"
+        "s008",
+        "s009",
+        "s010",
+        "s011"
       ],
-      "start": 368.827,
-      "end": 1079.62,
+      "start": 522.731,
+      "end": 1072.113,
       "participants": [
         {
-          "character_id": "otto_hightower",
-          "role": "actor"
-        },
-        {
-          "character_id": "rhaenys_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "alicent_hightower",
-          "role": "actor"
-        },
-        {
-          "character_id": "helaena_targaryen",
-          "role": "actor"
-        },
-        {
           "character_id": "viserys_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "aegon_targaryen_ii",
-          "role": "actor"
-        },
-        {
-          "character_id": "larys_strong",
-          "role": "actor"
-        },
-        {
-          "character_id": "criston_cole",
           "role": "actor"
         },
         {
@@ -346,42 +117,59 @@
           "role": "actor"
         },
         {
+          "character_id": "laenor_velaryon",
+          "role": "actor"
+        },
+        {
+          "character_id": "joffrey_lonmouth",
+          "role": "actor"
+        },
+        {
           "character_id": "rhaenyra_targaryen",
           "role": "actor"
         },
         {
-          "character_id": "daemon_targaryen",
+          "character_id": "laena_velaryon",
           "role": "actor"
         },
         {
-          "character_id": "mysaria",
+          "character_id": "guest_velaryon_attendant",
+          "role": "actor"
+        },
+        {
+          "character_id": "alicent_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "larys_strong",
           "role": "actor"
         },
         {
           "character_id": "corlys_velaryon",
           "role": "actor"
+        },
+        {
+          "character_id": "rhaenys_targaryen",
+          "role": "actor"
         }
       ],
-      "summary": "父女诀别",
+      "summary": "高潮城联姻谈判",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
-        "storyline_node_id": "n_father_farewell",
-        "stance_trigger_ids": [
-          "s1e5_otto_warns_alicent"
-        ]
+        "storyline_node_id": "n_driftmark_negotiation"
       },
       "revealed_at": {
         "episode": "S01E05",
-        "t": 368.827
+        "t": 522.731
       },
       "evidence": [
         {
           "kind": "knowledge_base",
-          "scene_id": "s88",
-          "start": 368.827,
-          "end": 1079.62,
-          "quote": "父女诀别",
+          "scene_id": "s008",
+          "start": 522.731,
+          "end": 1072.113,
+          "quote": "高潮城联姻谈判",
           "precision": "exact"
         }
       ]
@@ -391,101 +179,37 @@
       "status": "approved",
       "source": "legacy",
       "scene_ids": [
-        "s224",
-        "s225",
-        "s226",
-        "s227",
-        "s228",
-        "s229",
-        "s230",
-        "s231",
-        "s232",
-        "s233",
-        "s234",
-        "s235",
-        "s236",
-        "s237",
-        "s238",
-        "s239",
-        "s240",
-        "s241",
-        "s242",
-        "s243",
-        "s244",
-        "s245",
-        "s246",
-        "s247",
-        "s248",
-        "s249",
-        "s250",
-        "s251",
-        "s252",
-        "s253",
-        "s254",
-        "s255",
-        "s256",
-        "s257",
-        "s258",
-        "s259",
-        "s260",
-        "s261"
+        "s009"
       ],
-      "start": 1071.988,
-      "end": 1423.922,
+      "start": 590.231,
+      "end": 746.231,
       "participants": [
         {
-          "character_id": "rhaenys_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "rhaenyra_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "helaena_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "otto_hightower",
+          "character_id": "alicent_hightower",
           "role": "actor"
         },
         {
           "character_id": "larys_strong",
           "role": "actor"
-        },
-        {
-          "character_id": "corlys_velaryon",
-          "role": "actor"
-        },
-        {
-          "character_id": "viserys_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "aegon_targaryen_ii",
-          "role": "actor"
         }
       ],
-      "summary": "潮汐堡谈判",
+      "summary": "拉里斯的隐秘情报",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
-        "storyline_node_id": "n_driftmark_pact",
-        "stance_trigger_ids": [
-          "s1e5_tides_open_marriage"
-        ]
+        "storyline_node_id": "n_larys_revelation"
       },
       "revealed_at": {
         "episode": "S01E05",
-        "t": 1071.988
+        "t": 590.231
       },
       "evidence": [
         {
           "kind": "knowledge_base",
-          "scene_id": "s224",
-          "start": 1071.988,
-          "end": 1423.922,
-          "quote": "潮汐堡谈判",
+          "scene_id": "s009",
+          "start": 590.231,
+          "end": 746.231,
+          "quote": "拉里斯的隐秘情报",
           "precision": "exact"
         }
       ]
@@ -495,253 +219,19 @@
       "status": "approved",
       "source": "legacy",
       "scene_ids": [
-        "s261",
-        "s262",
-        "s263",
-        "s264",
-        "s265",
-        "s266",
-        "s267",
-        "s268",
-        "s269",
-        "s270",
-        "s271",
-        "s272",
-        "s273",
-        "s274",
-        "s275",
-        "s276",
-        "s277",
-        "s278",
-        "s279",
-        "s280",
-        "s281",
-        "s282",
-        "s283",
-        "s284",
-        "s285",
-        "s286",
-        "s287",
-        "s288",
-        "s289",
-        "s290",
-        "s291",
-        "s292",
-        "s293",
-        "s294",
-        "s295",
-        "s296",
-        "s297",
-        "s298",
-        "s299",
-        "s300",
-        "s301",
-        "s302",
-        "s303",
-        "s304",
-        "s305",
-        "s306",
-        "s307",
-        "s308",
-        "s309",
-        "s310",
-        "s311",
-        "s312",
-        "s313",
-        "s314",
-        "s315",
-        "s316",
-        "s317",
-        "s318",
-        "s319",
-        "s320",
-        "s321",
-        "s322",
-        "s323",
-        "s324",
-        "s325",
-        "s326",
-        "s327",
-        "s328",
-        "s329",
-        "s330",
-        "s331",
-        "s332",
-        "s333",
-        "s334",
-        "s335",
-        "s336",
-        "s337",
-        "s338",
-        "s339",
-        "s340",
-        "s341",
-        "s342",
-        "s343",
-        "s344",
-        "s345",
-        "s346",
-        "s347",
-        "s348",
-        "s349",
-        "s350",
-        "s351",
-        "s352",
-        "s353",
-        "s354",
-        "s355",
-        "s356",
-        "s357",
-        "s358",
-        "s359",
-        "s360",
-        "s361",
-        "s362",
-        "s363",
-        "s364",
-        "s365",
-        "s366",
-        "s367",
-        "s368",
-        "s369",
-        "s370",
-        "s371",
-        "s372",
-        "s373",
-        "s374",
-        "s375",
-        "s376",
-        "s377",
-        "s378",
-        "s379",
-        "s380",
-        "s381",
-        "s382",
-        "s383",
-        "s384",
-        "s385",
-        "s386",
-        "s387",
-        "s388",
-        "s389",
-        "s390",
-        "s391",
-        "s392",
-        "s393",
-        "s394",
-        "s395",
-        "s396",
-        "s397",
-        "s398",
-        "s399",
-        "s400",
-        "s401",
-        "s402",
-        "s403",
-        "s404",
-        "s405",
-        "s406",
-        "s407",
-        "s408",
-        "s409",
-        "s410",
-        "s411",
-        "s412",
-        "s413",
-        "s414",
-        "s415",
-        "s416",
-        "s417",
-        "s418",
-        "s419",
-        "s420",
-        "s421",
-        "s422",
-        "s423",
-        "s424",
-        "s425",
-        "s426",
-        "s427",
-        "s428",
-        "s429",
-        "s430",
-        "s431",
-        "s432",
-        "s433",
-        "s434",
-        "s435",
-        "s436",
-        "s437",
-        "s438",
-        "s439",
-        "s440",
-        "s441",
-        "s442",
-        "s443",
-        "s444",
-        "s445",
-        "s446",
-        "s447",
-        "s448",
-        "s449",
-        "s450",
-        "s451",
-        "s452",
-        "s453"
+        "s012",
+        "s013",
+        "s014"
       ],
-      "start": 1416.999,
-      "end": 2556.262,
+      "start": 1072.113,
+      "end": 1359.013,
       "participants": [
-        {
-          "character_id": "aegon_targaryen_ii",
-          "role": "actor"
-        },
-        {
-          "character_id": "rhaenys_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "viserys_targaryen",
-          "role": "actor"
-        },
         {
           "character_id": "rhaenyra_targaryen",
           "role": "actor"
         },
         {
-          "character_id": "otto_hightower",
-          "role": "actor"
-        },
-        {
-          "character_id": "helaena_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "larys_strong",
-          "role": "actor"
-        },
-        {
-          "character_id": "mysaria",
-          "role": "actor"
-        },
-        {
-          "character_id": "criston_cole",
-          "role": "actor"
-        },
-        {
-          "character_id": "daemon_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "alicent_hightower",
-          "role": "actor"
-        },
-        {
-          "character_id": "aemond_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "lyonel_strong",
+          "character_id": "laenor_velaryon",
           "role": "actor"
         },
         {
@@ -749,31 +239,34 @@
           "role": "actor"
         },
         {
-          "character_id": "harwin_strong",
+          "character_id": "rhaenys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "joffrey_lonmouth",
           "role": "actor"
         }
       ],
-      "summary": "骑士求私奔",
+      "summary": "未婚夫妻的默契",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
-        "storyline_node_id": "n_knight_elope",
+        "storyline_node_id": "n_rhaenyra_laenor_pact",
         "stance_trigger_ids": [
-          "s1e5_alicent_questions_cole",
-          "s1e5_criston_proposal"
+          "s1e5_tides_open_marriage"
         ]
       },
       "revealed_at": {
         "episode": "S01E05",
-        "t": 1416.999
+        "t": 1072.113
       },
       "evidence": [
         {
           "kind": "knowledge_base",
-          "scene_id": "s261",
-          "start": 1416.999,
-          "end": 2556.262,
-          "quote": "骑士求私奔",
+          "scene_id": "s012",
+          "start": 1072.113,
+          "end": 1359.013,
+          "quote": "未婚夫妻的默契",
           "precision": "exact"
         }
       ]
@@ -783,63 +276,40 @@
       "status": "approved",
       "source": "legacy",
       "scene_ids": [
-        "s330",
-        "s331",
-        "s332",
-        "s333",
-        "s334",
-        "s335",
-        "s336",
-        "s337",
-        "s338",
-        "s339",
-        "s340"
+        "s015"
       ],
-      "start": 1890.806,
-      "end": 2009.382,
+      "start": 1359.013,
+      "end": 1678.913,
       "participants": [
         {
-          "character_id": "alicent_hightower",
+          "character_id": "rhaenyra_targaryen",
           "role": "actor"
         },
         {
-          "character_id": "otto_hightower",
-          "role": "actor"
-        },
-        {
-          "character_id": "viserys_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "rhaenys_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "helaena_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "daemon_targaryen",
+          "character_id": "criston_cole",
           "role": "actor"
         }
       ],
-      "summary": "亚莉森审问骑士",
+      "summary": "船上的私奔请求",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
-        "storyline_node_id": "n_alicent_interrogate"
+        "storyline_node_id": "n_criston_rejected",
+        "stance_trigger_ids": [
+          "s1e5_criston_proposal"
+        ]
       },
       "revealed_at": {
         "episode": "S01E05",
-        "t": 1890.806
+        "t": 1359.013
       },
       "evidence": [
         {
           "kind": "knowledge_base",
-          "scene_id": "s330",
-          "start": 1890.806,
-          "end": 2009.382,
-          "quote": "亚莉森审问骑士",
+          "scene_id": "s015",
+          "start": 1359.013,
+          "end": 1678.913,
+          "quote": "船上的私奔请求",
           "precision": "exact"
         }
       ]
@@ -849,240 +319,18 @@
       "status": "approved",
       "source": "legacy",
       "scene_ids": [
-        "s453",
-        "s454",
-        "s455",
-        "s456",
-        "s457",
-        "s458",
-        "s459",
-        "s460",
-        "s461",
-        "s462",
-        "s463",
-        "s464",
-        "s465",
-        "s466",
-        "s467",
-        "s468",
-        "s469",
-        "s470",
-        "s471",
-        "s472",
-        "s473",
-        "s474",
-        "s475",
-        "s476",
-        "s477",
-        "s478",
-        "s479",
-        "s480",
-        "s481",
-        "s482",
-        "s483",
-        "s484",
-        "s485",
-        "s486",
-        "s487",
-        "s488",
-        "s489",
-        "s490",
-        "s491",
-        "s492",
-        "s493",
-        "s494",
-        "s495",
-        "s496",
-        "s497",
-        "s498",
-        "s499",
-        "s500",
-        "s501",
-        "s502",
-        "s503",
-        "s504",
-        "s505",
-        "s506",
-        "s507",
-        "s508",
-        "s509",
-        "s510",
-        "s511",
-        "s512",
-        "s513",
-        "s514",
-        "s515",
-        "s516",
-        "s517",
-        "s518",
-        "s519",
-        "s520",
-        "s521",
-        "s522",
-        "s523",
-        "s524",
-        "s525",
-        "s526",
-        "s527",
-        "s528",
-        "s529",
-        "s530",
-        "s531",
-        "s532",
-        "s533",
-        "s534",
-        "s535",
-        "s536",
-        "s537",
-        "s538",
-        "s539",
-        "s540",
-        "s541",
-        "s542",
-        "s543",
-        "s544",
-        "s545",
-        "s546",
-        "s547",
-        "s548",
-        "s549",
-        "s550",
-        "s551",
-        "s552",
-        "s553",
-        "s554",
-        "s555",
-        "s556",
-        "s557",
-        "s558",
-        "s559",
-        "s560",
-        "s561",
-        "s562",
-        "s563",
-        "s564",
-        "s565",
-        "s566",
-        "s567",
-        "s568",
-        "s569",
-        "s570",
-        "s571",
-        "s572",
-        "s573",
-        "s574",
-        "s575",
-        "s576",
-        "s577",
-        "s578",
-        "s579",
-        "s580",
-        "s581",
-        "s582",
-        "s583",
-        "s584",
-        "s585",
-        "s586",
-        "s587",
-        "s588",
-        "s589",
-        "s590",
-        "s591",
-        "s592",
-        "s593",
-        "s594",
-        "s595",
-        "s596",
-        "s597",
-        "s598",
-        "s599",
-        "s600",
-        "s601",
-        "s602",
-        "s603",
-        "s604",
-        "s605",
-        "s606",
-        "s607",
-        "s608",
-        "s609",
-        "s610",
-        "s611",
-        "s612",
-        "s613",
-        "s614",
-        "s615",
-        "s616",
-        "s617",
-        "s618",
-        "s619",
-        "s620",
-        "s621",
-        "s622",
-        "s623",
-        "s624",
-        "s625",
-        "s626",
-        "s627",
-        "s628",
-        "s629",
-        "s630",
-        "s631",
-        "s632",
-        "s633",
-        "s634",
-        "s635",
-        "s636",
-        "s637",
-        "s638",
-        "s639",
-        "s640",
-        "s641",
-        "s642",
-        "s643",
-        "s644",
-        "s645",
-        "s646",
-        "s647",
-        "s648",
-        "s649",
-        "s650",
-        "s651",
-        "s652",
-        "s653",
-        "s654",
-        "s655",
-        "s656",
-        "s657",
-        "s658",
-        "s659",
-        "s660"
+        "s017",
+        "s018"
       ],
-      "start": 2547.253,
-      "end": 3307.513,
+      "start": 1708.813,
+      "end": 1979.813,
       "participants": [
         {
-          "character_id": "otto_hightower",
+          "character_id": "criston_cole",
           "role": "actor"
         },
         {
-          "character_id": "larys_strong",
-          "role": "actor"
-        },
-        {
-          "character_id": "harwin_strong",
-          "role": "actor"
-        },
-        {
-          "character_id": "rhaenys_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "daemon_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "helaena_targaryen",
+          "character_id": "guest_red_keep_messenger",
           "role": "actor"
         },
         {
@@ -1090,56 +338,38 @@
           "role": "actor"
         },
         {
-          "character_id": "viserys_targaryen",
+          "character_id": "guest_queen_house_nurse",
           "role": "actor"
         },
         {
-          "character_id": "rhaenyra_targaryen",
+          "character_id": "guest_queen_house_maid",
           "role": "actor"
         },
         {
-          "character_id": "criston_cole",
-          "role": "actor"
-        },
-        {
-          "character_id": "lyonel_strong",
-          "role": "actor"
-        },
-        {
-          "character_id": "corlys_velaryon",
-          "role": "actor"
-        },
-        {
-          "character_id": "aegon_targaryen_ii",
-          "role": "actor"
-        },
-        {
-          "character_id": "mysaria",
+          "character_id": "guest_queen_house_baby",
           "role": "actor"
         }
       ],
-      "summary": "绿裙登场",
+      "summary": "王后的私下审问",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
-        "storyline_node_id": "n_green_dress",
+        "storyline_node_id": "n_alicent_interrogation",
         "stance_trigger_ids": [
-          "s1e5_daemon_disrupts",
-          "s1e5_green_dress_arrival",
-          "s1e5_rhaenys_observes"
+          "s1e5_alicent_questions_cole"
         ]
       },
       "revealed_at": {
         "episode": "S01E05",
-        "t": 2547.253
+        "t": 1708.813
       },
       "evidence": [
         {
           "kind": "knowledge_base",
-          "scene_id": "s453",
-          "start": 2547.253,
-          "end": 3307.513,
-          "quote": "绿裙登场",
+          "scene_id": "s017",
+          "start": 1708.813,
+          "end": 1979.813,
+          "quote": "王后的私下审问",
           "precision": "exact"
         }
       ]
@@ -1149,45 +379,34 @@
       "status": "approved",
       "source": "legacy",
       "scene_ids": [
-        "s610",
-        "s611",
-        "s612",
-        "s613",
-        "s614",
-        "s615",
-        "s616",
-        "s617",
-        "s618",
-        "s619",
-        "s620",
-        "s621",
-        "s622",
-        "s623",
-        "s624",
-        "s625",
-        "s626",
-        "s627",
-        "s628",
-        "s629",
-        "s630",
-        "s631",
-        "s632",
-        "s633",
-        "s634",
-        "s635",
-        "s636",
-        "s637",
-        "s638"
+        "s021",
+        "s022",
+        "s023",
+        "s024",
+        "s025",
+        "s026"
       ],
-      "start": 3180.469,
-      "end": 3273.562,
+      "start": 2203.213,
+      "end": 2793.913,
       "participants": [
         {
-          "character_id": "rhaenys_targaryen",
+          "character_id": "guest_kingsguard_captain",
           "role": "actor"
         },
         {
-          "character_id": "otto_hightower",
+          "character_id": "jason_lannister",
+          "role": "actor"
+        },
+        {
+          "character_id": "guest_lannister_kin",
+          "role": "actor"
+        },
+        {
+          "character_id": "guest_alicent_uncle",
+          "role": "actor"
+        },
+        {
+          "character_id": "viserys_targaryen",
           "role": "actor"
         },
         {
@@ -1195,23 +414,19 @@
           "role": "actor"
         },
         {
-          "character_id": "larys_strong",
+          "character_id": "gerold_royce",
           "role": "actor"
         },
         {
-          "character_id": "aegon_targaryen_ii",
+          "character_id": "corlys_velaryon",
           "role": "actor"
         },
         {
-          "character_id": "alicent_hightower",
+          "character_id": "rhaenys_targaryen",
           "role": "actor"
         },
         {
-          "character_id": "daemon_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "helaena_targaryen",
+          "character_id": "laenor_velaryon",
           "role": "actor"
         },
         {
@@ -1219,27 +434,54 @@
           "role": "actor"
         },
         {
-          "character_id": "viserys_targaryen",
+          "character_id": "joffrey_lonmouth",
+          "role": "actor"
+        },
+        {
+          "character_id": "daemon_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "guest_corlys_brother",
+          "role": "actor"
+        },
+        {
+          "character_id": "harwin_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "larys_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "lyonel_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "alicent_hightower",
           "role": "actor"
         }
       ],
-      "summary": "戴蒙搅局",
+      "summary": "绿裙入场与庆典",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
-        "storyline_node_id": "n_daemon_disrupt"
+        "storyline_node_id": "n_wedding_feast_begins",
+        "stance_trigger_ids": [
+          "s1e5_green_dress_arrival"
+        ]
       },
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3180.469
+        "t": 2203.213
       },
       "evidence": [
         {
           "kind": "knowledge_base",
-          "scene_id": "s610",
-          "start": 3180.469,
-          "end": 3273.562,
-          "quote": "戴蒙搅局",
+          "scene_id": "s021",
+          "start": 2203.213,
+          "end": 2793.913,
+          "quote": "绿裙入场与庆典",
           "precision": "exact"
         }
       ]
@@ -1249,44 +491,18 @@
       "status": "approved",
       "source": "legacy",
       "scene_ids": [
-        "s660",
-        "s661",
-        "s662",
-        "s663",
-        "s664",
-        "s665",
-        "s666",
-        "s667",
-        "s668",
-        "s669",
-        "s670",
-        "s671",
-        "s672",
-        "s673",
-        "s674",
-        "s675",
-        "s676",
-        "s677",
-        "s678",
-        "s679"
+        "s028",
+        "s029"
       ],
-      "start": 3306.47,
-      "end": 3367.99,
+      "start": 2813.213,
+      "end": 2927.713,
       "participants": [
         {
-          "character_id": "otto_hightower",
+          "character_id": "rhaenyra_targaryen",
           "role": "actor"
         },
         {
-          "character_id": "rhaenys_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "larys_strong",
-          "role": "actor"
-        },
-        {
-          "character_id": "helaena_targaryen",
+          "character_id": "laenor_velaryon",
           "role": "actor"
         },
         {
@@ -1294,27 +510,39 @@
           "role": "actor"
         },
         {
+          "character_id": "daemon_targaryen",
+          "role": "actor"
+        },
+        {
           "character_id": "viserys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "criston_cole",
+          "role": "actor"
+        },
+        {
+          "character_id": "gerold_royce",
           "role": "actor"
         }
       ],
-      "summary": "婚宴血案",
+      "summary": "谷地命案的指控",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
-        "storyline_node_id": "n_wedding_massacre"
+        "storyline_node_id": "n_daemon_confrontation"
       },
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3306.47
+        "t": 2813.213
       },
       "evidence": [
         {
           "kind": "knowledge_base",
-          "scene_id": "s660",
-          "start": 3306.47,
-          "end": 3367.99,
-          "quote": "婚宴血案",
+          "scene_id": "s028",
+          "start": 2813.213,
+          "end": 2927.713,
+          "quote": "谷地命案的指控",
           "precision": "exact"
         }
       ]
@@ -1324,85 +552,80 @@
       "status": "approved",
       "source": "legacy",
       "scene_ids": [
-        "s679",
-        "s680",
-        "s681",
-        "s682",
-        "s683",
-        "s684",
-        "s685",
-        "s686",
-        "s687",
-        "s688",
-        "s689",
-        "s690",
-        "s691",
-        "s692",
-        "s693",
-        "s694",
-        "s695",
-        "s696",
-        "s697",
-        "s698",
-        "s699",
-        "s700",
-        "s701",
-        "s702",
-        "s703",
-        "s704",
-        "s705",
-        "s706",
-        "s707",
-        "s708",
-        "s709",
-        "s710",
-        "s711"
+        "s031",
+        "s032",
+        "s033",
+        "s034"
       ],
-      "start": 3365.07,
-      "end": 3587.959,
+      "start": 2979.713,
+      "end": 3397.413,
       "participants": [
-        {
-          "character_id": "helaena_targaryen",
-          "role": "actor"
-        },
-        {
-          "character_id": "otto_hightower",
-          "role": "actor"
-        },
-        {
-          "character_id": "rhaenys_targaryen",
-          "role": "actor"
-        },
         {
           "character_id": "daemon_targaryen",
           "role": "actor"
         },
         {
+          "character_id": "guest_wedding_guest_woman",
+          "role": "actor"
+        },
+        {
+          "character_id": "laenor_velaryon",
+          "role": "actor"
+        },
+        {
+          "character_id": "joffrey_lonmouth",
+          "role": "actor"
+        },
+        {
+          "character_id": "criston_cole",
+          "role": "actor"
+        },
+        {
           "character_id": "rhaenyra_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "viserys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "alicent_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "corlys_velaryon",
+          "role": "actor"
+        },
+        {
+          "character_id": "harwin_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenys_targaryen",
           "role": "actor"
         }
       ],
-      "summary": "血色婚礼",
+      "summary": "婚宴上的致命冲突",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
-        "storyline_node_id": "n_blood_wedding",
+        "storyline_node_id": "n_wedding_chaos",
         "stance_trigger_ids": [
-          "s1e5_bloody_wedding",
-          "s1e5_godswood_suicide"
+          "s1e5_daemon_disrupts",
+          "s1e5_rhaenys_observes"
         ]
       },
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3365.07
+        "t": 2979.713
       },
       "evidence": [
         {
           "kind": "knowledge_base",
-          "scene_id": "s679",
-          "start": 3365.07,
-          "end": 3587.959,
-          "quote": "血色婚礼",
+          "scene_id": "s031",
+          "start": 2979.713,
+          "end": 3397.413,
+          "quote": "婚宴上的致命冲突",
           "precision": "exact"
         }
       ]
@@ -1412,29 +635,18 @@
       "status": "approved",
       "source": "legacy",
       "scene_ids": [
-        "s698",
-        "s699",
-        "s700",
-        "s701",
-        "s702",
-        "s703",
-        "s704",
-        "s705",
-        "s706",
-        "s707",
-        "s708",
-        "s709",
-        "s710"
+        "s035",
+        "s036"
       ],
-      "start": 3460.54,
-      "end": 3587,
+      "start": 3397.413,
+      "end": 3509.613,
       "participants": [
         {
-          "character_id": "rhaenys_targaryen",
+          "character_id": "criston_cole",
           "role": "actor"
         },
         {
-          "character_id": "otto_hightower",
+          "character_id": "alicent_hightower",
           "role": "actor"
         },
         {
@@ -1442,59 +654,3757 @@
           "role": "actor"
         },
         {
-          "character_id": "helaena_targaryen",
+          "character_id": "laenor_velaryon",
+          "role": "actor"
+        },
+        {
+          "character_id": "viserys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "guest_wedding_septon",
           "role": "actor"
         }
       ],
-      "summary": "神木林自杀",
+      "summary": "仓促宣誓与倒地",
       "story_order": null,
       "story_order_revealed_at": null,
       "legacy_refs": {
-        "storyline_node_id": "n_godswood_suicide"
+        "storyline_node_id": "n_hasty_vows_and_collapse",
+        "stance_trigger_ids": [
+          "s1e5_bloody_wedding",
+          "s1e5_godswood_suicide"
+        ]
       },
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3460.54
+        "t": 3397.413
       },
       "evidence": [
         {
           "kind": "knowledge_base",
-          "scene_id": "s698",
-          "start": 3460.54,
-          "end": 3587,
-          "quote": "神木林自杀",
+          "scene_id": "s035",
+          "start": 3397.413,
+          "end": 3509.613,
+          "quote": "仓促宣誓与倒地",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_012",
+      "status": "proposed",
+      "source": "model",
+      "scene_ids": [
+        "s001"
+      ],
+      "start": 0,
+      "end": 5,
+      "participants": [],
+      "title": "片头标识",
+      "summary": "画面显示HBO原创剧集及字幕组翻译制作标识。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": null,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 0
+      },
+      "evidence": [
+        {
+          "kind": "visual",
+          "scene_id": "s001",
+          "start": 0,
+          "end": 5,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_013",
+      "status": "proposed",
+      "source": "model",
+      "scene_ids": [
+        "s005"
+      ],
+      "start": 290.146,
+      "end": 347.946,
+      "participants": [
+        {
+          "character_id": "viserys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "lyonel_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "guest_warship_attendant",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenyra_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "criston_cole",
+          "role": "actor"
+        }
+      ],
+      "title": "韦赛里斯乘船航行",
+      "summary": "韦赛里斯、雷妮拉等人乘坐坦格利安战船航行，韦赛里斯在甲板上呕吐，雷妮拉与科尔在船头眺望城堡。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": null,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 290.146
+      },
+      "evidence": [
+        {
+          "kind": "visual",
+          "scene_id": "s005",
+          "start": 290.146,
+          "end": 347.946,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_014",
+      "status": "proposed",
+      "source": "model",
+      "scene_ids": [
+        "s007"
+      ],
+      "start": 504.846,
+      "end": 522.731,
+      "participants": [
+        {
+          "character_id": "viserys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenyra_targaryen",
+          "role": "actor"
+        }
+      ],
+      "title": "韦赛里斯与雷妮拉乘马车前行",
+      "summary": "韦赛里斯与雷妮拉乘坐由黑马牵引的雕花马车沿海岸堤道前行，有骑兵举黑旗护卫。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": null,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 504.846
+      },
+      "evidence": [
+        {
+          "kind": "visual",
+          "scene_id": "s007",
+          "start": 504.846,
+          "end": 522.731,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_015",
+      "status": "proposed",
+      "source": "model",
+      "scene_ids": [
+        "s016"
+      ],
+      "start": 1678.913,
+      "end": 1708.813,
+      "participants": [
+        {
+          "character_id": "alicent_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "viserys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "lyonel_strong",
+          "role": "actor"
+        }
+      ],
+      "title": "韦赛里斯病重返回",
+      "summary": "韦赛里斯乘船返回城堡时病情发作，侍从紧急呼叫学士并准备水蛭治疗。阿莉森特在阳台目睹了这一幕。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": null,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1678.913
+      },
+      "evidence": [
+        {
+          "kind": "visual",
+          "scene_id": "s016",
+          "start": 1678.913,
+          "end": 1708.813,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_016",
+      "status": "proposed",
+      "source": "model",
+      "scene_ids": [
+        "s019"
+      ],
+      "start": 1979.813,
+      "end": 2161.813,
+      "participants": [
+        {
+          "character_id": "viserys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "lyonel_strong",
+          "role": "actor"
+        },
+        {
+          "character_id": "maester_orwyle",
+          "role": "actor"
+        },
+        {
+          "character_id": "grand_maester_mellos",
+          "role": "actor"
+        },
+        {
+          "character_id": "guest_bedchamber_servant",
+          "role": "actor"
+        }
+      ],
+      "title": "韦赛里斯卧病接受治疗并追问身后名",
+      "summary": "韦赛里斯卧病在床，拒绝了欧维尔学士的新药，接受了梅罗斯大学士的水蛭治疗并服下安眠药。他向莱昂诺·斯壮追问史书会如何评价自己，感叹自己未曾经历过大的考验。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": null,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1979.813
+      },
+      "evidence": [
+        {
+          "kind": "visual",
+          "scene_id": "s019",
+          "start": 1979.813,
+          "end": 2161.813,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_017",
+      "status": "proposed",
+      "source": "model",
+      "scene_ids": [
+        "s020"
+      ],
+      "start": 2161.813,
+      "end": 2203.213,
+      "participants": [
+        {
+          "character_id": "guest_kingsguard_captain",
+          "role": "actor"
+        }
+      ],
+      "title": "王室婚礼庆典开始",
+      "summary": "两龙穿云掠过海面，船队驶向港口。画外宣告韦赛里斯国王宣布王室婚礼庆祝活动正式开始。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": null,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2161.813
+      },
+      "evidence": [
+        {
+          "kind": "visual",
+          "scene_id": "s020",
+          "start": 2161.813,
+          "end": 2203.213,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_018",
+      "status": "proposed",
+      "source": "model",
+      "scene_ids": [
+        "s027"
+      ],
+      "start": 2793.913,
+      "end": 2813.213,
+      "participants": [
+        {
+          "character_id": "alicent_hightower",
+          "role": "actor"
+        },
+        {
+          "character_id": "guest_alicent_uncle",
+          "role": "actor"
+        }
+      ],
+      "title": "旧镇对阿莉森特的支持",
+      "summary": "阿莉森特的伯父在宴会上向她致意，并明确表示旧镇将永远支持她。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": null,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2793.913
+      },
+      "evidence": [
+        {
+          "kind": "visual",
+          "scene_id": "s027",
+          "start": 2793.913,
+          "end": 2813.213,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_019",
+      "status": "proposed",
+      "source": "model",
+      "scene_ids": [
+        "s030"
+      ],
+      "start": 2927.713,
+      "end": 2979.713,
+      "participants": [
+        {
+          "character_id": "daemon_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "viserys_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "rhaenyra_targaryen",
+          "role": "actor"
+        },
+        {
+          "character_id": "laenor_velaryon",
+          "role": "actor"
+        },
+        {
+          "character_id": "joffrey_lonmouth",
+          "role": "actor"
+        },
+        {
+          "character_id": "guest_wedding_guest_woman",
+          "role": "actor"
+        },
+        {
+          "character_id": "guest_wedding_guest_man",
+          "role": "actor"
+        }
+      ],
+      "title": "婚宴上的众人",
+      "summary": "宾客在长桌间宴饮跳舞，戴蒙独坐观察，韦赛里斯注视大厅，莱诺与乔弗里穿行人群。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": null,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2927.713
+      },
+      "evidence": [
+        {
+          "kind": "visual",
+          "scene_id": "s030",
+          "start": 2927.713,
+          "end": 2979.713,
+          "quote": null,
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ev_020",
+      "status": "proposed",
+      "source": "model",
+      "scene_ids": [
+        "s037"
+      ],
+      "start": 3509.613,
+      "end": 3587.959,
+      "participants": [],
+      "title": "片尾字幕",
+      "summary": "播放本集制作人员名单及相关机构标识。",
+      "story_order": null,
+      "story_order_revealed_at": null,
+      "legacy_refs": null,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3509.613
+      },
+      "evidence": [
+        {
+          "kind": "visual",
+          "scene_id": "s037",
+          "start": 3509.613,
+          "end": 3587.959,
+          "quote": null,
           "precision": "exact"
         }
       ]
     }
   ],
-  "claims": [],
-  "links": [
+  "claims": [
     {
-      "id": "ln_001",
-      "type": "setup_payoff",
-      "from": "ev_002",
-      "to": "ev_003",
-      "status": "approved",
-      "source": "legacy",
+      "id": "cl_001",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "雷娅·罗伊斯在谷地郊野骑马携弓出猎。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_001"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
       "revealed_at": {
         "episode": "S01E05",
-        "t": 561.603
+        "t": 104.5
       },
       "evidence": [
         {
           "kind": "knowledge_base",
-          "scene_id": "s80",
-          "start": 316.024,
-          "end": 321.238,
-          "quote": "稍后'手'徽再次出现——确认任命已稳定到日常出入",
+          "scene_id": "s003",
+          "start": 104.5,
+          "end": 133,
+          "quote": "谷地郊野，雷娅骑马携弓出猎",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_002",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷娅·罗伊斯表示她今天要猎鹿。",
+      "speaker_id": "rhea_royce",
+      "about_event_ids": [
+        "ev_001"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 120.745
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s003",
+          "start": 120.745,
+          "end": 123.998,
+          "quote": "- 你今天要捕什么?兔子吗? / - 鹿",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_003",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷娅·罗伊斯拒绝了杰洛·罗伊斯的陪伴，选择独自出猎。",
+      "speaker_id": "rhea_royce",
+      "about_event_ids": [
+        "ev_001"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 124.958
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s003",
+          "start": 124.958,
+          "end": 127.669,
+          "quote": "不错的挑战,需要同伴吗?",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_004",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "雷娅·罗伊斯在谷地遇见了戴蒙·坦格利安。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_001"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 133
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s004",
+          "start": 133,
+          "end": 290.146,
+          "quote": "雷娅独行时遇见丈夫戴蒙。",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_005",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷娅·罗伊斯暗示戴蒙·坦格利安尚未与她圆房。",
+      "speaker_id": "rhea_royce",
+      "about_event_ids": [
+        "ev_001"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 192.567
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s004",
+          "start": 192.567,
+          "end": 195.945,
+          "quote": "还是你终于来跟我圆房了?",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_006",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "戴蒙靠近白马时，马受惊人立，导致雷娅坠地躺卧不动。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_001"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 133
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s004",
+          "start": 133,
+          "end": 290.146,
+          "quote": "戴蒙靠近白马；马受惊人立，雷娅坠地躺卧不动。",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_007",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "韦赛里斯在坦格利安战船的甲板上呕吐。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_013"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 290.146
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s005",
+          "start": 290.146,
+          "end": 347.946,
+          "quote": "黑帆红龙战船破浪。韦赛里斯在甲板呕吐",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_008",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "莱昂诺·斯壮递给韦赛里斯一块布。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_013"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 290.146
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s005",
+          "start": 290.146,
+          "end": 347.946,
+          "quote": "莱昂诺递布",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_009",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "雷妮拉与克里斯顿·科尔站在船头望向城堡。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_013"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 290.146
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s005",
+          "start": 290.146,
+          "end": 347.946,
+          "quote": "雷妮拉与科尔站在船头望向城堡",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_010",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "奥托·海塔尔在雨中离开，阿莉森特·海塔尔试图挽留他。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_002"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 347.946
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s006",
+          "start": 347.946,
+          "end": 504.846,
+          "quote": "阿莉森在雨中挽留奥托",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s006",
+          "start": 374.082,
+          "end": 375.542,
+          "quote": "我不想看到你走",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_011",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "奥托·海塔尔的离去是国王的决定。",
+      "speaker_id": "otto_hightower",
+      "about_event_ids": [
+        "ev_002"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 378.503
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s006",
+          "start": 378.503,
+          "end": 380.38,
+          "quote": "这是国王的决定",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_012",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "阿莉森特·海塔尔相信了雷妮拉关于自己是清白之身的誓言。",
+      "speaker_id": "alicent_hightower",
+      "about_event_ids": [
+        "ev_002"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 392.559
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s006",
+          "start": 392.559,
+          "end": 395.603,
+          "quote": "她发誓自己是清白之身,我信了她",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_013",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "奥托·海塔尔认为如果雷妮拉继承王位，战争就会爆发，且雷妮拉为了保全王位必须杀死阿莉森特的孩子。",
+      "speaker_id": "otto_hightower",
+      "about_event_ids": [
+        "ev_002"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 427.052
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s006",
+          "start": 427.052,
+          "end": 431.514,
+          "quote": "如果雷妮拉继承王位 / 战争就会爆发,你明白吗?",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s006",
+          "start": 434.225,
+          "end": 438.605,
+          "quote": "为了保全王位,她就得杀死你的孩子",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_014",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "奥托·海塔尔建议阿莉森特·海塔尔让伊耿做好继承大统的准备。",
+      "speaker_id": "otto_hightower",
+      "about_event_ids": [
+        "ev_002"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 454.245
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s006",
+          "start": 454.245,
+          "end": 456.623,
+          "quote": "你要么让伊耿做好继承大统的准备",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_015",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "韦赛里斯与雷妮拉乘坐雕花马车沿海岸堤道前行。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_014"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 504.846
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s007",
+          "start": 504.846,
+          "end": 522.731,
+          "quote": "雕花马车由多匹黑马拉着沿海岸堤道前行，骑兵举黑旗护卫；车内韦赛里斯擦嘴，雷妮拉坐在一旁。",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_016",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "马车由骑兵举黑旗护卫。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_014"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 504.846
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s007",
+          "start": 504.846,
+          "end": 522.731,
+          "quote": "骑兵举黑旗护卫",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_017",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "韦赛里斯携队伍抵达高潮城时，莱诺·瓦列利安与乔弗里·朗茅斯正在院中比剑。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 522.731
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s008",
+          "start": 522.731,
+          "end": 590.231,
+          "quote": "韦赛里斯携队伍抵达高潮城，莱诺与乔弗里正在院中比剑。",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_018",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "科利斯·瓦列利安没有在院中迎接韦赛里斯。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 522.731
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s008",
+          "start": 522.731,
+          "end": 590.231,
+          "quote": "国王未见科利斯迎接",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_019",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "科利斯·瓦列利安应该在院中恭候圣驾。",
+      "speaker_id": "lyonel_strong",
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 554.346
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s008",
+          "start": 554.346,
+          "end": 557.849,
+          "quote": "科利斯大人呢?他应该在此恭候圣驾",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_020",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "科利斯·瓦列利安一路长途跋涉，先前才到家，已经赶去九壁堂恭候圣驾。",
+      "speaker_id": "laena_velaryon",
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 575.617
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s008",
+          "start": 575.617,
+          "end": 578.328,
+          "quote": "我父亲一路长途跋涉,先前才到家",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_021",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "韦赛里斯决定直接前往九壁堂。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 586.044
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s008",
+          "start": 586.044,
+          "end": 587.545,
+          "quote": "我们直接过去吧",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_022",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "拉里斯·斯壮愿意成为阿莉森特·海塔尔的盟友。",
+      "speaker_id": "larys_strong",
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 660.952
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s009",
+          "start": 660.952,
+          "end": 662.662,
+          "quote": "你或许需要一个盟友?",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_023",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "奥托·海塔尔被解职当晚，大学士奉国王之命给雷妮拉·坦格利安送了一杯茶。",
+      "speaker_id": "larys_strong",
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": true,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 691.024
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s009",
+          "start": 691.024,
+          "end": 693.526,
+          "quote": "只是你父亲被解职的那晚",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s009",
+          "start": 706.539,
+          "end": 709.376,
+          "quote": "据我理解,应该是遵照国王的指示",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_024",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "阿莉森特·海塔尔听到大学士给雷妮拉送茶的消息后神色凝重。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 590.231
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s009",
+          "start": 590.231,
+          "end": 746.231,
+          "quote": "他透露奥托去职当晚大学士奉国王之命给雷妮拉送茶，阿莉森闻后神色凝重。",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_025",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "韦赛里斯在莱昂诺与卫兵陪同下穿过火把照亮的石廊。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 746.231
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s010",
+          "start": 746.231,
+          "end": 802.093,
+          "quote": "韦赛里斯在莱昂诺与卫兵陪同下穿过火把照亮的石廊。",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_026",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "兰娜尔拉着雷妮拉去看早膳。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 746.231
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s010",
+          "start": 746.231,
+          "end": 802.093,
+          "quote": "雷妮拉被兰娜尔拉走去看早膳。",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s010",
+          "start": 770.27,
+          "end": 774.065,
+          "quote": "走吧,表姐 / 我们去看看早膳要吃什么",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_027",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "韦赛里斯进入九壁堂，科利斯坐在浮木王座上，随后起身迎接。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 746.231
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s010",
+          "start": 746.231,
+          "end": 802.093,
+          "quote": "国王进入烛火环绕的九壁堂，科利斯坐在尽头的 driftwood 王座上，随后起身迎接。",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_028",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "莱昂诺·斯壮担任国王之手。",
+      "speaker_id": "corlys_velaryon",
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 849.307
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s011",
+          "start": 849.307,
+          "end": 852.352,
+          "quote": "我想不出有谁比你更适合 / 担任国王之手一职",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_029",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷娅·罗伊斯在捕猎时坠马身亡，脖子和头骨摔断。",
+      "speaker_id": "rhaenys_targaryen",
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 879.462
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s011",
+          "start": 879.462,
+          "end": 881.589,
+          "quote": "雷娅罗伊斯夫人过世了",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_030",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "韦赛里斯提议雷妮拉与兰尼诺·瓦列利安联姻。",
+      "speaker_id": "viserys_targaryen",
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 922.797
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s011",
+          "start": 922.797,
+          "end": 926.176,
+          "quote": "我希望你儿子兰尼诺爵士",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_031",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷妮拉与兰尼诺的第一个孩子将继承铁王座。",
+      "speaker_id": "viserys_targaryen",
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 968.176
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s011",
+          "start": 968.176,
+          "end": 971.304,
+          "quote": "她和兰尼诺爵士的第一个孩子 / 不论男女",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_032",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷妮拉与兰尼诺的孩子出生时随父姓瓦列利安，但继承王位者登基时需改姓坦格利安。",
+      "speaker_id": "viserys_targaryen",
+      "about_event_ids": [
+        "ev_003"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1016.349
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s011",
+          "start": 1016.349,
+          "end": 1021.021,
+          "quote": "兰尼诺爵士和雷妮拉的孩子 / 会随父姓瓦列利安",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_033",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "拉里斯·斯壮认为奥托·海塔尔被解职是不公的。",
+      "speaker_id": "larys_strong",
+      "about_event_ids": [
+        "ev_004"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 642.642
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s009",
+          "start": 642.642,
+          "end": 645.02,
+          "quote": "你父亲以这种方式离开‥",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_034",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "拉里斯·斯壮向阿莉森特·海塔尔提议结盟。",
+      "speaker_id": "larys_strong",
+      "about_event_ids": [
+        "ev_004"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 660.952
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s009",
+          "start": 660.952,
+          "end": 662.662,
+          "quote": "你或许需要一个盟友?",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_035",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "阿莉森特·海塔尔表示自己作为王后不缺盟友。",
+      "speaker_id": "alicent_hightower",
+      "about_event_ids": [
+        "ev_004"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 663.58
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s009",
+          "start": 663.58,
+          "end": 666.291,
+          "quote": "我是王后,不缺盟友",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_036",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "拉里斯·斯壮透露在奥托·海塔尔被解职当晚，大学士奉国王之命给雷妮拉送了一杯茶。",
+      "speaker_id": "larys_strong",
+      "about_event_ids": [
+        "ev_004"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 691.024
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s009",
+          "start": 691.024,
+          "end": 693.526,
+          "quote": "只是你父亲被解职的那晚",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_037",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷妮拉与国王在昨日破晓之时一同去了潮头岛。",
+      "speaker_id": "alicent_hightower",
+      "about_event_ids": [
+        "ev_004"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 716.257
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s009",
+          "start": 716.257,
+          "end": 718.385,
+          "quote": "雷妮拉与国王一同去了潮头岛",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_038",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "雷妮拉与莱诺在海滩同行。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_005"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1072.113
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s012",
+          "start": 1072.113,
+          "end": 1152.913,
+          "quote": "雷妮拉与兰尼诺在海滩同行",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_039",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷妮拉表示如果必须要嫁人，她很高兴能嫁给莱诺。",
+      "speaker_id": "rhaenyra_targaryen",
+      "about_event_ids": [
+        "ev_005"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1073.281
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s012",
+          "start": 1073.281,
+          "end": 1077.118,
+          "quote": "其实,如果必须要嫁人 / 我很高兴能嫁给你",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_040",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "莱诺表示比起鹅肉，他更喜欢烤鸭。",
+      "speaker_id": "laenor_velaryon",
+      "about_event_ids": [
+        "ev_005"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1098.932
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s012",
+          "start": 1098.932,
+          "end": 1101.685,
+          "quote": "比起鹅肉,我更喜欢烤鸭",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_041",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷妮拉提议两人在履行对各自父亲和王国的责任后，各吃各的。",
+      "speaker_id": "rhaenyra_targaryen",
+      "about_event_ids": [
+        "ev_005"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1138.013
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s012",
+          "start": 1138.013,
+          "end": 1141.391,
+          "quote": "我们履行对各自父亲和王国的责任",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_042",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "韦赛里斯已经上床休息了。",
+      "speaker_id": "corlys_velaryon",
+      "about_event_ids": [
+        "ev_005"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1157.574
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s013",
+          "start": 1157.574,
+          "end": 1160.702,
+          "quote": "虽然船已准备好 / 韦赛里斯已经上床睡了",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_043",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "兰尼诺和雷妮拉在海边散步。",
+      "speaker_id": "corlys_velaryon",
+      "about_event_ids": [
+        "ev_005"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1183.35
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s013",
+          "start": 1183.35,
+          "end": 1186.853,
+          "quote": "- 他和雷妮拉在海边散步 / - 很好",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_044",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷妮拉的继承人之位会因为伊耿·坦格利安的降生而动摇。",
+      "speaker_id": "rhaenys_targaryen",
+      "about_event_ids": [
+        "ev_005"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1223.765
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s013",
+          "start": 1223.765,
+          "end": 1227.435,
+          "quote": "那是在伊耿坦格利安 / 这个嫡出的王子降生之前",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_045",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "瓦列利安家族控制着王国的海军和一半的龙。",
+      "speaker_id": "corlys_velaryon",
+      "about_event_ids": [
+        "ev_005"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1234.15
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s013",
+          "start": 1234.15,
+          "end": 1237.904,
+          "quote": "我们家族控制着王国的海军 / 和一半的龙",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_046",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "科利斯认为蕾妮丝本该是七大王国的女王。",
+      "speaker_id": "corlys_velaryon",
+      "about_event_ids": [
+        "ev_005"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1252.544
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s013",
+          "start": 1252.544,
+          "end": 1255.13,
+          "quote": "- 你都该是七大王国的女王 / - 天啊",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_047",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "兰尼诺·瓦列利安与乔佛里·朗茅斯在海边沙丘草丛中亲吻亲热。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_005"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1278.113
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s014",
+          "start": 1278.113,
+          "end": 1359.013,
+          "quote": "兰尼诺与乔佛里躲在海边沙丘草丛中，调侃婚约与鸭肉鹅肉比喻，随后亲吻亲热",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_048",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷妮拉·坦格利安会成为七大王国的女王，而兰尼诺·瓦列利安会是她的王夫。",
+      "speaker_id": "joffrey_lonmouth",
+      "about_event_ids": [
+        "ev_005"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1298.798
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s014",
+          "start": 1298.798,
+          "end": 1300.884,
+          "quote": "雷妮拉会成为七大王国的女王",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_049",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷妮拉·坦格利安自己也有情人。",
+      "speaker_id": "laenor_velaryon",
+      "about_event_ids": [
+        "ev_005"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1356.398
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s014",
+          "start": 1356.398,
+          "end": 1357.899,
+          "quote": "她自己也有情人",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_050",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "克里斯顿·科尔提议雷妮拉·坦格利安与他一起逃往厄斯索斯成婚。",
+      "speaker_id": "criston_cole",
+      "about_event_ids": [
+        "ev_006"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1474.057
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s015",
+          "start": 1474.057,
+          "end": 1476.601,
+          "quote": "我想让你跟我一起走",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s015",
+          "start": 1497.372,
+          "end": 1498.415,
+          "quote": "到了厄斯索斯‥",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s015",
+          "start": 1501.668,
+          "end": 1503.253,
+          "quote": "你可以嫁给我",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_051",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷妮拉·坦格利安拒绝了克里斯顿·科尔私奔的提议，认为自己必须履行嫁给贵公子的职责。",
+      "speaker_id": "rhaenyra_targaryen",
+      "about_event_ids": [
+        "ev_006"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1546.921
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s015",
+          "start": 1546.921,
+          "end": 1550.008,
+          "quote": "但你以为我会为了一蒲式耳的橘子",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s015",
+          "start": 1557.223,
+          "end": 1561.728,
+          "quote": "嫁给一位来自名门望族的贵公子 / 是我的职责",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_052",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷妮拉·坦格利安希望克里斯顿·科尔继续担任她的誓忠守卫者并维持情人关系。",
+      "speaker_id": "rhaenyra_targaryen",
+      "about_event_ids": [
+        "ev_006"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1605.313
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s015",
+          "start": 1605.313,
+          "end": 1607.982,
+          "quote": "我希望我们维持一开始的关系",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s015",
+          "start": 1608.108,
+          "end": 1610.944,
+          "quote": "你继续担任我的誓忠守卫者",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_053",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "克里斯顿·科尔认为继续做雷妮拉的情人是亵渎了他作为御林铁卫的白斗篷。",
+      "speaker_id": "criston_cole",
+      "about_event_ids": [
+        "ev_006"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1600.642
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s015",
+          "start": 1600.642,
+          "end": 1602.56,
+          "quote": "所以你想让我当你的奸夫?",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s015",
+          "start": 1621.705,
+          "end": 1625.625,
+          "quote": "我亵渎了自己的白斗篷 / 它是我唯一拥有的东西",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_054",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "韦赛里斯乘船抵达海岸城堡时病情发作。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_015"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1678.913
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s016",
+          "start": 1678.913,
+          "end": 1708.813,
+          "quote": "一艘船驶向海岸城堡；阿莉森特在阳台俯视庭院，患病的韦赛里斯抵达",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_055",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "侍从紧急呼叫学士梅罗斯，并要求准备坩埚和水蛭。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_015"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1701.076
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s016",
+          "start": 1701.076,
+          "end": 1703.912,
+          "quote": "- 快叫学士来,去叫梅罗斯 / - 后退‥",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_056",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "阿莉森特·海塔尔在阳台俯视庭院，看到了韦赛里斯抵达的场景。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_015"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1678.913
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s016",
+          "start": 1678.913,
+          "end": 1708.813,
+          "quote": "阿莉森特在阳台俯视庭院，患病的韦赛里斯抵达",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_057",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "克里斯顿·科尔表示自己几分钟前才刚刚见过雷妮拉公主。",
+      "speaker_id": "criston_cole",
+      "about_event_ids": [
+        "ev_007"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1718.176
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s017",
+          "start": 1718.176,
+          "end": 1720.053,
+          "quote": "我几分钟前才刚刚见过公主",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_058",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "阿莉森特·海塔尔表示，在戴蒙归来那晚，有关于雷妮拉公主发生有违道德之事的谣言。",
+      "speaker_id": "alicent_hightower",
+      "about_event_ids": [
+        "ev_007"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1816.274
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s018",
+          "start": 1816.274,
+          "end": 1817.609,
+          "quote": "外面传起了一个谣言",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_059",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "克里斯顿·科尔承认自己受雷妮拉公主引诱犯下罪行，违背了誓言。",
+      "speaker_id": "criston_cole",
+      "about_event_ids": [
+        "ev_007"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1880.505
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s018",
+          "start": 1880.505,
+          "end": 1882.966,
+          "quote": "当然是受了她的引诱,但这‥",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_060",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "克里斯顿·科尔请求阿莉森特·海塔尔直接处死他，而不是阉割或折磨他。",
+      "speaker_id": "criston_cole",
+      "about_event_ids": [
+        "ev_007"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1919.252
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s018",
+          "start": 1919.252,
+          "end": 1921.755,
+          "quote": "请您大发慈悲,直接处死我",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_061",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "韦赛里斯卧病在床，接受了梅罗斯大学士的水蛭治疗并服下安眠药。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_016"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1979.813
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s019",
+          "start": 1979.813,
+          "end": 2161.813,
+          "quote": "韦赛里斯卧病接受学士治疗，拒绝新药后服下安眠药",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s019",
+          "start": 1982.691,
+          "end": 1986.069,
+          "quote": "好好休息,国王陛下,我去拿水蛭",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s019",
+          "start": 2022.147,
+          "end": 2023.273,
+          "quote": "有助眠功效",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_062",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "韦赛里斯拒绝了欧维尔学士私自调配的新草药膏贴。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_016"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1989.072
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s019",
+          "start": 1989.072,
+          "end": 1994.285,
+          "quote": "我私自调配了一种新的草药膏贴",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s019",
+          "start": 1996.496,
+          "end": 1998.707,
+          "quote": "没那个必要,欧维尔",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_063",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "韦赛里斯询问莱昂诺·斯壮自己是否会被后人铭记为圣君，以及史书将如何记载他。",
+      "speaker_id": "viserys_targaryen",
+      "about_event_ids": [
+        "ev_016"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2062.228
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s019",
+          "start": 2062.228,
+          "end": 2064.314,
+          "quote": "莱昂诺,我会被后人铭记为圣君吗?",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s019",
+          "start": 2068.693,
+          "end": 2072.238,
+          "quote": "史书将如何记载我?",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_064",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "莱昂诺·斯壮认为韦赛里斯延续了杰赫里斯国王的传承，维持了王国的强盛。",
+      "speaker_id": "lyonel_strong",
+      "about_event_ids": [
+        "ev_016"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2096.179
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s019",
+          "start": 2096.179,
+          "end": 2098.556,
+          "quote": "您延续了杰赫里斯国王的传承",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s019",
+          "start": 2100.141,
+          "end": 2101.685,
+          "quote": "维持了王国的强盛",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_065",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "两龙穿云掠过海面，船队驶向港口。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_017"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2161.813
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s020",
+          "start": 2161.813,
+          "end": 2203.213,
+          "quote": "两龙穿云掠过海面，船队驶向港口",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_066",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "韦赛里斯一世宣布王室婚礼庆祝活动现在开始。",
+      "speaker_id": "guest_kingsguard_captain",
+      "about_event_ids": [
+        "ev_017"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2193.443
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s020",
+          "start": 2193.443,
+          "end": 2197.197,
+          "quote": "国王陛下韦赛里斯一世 / 怀着喜悦的心情宣布",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_067",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "杰森·兰尼斯特是西境公爵及凯岩城领主。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2203.411
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s021",
+          "start": 2203.411,
+          "end": 2207.665,
+          "quote": "兰尼斯特家族族长,杰森兰尼斯特",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_068",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "霍伯特·海塔尔是海塔尔家族领主、南境灯塔、学城守护者及旧镇之声。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2213.129
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s021",
+          "start": 2213.129,
+          "end": 2216.466,
+          "quote": "海塔尔家族及其领主霍伯特海塔尔",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_069",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "杰森·兰尼斯特向韦赛里斯道贺，认为他为雷妮拉觅得了良婿。",
+      "speaker_id": "jason_lannister",
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2235.944
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s021",
+          "start": 2235.944,
+          "end": 2237.904,
+          "quote": "您为公主觅得了良婿",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_070",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "韦赛里斯认为兰尼诺是雷妮拉最合适的人选。",
+      "speaker_id": "viserys_targaryen",
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2238.154
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s021",
+          "start": 2238.154,
+          "end": 2242.2,
+          "quote": "谢谢,杰森大人 / 我想不出比兰尼诺爵士更合适的人选",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_071",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "韦赛里斯表示雷妮拉是未来的女王，希望这场婚礼能载入史册。",
+      "speaker_id": "viserys_targaryen",
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2249.916
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s021",
+          "start": 2249.916,
+          "end": 2252.002,
+          "quote": "我女儿是未来的女王",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_072",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "韦赛里斯解释王后阿莉森特还在为庆祝活动做准备，因此未能及时出席。",
+      "speaker_id": "viserys_targaryen",
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2263.013
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s021",
+          "start": 2263.013,
+          "end": 2266.808,
+          "quote": "王后应该还在为庆祝活动做准备",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_073",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "杰森·兰尼斯特调侃说男人发动战争是因为女人永远不能及时赶赴战场。",
+      "speaker_id": "jason_lannister",
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2267.267
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s021",
+          "start": 2267.267,
+          "end": 2269.185,
+          "quote": "所以男人才发动战争",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_074",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "杰洛·罗伊斯向韦赛里斯和雷妮拉表示祝贺。",
+      "speaker_id": "gerold_royce",
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2293.668
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s022",
+          "start": 2293.668,
+          "end": 2297.339,
+          "quote": "陛下,雷妮拉公主,恭喜",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_075",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "杰洛·罗伊斯对雷娅夫人的过世感到悲痛。",
+      "speaker_id": "gerold_royce",
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2301.634
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s022",
+          "start": 2301.634,
+          "end": 2306.139,
+          "quote": "不得不说,知道雷娅夫人过世后 / 我悲痛不已",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_076",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "韦赛里斯对雷娅夫人的过世表示哀悼，并提出王室可以为罗伊斯家族提供帮助。",
+      "speaker_id": "viserys_targaryen",
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2307.474
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s022",
+          "start": 2307.474,
+          "end": 2308.975,
+          "quote": "还请节哀顺变",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s022",
+          "start": 2315.565,
+          "end": 2319.486,
+          "quote": "如果王室可以做些什么 / 来帮助罗伊斯家族或‥",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_077",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "科利斯、雷妮丝与兰尼诺率瓦列利安家入场。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2326.613
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s023",
+          "start": 2326.613,
+          "end": 2421.813,
+          "quote": "科利斯、雷妮丝与兰尼诺率瓦列利安家入场",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_078",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "兰尼诺·瓦列利安被称为未来的王夫。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2336.336
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s023",
+          "start": 2336.336,
+          "end": 2339.005,
+          "quote": "及他们的儿子和继承人 / 兰尼诺瓦列利安爵士",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_079",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷妮拉与兰尼诺互称未婚夫和未婚妻。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2383.717
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s023",
+          "start": 2383.717,
+          "end": 2386.094,
+          "quote": "- 我的未婚夫 / - 我的未婚妻",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_080",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "戴蒙穿过宴会大厅入座。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2421.813
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s024",
+          "start": 2421.813,
+          "end": 2507.613,
+          "quote": "戴蒙穿过宴会大厅入座",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_081",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "瓦列利安家族是王国渊源最久、最有力的同盟。",
+      "speaker_id": "viserys_targaryen",
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2477.686
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s024",
+          "start": 2477.686,
+          "end": 2483.483,
+          "quote": "我们敬仰王国渊源最久 / 最有力的同盟,瓦列利安家族",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_082",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "阿莉森特身着绿裙入场，打断了韦赛里斯的致辞。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2507.613
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s025",
+          "start": 2507.613,
+          "end": 2588.713,
+          "quote": "阿莉森特着绿裙入场打断致辞",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_083",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "旧镇召集封臣开战时，参天塔上的灯塔会发出绿色的光芒。",
+      "speaker_id": "larys_strong",
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2552.26
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s025",
+          "start": 2552.26,
+          "end": 2556.097,
+          "quote": "如果旧镇召集封臣开战 / 你觉得它会发出什么颜色的光芒?",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_084",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "阿莉森特向雷尼拉道贺，称其有福气。",
+      "speaker_id": "alicent_hightower",
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2570.111
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s025",
+          "start": 2570.111,
+          "end": 2574.24,
+          "quote": "恭喜了,继女,你真是有福气",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_085",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "韦赛里斯宣布雷尼拉与兰尼诺将举行王室婚礼。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2588.713
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s026",
+          "start": 2588.713,
+          "end": 2793.913,
+          "quote": "韦赛里斯恢复致辞，宣布雷尼拉与兰尼诺将举行王室婚礼，并安排七天比武和盛宴。",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_086",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "韦赛里斯希望坦格利安家族和瓦列利安家族的联合能开启维斯特洛大陆第二个龙族时代。",
+      "speaker_id": "viserys_targaryen",
+      "about_event_ids": [
+        "ev_008"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2610.568
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s026",
+          "start": 2610.568,
+          "end": 2615.198,
+          "quote": "在坦格利安家族 / 和瓦列利安家族的联合下",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_087",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "旧镇永远支持阿莉森特。",
+      "speaker_id": "guest_alicent_uncle",
+      "about_event_ids": [
+        "ev_018"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2807.307
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s027",
+          "start": 2807.307,
+          "end": 2809.309,
+          "quote": "请记住,旧镇永远支持您",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_088",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "阿莉森特的伯父曾担心她在失去父亲庇护后会在君临城枯萎，但她依旧傲然挺立。",
+      "speaker_id": "guest_alicent_uncle",
+      "about_event_ids": [
+        "ev_018"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2798.006
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s027",
+          "start": 2798.006,
+          "end": 2800.633,
+          "quote": "我还担心没了父亲的庇护",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_089",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "杰洛·罗伊斯指责戴蒙·坦格利安对雷娅夫人的死负有责任，认为那不是意外。",
+      "speaker_id": "gerold_royce",
+      "about_event_ids": [
+        "ev_009"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": true,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2871.496
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s029",
+          "start": 2871.496,
+          "end": 2874.374,
+          "quote": "你比谁都清楚,那不是意外",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s029",
+          "start": 2876.501,
+          "end": 2879.337,
+          "quote": "我是在指责你",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_090",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "戴蒙·坦格利安反驳杰洛·罗伊斯的指控，称其为诽谤。",
+      "speaker_id": "daemon_targaryen",
+      "about_event_ids": [
+        "ev_009"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2882.257
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s029",
+          "start": 2882.257,
+          "end": 2885.385,
+          "quote": "在君临城 / 人人都要为诽谤他人付出代价",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_091",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "戴蒙·坦格利安宣称作为雷娅夫人的丈夫，他有权继承她所有的财产，包括符石城。",
+      "speaker_id": "daemon_targaryen",
+      "about_event_ids": [
+        "ev_009"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": true,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2897.856
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s029",
+          "start": 2897.856,
+          "end": 2900.608,
+          "quote": "作为她的丈夫 / 她所有的财产如今都要归我",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s029",
+          "start": 2902.694,
+          "end": 2907.198,
+          "quote": "她生前是符石城的继承人,对吧?",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_092",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "戴蒙·坦格利安计划在雷尼拉大婚后飞往鹰巢城向简妮夫人呈请继承权。",
+      "speaker_id": "daemon_targaryen",
+      "about_event_ids": [
+        "ev_009"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2910.577
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s029",
+          "start": 2910.577,
+          "end": 2911.745,
+          "quote": "等我侄女大婚之后",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_093",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "宾客在长桌间宴饮跳舞，莱诺与乔弗里等人穿行人群。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_019"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2927.713
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s030",
+          "start": 2927.713,
+          "end": 2979.713,
+          "quote": "宾客在长桌间宴饮跳舞",
           "precision": "exact"
         },
         {
           "kind": "knowledge_base",
-          "scene_id": "s120",
-          "start": 559.851,
-          "end": 561.603,
+          "scene_id": "s030",
+          "start": 2927.713,
+          "end": 2979.713,
+          "quote": "莱诺与乔弗里等人穿行人群",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_094",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "戴蒙独坐观察，韦赛里斯注视大厅。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_019"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2927.713
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s030",
+          "start": 2927.713,
+          "end": 2979.713,
+          "quote": "戴蒙独坐观察，韦赛里斯注视大厅",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_095",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "戴蒙的妻子从来都对他不好。",
+      "speaker_id": "daemon_targaryen",
+      "about_event_ids": [
+        "ev_010"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": true,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2998.164
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s031",
+          "start": 2998.164,
+          "end": 3001.71,
+          "quote": "不用,我就不这么想 / 我妻子从来都对我不好",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_096",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "克里斯顿·科尔是雷妮拉的情人。",
+      "speaker_id": "joffrey_lonmouth",
+      "about_event_ids": [
+        "ev_010"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": true,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3008.466
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s031",
+          "start": 3008.466,
+          "end": 3009.634,
+          "quote": "克里斯顿科尔爵士",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_097",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "克里斯顿·科尔是雷妮拉的誓忠守卫者。",
+      "speaker_id": "laenor_velaryon",
+      "about_event_ids": [
+        "ev_010"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3010.635
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s031",
+          "start": 3010.635,
+          "end": 3012.345,
+          "quote": "她的誓忠守卫者?",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_098",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "克里斯顿·科尔沾染了雷妮拉的处子之血。",
+      "speaker_id": "joffrey_lonmouth",
+      "about_event_ids": [
+        "ev_010"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": true,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3025.025
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s031",
+          "start": 3025.025,
+          "end": 3027.402,
+          "quote": "我认为克里斯顿爵士的白斗篷",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_099",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷妮拉知道莱诺的秘密，而莱诺现在也知道了雷妮拉的秘密。",
+      "speaker_id": "joffrey_lonmouth",
+      "about_event_ids": [
+        "ev_010"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": true,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3034.701
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s031",
+          "start": 3034.701,
+          "end": 3037.287,
+          "quote": "这是好事,她知道你的秘密",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_100",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "乔弗里·朗茅斯向值守的克里斯顿·科尔自报身份，并提议互相保护并保守秘密。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_010"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3046.713
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s032",
+          "start": 3046.713,
+          "end": 3131.713,
+          "quote": "乔弗里向值守的克里斯顿自报身份，点明两人各自珍爱兰尼诺和雷妮拉，提议互相保护并保守秘密。",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_101",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "乔弗里·朗茅斯表示自己很珍爱兰尼诺爵士。",
+      "speaker_id": "joffrey_lonmouth",
+      "about_event_ids": [
+        "ev_010"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3107.941
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s032",
+          "start": 3107.941,
+          "end": 3109.818,
+          "quote": "兰尼诺爵士是我很珍爱的人",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_102",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "乔弗里·朗茅斯表示他知道克里斯顿·科尔很珍爱雷妮拉公主。",
+      "speaker_id": "joffrey_lonmouth",
+      "about_event_ids": [
+        "ev_010"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3111.277
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s032",
+          "start": 3111.277,
+          "end": 3114.322,
+          "quote": "我知道公主也是你珍爱的人",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_103",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "乔弗里·朗茅斯认为如果秘密得以保守，他们都会安全无虞。",
+      "speaker_id": "joffrey_lonmouth",
+      "about_event_ids": [
+        "ev_010"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3120.662
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s032",
+          "start": 3120.662,
+          "end": 3121.913,
+          "quote": "如果秘密得以保守‥",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_104",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "戴蒙从哈尔温手中接过雷妮拉共舞。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_010"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3131.713
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s033",
+          "start": 3131.713,
+          "end": 3229.713,
+          "quote": "戴蒙从哈尔温手中接过雷妮拉共舞",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_105",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "戴蒙认为兰尼诺会无聊死雷妮拉。",
+      "speaker_id": "daemon_targaryen",
+      "about_event_ids": [
+        "ev_010"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3197.572
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s033",
+          "start": 3197.572,
+          "end": 3200.325,
+          "quote": "他会让你无聊到死",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_106",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "雷妮拉要求戴蒙带她去龙石岛并娶她为妻。",
+      "speaker_id": "rhaenyra_targaryen",
+      "about_event_ids": [
+        "ev_010"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3223.515
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s033",
+          "start": 3223.515,
+          "end": 3229.604,
+          "quote": "带我去龙石岛,娶我为妻",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_107",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "戴蒙与雷妮拉在婚宴上表现出过度亲密的举动，被韦赛里斯等人看到。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_010"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3229.713
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s034",
+          "start": 3229.713,
+          "end": 3397.413,
+          "quote": "韦赛里斯等人看见戴蒙与雷妮拉过度亲密",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_108",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "婚宴现场发生混乱，克里斯顿·科尔将乔弗里·朗茅斯按在地上暴打。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_010"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3229.713
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s034",
+          "start": 3229.713,
+          "end": 3397.413,
+          "quote": "随后人群大乱；克里斯顿将乔弗里按在地上暴打",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_109",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "莱诺·瓦列利安试图阻止克里斯顿·科尔殴打乔弗里·朗茅斯。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_010"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3229.713
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s034",
+          "start": 3229.713,
+          "end": 3397.413,
+          "quote": "莱诺试图阻止",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_110",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "雷妮拉与兰尼诺在大厅宣誓成婚。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_011"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3397.413
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s035",
+          "start": 3397.413,
+          "end": 3494.513,
+          "quote": "雷妮拉与兰尼诺在大厅宣誓成婚",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_111",
+      "status": "proposed",
+      "source": "model",
+      "type": "stated",
+      "statement": "瓦列利安家族的兰尼诺与坦格利安家族的雷妮拉结为夫妻。",
+      "speaker_id": "guest_wedding_septon",
+      "about_event_ids": [
+        "ev_011"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3452.285
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s035",
+          "start": 3452.285,
+          "end": 3454.662,
+          "quote": "瓦列利安家族的兰尼诺",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_112",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "克里斯顿在鱼梁木下念诵七神祷词、割掌准备自尽，被阿莉森特发现。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_011"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3397.413
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s035",
+          "start": 3397.413,
+          "end": 3494.513,
+          "quote": "克里斯顿在鱼梁木下念诵七神祷词、割掌准备自尽，被阿莉森特发现。",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "cl_113",
+      "status": "proposed",
+      "source": "model",
+      "type": "observed",
+      "statement": "韦赛里斯在仪式现场突然直挺挺栽倒。",
+      "speaker_id": null,
+      "about_event_ids": [
+        "ev_011"
+      ],
+      "truth": "unknown",
+      "truth_revealed_at": null,
+      "unconfirmed": false,
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3494.513
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s036",
+          "start": 3494.513,
+          "end": 3509.613,
+          "quote": "韦赛里斯在仪式现场突然直挺挺栽倒",
+          "precision": "exact"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "ln_001",
+      "type": "setup_payoff",
+      "from": "ev_003",
+      "to": "ev_007",
+      "status": "approved",
+      "source": "legacy",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1979.813
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s009",
+          "start": 590.231,
+          "end": 746.231,
+          "quote": "阿莉森特对雷妮拉贞洁的怀疑与调查。",
+          "precision": "exact"
+        },
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s018",
+          "start": 1732.813,
+          "end": 1979.813,
           "quote": null,
           "precision": "exact"
         }
@@ -1503,28 +4413,28 @@
     {
       "id": "ln_002",
       "type": "setup_payoff",
-      "from": "ev_001",
-      "to": "ev_003",
+      "from": "ev_005",
+      "to": "ev_010",
       "status": "approved",
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 594.177
+        "t": 3131.713
       },
       "evidence": [
         {
           "kind": "knowledge_base",
-          "scene_id": "s10",
-          "start": 42.167,
-          "end": 47.256,
-          "quote": "旧神鱼梁木流血泪——同一意象的宗教互文版本",
+          "scene_id": "s014",
+          "start": 1278.113,
+          "end": 1359.013,
+          "quote": "乔弗里掌握了雷妮拉的情人身份并试图将其作为结盟筹码。",
           "precision": "exact"
         },
         {
           "kind": "knowledge_base",
-          "scene_id": "s130",
-          "start": 590.548,
-          "end": 594.177,
+          "scene_id": "s032",
+          "start": 3046.713,
+          "end": 3131.713,
           "quote": null,
           "precision": "exact"
         }
@@ -1533,456 +4443,873 @@
     {
       "id": "ln_003",
       "type": "setup_payoff",
-      "from": "ev_003",
-      "to": "ev_004",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 1152.61
-      },
-      "evidence": [
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s146",
-          "start": 692.567,
-          "end": 697.322,
-          "quote": "海滩协议——雷妮拉接受'政治婚姻+各自生活'的心理基础",
-          "precision": "exact"
-        },
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s231",
-          "start": 1148.522,
-          "end": 1152.61,
-          "quote": null,
-          "precision": "exact"
-        }
-      ]
-    },
-    {
-      "id": "ln_004",
-      "type": "setup_payoff",
-      "from": "ev_003",
-      "to": "ev_005",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 2078.118
-      },
-      "evidence": [
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s121",
-          "start": 561.603,
-          "end": 563.938,
-          "quote": "铁王座直接割伤——病体的字面来源",
-          "precision": "exact"
-        },
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s349",
-          "start": 2072.237,
-          "end": 2078.118,
-          "quote": null,
-          "precision": "exact"
-        }
-      ]
-    },
-    {
-      "id": "ln_005",
-      "type": "setup_payoff",
-      "from": "ev_004",
-      "to": "ev_005",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 2296.836
-      },
-      "evidence": [
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s238",
-          "start": 1197.154,
-          "end": 1215.798,
-          "quote": "婚宴上蕾妮丝的注视——本集注视线高潮",
-          "precision": "exact"
-        },
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s385",
-          "start": 2293.249,
-          "end": 2296.836,
-          "quote": null,
-          "precision": "exact"
-        }
-      ]
-    },
-    {
-      "id": "ln_006",
-      "type": "setup_payoff",
-      "from": "ev_003",
-      "to": "ev_007",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 2563.936
-      },
-      "evidence": [
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s109",
-          "start": 507.924,
-          "end": 511.72,
-          "quote": "阿莉森特海塔尔绿登场——奥托被赶走的直接政治反弹,女儿替父亲宣战",
-          "precision": "exact"
-        },
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s454",
-          "start": 2556.262,
-          "end": 2563.936,
-          "quote": null,
-          "precision": "exact"
-        }
-      ]
-    },
-    {
-      "id": "ln_007",
-      "type": "setup_payoff",
-      "from": "ev_005",
-      "to": "ev_007",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 2563.936
-      },
-      "evidence": [
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s385",
-          "start": 2293.249,
-          "end": 2296.836,
-          "quote": "阿莉森特绿衣入场——本帧诊断书后的第一个并发症",
-          "precision": "exact"
-        },
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s454",
-          "start": 2556.262,
-          "end": 2563.936,
-          "quote": null,
-          "precision": "exact"
-        }
-      ]
-    },
-    {
-      "id": "ln_008",
-      "type": "setup_payoff",
-      "from": "ev_001",
-      "to": "ev_009",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 3316.939
-      },
-      "evidence": [
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s10",
-          "start": 42.167,
-          "end": 47.256,
-          "quote": "婚宴上克里斯顿杀乔弗里溅出的血——本镜预言的第一次显性兑现",
-          "precision": "exact"
-        },
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s661",
-          "start": 3307.513,
-          "end": 3316.939,
-          "quote": null,
-          "precision": "exact"
-        }
-      ]
-    },
-    {
-      "id": "ln_009",
-      "type": "setup_payoff",
-      "from": "ev_004",
-      "to": "ev_009",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 3316.939
-      },
-      "evidence": [
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s231",
-          "start": 1148.522,
-          "end": 1152.61,
-          "quote": "克里斯顿杀乔弗里——这一协议在数小时内被打碎",
-          "precision": "exact"
-        },
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s661",
-          "start": 3307.513,
-          "end": 3316.939,
-          "quote": null,
-          "precision": "exact"
-        }
-      ]
-    },
-    {
-      "id": "ln_010",
-      "type": "setup_payoff",
-      "from": "ev_005",
-      "to": "ev_009",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 3316.939
-      },
-      "evidence": [
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s385",
-          "start": 2293.249,
-          "end": 2296.836,
-          "quote": "克里斯顿杀乔弗里——诊断书的暴力兑现",
-          "precision": "exact"
-        },
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s661",
-          "start": 3307.513,
-          "end": 3316.939,
-          "quote": null,
-          "precision": "exact"
-        }
-      ]
-    },
-    {
-      "id": "ln_011",
-      "type": "setup_payoff",
-      "from": "ev_007",
-      "to": "ev_009",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 3316.939
-      },
-      "evidence": [
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s454",
-          "start": 2556.262,
-          "end": 2563.936,
-          "quote": "克里斯顿杀乔弗里——绿衣身后的男性怒火第一次溢出",
-          "precision": "exact"
-        },
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s661",
-          "start": 3307.513,
-          "end": 3316.939,
-          "quote": null,
-          "precision": "exact"
-        }
-      ]
-    },
-    {
-      "id": "ln_012",
-      "type": "setup_payoff",
-      "from": "ev_003",
-      "to": "ev_009",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 3319.65
-      },
-      "evidence": [
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s130",
-          "start": 590.548,
-          "end": 594.177,
-          "quote": "婚礼混乱（wedding_chaos）峰值——血泊与混乱中草草完成婚事",
-          "precision": "exact"
-        },
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s663",
-          "start": 3318.607,
-          "end": 3319.65,
-          "quote": null,
-          "precision": "exact"
-        }
-      ]
-    },
-    {
-      "id": "ln_013",
-      "type": "setup_payoff",
-      "from": "ev_003",
+      "from": "ev_006",
       "to": "ev_010",
       "status": "approved",
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3372.619
+        "t": 3397.413
       },
       "evidence": [
         {
           "kind": "knowledge_base",
-          "scene_id": "s192",
-          "start": 916.582,
-          "end": 926.259,
-          "quote": "婚礼草草完成——亲口提议的婚事最终被血涂改",
+          "scene_id": "s015",
+          "start": 1359.013,
+          "end": 1678.913,
+          "quote": "克里斯顿因荣誉破灭而处于极度不稳定的崩溃边缘。",
           "precision": "exact"
         },
         {
           "kind": "knowledge_base",
-          "scene_id": "s680",
-          "start": 3367.99,
-          "end": 3372.619,
-          "quote": null,
-          "precision": "exact"
-        }
-      ]
-    },
-    {
-      "id": "ln_014",
-      "type": "setup_payoff",
-      "from": "ev_004",
-      "to": "ev_010",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 3372.619
-      },
-      "evidence": [
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s231",
-          "start": 1148.522,
-          "end": 1152.61,
-          "quote": "婚礼在血泊中草草完成——协议从此变成空文",
-          "precision": "exact"
-        },
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s680",
-          "start": 3367.99,
-          "end": 3372.619,
-          "quote": null,
-          "precision": "exact"
-        }
-      ]
-    },
-    {
-      "id": "ln_015",
-      "type": "setup_payoff",
-      "from": "ev_007",
-      "to": "ev_010",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 3372.619
-      },
-      "evidence": [
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s454",
-          "start": 2556.262,
-          "end": 2563.936,
-          "quote": "婚礼在血泊中草草完成——本帧政治宣战的当晚回响",
-          "precision": "exact"
-        },
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s680",
-          "start": 3367.99,
-          "end": 3372.619,
-          "quote": null,
-          "precision": "exact"
-        }
-      ]
-    },
-    {
-      "id": "ln_016",
-      "type": "setup_payoff",
-      "from": "ev_009",
-      "to": "ev_010",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 3372.619
-      },
-      "evidence": [
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s661",
-          "start": 3307.513,
-          "end": 3316.939,
-          "quote": "婚礼在血泊中草草完成——本帧暴力的当晚最终结果",
-          "precision": "exact"
-        },
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s680",
-          "start": 3367.99,
-          "end": 3372.619,
-          "quote": null,
-          "precision": "exact"
-        }
-      ]
-    },
-    {
-      "id": "ln_017",
-      "type": "setup_payoff",
-      "from": "ev_001",
-      "to": "ev_010",
-      "status": "approved",
-      "source": "legacy",
-      "revealed_at": {
-        "episode": "S01E05",
-        "t": 3409.948
-      },
-      "evidence": [
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s10",
-          "start": 42.167,
-          "end": 47.256,
-          "quote": "婚礼后空厅的老鼠——血与腐败的闭环",
-          "precision": "exact"
-        },
-        {
-          "kind": "knowledge_base",
-          "scene_id": "s685",
-          "start": 3405.193,
-          "end": 3409.948,
+          "scene_id": "s034",
+          "start": 3229.713,
+          "end": 3397.413,
           "quote": null,
           "precision": "exact"
         }
       ]
     }
   ],
-  "beliefs": [],
-  "questions": [],
+  "beliefs": [
+    {
+      "id": "bf_001",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "gerold_royce",
+      "claim_id": "cl_002",
+      "attitude": "knows",
+      "via": "told",
+      "from_event_id": "ev_001",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 120.745
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s003",
+          "start": 120.745,
+          "end": 123.998,
+          "quote": "- 你今天要捕什么?兔子吗? / - 鹿",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_002",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "gerold_royce",
+      "claim_id": "cl_003",
+      "attitude": "knows",
+      "via": "told",
+      "from_event_id": "ev_001",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 124.958
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s003",
+          "start": 124.958,
+          "end": 127.669,
+          "quote": "不错的挑战,需要同伴吗?",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_003",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "rhea_royce",
+      "claim_id": "cl_005",
+      "attitude": "knows",
+      "via": "saw",
+      "from_event_id": "ev_001",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 192.567
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s004",
+          "start": 192.567,
+          "end": 195.945,
+          "quote": "还是你终于来跟我圆房了?",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_004",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "alicent_hightower",
+      "claim_id": "cl_012",
+      "attitude": "believes",
+      "via": "told",
+      "from_event_id": "ev_002",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 392.559
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s006",
+          "start": 392.559,
+          "end": 395.603,
+          "quote": "她发誓自己是清白之身,我信了她",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_005",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "otto_hightower",
+      "claim_id": "cl_013",
+      "attitude": "believes",
+      "via": "inferred",
+      "from_event_id": "ev_002",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 434.225
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s006",
+          "start": 427.052,
+          "end": 431.514,
+          "quote": "如果雷妮拉继承王位 / 战争就会爆发,你明白吗?",
+          "precision": "exact"
+        },
+        {
+          "kind": "subtitle",
+          "scene_id": "s006",
+          "start": 434.225,
+          "end": 438.605,
+          "quote": "为了保全王位,她就得杀死你的孩子",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_006",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "lyonel_strong",
+      "claim_id": "cl_019",
+      "attitude": "believes",
+      "via": "inferred",
+      "from_event_id": "ev_003",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 554.346
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s008",
+          "start": 554.346,
+          "end": 557.849,
+          "quote": "科利斯大人呢?他应该在此恭候圣驾",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_007",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "laena_velaryon",
+      "claim_id": "cl_020",
+      "attitude": "believes",
+      "via": "told",
+      "from_event_id": "ev_003",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 575.617
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s008",
+          "start": 575.617,
+          "end": 578.328,
+          "quote": "我父亲一路长途跋涉,先前才到家",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_008",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "alicent_hightower",
+      "claim_id": "cl_023",
+      "attitude": "suspects",
+      "via": "told",
+      "from_event_id": "ev_003",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 691.024
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s009",
+          "start": 590.231,
+          "end": 746.231,
+          "quote": "他透露奥托去职当晚大学士奉国王之命给雷妮拉送茶，阿莉森闻后神色凝重。",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_009",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "corlys_velaryon",
+      "claim_id": "cl_032",
+      "attitude": "believes",
+      "via": "told",
+      "from_event_id": "ev_003",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1054.721
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s011",
+          "start": 1054.721,
+          "end": 1056.639,
+          "quote": "这是很公平的让步",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_010",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "alicent_hightower",
+      "claim_id": "cl_036",
+      "attitude": "suspects",
+      "via": "told",
+      "from_event_id": "ev_004",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 691.024
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s009",
+          "start": 590.231,
+          "end": 746.231,
+          "quote": "阿莉森闻后神色凝重",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_011",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "rhaenyra_targaryen",
+      "claim_id": "cl_040",
+      "attitude": "knows",
+      "via": "told",
+      "from_event_id": "ev_005",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1098.932
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s012",
+          "start": 1098.932,
+          "end": 1101.685,
+          "quote": "比起鹅肉,我更喜欢烤鸭",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_012",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "laenor_velaryon",
+      "claim_id": "cl_041",
+      "attitude": "knows",
+      "via": "told",
+      "from_event_id": "ev_005",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1138.013
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s012",
+          "start": 1138.013,
+          "end": 1141.391,
+          "quote": "我们履行对各自父亲和王国的责任",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_013",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "rhaenys_targaryen",
+      "claim_id": "cl_044",
+      "attitude": "believes",
+      "via": "inferred",
+      "from_event_id": "ev_005",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1223.765
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s013",
+          "start": 1223.765,
+          "end": 1227.435,
+          "quote": "那是在伊耿坦格利安 / 这个嫡出的王子降生之前",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_014",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "corlys_velaryon",
+      "claim_id": "cl_046",
+      "attitude": "believes",
+      "via": "inferred",
+      "from_event_id": "ev_005",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1252.544
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s013",
+          "start": 1252.544,
+          "end": 1255.13,
+          "quote": "- 你都该是七大王国的女王 / - 天啊",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_015",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "laenor_velaryon",
+      "claim_id": "cl_049",
+      "attitude": "believes",
+      "via": "told",
+      "from_event_id": "ev_005",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1356.398
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s014",
+          "start": 1356.398,
+          "end": 1357.899,
+          "quote": "她自己也有情人",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_016",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "rhaenyra_targaryen",
+      "claim_id": "cl_050",
+      "attitude": "knows",
+      "via": "told",
+      "from_event_id": "ev_006",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1474.057
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s015",
+          "start": 1474.057,
+          "end": 1476.601,
+          "quote": "我想让你跟我一起走",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_017",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "criston_cole",
+      "claim_id": "cl_051",
+      "attitude": "knows",
+      "via": "told",
+      "from_event_id": "ev_006",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1557.223
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s015",
+          "start": 1557.223,
+          "end": 1561.728,
+          "quote": "嫁给一位来自名门望族的贵公子 / 是我的职责",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_018",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "alicent_hightower",
+      "claim_id": "cl_054",
+      "attitude": "knows",
+      "via": "saw",
+      "from_event_id": "ev_015",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1678.913
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s016",
+          "start": 1678.913,
+          "end": 1708.813,
+          "quote": "阿莉森特在阳台俯视庭院，患病的韦赛里斯抵达",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_019",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "alicent_hightower",
+      "claim_id": "cl_059",
+      "attitude": "knows",
+      "via": "told",
+      "from_event_id": "ev_007",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 1880.505
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s018",
+          "start": 1880.505,
+          "end": 1882.966,
+          "quote": "当然是受了她的引诱,但这‥",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_020",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "alicent_hightower",
+      "claim_id": "cl_087",
+      "attitude": "knows",
+      "via": "told",
+      "from_event_id": "ev_018",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2807.307
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s027",
+          "start": 2807.307,
+          "end": 2809.309,
+          "quote": "请记住,旧镇永远支持您",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_021",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "alicent_hightower",
+      "claim_id": "cl_088",
+      "attitude": "knows",
+      "via": "told",
+      "from_event_id": "ev_018",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2798.006
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s027",
+          "start": 2798.006,
+          "end": 2800.633,
+          "quote": "我还担心没了父亲的庇护",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_022",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "gerold_royce",
+      "claim_id": "cl_089",
+      "attitude": "believes",
+      "via": "inferred",
+      "from_event_id": "ev_009",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2871.496
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s029",
+          "start": 2871.496,
+          "end": 2874.374,
+          "quote": "你比谁都清楚,那不是意外",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_023",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "daemon_targaryen",
+      "claim_id": "cl_089",
+      "attitude": "denies",
+      "via": "inferred",
+      "from_event_id": "ev_009",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2882.257
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s029",
+          "start": 2882.257,
+          "end": 2885.385,
+          "quote": "在君临城 / 人人都要为诽谤他人付出代价",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_024",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "joffrey_lonmouth",
+      "claim_id": "cl_096",
+      "attitude": "believes",
+      "via": "inferred",
+      "from_event_id": "ev_010",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3008.466
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s031",
+          "start": 3008.466,
+          "end": 3009.634,
+          "quote": "克里斯顿科尔爵士",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_025",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "laenor_velaryon",
+      "claim_id": "cl_096",
+      "attitude": "unknown",
+      "via": "told",
+      "from_event_id": "ev_010",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3008.466
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s031",
+          "start": 3008.466,
+          "end": 3009.634,
+          "quote": "克里斯顿科尔爵士",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_026",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "joffrey_lonmouth",
+      "claim_id": "cl_102",
+      "attitude": "believes",
+      "via": "inferred",
+      "from_event_id": "ev_010",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3111.277
+      },
+      "evidence": [
+        {
+          "kind": "subtitle",
+          "scene_id": "s032",
+          "start": 3111.277,
+          "end": 3114.322,
+          "quote": "我知道公主也是你珍爱的人",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_027",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "viserys_targaryen",
+      "claim_id": "cl_107",
+      "attitude": "knows",
+      "via": "saw",
+      "from_event_id": "ev_010",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3229.713
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s034",
+          "start": 3229.713,
+          "end": 3397.413,
+          "quote": "韦赛里斯等人看见戴蒙与雷妮拉过度亲密",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_028",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "laenor_velaryon",
+      "claim_id": "cl_108",
+      "attitude": "knows",
+      "via": "saw",
+      "from_event_id": "ev_010",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3229.713
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s034",
+          "start": 3229.713,
+          "end": 3397.413,
+          "quote": "克里斯顿将乔弗里按在地上暴打，莱诺试图阻止",
+          "precision": "exact"
+        }
+      ]
+    },
+    {
+      "id": "bf_029",
+      "status": "proposed",
+      "source": "model",
+      "character_id": "alicent_hightower",
+      "claim_id": "cl_112",
+      "attitude": "knows",
+      "via": "saw",
+      "from_event_id": "ev_011",
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3397.413
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_base",
+          "scene_id": "s035",
+          "start": 3397.413,
+          "end": 3494.513,
+          "quote": "被阿莉森特发现",
+          "precision": "exact"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_001",
+      "status": "proposed",
+      "source": "model",
+      "question": "雷娅·罗伊斯坠马后是否存活？",
+      "related_event_ids": [
+        "ev_001"
+      ],
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 290.146
+      },
+      "evidence": [],
+      "status_timeline": [
+        {
+          "from": {
+            "episode": "S01E05",
+            "t": 290.146
+          },
+          "status": "open",
+          "evidence_claim_ids": [
+            "cl_006"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_002",
+      "status": "proposed",
+      "source": "model",
+      "question": "大学士送给雷妮拉的茶究竟是什么？",
+      "related_event_ids": [
+        "ev_003"
+      ],
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 746.231
+      },
+      "evidence": [],
+      "status_timeline": [
+        {
+          "from": {
+            "episode": "S01E05",
+            "t": 746.231
+          },
+          "status": "open",
+          "evidence_claim_ids": [
+            "cl_023"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_003",
+      "status": "proposed",
+      "source": "model",
+      "question": "大学士给雷妮拉送的茶究竟是什么？",
+      "related_event_ids": [
+        "ev_004"
+      ],
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 746.231
+      },
+      "evidence": [],
+      "status_timeline": [
+        {
+          "from": {
+            "episode": "S01E05",
+            "t": 746.231
+          },
+          "status": "open",
+          "evidence_claim_ids": [
+            "cl_036"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_004",
+      "status": "proposed",
+      "source": "model",
+      "question": "戴蒙·坦格利安能否成功继承符石城？",
+      "related_event_ids": [
+        "ev_009"
+      ],
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 2927.713
+      },
+      "evidence": [],
+      "status_timeline": [
+        {
+          "from": {
+            "episode": "S01E05",
+            "t": 2927.713
+          },
+          "status": "open",
+          "evidence_claim_ids": [
+            "cl_091",
+            "cl_092"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_005",
+      "status": "proposed",
+      "source": "model",
+      "question": "克里斯顿·科尔为何突然暴打乔弗里·朗茅斯？",
+      "related_event_ids": [
+        "ev_010"
+      ],
+      "revealed_at": {
+        "episode": "S01E05",
+        "t": 3397.413
+      },
+      "evidence": [],
+      "status_timeline": [
+        {
+          "from": {
+            "episode": "S01E05",
+            "t": 3397.413
+          },
+          "status": "open",
+          "evidence_claim_ids": [
+            "cl_108"
+          ]
+        }
+      ]
+    }
+  ],
   "character_overlays": [
     {
       "id": "ov_001",
@@ -1994,9 +5321,9 @@
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 290
+        "t": 290.1
       },
-      "triggered_by_event_id": "ev_002",
+      "triggered_by_event_id": "ev_001",
       "evidence": []
     },
     {
@@ -2009,9 +5336,9 @@
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 507.924
+        "t": 362.3
       },
-      "triggered_by_event_id": "ev_003",
+      "triggered_by_event_id": "ev_002",
       "evidence": []
     },
     {
@@ -2024,9 +5351,9 @@
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 2556.262
+        "t": 2557
       },
-      "triggered_by_event_id": "ev_007",
+      "triggered_by_event_id": "ev_008",
       "evidence": []
     },
     {
@@ -2039,9 +5366,9 @@
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3307.513
+        "t": 3307.5
       },
-      "triggered_by_event_id": "ev_009",
+      "triggered_by_event_id": "ev_010",
       "evidence": []
     },
     {
@@ -2054,9 +5381,9 @@
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3307.513
+        "t": 3337
       },
-      "triggered_by_event_id": "ev_009",
+      "triggered_by_event_id": "ev_010",
       "evidence": []
     },
     {
@@ -2069,9 +5396,9 @@
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3367.99
+        "t": 3462.3
       },
-      "triggered_by_event_id": "ev_010",
+      "triggered_by_event_id": "ev_011",
       "evidence": []
     },
     {
@@ -2084,9 +5411,9 @@
       "source": "legacy",
       "revealed_at": {
         "episode": "S01E05",
-        "t": 3367.99
+        "t": 3462.3
       },
-      "triggered_by_event_id": "ev_010",
+      "triggered_by_event_id": "ev_011",
       "evidence": []
     }
   ]

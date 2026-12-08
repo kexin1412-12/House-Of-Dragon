@@ -1,200 +1,262 @@
 {
   "_schema_version": 1,
+  "_notes": [
+    "Seed 拉片草稿：节点时间由场景推导；relations 的揭示时间由叙事层按 payoff 结束时间控制。"
+  ],
   "show": "house-of-the-dragon",
   "season_canon": "S01",
   "video_id": "house_of_dragon_05",
   "main_track_node_ids": [
-    "n_kill_wife",
-    "n_father_farewell",
-    "n_driftmark_pact",
-    "n_knight_elope",
-    "n_green_dress",
-    "n_wedding_massacre",
-    "n_blood_wedding"
+    "n_daemon_in_vale",
+    "n_otto_warning",
+    "n_driftmark_negotiation",
+    "n_rhaenyra_laenor_pact",
+    "n_criston_rejected",
+    "n_alicent_interrogation",
+    "n_wedding_feast_begins",
+    "n_wedding_chaos",
+    "n_hasty_vows_and_collapse"
   ],
   "side_tracks": [
     {
-      "side_track_id": "st_alicent_probe",
-      "after_node_id": "n_knight_elope",
+      "side_track_id": "st_larys_intel",
+      "after_node_id": "n_otto_warning",
       "node_ids": [
-        "n_alicent_interrogate"
+        "n_larys_revelation"
       ]
     },
     {
-      "side_track_id": "st_daemon_chaos",
-      "after_node_id": "n_green_dress",
+      "side_track_id": "st_daemon_confront",
+      "after_node_id": "n_wedding_feast_begins",
       "node_ids": [
-        "n_daemon_disrupt"
-      ]
-    },
-    {
-      "side_track_id": "st_godswood",
-      "after_node_id": "n_blood_wedding",
-      "node_ids": [
-        "n_godswood_suicide"
+        "n_daemon_confrontation"
       ]
     }
   ],
   "nodes": [
     {
-      "node_id": "n_kill_wife",
-      "title": "开场杀妻",
-      "start_time": 165,
-      "end_time": 373,
+      "node_id": "n_daemon_in_vale",
+      "title": "谷地惊马事件",
+      "start_time": 104.5,
+      "end_time": 290.146,
+      "track": "main",
+      "narrative_function": "开端",
+      "summary": "戴蒙在谷地拦住独自打猎的妻子雷娅，白马受惊导致雷娅坠地重伤。",
+      "impact": "雷娅的意外重伤为戴蒙摆脱婚姻束缚并谋求新的政治利益创造了条件。",
+      "scene_ids": [
+        "s003",
+        "s004"
+      ],
+      "related_node_ids": [
+        "n_daemon_confrontation"
+      ],
+      "is_hidden": false,
+      "keyframe": "frames/house_of_dragon_05/seed-s003.jpg"
+    },
+    {
+      "node_id": "n_otto_warning",
+      "title": "奥托的离别警告",
+      "start_time": 347.946,
+      "end_time": 504.846,
       "track": "main",
       "narrative_function": "铺垫",
-      "summary": "开场即定调：这集没人是干净的。",
-      "impact": "戴蒙在谷地惊马杀死妻子蕾雅·罗伊斯，用石头补刀。一场冷血私刑给本集所有「忠诚 / 私情 / 政治」的张力定下基调。",
+      "summary": "奥托在离开君临前警告阿莉森特，雷妮拉继位必将引发战争并危及她的孩子。",
+      "impact": "打破了阿莉森特对雷妮拉的信任，迫使她开始在继承人问题上为自己的家族利益做准备。",
+      "scene_ids": [
+        "s006"
+      ],
       "related_node_ids": [
-        null,
-        "n_father_farewell"
+        "n_alicent_interrogation"
       ],
       "is_hidden": false,
-      "keyframe": "frames/house_of_dragon_05/scene-036.jpg"
+      "keyframe": "frames/house_of_dragon_05/seed-s006.jpg"
     },
     {
-      "node_id": "n_father_farewell",
-      "title": "父女诀别",
-      "start_time": 373,
-      "end_time": 1072,
+      "node_id": "n_driftmark_negotiation",
+      "title": "高潮城联姻谈判",
+      "start_time": 522.731,
+      "end_time": 1072.113,
       "track": "main",
+      "narrative_function": "推进",
+      "summary": "韦赛里斯亲自前往高潮城，与科利斯达成雷妮拉与兰尼诺的联姻及继承权妥协。",
+      "impact": "确立了坦格利安与瓦列利安家族的政治联盟，巩固了雷妮拉的继承人地位。",
+      "scene_ids": [
+        "s008",
+        "s010",
+        "s011"
+      ],
+      "related_node_ids": [],
+      "is_hidden": false,
+      "keyframe": "frames/house_of_dragon_05/seed-s008.jpg"
+    },
+    {
+      "node_id": "n_larys_revelation",
+      "title": "拉里斯的隐秘情报",
+      "start_time": 590.231,
+      "end_time": 746.231,
+      "track": "side",
       "narrative_function": "铺垫",
-      "summary": "亚莉森的立场从这一刻开始动摇。",
-      "impact": "奥托被解除国王之手，临走警告亚莉森：「雷妮拉登基之日就是你孩子的死期。」绿党立场的种子在此种下。",
+      "summary": "拉里斯向阿莉森特透露大学士曾深夜给雷妮拉送茶，暗示公主身体状况异常。",
+      "impact": "为阿莉森特提供了雷妮拉可能撒谎的实质线索，加深了她对公主贞洁的怀疑。",
+      "scene_ids": [
+        "s009"
+      ],
       "related_node_ids": [
-        "n_kill_wife",
-        "n_driftmark_pact"
+        "n_alicent_interrogation"
       ],
       "is_hidden": false,
-      "keyframe": "frames/house_of_dragon_05/scene-089.jpg"
+      "keyframe": "frames/house_of_dragon_05/seed-s009.jpg"
     },
     {
-      "node_id": "n_driftmark_pact",
-      "title": "潮汐堡谈判",
-      "start_time": 1072,
-      "end_time": 1417,
+      "node_id": "n_rhaenyra_laenor_pact",
+      "title": "未婚夫妻的默契",
+      "start_time": 1072.113,
+      "end_time": 1359.013,
       "track": "main",
       "narrative_function": "推进",
-      "summary": "两个棋子试图在棋盘上找到自己的空间。",
-      "impact": "雷妮拉与莱诺在海岸散步，坦诚协商开放式婚姻——各取所需、各有情人。政治联姻的轮廓清晰起来，但也暴露了「私情留缝」。",
-      "related_node_ids": [
-        "n_father_farewell",
-        "n_knight_elope"
+      "summary": "雷妮拉与兰尼诺在海滩达成婚后互不干涉私人情感的政治默契。",
+      "impact": "使两人能够接受这桩政治婚姻，同时也保留了各自的秘密情人。",
+      "scene_ids": [
+        "s012",
+        "s014"
       ],
+      "related_node_ids": [],
       "is_hidden": false,
-      "keyframe": "frames/house_of_dragon_05/scene-224.jpg"
+      "keyframe": "frames/house_of_dragon_05/seed-s012.jpg"
     },
     {
-      "node_id": "n_knight_elope",
-      "title": "骑士求私奔",
-      "start_time": 1417,
-      "end_time": 2552,
+      "node_id": "n_criston_rejected",
+      "title": "船上的私奔请求",
+      "start_time": 1359.013,
+      "end_time": 1678.913,
       "track": "main",
-      "narrative_function": "关键转折",
-      "summary": "骑士的浪漫幻想撞上公主的政治现实，裂痕不可逆转。",
-      "impact": "克里斯顿恳求雷妮拉放弃王位一起私奔到厄索斯，被果断拒绝。两人关系彻底破裂，为后续婚宴血案埋下导火索。",
+      "narrative_function": "转折",
+      "summary": "克里斯顿请求雷妮拉放弃王位与他私奔，被雷妮拉以王储责任为由拒绝。",
+      "impact": "彻底摧毁了克里斯顿通过婚姻恢复荣誉的希望，导致两人关系破裂。",
+      "scene_ids": [
+        "s015"
+      ],
       "related_node_ids": [
-        "n_driftmark_pact",
-        "n_green_dress"
+        "n_wedding_chaos"
       ],
       "is_hidden": false,
-      "keyframe": "frames/house_of_dragon_05/scene-261.jpg"
+      "keyframe": "frames/house_of_dragon_05/seed-s015.jpg"
     },
     {
-      "node_id": "n_green_dress",
-      "title": "绿裙登场",
-      "start_time": 2552,
-      "end_time": 3307,
+      "node_id": "n_alicent_interrogation",
+      "title": "王后的私下审问",
+      "start_time": 1708.813,
+      "end_time": 1979.813,
+      "track": "main",
+      "narrative_function": "转折",
+      "summary": "阿莉森特试探雷妮拉的传闻，克里斯顿误以为私情败露而主动认罪。",
+      "impact": "阿莉森特确认了雷妮拉的谎言，克里斯顿则因背誓而陷入极度的恐惧与自责。",
+      "scene_ids": [
+        "s017",
+        "s018"
+      ],
+      "related_node_ids": [],
+      "is_hidden": false,
+      "keyframe": "frames/house_of_dragon_05/seed-s017.jpg"
+    },
+    {
+      "node_id": "n_wedding_feast_begins",
+      "title": "绿裙入场与庆典",
+      "start_time": 2203.213,
+      "end_time": 2793.913,
       "track": "main",
       "narrative_function": "推进",
-      "summary": "无声宣战，阵营从此划定。",
-      "impact": "婚宴已开，亚莉森身着海塔尔家族战争色「绿色」礼裙迟到入场。全场起立，唯戴蒙未动。这一刻黑党 vs 绿党的分裂正式公开化。",
-      "related_node_ids": [
-        "n_knight_elope",
-        "n_wedding_massacre"
+      "summary": "王室婚礼庆典开始，阿莉森特身穿象征海塔尔家族战时信号的绿裙迟到入场。",
+      "impact": "阿莉森特公开展示了与王室主流叙事不同的独立政治姿态，旧镇势力开始集结。",
+      "scene_ids": [
+        "s021",
+        "s023",
+        "s024",
+        "s025",
+        "s026"
       ],
+      "related_node_ids": [],
       "is_hidden": false,
-      "keyframe": "frames/house_of_dragon_05/scene-454.jpg"
+      "keyframe": "frames/house_of_dragon_05/seed-s021.jpg"
     },
     {
-      "node_id": "n_wedding_massacre",
-      "title": "婚宴血案",
-      "start_time": 3307,
-      "end_time": 3367,
+      "node_id": "n_daemon_confrontation",
+      "title": "谷地命案的指控",
+      "start_time": 2813.213,
+      "end_time": 2927.713,
+      "track": "side",
+      "narrative_function": "推进",
+      "summary": "杰洛·罗伊斯在婚宴上指控戴蒙谋害雷娅，戴蒙反击并宣称要继承符石城。",
+      "impact": "将雷娅之死的私人仇怨公开化，并暴露了戴蒙借丧偶攫取领地利益的野心。",
+      "scene_ids": [
+        "s028",
+        "s029"
+      ],
+      "related_node_ids": [],
+      "is_hidden": false,
+      "keyframe": "frames/house_of_dragon_05/seed-s028.jpg"
+    },
+    {
+      "node_id": "n_wedding_chaos",
+      "title": "婚宴上的致命冲突",
+      "start_time": 2979.713,
+      "end_time": 3397.413,
       "track": "main",
       "narrative_function": "高潮",
-      "summary": "婚宴变屠场，莱诺崩溃。",
-      "impact": "乔弗里识破克里斯顿是雷妮拉的情人并试图结盟，克里斯顿精神崩溃当场将其殴打致死。一场公开侮辱性的血案，所有伪装彻底撕掉。",
-      "related_node_ids": [
-        "n_green_dress",
-        "n_blood_wedding"
+      "summary": "乔弗里向克里斯顿挑明秘密，情绪崩溃的克里斯顿在宴会上将乔弗里活活打死。",
+      "impact": "王室婚礼的公开秩序被暴力彻底摧毁，联姻的喜庆气氛转为血腥丑闻。",
+      "scene_ids": [
+        "s031",
+        "s032",
+        "s033",
+        "s034"
       ],
+      "related_node_ids": [],
       "is_hidden": false,
-      "keyframe": "frames/house_of_dragon_05/scene-661.jpg"
+      "keyframe": "frames/house_of_dragon_05/seed-s031.jpg"
     },
     {
-      "node_id": "n_blood_wedding",
-      "title": "血色婚礼",
-      "start_time": 3367,
-      "end_time": 3587.96,
+      "node_id": "n_hasty_vows_and_collapse",
+      "title": "仓促宣誓与倒地",
+      "start_time": 3397.413,
+      "end_time": 3509.613,
       "track": "main",
       "narrative_function": "收束",
-      "summary": "一切才刚刚开始——本集是钩子的起点，不是终点。",
-      "impact": "婚礼在血泊中仓促举行，雷妮拉含泪宣誓，莱诺只给了嘴角一吻。老鼠舔血的镜头收尾。本集冲突收束，下一段权力撕裂正式开锣。",
-      "related_node_ids": [
-        "n_wedding_massacre",
-        null
+      "summary": "雷妮拉与兰尼诺在血迹未干的大厅仓促完婚，仪式刚结束韦赛里斯便发病倒地。",
+      "impact": "联盟在极度脆弱的状态下勉强达成，国王的倒下使王国的未来陷入巨大的不确定性。",
+      "scene_ids": [
+        "s035",
+        "s036"
       ],
+      "related_node_ids": [],
       "is_hidden": false,
-      "keyframe": "frames/house_of_dragon_05/scene-680.jpg"
+      "keyframe": "frames/house_of_dragon_05/seed-s035.jpg"
+    }
+  ],
+  "relations": [
+    {
+      "from_node_id": "n_otto_warning",
+      "to_node_id": "n_alicent_interrogation",
+      "type": "causes",
+      "evidence": "s006中奥托警告阿莉森特雷妮拉继位会危及她的孩子，促使阿莉森特在s018中私下审问克里斯顿以核实雷妮拉的道德传闻。"
     },
     {
-      "node_id": "n_alicent_interrogate",
-      "title": "亚莉森审问骑士",
-      "start_time": 1918,
-      "end_time": 2008,
-      "track": "side",
-      "narrative_function": "推进",
-      "summary": "亚莉森获得了关键把柄。",
-      "impact": "亚莉森试探克里斯顿是否知道雷妮拉与戴蒙的事，克里斯顿主动坦白了自己与公主的关系。从此绿党握有一张可以随时摊开的牌。",
-      "related_node_ids": [
-        "n_knight_elope",
-        null
-      ],
-      "is_hidden": true,
-      "keyframe": "frames/house_of_dragon_05/scene-331.jpg"
+      "from_node_id": "n_larys_revelation",
+      "to_node_id": "n_alicent_interrogation",
+      "type": "causes",
+      "evidence": "s009中拉里斯透露大学士给公主送茶，这一情报直接导致阿莉森特在s018中以“敏感问题”追问克里斯顿。"
     },
     {
-      "node_id": "n_daemon_disrupt",
-      "title": "戴蒙搅局",
-      "start_time": 3182,
-      "end_time": 3272,
-      "track": "side",
-      "narrative_function": "推进",
-      "summary": "韦赛里斯目睹一切，无力阻止。",
-      "impact": "戴蒙在宴会中挑衅谷地爵士、调戏雷妮拉，试图当众带走她私奔龙石岛。婚宴的情绪压力被推到爆炸前夜。",
-      "related_node_ids": [
-        "n_green_dress",
-        null
-      ],
-      "is_hidden": true,
-      "keyframe": "frames/house_of_dragon_05/scene-611.jpg"
+      "from_node_id": "n_criston_rejected",
+      "to_node_id": "n_wedding_chaos",
+      "type": "causes",
+      "evidence": "s015中克里斯顿求婚被拒并感到荣誉尽毁，这种绝望情绪在s032中被乔弗里的挑衅点燃，导致他在s034中暴力失控。"
     },
     {
-      "node_id": "n_godswood_suicide",
-      "title": "神木林自杀",
-      "start_time": 3463,
-      "end_time": 3553,
-      "track": "side",
-      "narrative_function": "收束",
-      "summary": "拥王者的起点——从此骑士不再效忠公主，而是效忠王后。",
-      "impact": "克里斯顿在神木林前拔刀准备切腹，亚莉森及时阻止。绿党核心战士的「忠诚转向」在此完成，权力天平倾斜。",
-      "related_node_ids": [
-        "n_blood_wedding",
-        null
-      ],
-      "is_hidden": true,
-      "keyframe": "frames/house_of_dragon_05/scene-699.jpg"
+      "from_node_id": "n_daemon_in_vale",
+      "to_node_id": "n_daemon_confrontation",
+      "type": "causes",
+      "evidence": "s004中戴蒙在谷地导致雷娅坠马，这一事件直接引发了s029中杰洛·罗伊斯在婚宴上对戴蒙的当面指控。"
     }
   ]
 }

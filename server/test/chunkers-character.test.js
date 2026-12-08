@@ -115,10 +115,12 @@ test('C2 real data: S01E05 Rhea death state and Joffrey death state are not visi
   const byId = (id) => chunks.find(c => c.id === id);
   const rhea = byId(`${sceneKb.show_id}:char:rhea_royce:state:1`);
   assert.ok(!isEligible(rhea, cursor(150)));
-  assert.ok(isEligible(rhea, cursor(290)));
+  assert.ok(!isEligible(rhea, cursor(289)), 'not while the pass scene is still running');
+  assert.ok(isEligible(rhea, cursor(291)));
   const joffrey = byId(`${sceneKb.show_id}:char:joffrey_lonmouth:state:1`);
-  assert.ok(!isEligible(joffrey, cursor(3290)));
-  assert.ok(isEligible(joffrey, cursor(3307.513)));
+  assert.ok(!isEligible(joffrey, cursor(3230)), 'not at the start of the feast scene');
+  assert.ok(!isEligible(joffrey, cursor(3330)), 'not while the beating is still going on');
+  assert.ok(isEligible(joffrey, cursor(3337)));
   assert.ok(isEligible(rhea, { ...cursor(0), episode: 'S01E06' }), 'later episode sees it');
 });
 
@@ -130,5 +132,5 @@ test('C2 build script wires episode times for processed videos', () => {
   const db = JSON.parse(fs.readFileSync(kbPaths.charactersDb(sceneKb.show_id), 'utf8'));
   const m = gatherEpisodeTimes(['house_of_dragon_05'], db);
   assert.deepStrictEqual([...m.keys()], ['S01E05']);
-  assert.strictEqual(m.get('S01E05').floors.get('s10'), 290);
+  assert.strictEqual(m.get('S01E05').floors.get('s004'), 290.1);
 });
