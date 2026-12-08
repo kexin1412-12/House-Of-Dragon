@@ -2828,7 +2828,20 @@
         "dragon"
       ],
       "actor_versions": [],
-      "state_timeline": [],
+      "state_timeline": [
+        {
+          "from": "S01E01",
+          "to": null,
+          "title_zh": "巨龙",
+          "political_role_zh": "戴蒙的坐骑",
+          "alive": true,
+          "safe_summary_zh": "血红色、身形修长的龙，戴蒙的坐骑。",
+          "source_refs": [
+            "CH",
+            "E101"
+          ]
+        }
+      ],
       "names": {
         "transliterations": [
           "科拉克休"
@@ -2902,7 +2915,20 @@
         "dragon"
       ],
       "actor_versions": [],
-      "state_timeline": [],
+      "state_timeline": [
+        {
+          "from": "S01E01",
+          "to": null,
+          "title_zh": "巨龙",
+          "political_role_zh": "雷妮拉的坐骑",
+          "alive": true,
+          "safe_summary_zh": "黄色的龙，雷妮拉的坐骑。",
+          "source_refs": [
+            "CH",
+            "E101"
+          ]
+        }
+      ],
       "names": {
         "transliterations": [
           "叙拉克斯"
@@ -2945,7 +2971,42 @@
         "dragon"
       ],
       "actor_versions": [],
-      "state_timeline": [],
+      "state_timeline": [
+        {
+          "from": "S01E01",
+          "to": "S01E05",
+          "title_zh": "巨龙",
+          "political_role_zh": "现存最年长、最大的龙",
+          "alive": true,
+          "safe_summary_zh": "深翡翠色的古老巨龙，现存最年长、体型最大。",
+          "source_refs": [
+            "CH"
+          ]
+        },
+        {
+          "from": "S01E06",
+          "to": "S01E06",
+          "title_zh": "巨龙",
+          "political_role_zh": "兰娜尔的坐骑",
+          "alive": true,
+          "safe_summary_zh": "兰娜尔的坐骑。她难产时命瓦格哈尔以龙焰了结自己，此后瓦格哈尔无人骑乘。",
+          "source_refs": [
+            "E106",
+            "S1"
+          ]
+        },
+        {
+          "from": "S01E07",
+          "to": null,
+          "title_zh": "巨龙",
+          "political_role_zh": "艾蒙德的坐骑",
+          "alive": true,
+          "safe_summary_zh": "兰娜尔葬礼当夜被艾蒙德驯服，成为他的坐骑。",
+          "source_refs": [
+            "E107"
+          ]
+        }
+      ],
       "names": {
         "transliterations": [],
         "also_known_as": [],
@@ -2997,7 +3058,32 @@
         "dragon"
       ],
       "actor_versions": [],
-      "state_timeline": [],
+      "state_timeline": [
+        {
+          "from": "S01E01",
+          "to": "S02E03",
+          "title_zh": "巨龙",
+          "political_role_zh": "雷妮丝的坐骑",
+          "alive": true,
+          "safe_summary_zh": "猩红色的龙，人称“红女王”，雷妮丝的坐骑。",
+          "source_refs": [
+            "CH",
+            "E109"
+          ]
+        },
+        {
+          "from": "S02E04",
+          "to": null,
+          "title_zh": "已死的巨龙",
+          "political_role_zh": null,
+          "alive": false,
+          "safe_summary_zh": "鸦栖堡一战被瓦格哈尔咬断脖颈，与雷妮丝一同战死；头颅随后被运到君临游街。",
+          "source_refs": [
+            "E204",
+            "E205"
+          ]
+        }
+      ],
       "names": {
         "transliterations": [
           "梅蕾斯",
@@ -3069,7 +3155,31 @@
         "dragon"
       ],
       "actor_versions": [],
-      "state_timeline": [],
+      "state_timeline": [
+        {
+          "from": "S01E06",
+          "to": "S02E03",
+          "title_zh": "巨龙",
+          "political_role_zh": "伊耿二世的坐骑",
+          "alive": true,
+          "safe_summary_zh": "金色的龙，伊耿二世的坐骑。",
+          "source_refs": [
+            "CH"
+          ]
+        },
+        {
+          "from": "S02E04",
+          "to": null,
+          "title_zh": "重伤的巨龙",
+          "political_role_zh": "伊耿二世的坐骑",
+          "alive": true,
+          "safe_summary_zh": "鸦栖堡一战先被梅丽亚斯撕咬，又被瓦格哈尔的龙焰波及，重伤未死。",
+          "source_refs": [
+            "E204",
+            "E205"
+          ]
+        }
+      ],
       "names": {
         "transliterations": [
           "阳炎",
@@ -3164,7 +3274,19 @@
         "dragon"
       ],
       "actor_versions": [],
-      "state_timeline": [],
+      "state_timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "title_zh": "巨龙",
+          "political_role_zh": "海拉娜的龙",
+          "alive": true,
+          "safe_summary_zh": "浅蓝色的龙，与海拉娜结契，但很少被骑乘。",
+          "source_refs": [
+            "CH"
+          ]
+        }
+      ],
       "names": {
         "transliterations": [],
         "also_known_as": [],
@@ -3189,13 +3311,50 @@
       "character_id": "seasmoke",
       "canonical_name": "Seasmoke",
       "display_name_zh": "海烟",
-      "short_identity_zh": "银灰色，劳琳诺的龙",
+      "short_identity_zh": "银灰色的龙，瓦列利安一脉的坐骑",
       "house": "dragon",
       "tags": [
         "dragon"
       ],
       "actor_versions": [],
-      "state_timeline": [],
+      "state_timeline": [
+        {
+          "from": "S01E03",
+          "to": "S01E07",
+          "title_zh": "巨龙",
+          "political_role_zh": "兰尼诺的坐骑",
+          "alive": true,
+          "safe_summary_zh": "银灰色的龙，兰尼诺的坐骑。",
+          "source_refs": [
+            "E103",
+            "CH"
+          ]
+        },
+        {
+          "from": "S01E08",
+          "to": "S02E05",
+          "title_zh": "无主的巨龙",
+          "political_role_zh": "无人骑乘",
+          "alive": true,
+          "safe_summary_zh": "兰尼诺不在之后无人骑乘。",
+          "source_refs": [
+            "E107",
+            "E202"
+          ]
+        },
+        {
+          "from": "S02E06",
+          "to": null,
+          "title_zh": "巨龙",
+          "political_role_zh": "亚当的坐骑",
+          "alive": true,
+          "safe_summary_zh": "烧死了试图驯服它的史蒂芬·达克林爵士，随后自己选中亚当。",
+          "source_refs": [
+            "E206",
+            "E207"
+          ]
+        }
+      ],
       "names": {
         "transliterations": [
           "海雾"
@@ -4736,6 +4895,19 @@
       "actor_versions": [],
       "state_timeline": [
         {
+          "from": "S02E02",
+          "to": "S02E08",
+          "title_zh": "巨龙",
+          "political_role_zh": "贝妮拉的坐骑",
+          "alive": true,
+          "safe_summary_zh": "浅绿色的年轻母龙，贝妮拉骑着它为黑党侦察。",
+          "source_refs": [
+            "CH",
+            "E202",
+            "E203"
+          ]
+        },
+        {
           "from": "S03E01",
           "to": null,
           "title_zh": "巨龙",
@@ -4777,6 +4949,19 @@
       ],
       "actor_versions": [],
       "state_timeline": [
+        {
+          "from": "S02E06",
+          "to": "S02E08",
+          "title_zh": "野龙",
+          "political_role_zh": "无人骑乘，出没于谷地",
+          "alive": true,
+          "safe_summary_zh": "泥褐色的野龙，在谷地出没、以羊为食，没有骑手；雷妮亚在追踪它。",
+          "source_refs": [
+            "E206",
+            "E207",
+            "E208"
+          ]
+        },
         {
           "from": "S03E01",
           "to": null,
@@ -6331,7 +6516,7 @@
     },
     {
       "character_id": "guest_corlys_brother",
-      "canonical_name": null,
+      "canonical_name": "Vaemond Velaryon",
       "display_name_zh": "魏蒙德·瓦列利安",
       "short_identity_zh": "科利斯的弟弟",
       "house": "Velaryon",
@@ -6347,7 +6532,30 @@
         "Ser Vaemond Velaryon"
       ],
       "actor_versions": [],
-      "state_timeline": [],
+      "state_timeline": [
+        {
+          "from": "S01E03",
+          "to": "S01E07",
+          "title_zh": "瓦列利安家族骑士",
+          "political_role_zh": "科利斯的弟弟",
+          "alive": true,
+          "safe_summary_zh": "科利斯的弟弟，曾随兄长在石阶列岛作战。",
+          "source_refs": [
+            "E103"
+          ]
+        },
+        {
+          "from": "S01E08",
+          "to": null,
+          "title_zh": "已故",
+          "political_role_zh": null,
+          "alive": false,
+          "safe_summary_zh": "请求继承潮头岛，并当众称雷妮拉的儿子是私生子，被戴蒙斩首。",
+          "source_refs": [
+            "E108"
+          ]
+        }
+      ],
       "first_seen": {
         "episode": "S01E05",
         "t": 2421.813
@@ -6487,16 +6695,29 @@
     },
     {
       "character_id": "mentioned_jaehaerys_king",
-      "canonical_name": null,
+      "canonical_name": "Jaehaerys I Targaryen",
       "display_name_zh": "杰赫里斯国王",
-      "short_identity_zh": null,
-      "house": null,
+      "short_identity_zh": "已故的老国王，韦赛里斯一世的祖父",
+      "house": "Targaryen",
       "tags": [
         "mentioned"
       ],
       "aliases": [],
       "actor_versions": [],
-      "state_timeline": [],
+      "state_timeline": [
+        {
+          "from": "S01E01",
+          "to": null,
+          "title_zh": "已故的老国王",
+          "political_role_zh": null,
+          "alive": false,
+          "safe_summary_zh": "韦赛里斯一世之前的国王。他召开的大议会在韦赛里斯一世与雷妮丝之间选了前者继位。",
+          "source_refs": [
+            "E101",
+            "S1"
+          ]
+        }
+      ],
       "first_seen": null,
       "first_mentioned": {
         "episode": "S01E05",
@@ -6507,16 +6728,29 @@
     },
     {
       "character_id": "mentioned_lady_jeyne",
-      "canonical_name": null,
+      "canonical_name": "Jeyne Arryn",
       "display_name_zh": "简妮夫人",
-      "short_identity_zh": null,
-      "house": null,
+      "short_identity_zh": "鹰巢城夫人",
+      "house": "Arryn",
       "tags": [
         "mentioned"
       ],
       "aliases": [],
       "actor_versions": [],
-      "state_timeline": [],
+      "state_timeline": [
+        {
+          "from": "S01E05",
+          "to": null,
+          "title_zh": "鹰巢城夫人",
+          "political_role_zh": "谷地的统治者",
+          "alive": true,
+          "safe_summary_zh": "鹰巢城的女主人。",
+          "source_refs": [
+            "CH",
+            "subtitle"
+          ]
+        }
+      ],
       "first_seen": null,
       "first_mentioned": {
         "episode": "S01E05",
@@ -6527,10 +6761,10 @@
     },
     {
       "character_id": "mentioned_lynesse_hightower",
-      "canonical_name": null,
+      "canonical_name": "Lynesse Hightower",
       "display_name_zh": "琳妮丝·海塔尔夫人",
-      "short_identity_zh": null,
-      "house": null,
+      "short_identity_zh": "霍伯特·海塔尔之妻",
+      "house": "Hightower",
       "tags": [
         "mentioned"
       ],
@@ -6544,6 +6778,175 @@
       },
       "identity_evidence_zh": "及琳妮丝海塔尔夫人",
       "source": "subtitle"
+    },
+    {
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [
+        {
+          "from": "S02E05",
+          "to": "S02E06",
+          "title_zh": "无主的巨龙",
+          "political_role_zh": "无人骑乘，栖于龙石岛",
+          "alive": true,
+          "safe_summary_zh": "青铜色的巨龙，人称“青铜之怒”，现存第二大；老国王杰赫里斯一世死后一直无人骑乘。",
+          "source_refs": [
+            "CH",
+            "E205"
+          ]
+        },
+        {
+          "from": "S02E07",
+          "to": null,
+          "title_zh": "巨龙",
+          "political_role_zh": "休的坐骑",
+          "alive": true,
+          "safe_summary_zh": "在“血腥播种”中被休驯服。",
+          "source_refs": [
+            "E207"
+          ]
+        }
+      ],
+      "character_id": "vermithor",
+      "canonical_name": "Vermithor",
+      "display_name_zh": "沃米索尔",
+      "short_identity_zh": "青铜之怒，现存第二大的龙",
+      "house": "dragon",
+      "tags": [
+        "dragon"
+      ]
+    },
+    {
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [
+        {
+          "from": "S02E05",
+          "to": "S02E06",
+          "title_zh": "无主的巨龙",
+          "political_role_zh": "无人骑乘，栖于龙石岛",
+          "alive": true,
+          "safe_summary_zh": "银色的母龙，曾是亚莉珊王后的坐骑，此后无人骑乘。",
+          "source_refs": [
+            "CH",
+            "E205"
+          ]
+        },
+        {
+          "from": "S02E07",
+          "to": null,
+          "title_zh": "巨龙",
+          "political_role_zh": "乌尔夫的坐骑",
+          "alive": true,
+          "safe_summary_zh": "在“血腥播种”中被乌尔夫驯服。",
+          "source_refs": [
+            "E207"
+          ]
+        }
+      ],
+      "character_id": "silverwing",
+      "canonical_name": "Silverwing",
+      "display_name_zh": "银翼",
+      "short_identity_zh": "银色母龙，曾属亚莉珊王后",
+      "house": "dragon",
+      "tags": [
+        "dragon"
+      ]
+    },
+    {
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [
+        {
+          "from": "S01E03",
+          "to": null,
+          "title_zh": "旧镇领主",
+          "political_role_zh": "海塔尔家族族长",
+          "alive": true,
+          "safe_summary_zh": "海塔尔家族的族长，奥托的兄长。",
+          "source_refs": [
+            "CH",
+            "S1"
+          ]
+        }
+      ],
+      "character_id": "mentioned_hobert_hightower",
+      "canonical_name": "Hobert Hightower",
+      "display_name_zh": "霍伯特·海塔尔",
+      "short_identity_zh": "旧镇领主、海塔尔家族族长，奥托的兄长",
+      "house": "Hightower",
+      "tags": [
+        "mentioned"
+      ],
+      "first_mentioned": {
+        "episode": "S01E05",
+        "t": 2213
+      },
+      "identity_evidence_zh": "海塔尔家族及其领主霍伯特海塔尔",
+      "source": "subtitle"
+    },
+    {
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [
+        {
+          "from": "S01E06",
+          "to": "S01E09",
+          "title_zh": "王子",
+          "political_role_zh": "雷妮拉的次子",
+          "alive": true,
+          "safe_summary_zh": "雷妮拉的次子，杰卡里斯的弟弟。",
+          "source_refs": [
+            "E106",
+            "CH"
+          ]
+        },
+        {
+          "from": "S01E10",
+          "to": null,
+          "title_zh": "已故",
+          "political_role_zh": null,
+          "alive": false,
+          "safe_summary_zh": "骑阿拉克斯出使途中，在破船湾上空被艾蒙德和瓦格哈尔追上，连人带龙被杀。",
+          "source_refs": [
+            "E110"
+          ]
+        }
+      ],
+      "character_id": "lucerys_velaryon",
+      "canonical_name": "Lucerys Velaryon",
+      "display_name_zh": "路斯里斯·瓦列利安",
+      "short_identity_zh": "雷妮拉的次子",
+      "house": "Velaryon",
+      "tags": [
+        "black"
+      ]
+    },
+    {
+      "aliases": [],
+      "actor_versions": [],
+      "state_timeline": [
+        {
+          "from": "S01E10",
+          "to": null,
+          "title_zh": "已死的幼龙",
+          "political_role_zh": null,
+          "alive": false,
+          "safe_summary_zh": "路斯里斯的坐骑。在破船湾上空攻击瓦格哈尔，随即被瓦格哈尔咬死。",
+          "source_refs": [
+            "E110",
+            "CH"
+          ]
+        }
+      ],
+      "character_id": "arrax",
+      "canonical_name": "Arrax",
+      "display_name_zh": "阿拉克斯",
+      "short_identity_zh": "珍珠白色的幼龙",
+      "house": "dragon",
+      "tags": [
+        "dragon"
+      ]
     }
   ],
   "relationships": [
@@ -7142,71 +7545,6 @@
       ]
     },
     {
-      "source": "daemon_targaryen",
-      "target": "caraxes",
-      "timeline": [
-        {
-          "from": "S01E01",
-          "to": null,
-          "relation_zh": "龙骑士",
-          "relation_en": "dragon-rider",
-          "summary_zh": "daemon_targaryen 与 caraxes 之间的龙骑士血誓。"
-        }
-      ]
-    },
-    {
-      "source": "rhaenyra_targaryen",
-      "target": "syrax",
-      "timeline": [
-        {
-          "from": "S01E01",
-          "to": null,
-          "relation_zh": "龙骑士",
-          "relation_en": "dragon-rider",
-          "summary_zh": "rhaenyra_targaryen 与 syrax 之间的龙骑士血誓。"
-        }
-      ]
-    },
-    {
-      "source": "rhaenys_targaryen",
-      "target": "meleys",
-      "timeline": [
-        {
-          "from": "S01E01",
-          "to": null,
-          "relation_zh": "龙骑士",
-          "relation_en": "dragon-rider",
-          "summary_zh": "rhaenys_targaryen 与 meleys 之间的龙骑士血誓。"
-        }
-      ]
-    },
-    {
-      "source": "corlys_velaryon",
-      "target": "seasmoke",
-      "timeline": [
-        {
-          "from": "S01E01",
-          "to": null,
-          "relation_zh": "龙骑士",
-          "relation_en": "dragon-rider",
-          "summary_zh": "原本是科利斯之子劳琳诺的龙，剧中没有直接登场太多——这里以瓦列利安家族关联呈现。"
-        }
-      ]
-    },
-    {
-      "source": "aemond_targaryen",
-      "target": "vhagar",
-      "timeline": [
-        {
-          "from": "S01E07",
-          "to": null,
-          "relation_zh": "龙骑士",
-          "relation_en": "dragon-rider",
-          "summary_zh": "S01E07 哈伦堡，艾蒙德在莱娜·瓦列利安死后大胆抢下空闲的瓦格哈尔。"
-        }
-      ]
-    },
-    {
       "source": "aegon_targaryen_ii",
       "target": "sunfyre",
       "timeline": [
@@ -7534,20 +7872,6 @@
       ]
     },
     {
-      "source": "baela_targaryen",
-      "target": "moondancer",
-      "timeline": [
-        {
-          "from": "S03E01",
-          "to": null,
-          "relation_zh": "龙骑士与坐骑",
-          "relation_en": "dragonrider-dragon",
-          "summary_zh": "月舞是贝妮拉的龙。",
-          "relation_kind": "ally"
-        }
-      ]
-    },
-    {
       "source": "rhaena_targaryen",
       "target": "sheepstealer",
       "timeline": [
@@ -7712,6 +8036,717 @@
           "relation_en": "green-triarchy-contact",
           "relation_kind": "ally",
           "summary_zh": "泰兰作为绿党代表被卷入三女儿王国舰队与喉道战局。"
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "caraxes",
+      "timeline": [
+        {
+          "from": "S01E01",
+          "to": null,
+          "relation_zh": "龙骑士",
+          "relation_en": "dragon-rider",
+          "summary_zh": "戴蒙骑乘凯拉克西斯。",
+          "source_refs": [
+            "CH",
+            "E101"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "rhaenyra_targaryen",
+      "target": "syrax",
+      "timeline": [
+        {
+          "from": "S01E01",
+          "to": null,
+          "relation_zh": "龙骑士",
+          "relation_en": "dragon-rider",
+          "summary_zh": "雷妮拉骑乘赛拉克丝。",
+          "source_refs": [
+            "CH",
+            "E101"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "laena_velaryon",
+      "target": "vhagar",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": "S01E06",
+          "relation_zh": "龙骑士",
+          "relation_en": "dragon-rider",
+          "summary_zh": "兰娜尔是瓦格哈尔的骑手，直到她在本集去世。",
+          "source_refs": [
+            "E106",
+            "S1"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "aemond_targaryen",
+      "target": "vhagar",
+      "timeline": [
+        {
+          "from": "S01E07",
+          "to": null,
+          "relation_zh": "龙骑士",
+          "relation_en": "dragon-rider",
+          "summary_zh": "兰娜尔葬礼当夜，艾蒙德驯服了无主的瓦格哈尔。",
+          "source_refs": [
+            "E107"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "rhaenys_targaryen",
+      "target": "meleys",
+      "timeline": [
+        {
+          "from": "S01E01",
+          "to": "S02E04",
+          "relation_zh": "龙骑士",
+          "relation_en": "dragon-rider",
+          "summary_zh": "雷妮丝骑乘“红女王”梅丽亚斯。",
+          "source_refs": [
+            "CH",
+            "E109",
+            "E204"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "laenor_velaryon",
+      "target": "seasmoke",
+      "timeline": [
+        {
+          "from": "S01E03",
+          "to": "S01E07",
+          "relation_zh": "龙骑士",
+          "relation_en": "dragon-rider",
+          "summary_zh": "兰尼诺骑乘海烟。",
+          "source_refs": [
+            "E103",
+            "E107"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "addam_of_hull",
+      "target": "seasmoke",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "龙骑士",
+          "relation_en": "dragon-rider",
+          "summary_zh": "海烟自己选中了亚当。",
+          "source_refs": [
+            "E206",
+            "E207"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "hugh_hammer",
+      "target": "vermithor",
+      "timeline": [
+        {
+          "from": "S02E07",
+          "to": null,
+          "relation_zh": "龙骑士",
+          "relation_en": "dragon-rider",
+          "summary_zh": "休在“血腥播种”中驯服沃米索尔。",
+          "source_refs": [
+            "E207"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "ulf_white",
+      "target": "silverwing",
+      "timeline": [
+        {
+          "from": "S02E07",
+          "to": null,
+          "relation_zh": "龙骑士",
+          "relation_en": "dragon-rider",
+          "summary_zh": "乌尔夫在“血腥播种”中驯服银翼。",
+          "source_refs": [
+            "E207"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "baela_targaryen",
+      "target": "moondancer",
+      "timeline": [
+        {
+          "from": "S02E02",
+          "to": null,
+          "relation_zh": "龙骑士",
+          "relation_en": "dragon-rider",
+          "summary_zh": "贝妮拉骑乘月舞。",
+          "source_refs": [
+            "CH",
+            "E202"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "vhagar",
+      "target": "meleys",
+      "timeline": [
+        {
+          "from": "S02E04",
+          "to": null,
+          "relation_zh": "杀死",
+          "relation_en": "killed",
+          "relation_kind": "enemy",
+          "summary_zh": "鸦栖堡一战，瓦格哈尔咬断了梅丽亚斯的脖颈。",
+          "source_refs": [
+            "E204"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_corlys_brother",
+      "target": "corlys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E03",
+          "to": null,
+          "relation_zh": "兄弟",
+          "relation_en": "brother-of",
+          "relation_kind": "blood",
+          "summary_zh": "魏蒙德是科利斯的弟弟。",
+          "source_refs": [
+            "E103",
+            "E108"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_corlys_brother",
+      "target": "laenor_velaryon",
+      "timeline": [
+        {
+          "from": "S01E03",
+          "to": null,
+          "relation_zh": "叔侄",
+          "relation_en": "uncle-of",
+          "relation_kind": "blood",
+          "summary_zh": "魏蒙德是兰尼诺的叔叔。",
+          "source_refs": [
+            "E103",
+            "E108"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_corlys_brother",
+      "target": "laena_velaryon",
+      "timeline": [
+        {
+          "from": "S01E03",
+          "to": null,
+          "relation_zh": "叔侄",
+          "relation_en": "uncle-of",
+          "relation_kind": "blood",
+          "summary_zh": "魏蒙德是兰娜尔的叔叔。",
+          "source_refs": [
+            "E103",
+            "E108"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "guest_corlys_brother",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": null,
+          "relation_zh": "处决",
+          "relation_en": "executed",
+          "relation_kind": "enemy",
+          "summary_zh": "魏蒙德当众称雷妮拉的儿子是私生子，戴蒙当场将他斩首。",
+          "source_refs": [
+            "E108"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "mentioned_jaehaerys_king",
+      "target": "viserys_targaryen",
+      "timeline": [
+        {
+          "from": "S01E01",
+          "to": null,
+          "relation_zh": "祖孙",
+          "relation_en": "grandfather-of",
+          "relation_kind": "blood",
+          "summary_zh": "杰赫里斯一世是韦赛里斯一世的祖父，大议会选定韦赛里斯一世继承他的王位。",
+          "source_refs": [
+            "S1",
+            "CH",
+            "E101"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "mentioned_jaehaerys_king",
+      "target": "daemon_targaryen",
+      "timeline": [
+        {
+          "from": "S01E01",
+          "to": null,
+          "relation_zh": "祖孙",
+          "relation_en": "grandfather-of",
+          "relation_kind": "blood",
+          "summary_zh": "杰赫里斯一世是戴蒙的祖父。",
+          "source_refs": [
+            "S1",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "mentioned_jaehaerys_king",
+      "target": "rhaenys_targaryen",
+      "timeline": [
+        {
+          "from": "S01E01",
+          "to": null,
+          "relation_zh": "祖孙",
+          "relation_en": "grandfather-of",
+          "relation_kind": "blood",
+          "summary_zh": "雷妮丝是杰赫里斯一世最年长的孙辈，却在大议会上落选。",
+          "source_refs": [
+            "S1",
+            "CH",
+            "E101"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "mentioned_lady_jeyne",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": null,
+          "relation_zh": "盟友",
+          "relation_en": "ally",
+          "relation_kind": "ally",
+          "summary_zh": "简妮夫人支持雷妮拉，条件是得到一条龙守卫谷地。",
+          "source_refs": [
+            "E203",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "mentioned_lady_jeyne",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": "S01E05",
+          "relation_zh": "打算向其呈请",
+          "relation_en": "petitioner",
+          "summary_zh": "戴蒙说要飞去鹰巢城，亲自向简妮夫人呈请符石城的继承。",
+          "source_refs": [
+            "subtitle"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "mentioned_hobert_hightower",
+      "target": "mentioned_lynesse_hightower",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": null,
+          "relation_zh": "夫妻",
+          "relation_en": "spouse",
+          "relation_kind": "marriage",
+          "summary_zh": "琳妮丝是霍伯特·海塔尔的妻子，两人在婚宴上被一同通报入场。",
+          "source_refs": [
+            "CH",
+            "subtitle"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_wedding_septon",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": "S01E05",
+          "relation_zh": "主持婚礼",
+          "relation_en": "officiant",
+          "summary_zh": "为雷妮拉与兰尼诺主持婚礼宣誓。",
+          "source_refs": [
+            "scene"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_wedding_septon",
+      "target": "laenor_velaryon",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": "S01E05",
+          "relation_zh": "主持婚礼",
+          "relation_en": "officiant",
+          "summary_zh": "为雷妮拉与兰尼诺主持婚礼宣誓。",
+          "source_refs": [
+            "scene"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_lannister_kin",
+      "target": "jason_lannister",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": "S01E05",
+          "relation_zh": "同族随行",
+          "relation_en": "kin",
+          "summary_zh": "随杰森一同出席婚宴的兰尼斯特家族成员。",
+          "source_refs": [
+            "scene"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_kingsguard_captain",
+      "target": "viserys_targaryen",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": "S01E05",
+          "relation_zh": "护卫",
+          "relation_en": "guards",
+          "summary_zh": "婚礼期间在韦赛里斯一世身边护卫的御林铁卫。",
+          "source_refs": [
+            "scene"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_warship_attendant",
+      "target": "viserys_targaryen",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": "S01E05",
+          "relation_zh": "侍从",
+          "relation_en": "attendant",
+          "summary_zh": "渡海途中在战船上服侍韦赛里斯一世。",
+          "source_refs": [
+            "scene"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_bedchamber_servant",
+      "target": "viserys_targaryen",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": "S01E05",
+          "relation_zh": "侍从",
+          "relation_en": "attendant",
+          "summary_zh": "在寝宫服侍韦赛里斯一世。",
+          "source_refs": [
+            "scene"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_velaryon_attendant",
+      "target": "corlys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": "S01E05",
+          "relation_zh": "侍从",
+          "relation_en": "attendant",
+          "summary_zh": "高潮城迎接王室一行的瓦列利安家族侍从。",
+          "source_refs": [
+            "scene"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_red_keep_messenger",
+      "target": "alicent_hightower",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": "S01E05",
+          "relation_zh": "传令",
+          "relation_en": "messenger",
+          "summary_zh": "替阿莉森传召克里斯顿。",
+          "source_refs": [
+            "scene"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_red_keep_messenger",
+      "target": "criston_cole",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": "S01E05",
+          "relation_zh": "传召",
+          "relation_en": "summons",
+          "summary_zh": "把克里斯顿带去见阿莉森。",
+          "source_refs": [
+            "scene"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_queen_house_nurse",
+      "target": "alicent_hightower",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": "S01E05",
+          "relation_zh": "侍奉",
+          "relation_en": "serves",
+          "summary_zh": "在王后宫中服侍阿莉森的乳母。",
+          "source_refs": [
+            "scene"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_queen_house_maid",
+      "target": "alicent_hightower",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": "S01E05",
+          "relation_zh": "侍奉",
+          "relation_en": "serves",
+          "summary_zh": "在王后宫中服侍阿莉森的侍女。",
+          "source_refs": [
+            "scene"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_queen_house_nurse",
+      "target": "guest_queen_house_baby",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": "S01E05",
+          "relation_zh": "照看",
+          "relation_en": "nurses",
+          "summary_zh": "乳母在王后宫中照看这个婴儿。",
+          "source_refs": [
+            "scene"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_wedding_guest_woman",
+      "target": "viserys_targaryen",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": "S01E05",
+          "relation_zh": "婚宴宾客",
+          "relation_en": "guest",
+          "summary_zh": "出席韦赛里斯一世为婚礼举办的欢迎宴。",
+          "source_refs": [
+            "scene"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "guest_wedding_guest_man",
+      "target": "viserys_targaryen",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": "S01E05",
+          "relation_zh": "婚宴宾客",
+          "relation_en": "guest",
+          "summary_zh": "出席韦赛里斯一世为婚礼举办的欢迎宴。",
+          "source_refs": [
+            "scene"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "rhaenyra_targaryen",
+      "target": "lucerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "母子",
+          "relation_en": "mother-of",
+          "summary_zh": "路斯里斯是雷妮拉的次子。",
+          "relation_kind": "blood",
+          "source_refs": [
+            "E106",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "jacaerys_velaryon",
+      "target": "lucerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "兄弟",
+          "relation_en": "brother-of",
+          "summary_zh": "杰卡里斯是路斯里斯的哥哥。",
+          "relation_kind": "blood",
+          "source_refs": [
+            "E106",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "lucerys_velaryon",
+      "target": "arrax",
+      "timeline": [
+        {
+          "from": "S01E10",
+          "to": "S01E10",
+          "relation_zh": "龙骑士",
+          "relation_en": "dragon-rider",
+          "summary_zh": "路斯里斯骑乘阿拉克斯。",
+          "source_refs": [
+            "E110",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "aemond_targaryen",
+      "target": "lucerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E10",
+          "to": null,
+          "relation_zh": "杀死",
+          "relation_en": "killed",
+          "summary_zh": "艾蒙德骑瓦格哈尔追击，路斯里斯和阿拉克斯在破船湾上空丧命。",
+          "relation_kind": "enemy",
+          "source_refs": [
+            "E110"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "vhagar",
+      "target": "arrax",
+      "timeline": [
+        {
+          "from": "S01E10",
+          "to": null,
+          "relation_zh": "杀死",
+          "relation_en": "killed",
+          "summary_zh": "阿拉克斯攻击瓦格哈尔后被它咬死。",
+          "relation_kind": "enemy",
+          "source_refs": [
+            "E110"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "mentioned_hobert_hightower",
+      "target": "otto_hightower",
+      "timeline": [
+        {
+          "from": "S01E03",
+          "to": null,
+          "relation_zh": "兄弟",
+          "relation_en": "brother-of",
+          "summary_zh": "霍伯特是奥托的兄长。",
+          "relation_kind": "blood",
+          "source_refs": [
+            "CH",
+            "S1"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "mentioned_hobert_hightower",
+      "target": "alicent_hightower",
+      "timeline": [
+        {
+          "from": "S01E03",
+          "to": null,
+          "relation_zh": "叔侄",
+          "relation_en": "uncle-of",
+          "summary_zh": "霍伯特是阿莉森的伯父。",
+          "relation_kind": "blood",
+          "source_refs": [
+            "E105",
+            "CH"
+          ]
         }
       ]
     }

@@ -149,10 +149,18 @@ function lookupRelationships(db, characterId, cursor, cursorTime) {
     const direction = rel.source === characterId ? 'outgoing' : 'incoming';
     const active = currentEntry(rel.timeline, cursor, cursorTime);
     if (!active) continue;
+    // currentEntry falls back to the latest past entry when none covers the cursor. For a
+    // relation with an explicit end (a rider who died, a one-episode errand) that entry is
+    // history, and must not read as the present state. A timeline with a later phase still to
+    // come is not ended: the earlier phase holds until the next one starts.
+    const hasLaterPhase = (rel.timeline || []).some(e => e !== active && e.from && active.from && e.from > active.from);
+    const ended = !!cursor && active.to != null && active.to < cursor && !hasLaterPhase;
+    const label = active.relation_zh || active.relation_en;
     const candidate = {
       with: otherId,
       direction,
-      relation: active.relation_zh || active.relation_en,
+      relation: ended && label ? `${label}（已结束）` : label,
+      ended,
       relation_kind: active.relation_kind || null,
       intensity_delta: typeof active.intensity_delta === 'number' ? active.intensity_delta : null,
       summary: active.summary_zh || null,

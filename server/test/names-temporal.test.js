@@ -159,3 +159,19 @@ test('query matching goes through the index and respects the cursor', () => {
   // nothing in the index: the spelling heuristics still run
   assert.deepEqual(matchQueryCharacters('雷尼拉呢', d, { episode: 'S01E05', cursorTime: 10 }).map(x => x.characterId), ['rhaenyra']);
 });
+
+test('a relation with an end and no later phase reads as past, not as the present', () => {
+  const db = {
+    characters: [{ character_id: 'rider_a' }, { character_id: 'rider_b' }, { character_id: 'dragon' }],
+    relationships: [
+      { source: 'rider_a', target: 'dragon', timeline: [{ from: 'S01E06', to: 'S01E06', relation_zh: '龙骑士' }] },
+      { source: 'rider_b', target: 'dragon', timeline: [{ from: 'S01E07', to: null, relation_zh: '龙骑士' }] },
+    ],
+  };
+  const at = (ep) => Object.fromEntries(require('../lib/characters').lookupRelationships(db, 'dragon', ep).map(r => [r.with, r]));
+  assert.strictEqual(at('S01E06').rider_a.relation, '龙骑士');
+  assert.strictEqual(at('S01E06').rider_b, undefined);
+  assert.strictEqual(at('S01E07').rider_a.relation, '龙骑士（已结束）');
+  assert.strictEqual(at('S01E07').rider_a.ended, true);
+  assert.strictEqual(at('S01E07').rider_b.relation, '龙骑士');
+});
