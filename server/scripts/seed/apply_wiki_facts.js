@@ -30,6 +30,19 @@ function main() {
   for (const id of gone) byId.delete(id);
   db.relationships = db.relationships.filter(r => !gone.has(r.source) && !gone.has(r.target));
 
+  // Undo what an earlier run appended or closed, everywhere: a fact removed from the file must
+  // not leave its traces in the DB.
+  const reset = (timeline) => {
+    const kept = (timeline || []).filter(e => !e.appended && !e.extended);
+    for (const e of kept) {
+      if (e.closed_by_append || e.closed_by_extend) { e.to = null; delete e.closed_by_append; delete e.closed_by_extend; }
+      if (e.ended_by_patch) { e.to = null; delete e.end_reason; delete e.ended_by_patch; delete e.end_refs; }
+    }
+    return kept;
+  };
+  for (const c of db.characters) if (c.state_timeline) c.state_timeline = reset(c.state_timeline);
+  for (const r of db.relationships) r.timeline = reset(r.timeline);
+
   let added = 0;
   for (const c of facts.add_characters || []) {
     if (byId.has(c.character_id)) continue;
@@ -89,7 +102,10 @@ function main() {
   const prevEpisode = (ep) => {
     const m = /^S(\d\d)E(\d\d)$/.exec(ep); if (!m) return ep;
     const e = +m[2] - 1;
-    return e >= 1 ? `S${m[1]}E${String(e).padStart(2, '0')}` : ep;
+    if (e >= 1) return `S${m[1]}E${String(e).padStart(2, '0')}`;
+    const lastOf = { '01': 10, '02': 8 }; // episodes per aired season
+    const prevSeason = String(+m[1] - 1).padStart(2, '0');
+    return lastOf[prevSeason] ? `S${prevSeason}E${String(lastOf[prevSeason]).padStart(2, '0')}` : ep;
   };
   // Re-running first undoes the previous append: drop the appended entry, reopen what it closed.
   const appendTo = (timeline, entry, where) => {
@@ -99,6 +115,24 @@ function main() {
     if (open) { open.to = prevEpisode(entry.from); open.closed_by_append = true; }
     timeline.push({ ...clean(entry, where), appended: true });
   };
+  // extend_states: periods researched for the stretch the hand-written timeline does not cover.
+  // They go after the existing entries (closing an open one) and stop before any kept later ones.
+  for (const [id, entries] of Object.entries(facts.extend_states || {})) {
+    const ch = byId.get(id);
+    if (!ch) { errors.push(`extend_states: unknown character ${id}`); continue; }
+    const tl = (ch.state_timeline || []).filter(e => !e.extended);
+    for (const e of tl) if (e.closed_by_extend) { e.to = null; delete e.closed_by_extend; }
+    const mine = [...entries].sort((a, b) => String(a.from).localeCompare(String(b.from))).map((e, i) => ({ ...clean(e, `extend_states.${id}[${i}]`), extended: true }));
+    if (!mine.length) { ch.state_timeline = tl; continue; }
+    const firstFrom = mine[0].from;
+    const open = tl.filter(e => e.to == null && e.from < firstFrom).sort((a, b) => String(a.from).localeCompare(String(b.from))).pop();
+    if (open) { open.to = prevEpisode(firstFrom); open.closed_by_extend = true; }
+    const later = tl.filter(e => e.from > mine[mine.length - 1].from).sort((a, b) => String(a.from).localeCompare(String(b.from)))[0];
+    if (later && mine[mine.length - 1].to == null) mine[mine.length - 1].to = prevEpisode(later.from);
+    ch.state_timeline = [...tl, ...mine];
+  }
+
+  // a single later state (usually a death) goes on after the researched periods
   for (const [id, entry] of Object.entries(facts.append_states || {})) {
     const ch = byId.get(id);
     if (!ch) { errors.push(`append_states: unknown character ${id}`); continue; }
@@ -117,6 +151,15 @@ function main() {
     checkSrc(`patch_relationship_start ${p.source}>${p.target}`, p.src);
     const first = [...rel.timeline].sort((a, b) => String(a.from).localeCompare(String(b.from)))[0];
     if (first.from > p.from) { first.from = p.from; first.start_refs = p.src; }
+  }
+
+  // a recorded relationship that the show ends (a death, a break): close its open phase
+  for (const p of facts.patch_relationship_end || []) {
+    const rel = findPair(p.source, p.target);
+    if (!rel) { errors.push(`patch_relationship_end: no relationship ${p.source}>${p.target}`); continue; }
+    checkSrc(`patch_relationship_end ${p.source}>${p.target}`, p.src);
+    const open = rel.timeline.filter(e => e.to == null || e.ended_by_patch).pop();
+    if (open) { open.to = p.to; open.end_reason = p.end_reason; open.ended_by_patch = true; open.end_refs = p.src; }
   }
 
   characterTime.normalizeDb(db, scenesByEpisode);

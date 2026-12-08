@@ -26,7 +26,9 @@
     "E206": "https://en.wikipedia.org/wiki/Smallfolk",
     "E207": "https://en.wikipedia.org/wiki/The_Red_Sowing",
     "E208": "https://en.wikipedia.org/wiki/The_Queen_Who_Ever_Was",
-    "E102": "https://en.wikipedia.org/wiki/The_Rogue_Prince_(House_of_the_Dragon)"
+    "E102": "https://en.wikipedia.org/wiki/The_Rogue_Prince_(House_of_the_Dragon)",
+    "E201": "https://en.wikipedia.org/wiki/A_Son_for_a_Son",
+    "E104": "https://en.wikipedia.org/wiki/King_of_the_Narrow_Sea"
   },
   "add_characters": [
     {
@@ -67,6 +69,334 @@
       "house": "dragon",
       "tags": [
         "dragon"
+      ]
+    },
+    {
+      "character_id": "daeron_targaryen",
+      "canonical_name": "Daeron Targaryen",
+      "display_name_zh": "戴伦·坦格利安",
+      "short_identity_zh": "韦赛里斯一世与阿莉森的幼子，自幼寄养在旧镇，巨龙特赛里恩的骑手",
+      "house": "Targaryen",
+      "tags": [
+        "green"
+      ]
+    },
+    {
+      "character_id": "jaehaerys_targaryen_prince",
+      "canonical_name": "Jaehaerys Targaryen (son of Aegon II)",
+      "display_name_zh": "杰赫里斯·坦格利安王子",
+      "short_identity_zh": "伊耿二世与海拉娜之子，王位继承人",
+      "house": "Targaryen",
+      "tags": [
+        "green"
+      ]
+    },
+    {
+      "character_id": "jaehaera_targaryen",
+      "canonical_name": "Jaehaera Targaryen",
+      "display_name_zh": "杰赫妮拉·坦格利安",
+      "short_identity_zh": "伊耿二世与海拉娜之女，杰赫里斯王子的双胞胎姐妹",
+      "house": "Targaryen",
+      "tags": [
+        "green"
+      ]
+    },
+    {
+      "character_id": "tessarion",
+      "canonical_name": "Tessarion",
+      "display_name_zh": "特赛里恩",
+      "short_identity_zh": "戴伦王子的年轻巨龙",
+      "house": "dragon",
+      "tags": [
+        "dragon"
+      ]
+    },
+    {
+      "character_id": "harrold_westerling",
+      "canonical_name": "Harrold Westerling",
+      "display_name_zh": "哈罗德·维斯特林",
+      "short_identity_zh": "韦赛里斯一世时期的御林铁卫队长",
+      "house": "Westerling",
+      "tags": []
+    },
+    {
+      "character_id": "arryk_cargyll",
+      "canonical_name": "Arryk Cargyll",
+      "display_name_zh": "亚历克·卡盖尔",
+      "short_identity_zh": "御林铁卫，伊利克的孪生兄弟",
+      "house": "Cargyll",
+      "tags": [
+        "green"
+      ]
+    },
+    {
+      "character_id": "erryk_cargyll",
+      "canonical_name": "Erryk Cargyll",
+      "display_name_zh": "伊利克·卡盖尔",
+      "short_identity_zh": "御林铁卫，后投奔雷妮拉成为女王铁卫，亚历克的孪生兄弟",
+      "house": "Cargyll",
+      "tags": []
+    },
+    {
+      "character_id": "lyman_beesbury",
+      "canonical_name": "Lyman Beesbury",
+      "display_name_zh": "林曼·毕斯柏里",
+      "short_identity_zh": "蜂巢城伯爵，韦赛里斯一世的财政大臣",
+      "house": "Beesbury",
+      "tags": []
+    },
+    {
+      "character_id": "borros_baratheon",
+      "canonical_name": "Borros Baratheon",
+      "display_name_zh": "博洛斯·拜拉席恩",
+      "short_identity_zh": "风息堡公爵，拜拉席恩家族族长",
+      "house": "Baratheon",
+      "tags": [
+        "green"
+      ]
+    },
+    {
+      "character_id": "jasper_wylde",
+      "canonical_name": "Jasper Wylde",
+      "display_name_zh": "贾斯皮·威尔德",
+      "short_identity_zh": "人称“铁棒”，雨屋城伯爵，法务大臣",
+      "house": "Wylde",
+      "tags": [
+        "green"
+      ]
+    },
+    {
+      "character_id": "blood",
+      "canonical_name": "Blood",
+      "display_name_zh": "鲜血",
+      "short_identity_zh": "都城守备队士兵，受雇潜入红堡的刺客",
+      "house": null,
+      "tags": []
+    },
+    {
+      "character_id": "cheese",
+      "canonical_name": "Cheese",
+      "display_name_zh": "乳酪",
+      "short_identity_zh": "在红堡工作的捕鼠人，受雇潜入红堡的刺客",
+      "house": null,
+      "tags": []
+    },
+    {
+      "character_id": "humfrey_lefford",
+      "canonical_name": "Humfrey Lefford",
+      "display_name_zh": "亨佛利·莱佛德",
+      "short_identity_zh": "金牙城伯爵，兰尼斯特家族的封臣",
+      "house": "Lefford",
+      "tags": [
+        "green"
+      ]
+    },
+    {
+      "character_id": "rickard_thorne",
+      "canonical_name": "Rickard Thorne",
+      "display_name_zh": "瑞卡德·索恩",
+      "short_identity_zh": "伊耿二世的御林铁卫，阿莉森的贴身护卫",
+      "house": "Thorne",
+      "tags": [
+        "green"
+      ]
+    },
+    {
+      "character_id": "talya",
+      "canonical_name": "Talya",
+      "display_name_zh": "塔利亚",
+      "short_identity_zh": "阿莉森的侍女，实为米莎莉娅安插的眼线",
+      "house": null,
+      "tags": []
+    },
+    {
+      "character_id": "dyana",
+      "canonical_name": "Dyana",
+      "display_name_zh": "戴安娜",
+      "short_identity_zh": "伊耿与海拉娜身边的女仆",
+      "house": null,
+      "tags": []
+    },
+    {
+      "character_id": "sylvi",
+      "canonical_name": "Sylvi",
+      "display_name_zh": "西尔维亚",
+      "short_identity_zh": "君临丝绸街的妓院老鸨，艾蒙德常去找她",
+      "house": null,
+      "tags": []
+    },
+    {
+      "character_id": "joffrey_velaryon",
+      "canonical_name": "Joffrey Velaryon",
+      "display_name_zh": "乔佛里·瓦列利安",
+      "short_identity_zh": "雷妮拉的第三子，名义上是兰尼诺之子",
+      "house": "Velaryon",
+      "tags": [
+        "black"
+      ]
+    },
+    {
+      "character_id": "aegon_targaryen_the_younger",
+      "canonical_name": "Aegon \"the Younger\" Targaryen",
+      "display_name_zh": "少年伊耿·坦格利安",
+      "short_identity_zh": "雷妮拉与戴蒙的长子",
+      "house": "Targaryen",
+      "tags": [
+        "black"
+      ]
+    },
+    {
+      "character_id": "viserys_targaryen_the_younger",
+      "canonical_name": "Viserys Targaryen (son of Rhaenyra)",
+      "display_name_zh": "小韦赛里斯·坦格利安",
+      "short_identity_zh": "雷妮拉与戴蒙的次子",
+      "house": "Targaryen",
+      "tags": [
+        "black"
+      ]
+    },
+    {
+      "character_id": "steffon_darklyn",
+      "canonical_name": "Steffon Darklyn",
+      "display_name_zh": "史蒂芬·达克林",
+      "short_identity_zh": "雷妮拉的女王铁卫队长",
+      "house": "Darklyn",
+      "tags": [
+        "black"
+      ]
+    },
+    {
+      "character_id": "lorent_marbrand",
+      "canonical_name": "Lorent Marbrand",
+      "display_name_zh": "洛伦特·马尔布兰",
+      "short_identity_zh": "雷妮拉的女王铁卫",
+      "house": "Marbrand",
+      "tags": [
+        "black"
+      ]
+    },
+    {
+      "character_id": "simon_strong",
+      "canonical_name": "Simon Strong",
+      "display_name_zh": "西蒙·斯壮",
+      "short_identity_zh": "赫伦堡代理城主，拉里斯的叔祖",
+      "house": "Strong",
+      "tags": [
+        "black"
+      ]
+    },
+    {
+      "character_id": "cregan_stark",
+      "canonical_name": "Cregan Stark",
+      "display_name_zh": "克雷根·史塔克",
+      "short_identity_zh": "临冬城公爵，北境守护",
+      "house": "Stark",
+      "tags": [
+        "black"
+      ]
+    },
+    {
+      "character_id": "bartimos_celtigar",
+      "canonical_name": "Bartimos Celtigar",
+      "display_name_zh": "巴蒂莫斯·赛提加",
+      "short_identity_zh": "蟹岛伯爵，黑党议会成员",
+      "house": "Celtigar",
+      "tags": [
+        "black"
+      ]
+    },
+    {
+      "character_id": "gerardys",
+      "canonical_name": "Gerardys",
+      "display_name_zh": "格拉底斯",
+      "short_identity_zh": "龙石岛学士，雷妮拉的顾问",
+      "house": null,
+      "tags": [
+        "black"
+      ]
+    },
+    {
+      "character_id": "qarl_correy",
+      "canonical_name": "Qarl Correy",
+      "display_name_zh": "夸尔·科里",
+      "short_identity_zh": "瓦列利安家族的骑士，兰尼诺的情人",
+      "house": "Correy",
+      "tags": [
+        "black"
+      ]
+    },
+    {
+      "character_id": "alfred_broome",
+      "canonical_name": "Alfred Broome",
+      "display_name_zh": "阿尔弗雷德·布鲁姆",
+      "short_identity_zh": "龙石岛骑士，黑党议会成员",
+      "house": "Broome",
+      "tags": [
+        "black"
+      ]
+    },
+    {
+      "character_id": "elinda_massey",
+      "canonical_name": "Elinda Massey",
+      "display_name_zh": "艾琳达·马赛",
+      "short_identity_zh": "雷妮拉的侍女",
+      "house": "Massey",
+      "tags": [
+        "black"
+      ]
+    },
+    {
+      "character_id": "willem_blackwood",
+      "canonical_name": "Willem Blackwood",
+      "display_name_zh": "威廉·布莱伍德",
+      "short_identity_zh": "布莱伍德家族的骑士，支持雷妮拉的河间地贵族",
+      "house": "Blackwood",
+      "tags": [
+        "black"
+      ]
+    },
+    {
+      "character_id": "grover_tully",
+      "canonical_name": "Grover Tully",
+      "display_name_zh": "格罗佛·徒利",
+      "short_identity_zh": "年迈的奔流城公爵，奥斯卡的祖父",
+      "house": "Tully",
+      "tags": []
+    },
+    {
+      "character_id": "kat",
+      "canonical_name": "Kat",
+      "display_name_zh": "凯特",
+      "short_identity_zh": "君临平民，铁匠休的妻子",
+      "house": null,
+      "tags": []
+    },
+    {
+      "character_id": "reggio_haratis",
+      "canonical_name": "Reggio Haratis",
+      "display_name_zh": "雷吉奥·哈拉蒂斯",
+      "short_identity_zh": "自由贸易城邦潘托斯的亲王",
+      "house": null,
+      "tags": []
+    },
+    {
+      "character_id": "forrest_frey",
+      "canonical_name": "Forrest Frey",
+      "display_name_zh": "佛利斯特·佛雷",
+      "short_identity_zh": "孪河城领主",
+      "house": "Frey",
+      "tags": [
+        "black"
+      ]
+    },
+    {
+      "character_id": "sabitha_frey",
+      "canonical_name": "Sabitha Frey",
+      "display_name_zh": "沙比瑟·佛雷",
+      "short_identity_zh": "孪河城领主佛利斯特之妻",
+      "house": "Frey",
+      "tags": [
+        "black"
       ]
     }
   ],
@@ -996,13 +1326,14 @@
       "target": "lucerys_velaryon",
       "timeline": [
         {
-          "from": "S01E10",
+          "from": "S01E07",
           "to": null,
           "relation_zh": "杀死",
           "relation_en": "killed",
           "summary_zh": "{aemond_targaryen}骑瓦格哈尔追击，{lucerys_velaryon}和阿拉克斯在破船湾上空丧命。",
           "src": [
-            "E110"
+            "E110",
+            "E107"
           ],
           "relation_kind": "enemy"
         }
@@ -1374,14 +1705,15 @@
       "target": "otto_hightower",
       "timeline": [
         {
-          "from": "S03E01",
+          "from": "S01E01",
           "to": null,
           "relation_zh": "父子",
           "relation_en": "father-son",
           "relation_kind": "blood",
           "summary_zh": "{gwayne_hightower}是{otto_hightower}的儿子。",
           "src": [
-            "CH"
+            "CH",
+            "E101"
           ]
         }
       ]
@@ -1391,14 +1723,16 @@
       "target": "alicent_hightower",
       "timeline": [
         {
-          "from": "S03E01",
+          "from": "S02E03",
           "to": null,
           "relation_zh": "兄妹",
           "relation_en": "siblings",
           "relation_kind": "blood",
           "summary_zh": "{gwayne_hightower}是{alicent_hightower}的兄弟。",
           "src": [
-            "CH"
+            "CH",
+            "E203",
+            "E206"
           ]
         }
       ]
@@ -1434,6 +1768,3463 @@
           "src": [
             "CH"
           ]
+        }
+      ]
+    },
+    {
+      "source": "gwayne_hightower",
+      "target": "guest_alicent_uncle",
+      "timeline": [
+        {
+          "from": "S01E03",
+          "to": null,
+          "relation_zh": "叔侄",
+          "relation_en": "uncle-nephew",
+          "summary_zh": "霍伯特是奥托的兄长，格韦恩是他的侄子。",
+          "src": [
+            "CH",
+            "E103"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "mentioned_lynesse_hightower",
+      "target": "alicent_hightower",
+      "timeline": [
+        {
+          "from": "S01E03",
+          "to": null,
+          "relation_zh": "婶侄",
+          "relation_en": "aunt-niece (by marriage)",
+          "summary_zh": "琳妮丝是阿莉森伯父霍伯特的妻子，在命名日庆典上与她同席交际。",
+          "src": [
+            "CH",
+            "E103"
+          ],
+          "relation_kind": "marriage"
+        }
+      ]
+    },
+    {
+      "source": "otto_hightower",
+      "target": "aegon_targaryen_ii",
+      "timeline": [
+        {
+          "from": "S01E03",
+          "to": "S01E08",
+          "relation_zh": "外祖孙",
+          "relation_en": "grandfather-grandson",
+          "summary_zh": "伊耿是奥托的长外孙，奥托一心要让他取代雷妮拉成为继承人。",
+          "src": [
+            "E103",
+            "CH"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S01E09",
+          "to": "S02E02",
+          "relation_zh": "外祖孙 / 首相与国王",
+          "relation_en": "grandfather-grandson; Hand and king",
+          "summary_zh": "奥托一手把伊耿推上王位并担任他的首相，却越来越管不住这个外孙。",
+          "src": [
+            "E109",
+            "E201",
+            "E202"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E03",
+          "to": null,
+          "relation_zh": "外祖孙决裂",
+          "relation_en": "grandfather-grandson, estranged",
+          "summary_zh": "奥托怒斥伊耿滥杀无辜，伊耿当场罢免了他。",
+          "src": [
+            "E202"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "otto_hightower",
+      "target": "aemond_targaryen",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "外祖孙",
+          "relation_en": "grandfather-grandson",
+          "summary_zh": "艾蒙德是奥托的外孙。",
+          "src": [
+            "CH",
+            "E206"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "otto_hightower",
+      "target": "helaena_targaryen",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "外祖孙",
+          "relation_en": "grandfather-granddaughter",
+          "summary_zh": "海拉娜是奥托的外孙女。",
+          "src": [
+            "CH",
+            "E106"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "otto_hightower",
+      "target": "daeron_targaryen",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "外祖孙",
+          "relation_en": "grandfather-grandson",
+          "summary_zh": "戴伦是奥托最小的外孙，寄养在旧镇。",
+          "src": [
+            "CH",
+            "E206"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "otto_hightower",
+      "target": "jaehaerys_targaryen_prince",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": "S02E01",
+          "relation_zh": "曾外祖孙",
+          "relation_en": "great-grandfather",
+          "summary_zh": "杰赫里斯是奥托的曾外孙。",
+          "src": [
+            "CH",
+            "E201"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "gwayne_hightower",
+      "target": "daeron_targaryen",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "舅甥",
+          "relation_en": "uncle-nephew",
+          "summary_zh": "格韦恩了解在旧镇长大的戴伦，向阿莉森夸他坚毅、聪明、善良。",
+          "src": [
+            "E206"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "gwayne_hightower",
+      "target": "aegon_targaryen_ii",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": null,
+          "relation_zh": "舅甥",
+          "relation_en": "uncle-nephew",
+          "summary_zh": "格韦恩是伊耿的舅舅，为他的王位出征。",
+          "src": [
+            "E203",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "gwayne_hightower",
+      "target": "aemond_targaryen",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": null,
+          "relation_zh": "舅甥",
+          "relation_en": "uncle-nephew",
+          "summary_zh": "格韦恩是艾蒙德的舅舅。",
+          "src": [
+            "E203",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "gwayne_hightower",
+      "target": "helaena_targaryen",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": null,
+          "relation_zh": "舅甥",
+          "relation_en": "uncle-niece",
+          "summary_zh": "格韦恩是海拉娜的舅舅。",
+          "src": [
+            "E203",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "daeron_targaryen",
+      "target": "alicent_hightower",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "母子",
+          "relation_en": "mother-son",
+          "summary_zh": "戴伦是阿莉森的幼子，母子多年未见，阿莉森只能向格韦恩打听他的近况。",
+          "src": [
+            "E206",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "daeron_targaryen",
+      "target": "viserys_targaryen",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "父子",
+          "relation_en": "father-son",
+          "summary_zh": "戴伦是韦赛里斯与阿莉森最小的孩子。",
+          "src": [
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "daeron_targaryen",
+      "target": "aegon_targaryen_ii",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "兄弟",
+          "relation_en": "siblings",
+          "summary_zh": "戴伦是伊耿最小的弟弟。",
+          "src": [
+            "CH",
+            "E206"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "daeron_targaryen",
+      "target": "aemond_targaryen",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "兄弟",
+          "relation_en": "siblings",
+          "summary_zh": "戴伦是艾蒙德的弟弟，格韦恩说他不像两个哥哥，心地善良。",
+          "src": [
+            "E206"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "daeron_targaryen",
+      "target": "helaena_targaryen",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "姐弟",
+          "relation_en": "siblings",
+          "summary_zh": "戴伦是海拉娜的弟弟。",
+          "src": [
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "daeron_targaryen",
+      "target": "tessarion",
+      "timeline": [
+        {
+          "from": "S02E07",
+          "to": null,
+          "relation_zh": "龙骑士",
+          "relation_en": "dragonrider",
+          "summary_zh": "特赛里恩是戴伦的龙，已长到可以随军出战。",
+          "src": [
+            "E207",
+            "E208"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "aegon_targaryen_ii",
+      "target": "jaehaerys_targaryen_prince",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": "S02E01",
+          "relation_zh": "父子",
+          "relation_en": "father-son",
+          "summary_zh": "杰赫里斯是伊耿的长子与继承人，伊耿带他上御前会议见习。",
+          "src": [
+            "E201"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "aegon_targaryen_ii",
+      "target": "jaehaera_targaryen",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": null,
+          "relation_zh": "父女",
+          "relation_en": "father-daughter",
+          "summary_zh": "杰赫妮拉是伊耿与海拉娜的女儿。",
+          "src": [
+            "E201",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "helaena_targaryen",
+      "target": "jaehaerys_targaryen_prince",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": "S02E01",
+          "relation_zh": "母子",
+          "relation_en": "mother-son",
+          "summary_zh": "刺客逼海拉娜指认哪个孩子是男孩，她指向了杰赫里斯的床。",
+          "src": [
+            "E201"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "helaena_targaryen",
+      "target": "jaehaera_targaryen",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": null,
+          "relation_zh": "母女",
+          "relation_en": "mother-daughter",
+          "summary_zh": "海拉娜抱着杰赫妮拉逃出寝宫。",
+          "src": [
+            "E201"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "jaehaerys_targaryen_prince",
+      "target": "jaehaera_targaryen",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": "S02E01",
+          "relation_zh": "双胞胎",
+          "relation_en": "twins",
+          "summary_zh": "两人是长得一模一样的龙凤胎。",
+          "src": [
+            "E201",
+            "CH"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "alicent_hightower",
+      "target": "jaehaerys_targaryen_prince",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": "S02E01",
+          "relation_zh": "祖孙",
+          "relation_en": "grandmother-grandson",
+          "summary_zh": "杰赫里斯是阿莉森的孙子。",
+          "src": [
+            "E201",
+            "CH"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "alicent_hightower",
+      "target": "jaehaera_targaryen",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": null,
+          "relation_zh": "祖孙",
+          "relation_en": "grandmother-granddaughter",
+          "summary_zh": "杰赫妮拉是阿莉森的孙女。",
+          "src": [
+            "E201",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "jaehaerys_targaryen_prince",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": null,
+          "relation_zh": "买凶杀害",
+          "relation_en": "ordered killing",
+          "summary_zh": "戴蒙为路斯里斯复仇雇人潜入红堡，原定目标是艾蒙德，刺客找不到人便杀了杰赫里斯。",
+          "src": [
+            "E201",
+            "E202"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "blood",
+      "target": "jaehaerys_targaryen_prince",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": null,
+          "relation_zh": "杀害",
+          "relation_en": "killed",
+          "summary_zh": "与乳酪一同杀死年幼的王子并割下头颅。",
+          "src": [
+            "E201"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "cheese",
+      "target": "jaehaerys_targaryen_prince",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": null,
+          "relation_zh": "杀害",
+          "relation_en": "killed",
+          "summary_zh": "持刀挟持海拉娜，与鲜血一同杀死年幼的王子。",
+          "src": [
+            "E201"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "blood",
+      "target": "cheese",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": "S02E02",
+          "relation_zh": "同伙",
+          "relation_en": "accomplices",
+          "summary_zh": "鲜血把熟悉红堡的捕鼠人乳酪介绍给戴蒙，两人一同潜入行刺。",
+          "src": [
+            "E201"
+          ],
+          "relation_kind": "ally",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "blood",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": "S02E02",
+          "relation_zh": "雇主与刺客",
+          "relation_en": "hired assassin",
+          "summary_zh": "戴蒙潜回君临，出钱雇这名仍念旧主的守备队士兵去杀艾蒙德。",
+          "src": [
+            "E201"
+          ],
+          "relation_kind": "secret",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "cheese",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": "S02E02",
+          "relation_zh": "雇主与刺客",
+          "relation_en": "hired assassin",
+          "summary_zh": "戴蒙出钱雇这名负债的捕鼠人带路行刺。",
+          "src": [
+            "E201"
+          ],
+          "relation_kind": "secret",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "aegon_targaryen_ii",
+      "target": "blood",
+      "timeline": [
+        {
+          "from": "S02E02",
+          "to": null,
+          "relation_zh": "亲手打死",
+          "relation_en": "killed",
+          "summary_zh": "鲜血招供后，伊耿闯进牢房用钉头锤把他打死。",
+          "src": [
+            "E202"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "aegon_targaryen_ii",
+      "target": "cheese",
+      "timeline": [
+        {
+          "from": "S02E02",
+          "to": null,
+          "relation_zh": "下令吊死",
+          "relation_en": "executed",
+          "summary_zh": "伊耿查不出同伙，下令吊死所有捕鼠人，乳酪也在其中。",
+          "src": [
+            "E202"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "larys_strong",
+      "target": "blood",
+      "timeline": [
+        {
+          "from": "S02E02",
+          "to": "S02E02",
+          "relation_zh": "审讯",
+          "relation_en": "interrogated",
+          "summary_zh": "拉里斯抓获带着头颅出逃的鲜血，稍加威胁便问出幕后主使。",
+          "src": [
+            "E202",
+            "CH"
+          ],
+          "relation_kind": "enemy",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "otto_hightower",
+      "target": "viserys_targaryen",
+      "timeline": [
+        {
+          "from": "S01E07",
+          "to": "S01E08",
+          "relation_zh": "首相与国王",
+          "relation_en": "Hand and king",
+          "summary_zh": "奥托复任国王之手，在国王病重时代为处理朝政。",
+          "src": [
+            "E107",
+            "E108"
+          ],
+          "relation_kind": "service",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "otto_hightower",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S01E04",
+          "to": null,
+          "relation_zh": "政治死敌",
+          "relation_en": "political-rival",
+          "summary_zh": "雷妮拉以罢免奥托为条件才答应婚事；奥托则认定她一旦即位，自己的外孙们必无活路。",
+          "src": [
+            "E104",
+            "E105"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "otto_hightower",
+      "target": "criston_cole",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": "S02E01",
+          "relation_zh": "夺位同谋",
+          "relation_en": "political-ally",
+          "summary_zh": "两人同在拥立伊耿的阵营，科尔为伊耿加冕。",
+          "src": [
+            "E109"
+          ],
+          "relation_kind": "ally",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E02",
+          "to": null,
+          "relation_zh": "被其取代",
+          "relation_en": "political-rival",
+          "summary_zh": "奥托痛斥科尔擅派刺客，伊耿却罢免奥托，让科尔接任首相。",
+          "src": [
+            "E202",
+            "CH"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "larys_strong",
+      "target": "otto_hightower",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": null,
+          "relation_zh": "暗中排挤",
+          "relation_en": "covert rival",
+          "summary_zh": "拉里斯私下怂恿伊耿换掉“父亲留下的老臣”，由自己出任首相。",
+          "src": [
+            "E201"
+          ],
+          "relation_kind": "secret"
+        }
+      ]
+    },
+    {
+      "source": "harrold_westerling",
+      "target": "otto_hightower",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": "S01E09",
+          "relation_zh": "抗命",
+          "relation_en": "defied",
+          "summary_zh": "奥托要他去杀雷妮拉，维斯特林宁可辞去铁卫队长。",
+          "src": [
+            "E109",
+            "CH"
+          ],
+          "relation_kind": "enemy",
+          "end_reason": "scene_only"
+        }
+      ]
+    },
+    {
+      "source": "harrold_westerling",
+      "target": "viserys_targaryen",
+      "timeline": [
+        {
+          "from": "S01E07",
+          "to": "S01E08",
+          "relation_zh": "铁卫队长与国王",
+          "relation_en": "Lord Commander and king",
+          "summary_zh": "维斯特林统领御林铁卫护卫国王。",
+          "src": [
+            "CH",
+            "E107"
+          ],
+          "relation_kind": "service",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "lyman_beesbury",
+      "target": "otto_hightower",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": "S01E09",
+          "relation_zh": "当面斥为叛国",
+          "relation_en": "denounced",
+          "summary_zh": "毕斯柏里痛斥奥托等人密谋拥立伊耿是叛国。",
+          "src": [
+            "E109"
+          ],
+          "relation_kind": "enemy",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "criston_cole",
+      "target": "lyman_beesbury",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": null,
+          "relation_zh": "失手杀死",
+          "relation_en": "killed",
+          "summary_zh": "科尔把起身抗议的毕斯柏里按回座位，令他头撞桌面当场身亡。",
+          "src": [
+            "E109",
+            "CH"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "criston_cole",
+      "target": "harrold_westerling",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": null,
+          "relation_zh": "继任者",
+          "relation_en": "successor",
+          "summary_zh": "维斯特林辞职后，科尔被任命为御林铁卫队长。",
+          "src": [
+            "E109"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "jasper_wylde",
+      "target": "otto_hightower",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": null,
+          "relation_zh": "夺位同谋",
+          "relation_en": "political-ally",
+          "summary_zh": "威尔德是奥托密谋拥立伊耿的御前会议同党。",
+          "src": [
+            "CH",
+            "E109"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "maester_orwyle",
+      "target": "otto_hightower",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": null,
+          "relation_zh": "夺位同谋",
+          "relation_en": "political-ally",
+          "summary_zh": "欧维尔参与拥立伊耿的密谋，并随奥托出使龙石岛。",
+          "src": [
+            "CH",
+            "E109",
+            "E110"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "tyland_lannister",
+      "target": "otto_hightower",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": null,
+          "relation_zh": "夺位同谋",
+          "relation_en": "political-ally",
+          "summary_zh": "泰兰是奥托密谋拥立伊耿的御前会议同党。",
+          "src": [
+            "CH",
+            "E109"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "alicent_hightower",
+      "target": "criston_cole",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": null,
+          "relation_zh": "私情",
+          "relation_en": "lover",
+          "summary_zh": "太后与铁卫队长暗中同床；科尔出征时还带着她的手帕。",
+          "src": [
+            "E201",
+            "E202",
+            "E208"
+          ],
+          "relation_kind": "secret"
+        }
+      ]
+    },
+    {
+      "source": "alicent_hightower",
+      "target": "mysaria",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": null,
+          "relation_zh": "敌对",
+          "relation_en": "enemy",
+          "summary_zh": "得知“白虫”握有伊耿并与奥托暗中往来后，阿莉森命拉里斯烧掉她的妓院。",
+          "src": [
+            "E109"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "alicent_hightower",
+      "target": "lucerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E07",
+          "to": "S01E10",
+          "relation_zh": "索眼之仇",
+          "relation_en": "enemy",
+          "summary_zh": "路斯里斯划瞎艾蒙德后，阿莉森要求以眼还眼，甚至持匕首扑向他。",
+          "src": [
+            "E107"
+          ],
+          "relation_kind": "enemy",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "maester_orwyle",
+      "target": "alicent_hightower",
+      "timeline": [
+        {
+          "from": "S02E04",
+          "to": null,
+          "relation_zh": "暗中效劳",
+          "relation_en": "secretly aids",
+          "summary_zh": "欧维尔替阿莉森悄悄备下堕胎药茶。",
+          "src": [
+            "E204",
+            "CH"
+          ],
+          "relation_kind": "secret"
+        }
+      ]
+    },
+    {
+      "source": "rickard_thorne",
+      "target": "alicent_hightower",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "贴身护卫",
+          "relation_en": "guards",
+          "summary_zh": "索恩在暴乱中护送阿莉森脱险，又独自陪她离开君临。",
+          "src": [
+            "CH",
+            "E206",
+            "E207"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "talya",
+      "target": "alicent_hightower",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": "S01E10",
+          "relation_zh": "侍女",
+          "relation_en": "serves",
+          "summary_zh": "塔利亚是阿莉森的贴身侍女，暗地里却在监视她。",
+          "src": [
+            "E108",
+            "E109"
+          ],
+          "relation_kind": "service",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "talya",
+      "target": "mysaria",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": "S01E10",
+          "relation_zh": "眼线",
+          "relation_en": "spy for",
+          "summary_zh": "塔利亚替米莎莉娅在红堡当眼线，把宫里的动静传出去。",
+          "src": [
+            "E108",
+            "E109"
+          ],
+          "relation_kind": "secret",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "larys_strong",
+      "target": "talya",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": null,
+          "relation_zh": "清洗处死",
+          "relation_en": "killed",
+          "summary_zh": "拉里斯把阿莉森身边的“叛徒”全部清除，塔利亚也在其中。",
+          "src": [
+            "E201",
+            "CH"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "alicent_hightower",
+      "target": "dyana",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": null,
+          "relation_zh": "封口",
+          "relation_en": "paid for silence",
+          "summary_zh": "戴安娜被伊耿强暴后，阿莉森给钱让她闭口。",
+          "src": [
+            "E108",
+            "CH"
+          ],
+          "relation_kind": "secret"
+        }
+      ]
+    },
+    {
+      "source": "aegon_targaryen_ii",
+      "target": "dyana",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": null,
+          "relation_zh": "施暴者",
+          "relation_en": "assaulted",
+          "summary_zh": "伊耿强暴了这名侍女。",
+          "src": [
+            "E108"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "criston_cole",
+      "target": "aegon_targaryen_ii",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": "S02E02",
+          "relation_zh": "铁卫队长与国王",
+          "relation_en": "Lord Commander and king",
+          "summary_zh": "科尔找回出逃的伊耿，并在龙穴亲手为他加冕。",
+          "src": [
+            "E109"
+          ],
+          "relation_kind": "service",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E03",
+          "to": null,
+          "relation_zh": "首相与国王",
+          "relation_en": "Hand and king",
+          "summary_zh": "伊耿提拔科尔为国王之手，科尔却绕开他与艾蒙德谋划战事。",
+          "src": [
+            "E202",
+            "E203",
+            "E204"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "criston_cole",
+      "target": "aemond_targaryen",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": "S02E04",
+          "relation_zh": "并肩作战的盟友",
+          "relation_en": "political-ally",
+          "summary_zh": "两人一同搜寻伊耿，又联手策划进军王领与鸦栖堡的伏击。",
+          "src": [
+            "E109",
+            "E204"
+          ],
+          "relation_kind": "ally",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E05",
+          "to": null,
+          "relation_zh": "知情不报的同谋",
+          "relation_en": "ally; conceals his secret",
+          "summary_zh": "科尔目睹了艾蒙德在鸦栖堡的所作所为，却对阿莉森只字不提，还支持他出任摄政。",
+          "src": [
+            "E204",
+            "E205",
+            "CH"
+          ],
+          "relation_kind": "secret"
+        }
+      ]
+    },
+    {
+      "source": "criston_cole",
+      "target": "arryk_cargyll",
+      "timeline": [
+        {
+          "from": "S02E02",
+          "to": "S02E02",
+          "relation_zh": "上级与部下",
+          "relation_en": "commands",
+          "summary_zh": "科尔把王子遇害归咎于亚历克，逼他冒充兄弟去龙石岛行刺雷妮拉。",
+          "src": [
+            "E202"
+          ],
+          "relation_kind": "service",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "larys_strong",
+      "target": "harwin_strong",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "纵火害死",
+          "relation_en": "killed",
+          "summary_zh": "拉里斯雇死囚在赫伦堡纵火，烧死了兄长哈尔温。",
+          "src": [
+            "E106"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "larys_strong",
+      "target": "mysaria",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": null,
+          "relation_zh": "敌对",
+          "relation_en": "enemy",
+          "summary_zh": "拉里斯查出“白虫”的真实身份，奉命烧毁她的妓院、摧毁她的眼线网。",
+          "src": [
+            "E109",
+            "CH"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "larys_strong",
+      "target": "aegon_targaryen_ii",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": "S02E02",
+          "relation_zh": "进言的廷臣",
+          "relation_en": "courtier",
+          "summary_zh": "拉里斯私下向伊耿自荐出任首相。",
+          "src": [
+            "E201"
+          ],
+          "relation_kind": "service",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E03",
+          "to": "S02E05",
+          "relation_zh": "情报总管与国王",
+          "relation_en": "Master of Whisperers and king",
+          "summary_zh": "拉里斯劝住想亲征的伊耿，被任命为情报总管。",
+          "src": [
+            "E203"
+          ],
+          "relation_kind": "service",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "残疾国王的唯一心腹",
+          "relation_en": "confidant",
+          "summary_zh": "拉里斯以自己的残疾开导伊耿，警告他艾蒙德摄政期间性命堪忧，并安排两人一同出逃。",
+          "src": [
+            "E206",
+            "E207",
+            "E208"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "larys_strong",
+      "target": "aemond_targaryen",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "暗中提防",
+          "relation_en": "covert rival",
+          "summary_zh": "艾蒙德断然拒绝让拉里斯当首相；拉里斯转而对伊耿说艾蒙德才是他最大的威胁。",
+          "src": [
+            "E206",
+            "E208"
+          ],
+          "relation_kind": "secret"
+        }
+      ]
+    },
+    {
+      "source": "aemond_targaryen",
+      "target": "rhaenys_targaryen",
+      "timeline": [
+        {
+          "from": "S02E04",
+          "to": null,
+          "relation_zh": "杀死",
+          "relation_en": "killed",
+          "summary_zh": "艾蒙德骑瓦格哈尔在鸦栖堡伏击，咬断梅丽亚斯的脖子，雷妮丝随龙坠亡。",
+          "src": [
+            "E204"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "aemond_targaryen",
+      "target": "borros_baratheon",
+      "timeline": [
+        {
+          "from": "S01E10",
+          "to": null,
+          "relation_zh": "联姻盟友",
+          "relation_en": "betrothal alliance",
+          "summary_zh": "艾蒙德答应迎娶博洛斯的一个女儿，换来风息堡对伊耿的支持。",
+          "src": [
+            "E110"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "borros_baratheon",
+      "target": "aegon_targaryen_ii",
+      "timeline": [
+        {
+          "from": "S01E10",
+          "to": null,
+          "relation_zh": "效忠",
+          "relation_en": "sworn ally",
+          "summary_zh": "博洛斯接受联姻，倒向伊耿，拒绝了雷妮拉的使者。",
+          "src": [
+            "E110"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "aemond_targaryen",
+      "target": "jacaerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "结仇",
+          "relation_en": "enemy",
+          "summary_zh": "艾蒙德驯服瓦格哈尔后与外甥们大打出手，并当众称他们是私生子。",
+          "src": [
+            "E107",
+            "E108",
+            "E106"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "aemond_targaryen",
+      "target": "sylvi",
+      "timeline": [
+        {
+          "from": "S02E02",
+          "to": null,
+          "relation_zh": "私下倾诉的对象",
+          "relation_en": "confidant",
+          "summary_zh": "艾蒙德常去找这位老鸨，在她面前才承认对路斯里斯之死心怀悔意。",
+          "src": [
+            "E202",
+            "E203"
+          ],
+          "relation_kind": "secret"
+        }
+      ]
+    },
+    {
+      "source": "jasper_wylde",
+      "target": "aemond_targaryen",
+      "timeline": [
+        {
+          "from": "S02E05",
+          "to": null,
+          "relation_zh": "拥立摄政",
+          "relation_en": "political-ally",
+          "summary_zh": "伊耿重伤后，威尔德提名艾蒙德出任摄政。",
+          "src": [
+            "CH",
+            "E205"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "tyland_lannister",
+      "target": "aemond_targaryen",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "奉命出使",
+          "relation_en": "serves",
+          "summary_zh": "艾蒙德派泰兰去联络三女儿王国，借其舰队打破封锁。",
+          "src": [
+            "E206",
+            "CH",
+            "E208"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "tyland_lannister",
+      "target": "aegon_targaryen_ii",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": null,
+          "relation_zh": "大臣与国王",
+          "relation_en": "serves",
+          "summary_zh": "泰兰在伊耿的御前会议任职，却被国王当众戏弄。",
+          "src": [
+            "E201"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "jasper_wylde",
+      "target": "aegon_targaryen_ii",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": null,
+          "relation_zh": "大臣与国王",
+          "relation_en": "serves",
+          "summary_zh": "威尔德参与拥立伊耿，并在其御前会议任法务大臣。",
+          "src": [
+            "CH",
+            "E109",
+            "E202"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "maester_orwyle",
+      "target": "aegon_targaryen_ii",
+      "timeline": [
+        {
+          "from": "S02E05",
+          "to": null,
+          "relation_zh": "御医与国王",
+          "relation_en": "physician",
+          "summary_zh": "欧维尔负责医治重伤的伊耿，并在拉里斯催促下加紧让他复健。",
+          "src": [
+            "E205",
+            "E207",
+            "CH"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "humfrey_lefford",
+      "target": "jason_lannister",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "封臣与封君",
+          "relation_en": "vassal",
+          "summary_zh": "莱佛德在金牙城迎接杰森的军队，随他一同进兵。",
+          "src": [
+            "E206",
+            "E208"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "jason_lannister",
+      "target": "aegon_targaryen_ii",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "效忠",
+          "relation_en": "sworn ally",
+          "summary_zh": "杰森为伊耿集结西境大军，但要等到巨龙支援才肯出战。",
+          "src": [
+            "E206",
+            "CH"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "arryk_cargyll",
+      "target": "erryk_cargyll",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": "S02E02",
+          "relation_zh": "孪生兄弟",
+          "relation_en": "twins",
+          "summary_zh": "两人同为御林铁卫，国王死后一个留在伊耿身边，一个投奔雷妮拉。",
+          "src": [
+            "E109",
+            "E202"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "erryk_cargyll",
+      "target": "arryk_cargyll",
+      "timeline": [
+        {
+          "from": "S02E02",
+          "to": null,
+          "relation_zh": "杀死",
+          "relation_en": "killed",
+          "summary_zh": "伊利克为护雷妮拉与兄弟死斗，将其杀死后自尽。",
+          "src": [
+            "E202"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "arryk_cargyll",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S02E02",
+          "to": "S02E02",
+          "relation_zh": "行刺",
+          "relation_en": "attempted assassination",
+          "summary_zh": "亚历克冒充兄弟混入龙石岛，闯进雷妮拉寝宫行刺未遂。",
+          "src": [
+            "E202"
+          ],
+          "relation_kind": "enemy",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "arryk_cargyll",
+      "target": "aegon_targaryen_ii",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": "S02E02",
+          "relation_zh": "铁卫与国王",
+          "relation_en": "guards",
+          "summary_zh": "亚历克奉命把伊耿找回来加冕，留在他的御林铁卫中效力。",
+          "src": [
+            "E109",
+            "E202",
+            "CH"
+          ],
+          "relation_kind": "service",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "erryk_cargyll",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S01E10",
+          "to": "S02E02",
+          "relation_zh": "女王铁卫",
+          "relation_en": "guards",
+          "summary_zh": "伊利克带着王冠投奔雷妮拉，并在刺客面前救了她的命。",
+          "src": [
+            "E110",
+            "E202"
+          ],
+          "relation_kind": "service",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "erryk_cargyll",
+      "target": "rhaenys_targaryen",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": "S01E09",
+          "relation_zh": "助其脱身",
+          "relation_en": "helped escape",
+          "summary_zh": "伊利克放出被软禁的雷妮丝，带她逃离红堡。",
+          "src": [
+            "E109"
+          ],
+          "relation_kind": "ally",
+          "end_reason": "scene_only"
+        }
+      ]
+    },
+    {
+      "source": "grand_maester_mellos",
+      "target": "viserys_targaryen",
+      "timeline": [
+        {
+          "from": "S01E01",
+          "to": "S01E04",
+          "relation_zh": "御医与国王",
+          "relation_en": "physician",
+          "summary_zh": "梅罗斯是国王的大学士兼御医，奉命为王后剖腹，又奉命给雷妮拉送药茶。",
+          "src": [
+            "E101",
+            "E104"
+          ],
+          "relation_kind": "service",
+          "end_reason": "unknown"
+        }
+      ]
+    },
+    {
+      "source": "rhaenyra_targaryen",
+      "target": "joffrey_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "母子",
+          "relation_en": "mother-son",
+          "summary_zh": "乔佛里是雷妮拉的第三子。",
+          "src": [
+            "E106"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "rhaenyra_targaryen",
+      "target": "aegon_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": null,
+          "relation_zh": "母子",
+          "relation_en": "mother-son",
+          "summary_zh": "少年伊耿是雷妮拉与戴蒙的长子。",
+          "src": [
+            "E108",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "rhaenyra_targaryen",
+      "target": "viserys_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": null,
+          "relation_zh": "母子",
+          "relation_en": "mother-son",
+          "summary_zh": "小韦赛里斯是雷妮拉与戴蒙的次子。",
+          "src": [
+            "E108",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "aegon_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": null,
+          "relation_zh": "父子",
+          "relation_en": "father-son",
+          "summary_zh": "少年伊耿是戴蒙与雷妮拉的长子。",
+          "src": [
+            "E108",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "viserys_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": null,
+          "relation_zh": "父子",
+          "relation_en": "father-son",
+          "summary_zh": "小韦赛里斯是戴蒙与雷妮拉的次子。",
+          "src": [
+            "E108",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "laenor_velaryon",
+      "target": "joffrey_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "父子（名义）",
+          "relation_en": "father-son",
+          "summary_zh": "兰尼诺是乔佛里名义上的父亲，并为他取名。",
+          "src": [
+            "E106"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "harwin_strong",
+      "target": "jacaerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": "S02E06",
+          "relation_zh": "生父（秘密）",
+          "relation_en": "biological-father",
+          "summary_zh": "杰卡里斯长得不像兰尼诺，宫中流言指哈尔温才是生父；哈尔温离京前与孩子们道别，杰卡里斯问母亲他是不是自己的父亲，雷妮拉没有正面回答。",
+          "src": [
+            "E106"
+          ],
+          "relation_kind": "secret",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E07",
+          "to": null,
+          "relation_zh": "生父（秘密）",
+          "relation_en": "biological-father",
+          "summary_zh": "杰卡里斯向母亲挑明，他知道哈尔温才是自己的生父。",
+          "src": [
+            "E207"
+          ],
+          "relation_kind": "secret"
+        }
+      ]
+    },
+    {
+      "source": "harwin_strong",
+      "target": "lucerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "生父（秘密）",
+          "relation_en": "biological-father",
+          "summary_zh": "路斯里斯同样不像兰尼诺，种种迹象表明哈尔温是他的生父。",
+          "src": [
+            "E106",
+            "CH"
+          ],
+          "relation_kind": "secret"
+        }
+      ]
+    },
+    {
+      "source": "harwin_strong",
+      "target": "joffrey_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "生父（秘密）",
+          "relation_en": "biological-father",
+          "summary_zh": "乔佛里出生后，阿莉森一眼看出他不像兰尼诺；种种迹象表明哈尔温是他的生父。",
+          "src": [
+            "E106",
+            "CH"
+          ],
+          "relation_kind": "secret"
+        }
+      ]
+    },
+    {
+      "source": "jacaerys_velaryon",
+      "target": "joffrey_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "兄弟",
+          "relation_en": "siblings",
+          "summary_zh": "杰卡里斯是乔佛里的长兄。",
+          "src": [
+            "E106"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "lucerys_velaryon",
+      "target": "joffrey_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": "S01E10",
+          "relation_zh": "兄弟",
+          "relation_en": "siblings",
+          "summary_zh": "路斯里斯是乔佛里的二哥。",
+          "src": [
+            "E106",
+            "E110"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "jacaerys_velaryon",
+      "target": "aegon_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": null,
+          "relation_zh": "同母异父兄弟",
+          "relation_en": "half-siblings",
+          "summary_zh": "两人同为雷妮拉之子，少年伊耿的父亲是戴蒙。",
+          "src": [
+            "E108",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "jacaerys_velaryon",
+      "target": "viserys_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": null,
+          "relation_zh": "同母异父兄弟",
+          "relation_en": "half-siblings",
+          "summary_zh": "两人同为雷妮拉之子，小韦赛里斯的父亲是戴蒙。",
+          "src": [
+            "E108",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "lucerys_velaryon",
+      "target": "aegon_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": "S01E10",
+          "relation_zh": "同母异父兄弟",
+          "relation_en": "half-siblings",
+          "summary_zh": "两人同为雷妮拉之子。",
+          "src": [
+            "E108",
+            "CH",
+            "E110"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "lucerys_velaryon",
+      "target": "viserys_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": "S01E10",
+          "relation_zh": "同母异父兄弟",
+          "relation_en": "half-siblings",
+          "summary_zh": "两人同为雷妮拉之子。",
+          "src": [
+            "E108",
+            "CH",
+            "E110"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "joffrey_velaryon",
+      "target": "aegon_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": null,
+          "relation_zh": "同母异父兄弟",
+          "relation_en": "half-siblings",
+          "summary_zh": "两人同为雷妮拉之子。",
+          "src": [
+            "E108",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "joffrey_velaryon",
+      "target": "viserys_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": null,
+          "relation_zh": "同母异父兄弟",
+          "relation_en": "half-siblings",
+          "summary_zh": "两人同为雷妮拉之子。",
+          "src": [
+            "E108",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "aegon_targaryen_the_younger",
+      "target": "viserys_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": null,
+          "relation_zh": "兄弟",
+          "relation_en": "siblings",
+          "summary_zh": "雷妮拉与戴蒙所生的两个儿子。",
+          "src": [
+            "E108",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "baela_targaryen",
+      "target": "aegon_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": null,
+          "relation_zh": "同父异母姐弟",
+          "relation_en": "half-siblings",
+          "summary_zh": "两人同为戴蒙的孩子。",
+          "src": [
+            "E108",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "baela_targaryen",
+      "target": "viserys_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": null,
+          "relation_zh": "同父异母姐弟",
+          "relation_en": "half-siblings",
+          "summary_zh": "两人同为戴蒙的孩子。",
+          "src": [
+            "E108",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "rhaena_targaryen",
+      "target": "aegon_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": "S02E02",
+          "relation_zh": "同父异母姐弟",
+          "relation_en": "half-siblings",
+          "summary_zh": "两人同为戴蒙的孩子。",
+          "src": [
+            "E108",
+            "CH"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E03",
+          "to": "S02E06",
+          "relation_zh": "姐弟 / 监护",
+          "relation_en": "half-siblings",
+          "summary_zh": "雷妮亚奉雷妮拉之命带少年伊耿去鹰巢城并负责照看。",
+          "src": [
+            "E203",
+            "E206"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E07",
+          "to": null,
+          "relation_zh": "同父异母姐弟",
+          "relation_en": "half-siblings",
+          "summary_zh": "护送弟弟们去潘托斯的途中，雷妮亚独自离队去寻找野龙。",
+          "src": [
+            "E207"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "rhaena_targaryen",
+      "target": "viserys_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": "S02E02",
+          "relation_zh": "同父异母姐弟",
+          "relation_en": "half-siblings",
+          "summary_zh": "两人同为戴蒙的孩子。",
+          "src": [
+            "E108",
+            "CH"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E03",
+          "to": "S02E06",
+          "relation_zh": "姐弟 / 监护",
+          "relation_en": "half-siblings",
+          "summary_zh": "雷妮亚奉雷妮拉之命带小韦赛里斯去鹰巢城并负责照看。",
+          "src": [
+            "E203",
+            "E206"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E07",
+          "to": null,
+          "relation_zh": "同父异母姐弟",
+          "relation_en": "half-siblings",
+          "summary_zh": "护送弟弟们去潘托斯的途中，雷妮亚独自离队去寻找野龙。",
+          "src": [
+            "E207"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "rhaena_targaryen",
+      "target": "joffrey_velaryon",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": null,
+          "relation_zh": "监护",
+          "relation_en": "guardian",
+          "summary_zh": "雷妮亚带乔佛里前往鹰巢城并负责照看他。",
+          "src": [
+            "E203",
+            "CH"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "jacaerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E07",
+          "to": null,
+          "relation_zh": "继父子",
+          "relation_en": "stepfather-stepson",
+          "summary_zh": "戴蒙与雷妮拉成婚，成为杰卡里斯的继父；双方的孩子都出席了婚礼。",
+          "src": [
+            "E107"
+          ],
+          "relation_kind": "marriage"
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "lucerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E07",
+          "to": "S01E10",
+          "relation_zh": "继父子",
+          "relation_en": "stepfather-stepson",
+          "summary_zh": "戴蒙与雷妮拉成婚，成为路斯里斯的继父，并在魏蒙德争位时为他的继承权出头。",
+          "src": [
+            "E107",
+            "E108",
+            "E110"
+          ],
+          "relation_kind": "marriage",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "joffrey_velaryon",
+      "timeline": [
+        {
+          "from": "S01E07",
+          "to": null,
+          "relation_zh": "继父子",
+          "relation_en": "stepfather-stepson",
+          "summary_zh": "戴蒙与雷妮拉成婚，成为乔佛里的继父。",
+          "src": [
+            "E107"
+          ],
+          "relation_kind": "marriage"
+        }
+      ]
+    },
+    {
+      "source": "baela_targaryen",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S01E07",
+          "to": null,
+          "relation_zh": "继母女",
+          "relation_en": "stepmother-stepdaughter",
+          "summary_zh": "父亲戴蒙与雷妮拉成婚后，贝妮拉成为雷妮拉的继女；开战后她骑月舞为雷妮拉侦察、出使。",
+          "src": [
+            "E107",
+            "E202",
+            "E205"
+          ],
+          "relation_kind": "marriage"
+        }
+      ]
+    },
+    {
+      "source": "rhaena_targaryen",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S01E07",
+          "to": null,
+          "relation_zh": "继母女",
+          "relation_en": "stepmother-stepdaughter",
+          "summary_zh": "父亲戴蒙与雷妮拉成婚后，雷妮亚成为雷妮拉的继女；雷妮拉把年幼的儿子和龙蛋托付给她。",
+          "src": [
+            "E107",
+            "E203"
+          ],
+          "relation_kind": "marriage"
+        }
+      ]
+    },
+    {
+      "source": "jacaerys_velaryon",
+      "target": "baela_targaryen",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": null,
+          "relation_zh": "未婚夫妻",
+          "relation_en": "betrothed",
+          "summary_zh": "雷妮拉提议两家亲上加亲，杰卡里斯与贝妮拉订下婚约。",
+          "src": [
+            "E108",
+            "E110",
+            "CH"
+          ],
+          "relation_kind": "marriage"
+        }
+      ]
+    },
+    {
+      "source": "lucerys_velaryon",
+      "target": "rhaena_targaryen",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": "S01E10",
+          "relation_zh": "未婚夫妻",
+          "relation_en": "betrothed",
+          "summary_zh": "路斯里斯与雷妮亚订下婚约，两人将共同继承潮头岛。",
+          "src": [
+            "E108",
+            "E110",
+            "CH"
+          ],
+          "relation_kind": "marriage",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "corlys_velaryon",
+      "target": "baela_targaryen",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "祖孙",
+          "relation_en": "grandparent-grandchild",
+          "summary_zh": "贝妮拉是科利斯之女兰娜尔的女儿。",
+          "src": [
+            "E106",
+            "E107"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "corlys_velaryon",
+      "target": "rhaena_targaryen",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "祖孙",
+          "relation_en": "grandparent-grandchild",
+          "summary_zh": "雷妮亚是科利斯之女兰娜尔的女儿。",
+          "src": [
+            "E106",
+            "E107"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "corlys_velaryon",
+      "target": "jacaerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "祖孙（名义）",
+          "relation_en": "grandparent-grandchild",
+          "summary_zh": "杰卡里斯名义上是科利斯之子兰尼诺的儿子。",
+          "src": [
+            "E106",
+            "E107"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "corlys_velaryon",
+      "target": "lucerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": "S01E10",
+          "relation_zh": "祖孙（名义）",
+          "relation_en": "grandparent-grandchild",
+          "summary_zh": "路斯里斯名义上是科利斯之子兰尼诺的儿子，也是潮头岛的指定继承人。",
+          "src": [
+            "E106",
+            "E107",
+            "E108"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "corlys_velaryon",
+      "target": "joffrey_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "祖孙（名义）",
+          "relation_en": "grandparent-grandchild",
+          "summary_zh": "乔佛里名义上是科利斯之子兰尼诺的儿子。",
+          "src": [
+            "E106",
+            "E107"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "rhaenys_targaryen",
+      "target": "baela_targaryen",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": "S02E04",
+          "relation_zh": "祖孙",
+          "relation_en": "grandparent-grandchild",
+          "summary_zh": "贝妮拉是雷妮丝之女兰娜尔的女儿。",
+          "src": [
+            "E106",
+            "E107"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "rhaenys_targaryen",
+      "target": "rhaena_targaryen",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": "S02E04",
+          "relation_zh": "祖孙",
+          "relation_en": "grandparent-grandchild",
+          "summary_zh": "雷妮亚是雷妮丝之女兰娜尔的女儿。",
+          "src": [
+            "E106",
+            "E107"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "rhaenys_targaryen",
+      "target": "jacaerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": "S02E04",
+          "relation_zh": "祖孙（名义）",
+          "relation_en": "grandparent-grandchild",
+          "summary_zh": "杰卡里斯名义上是雷妮丝之子兰尼诺的儿子。",
+          "src": [
+            "E106",
+            "E107"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "rhaenys_targaryen",
+      "target": "lucerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": "S01E10",
+          "relation_zh": "祖孙（名义）",
+          "relation_en": "grandparent-grandchild",
+          "summary_zh": "路斯里斯名义上是雷妮丝之子兰尼诺的儿子，也是潮头岛的指定继承人。",
+          "src": [
+            "E106",
+            "E107",
+            "E108"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "rhaenys_targaryen",
+      "target": "joffrey_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": "S02E04",
+          "relation_zh": "祖孙（名义）",
+          "relation_en": "grandparent-grandchild",
+          "summary_zh": "乔佛里名义上是雷妮丝之子兰尼诺的儿子。",
+          "src": [
+            "E106",
+            "E107"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "laenor_velaryon",
+      "target": "qarl_correy",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "情人",
+          "relation_en": "lover",
+          "summary_zh": "夸尔·科里是兰尼诺的情人，雷妮拉准许他随行前往龙石岛；两人一同乘船远走。",
+          "src": [
+            "E106",
+            "E107"
+          ],
+          "relation_kind": "secret"
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "qarl_correy",
+      "timeline": [
+        {
+          "from": "S01E07",
+          "to": "S01E07",
+          "relation_zh": "密谋",
+          "relation_en": "conspirators",
+          "summary_zh": "戴蒙私下找到夸尔·科里，出钱让他与兰尼诺演一场决斗后远走高飞。",
+          "src": [
+            "E107"
+          ],
+          "relation_kind": "secret",
+          "end_reason": "scene_only"
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "laenor_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": "S01E07",
+          "relation_zh": "姻亲",
+          "relation_en": "brothers-in-law",
+          "summary_zh": "戴蒙娶了兰尼诺的妹妹兰娜尔；兰娜尔死后，他暗中资助兰尼诺假死离开，好让自己与雷妮拉成婚。",
+          "src": [
+            "E106",
+            "E107"
+          ],
+          "relation_kind": "marriage",
+          "end_reason": "superseded"
+        }
+      ]
+    },
+    {
+      "source": "harwin_strong",
+      "target": "criston_cole",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": "S01E06",
+          "relation_zh": "结怨",
+          "relation_en": "enemy",
+          "summary_zh": "克里斯顿在校场暗指哈尔温是雷妮拉孩子的生父，哈尔温当众殴打他，因此丢了职务。",
+          "src": [
+            "E106"
+          ],
+          "relation_kind": "enemy",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "lyonel_strong",
+      "target": "viserys_targaryen",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": "S01E06",
+          "relation_zh": "御前首相",
+          "relation_en": "serves",
+          "summary_zh": "莱昂诺担任韦赛里斯一世的御前首相，因长子的流言请辞被拒。",
+          "src": [
+            "E106"
+          ],
+          "relation_kind": "service",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "simon_strong",
+      "target": "larys_strong",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": null,
+          "relation_zh": "叔祖与侄孙",
+          "relation_en": "great-uncle",
+          "summary_zh": "西蒙是拉里斯的叔祖，替斯壮家看守赫伦堡，却认定拉里斯烧死了自己的父兄，对他毫无忠诚。",
+          "src": [
+            "E203",
+            "CH"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "simon_strong",
+      "target": "daemon_targaryen",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": null,
+          "relation_zh": "侍奉",
+          "relation_en": "serves",
+          "summary_zh": "西蒙把赫伦堡交给戴蒙，为他打理城堡、通报消息；戴蒙被幻象折磨时曾怀疑他下毒。",
+          "src": [
+            "E203",
+            "E206"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "simon_strong",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": "S02E07",
+          "relation_zh": "效忠",
+          "relation_en": "political-ally",
+          "summary_zh": "西蒙一见戴蒙便宣布效忠雷妮拉。",
+          "src": [
+            "E203"
+          ],
+          "relation_kind": "ally",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E08",
+          "to": null,
+          "relation_zh": "效忠 / 示警",
+          "relation_en": "political-ally",
+          "summary_zh": "西蒙听到布鲁姆劝戴蒙称王，放渡鸦警告雷妮拉戴蒙可能生变。",
+          "src": [
+            "E208"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "alys_rivers",
+      "target": "daemon_targaryen",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": "S02E05",
+          "relation_zh": "神秘的引导者",
+          "relation_en": "seer",
+          "summary_zh": "亚莉在鱼梁木下预言戴蒙会死在赫伦堡，给他喝下药水，他随即幻象不断。",
+          "src": [
+            "E203",
+            "E204",
+            "E205"
+          ],
+          "relation_kind": "secret",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "谋士",
+          "relation_en": "advisor",
+          "summary_zh": "戴蒙转而听取亚莉的建议，按兵不动等待徒利家的变化；她引他去鱼梁木前看自己的命运。",
+          "src": [
+            "E206",
+            "E208"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "oscar_tully",
+      "target": "grover_tully",
+      "timeline": [
+        {
+          "from": "S02E04",
+          "to": "S02E06",
+          "relation_zh": "祖孙",
+          "relation_en": "grandparent-grandchild",
+          "summary_zh": "奥斯卡是格罗佛公爵的孙子，代卧病的祖父出面，祖父去世后继承爵位。",
+          "src": [
+            "E204",
+            "E206"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "oscar_tully",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S02E07",
+          "to": null,
+          "relation_zh": "效忠",
+          "relation_en": "political-ally",
+          "summary_zh": "奥斯卡宣布遵守祖父的誓言，承认雷妮拉是韦赛里斯一世的继承人。",
+          "src": [
+            "E207"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "oscar_tully",
+      "target": "willem_blackwood",
+      "timeline": [
+        {
+          "from": "S02E07",
+          "to": "S02E07",
+          "relation_zh": "封君问罪",
+          "relation_en": "liege",
+          "summary_zh": "威廉是徒利家的封臣，奥斯卡当着诸侯的面追究他在布雷肯领地的暴行，要求追责。",
+          "src": [
+            "E204",
+            "E207"
+          ],
+          "relation_kind": "enemy",
+          "end_reason": "executed"
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "willem_blackwood",
+      "timeline": [
+        {
+          "from": "S02E04",
+          "to": "S02E06",
+          "relation_zh": "盟友",
+          "relation_en": "political-ally",
+          "summary_zh": "威廉向戴蒙许诺出兵，换取戴蒙帮他压服布雷肯家族；戴蒙命他蹂躏布雷肯领地。",
+          "src": [
+            "E204",
+            "E205"
+          ],
+          "relation_kind": "ally",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E07",
+          "to": null,
+          "relation_zh": "处决",
+          "relation_en": "executed",
+          "summary_zh": "为换取河间诸侯的效忠，戴蒙亲手处决了替自己办事的威廉。",
+          "src": [
+            "E207"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "jacaerys_velaryon",
+      "target": "forrest_frey",
+      "timeline": [
+        {
+          "from": "S02E05",
+          "to": null,
+          "relation_zh": "盟友",
+          "relation_en": "political-ally",
+          "summary_zh": "杰卡里斯许诺把赫伦堡封给佛雷家族，换得佛利斯特效忠并放行北境军队。",
+          "src": [
+            "E205"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "jacaerys_velaryon",
+      "target": "sabitha_frey",
+      "timeline": [
+        {
+          "from": "S02E05",
+          "to": null,
+          "relation_zh": "盟友",
+          "relation_en": "political-ally",
+          "summary_zh": "沙比瑟与丈夫一同和杰卡里斯谈判，为佛雷家族争取赫伦堡。",
+          "src": [
+            "E205",
+            "CH"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "forrest_frey",
+      "target": "sabitha_frey",
+      "timeline": [
+        {
+          "from": "S02E05",
+          "to": null,
+          "relation_zh": "夫妻",
+          "relation_en": "spouse",
+          "summary_zh": "佛利斯特与沙比瑟夫妇共同掌管孪河城。",
+          "src": [
+            "E205"
+          ],
+          "relation_kind": "marriage"
+        }
+      ]
+    },
+    {
+      "source": "cregan_stark",
+      "target": "jacaerys_velaryon",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": null,
+          "relation_zh": "盟友",
+          "relation_en": "political-ally",
+          "summary_zh": "克雷根在长城接待杰卡里斯，被他说服，答应出兵。",
+          "src": [
+            "E201"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "cregan_stark",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": null,
+          "relation_zh": "效忠",
+          "relation_en": "political-ally",
+          "summary_zh": "克雷根承诺派两千人支持雷妮拉。",
+          "src": [
+            "E201"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "mentioned_lady_jeyne",
+      "target": "jacaerys_velaryon",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": null,
+          "relation_zh": "盟友",
+          "relation_en": "political-ally",
+          "summary_zh": "杰卡里斯出使谷地，带回艾林家族支持雷妮拉的消息。",
+          "src": [
+            "E110",
+            "E201",
+            "CH"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "mentioned_lady_jeyne",
+      "target": "joffrey_velaryon",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": null,
+          "relation_zh": "养子",
+          "relation_en": "ward",
+          "summary_zh": "简妮·艾林收乔佛里为养子，让他留在鹰巢城。",
+          "src": [
+            "E203"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "mentioned_lady_jeyne",
+      "target": "rhaena_targaryen",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": null,
+          "relation_zh": "庇护 / 不满",
+          "relation_en": "host",
+          "summary_zh": "简妮收留雷妮亚一行，却不满她带来的不是成年巨龙；她告诉雷妮亚谷地有野龙。",
+          "src": [
+            "E203",
+            "E205",
+            "E206"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "mentioned_lady_jeyne",
+      "target": "aegon_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": "S02E07",
+          "relation_zh": "庇护",
+          "relation_en": "protector",
+          "summary_zh": "少年伊耿在鹰巢城受简妮庇护，由她安排转往潘托斯。",
+          "src": [
+            "E203",
+            "E206",
+            "E207"
+          ],
+          "relation_kind": "ally",
+          "end_reason": "superseded"
+        }
+      ]
+    },
+    {
+      "source": "mentioned_lady_jeyne",
+      "target": "viserys_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": "S02E07",
+          "relation_zh": "庇护",
+          "relation_en": "protector",
+          "summary_zh": "小韦赛里斯在鹰巢城受简妮庇护，由她安排转往潘托斯。",
+          "src": [
+            "E203",
+            "E206",
+            "E207"
+          ],
+          "relation_kind": "ally",
+          "end_reason": "superseded"
+        }
+      ]
+    },
+    {
+      "source": "reggio_haratis",
+      "target": "daemon_targaryen",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": "S01E06",
+          "relation_zh": "东道主",
+          "relation_en": "host",
+          "summary_zh": "雷吉奥在潘托斯款待戴蒙一家，想用土地换他出兵对抗三女儿王国。",
+          "src": [
+            "E106"
+          ],
+          "relation_kind": "ally",
+          "end_reason": "superseded"
+        }
+      ]
+    },
+    {
+      "source": "reggio_haratis",
+      "target": "aegon_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "答应收留",
+          "relation_en": "protector",
+          "summary_zh": "雷吉奥回信同意收留少年伊耿。",
+          "src": [
+            "E206"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "reggio_haratis",
+      "target": "viserys_targaryen_the_younger",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "答应收留",
+          "relation_en": "protector",
+          "summary_zh": "雷吉奥回信同意收留小韦赛里斯。",
+          "src": [
+            "E206"
+          ],
+          "relation_kind": "ally"
+        }
+      ]
+    },
+    {
+      "source": "gerold_royce",
+      "target": "daemon_targaryen",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": null,
+          "relation_zh": "敌视",
+          "relation_en": "enemy",
+          "summary_zh": "杰洛认定戴蒙害死了堂亲雷娅，在婚宴上当面质问他。",
+          "src": [
+            "E105",
+            "CH"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "steffon_darklyn",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": "S02E06",
+          "relation_zh": "护卫",
+          "relation_en": "guards",
+          "summary_zh": "达克林陪雷妮拉潜入君临，又应她的请求去试驯海烟。",
+          "src": [
+            "E203",
+            "E206",
+            "CH"
+          ],
+          "relation_kind": "service",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "seasmoke",
+      "target": "steffon_darklyn",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "杀死",
+          "relation_en": "killed",
+          "summary_zh": "达克林试图驯服海烟，海烟起初似乎接受，随即喷火将他和一名驯龙人烧死。",
+          "src": [
+            "E206"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "lorent_marbrand",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S02E02",
+          "to": null,
+          "relation_zh": "护卫",
+          "relation_en": "guards",
+          "summary_zh": "马尔布兰是雷妮拉的女王铁卫，刺杀之夜赶来护驾。",
+          "src": [
+            "E202",
+            "CH"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "mysaria",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": "S02E02",
+          "relation_zh": "阶下囚",
+          "relation_en": "captive",
+          "summary_zh": "米莎莉娅被押在龙石岛，雷妮拉审问她与戴蒙、绿党的关系后勉强放人；她离岛前示警救了雷妮拉。",
+          "src": [
+            "E201",
+            "E202"
+          ],
+          "relation_kind": "enemy",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E03",
+          "to": "S02E05",
+          "relation_zh": "情报顾问",
+          "relation_en": "advisor",
+          "summary_zh": "雷妮拉以宫廷一席之地酬谢她，她为雷妮拉谋划潜入君临、安插密探。",
+          "src": [
+            "E203",
+            "E205"
+          ],
+          "relation_kind": "service",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "情报顾问 / 亲密",
+          "relation_en": "advisor",
+          "summary_zh": "她的流言与粮船让君临民心倒向雷妮拉；她向雷妮拉吐露自己的过去，两人相拥亲吻。",
+          "src": [
+            "E206",
+            "E207",
+            "E208"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "mysaria",
+      "target": "daemon_targaryen",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": null,
+          "relation_zh": "旧情人，互不信任",
+          "relation_en": "former-lovers",
+          "summary_zh": "戴蒙指控旧情人米莎莉娅通敌，又以放她自由为条件，要她帮忙在君临物色刺客。",
+          "src": [
+            "E201",
+            "E108"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "mysaria",
+      "target": "otto_hightower",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": "S01E09",
+          "relation_zh": "讨价还价",
+          "relation_en": "bargain",
+          "summary_zh": "米莎莉娅扣住伊耿，要挟奥托整治跳蚤窝的儿童斗技场、不干涉她的情报网。",
+          "src": [
+            "E109"
+          ],
+          "relation_kind": "enemy",
+          "end_reason": "scene_only"
+        }
+      ]
+    },
+    {
+      "source": "mysaria",
+      "target": "elinda_massey",
+      "timeline": [
+        {
+          "from": "S02E05",
+          "to": null,
+          "relation_zh": "密探联络",
+          "relation_en": "handler",
+          "summary_zh": "米莎莉娅建议派艾琳达潜入君临，并向她传递指示。",
+          "src": [
+            "E205",
+            "E207"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "elinda_massey",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "侍女",
+          "relation_en": "serves",
+          "summary_zh": "艾琳达是雷妮拉的贴身侍女。",
+          "src": [
+            "CH",
+            "E106",
+            "E205"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "gerardys",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S02E02",
+          "to": null,
+          "relation_zh": "顾问",
+          "relation_en": "advisor",
+          "summary_zh": "格拉底斯是龙石岛的学士，在黑党议会上为雷妮拉通报消息。",
+          "src": [
+            "CH",
+            "E202"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "gerardys",
+      "target": "addam_of_hull",
+      "timeline": [
+        {
+          "from": "S02E07",
+          "to": null,
+          "relation_zh": "师生",
+          "relation_en": "tutor",
+          "summary_zh": "格拉底斯奉命教亚当高等瓦雷利亚语，好让他能指挥海烟。",
+          "src": [
+            "E207",
+            "CH"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "bartimos_celtigar",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S02E06",
+          "to": null,
+          "relation_zh": "廷臣 / 不满",
+          "relation_en": "councillor",
+          "summary_zh": "赛提加是黑党议会成员，当众批评雷妮拉让人试龙的决定，被她掌掴。",
+          "src": [
+            "E206"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "alfred_broome",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S02E05",
+          "to": "S02E07",
+          "relation_zh": "廷臣 / 使者",
+          "relation_en": "envoy",
+          "summary_zh": "布鲁姆受雷妮拉派遣去赫伦堡与戴蒙联络。",
+          "src": [
+            "E205"
+          ],
+          "relation_kind": "service",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E08",
+          "to": null,
+          "relation_zh": "心怀二意的廷臣",
+          "relation_en": "disloyal-councillor",
+          "summary_zh": "布鲁姆到赫伦堡后背着雷妮拉劝戴蒙自立为王。",
+          "src": [
+            "E208"
+          ],
+          "relation_kind": "secret"
+        }
+      ]
+    },
+    {
+      "source": "alfred_broome",
+      "target": "daemon_targaryen",
+      "timeline": [
+        {
+          "from": "S02E08",
+          "to": null,
+          "relation_zh": "怂恿称王",
+          "relation_en": "would-be-kingmaker",
+          "summary_zh": "布鲁姆看到戴蒙的河间地大军，表示只要戴蒙称王就追随他；戴蒙仍向雷妮拉屈膝。",
+          "src": [
+            "E208"
+          ],
+          "relation_kind": "secret"
+        }
+      ]
+    },
+    {
+      "source": "lyman_beesbury",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S01E09",
+          "to": "S01E09",
+          "relation_zh": "拥护者",
+          "relation_en": "supporter",
+          "summary_zh": "毕斯柏里坚持雷妮拉才是韦赛里斯一世选定的继承人，痛斥御前会议叛国。",
+          "src": [
+            "E109",
+            "CH"
+          ],
+          "relation_kind": "ally",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "guest_corlys_brother",
+      "target": "lucerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": "S01E08",
+          "relation_zh": "继承权之争",
+          "relation_en": "political-rival",
+          "summary_zh": "魏蒙德向王室请愿，声称路斯里斯不是兰尼诺的亲生儿子，无权继承潮头岛。",
+          "src": [
+            "E108"
+          ],
+          "relation_kind": "enemy",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "guest_corlys_brother",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S01E08",
+          "to": "S01E08",
+          "relation_zh": "敌对",
+          "relation_en": "enemy",
+          "summary_zh": "请愿被驳回后，魏蒙德当廷骂雷妮拉是娼妇、她的三个儿子是私生子。",
+          "src": [
+            "E108"
+          ],
+          "relation_kind": "enemy",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "rhaenys_targaryen",
+      "target": "alyn_of_hull",
+      "timeline": [
+        {
+          "from": "S02E04",
+          "to": "S02E04",
+          "relation_zh": "知情",
+          "relation_en": "knows-parentage",
+          "summary_zh": "雷妮丝当面感谢亚林救了科利斯，并向丈夫暗示自己知道亚林是他的私生子，劝他不要把人藏起来。",
+          "src": [
+            "E204"
+          ],
+          "relation_kind": "secret",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "addam_of_hull",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S02E07",
+          "to": null,
+          "relation_zh": "效忠",
+          "relation_en": "serves",
+          "summary_zh": "亚当在潮头岛向雷妮拉屈膝效忠，成为她的龙骑士，并随她飞往赫伦堡。",
+          "src": [
+            "E207",
+            "E208"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "hugh_hammer",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S02E07",
+          "to": null,
+          "relation_zh": "效忠",
+          "relation_en": "serves",
+          "summary_zh": "休响应雷妮拉的召集前来试龙，驯服沃米索尔后成为她的龙骑士。",
+          "src": [
+            "E207",
+            "E208"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "ulf_white",
+      "target": "rhaenyra_targaryen",
+      "timeline": [
+        {
+          "from": "S02E07",
+          "to": null,
+          "relation_zh": "效忠",
+          "relation_en": "serves",
+          "summary_zh": "乌尔夫响应雷妮拉的召集前来试龙，驯服银翼后成为她的龙骑士。",
+          "src": [
+            "E207",
+            "E208"
+          ],
+          "relation_kind": "service"
+        }
+      ]
+    },
+    {
+      "source": "hugh_hammer",
+      "target": "kat",
+      "timeline": [
+        {
+          "from": "S02E02",
+          "to": null,
+          "relation_zh": "夫妻",
+          "relation_en": "spouse",
+          "summary_zh": "凯特是休的妻子，两人有一个重病的女儿。",
+          "src": [
+            "E202",
+            "E207"
+          ],
+          "relation_kind": "marriage"
+        }
+      ]
+    },
+    {
+      "source": "ulf_white",
+      "target": "daemon_targaryen",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": "S02E06",
+          "relation_zh": "自称同父异母兄弟",
+          "relation_en": "claimed-half-siblings",
+          "summary_zh": "乌尔夫在妓院里自称是韦赛里斯一世和戴蒙同父异母的兄弟，真假无人能证。",
+          "src": [
+            "E203"
+          ],
+          "relation_kind": "blood",
+          "end_reason": "superseded"
+        },
+        {
+          "from": "S02E07",
+          "to": null,
+          "relation_zh": "自称同父异母兄弟",
+          "relation_en": "claimed-half-siblings",
+          "summary_zh": "银翼接纳乌尔夫为骑手，印证了他身上的坦格利安血统。",
+          "src": [
+            "E207"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "ulf_white",
+      "target": "viserys_targaryen",
+      "timeline": [
+        {
+          "from": "S02E03",
+          "to": null,
+          "relation_zh": "自称同父异母兄弟",
+          "relation_en": "claimed-half-siblings",
+          "summary_zh": "乌尔夫自称是已故的韦赛里斯一世同父异母的兄弟。",
+          "src": [
+            "E203"
+          ],
+          "relation_kind": "blood"
+        }
+      ]
+    },
+    {
+      "source": "alyn_of_hull",
+      "target": "hugh_hammer",
+      "timeline": [
+        {
+          "from": "S02E07",
+          "to": "S02E07",
+          "relation_zh": "接送",
+          "relation_en": "ferryman",
+          "summary_zh": "亚林奉科利斯之命安排船只，把休等龙种从君临送到龙石岛。",
+          "src": [
+            "E207"
+          ],
+          "relation_kind": "service",
+          "end_reason": "scene_only"
+        }
+      ]
+    },
+    {
+      "source": "alyn_of_hull",
+      "target": "ulf_white",
+      "timeline": [
+        {
+          "from": "S02E07",
+          "to": "S02E07",
+          "relation_zh": "接送",
+          "relation_en": "ferryman",
+          "summary_zh": "亚林奉科利斯之命安排船只，把乌尔夫等龙种从君临送到龙石岛。",
+          "src": [
+            "E207"
+          ],
+          "relation_kind": "service",
+          "end_reason": "scene_only"
+        }
+      ]
+    },
+    {
+      "source": "rhaena_targaryen",
+      "target": "aemond_targaryen",
+      "timeline": [
+        {
+          "from": "S01E07",
+          "to": null,
+          "relation_zh": "结怨",
+          "relation_en": "enemy",
+          "summary_zh": "雷妮亚认为母亲的瓦格哈尔应由自己继承，艾蒙德抢先驯服，两人因此冲突。",
+          "src": [
+            "E107"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "baela_targaryen",
+      "target": "aemond_targaryen",
+      "timeline": [
+        {
+          "from": "S01E07",
+          "to": null,
+          "relation_zh": "结怨",
+          "relation_en": "enemy",
+          "summary_zh": "贝妮拉因艾蒙德夺走母亲的坐骑而与他打斗。",
+          "src": [
+            "E107"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "aemond_targaryen",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": null,
+          "relation_zh": "敌对",
+          "relation_en": "enemy",
+          "summary_zh": "为替路斯里斯报仇，戴蒙要雷妮丝同去君临杀艾蒙德未果，又雇刺客进红堡取他性命。",
+          "src": [
+            "E201"
+          ],
+          "relation_kind": "enemy"
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "blood",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": "S02E02",
+          "relation_zh": "雇佣",
+          "relation_en": "hired",
+          "summary_zh": "戴蒙出钱雇“鲜血”潜入红堡刺杀艾蒙德；“鲜血”被捕后供出是戴蒙指使。",
+          "src": [
+            "E201",
+            "E202"
+          ],
+          "relation_kind": "service",
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "cheese",
+      "timeline": [
+        {
+          "from": "S02E01",
+          "to": "S02E02",
+          "relation_zh": "雇佣",
+          "relation_en": "hired",
+          "summary_zh": "戴蒙出钱雇熟悉红堡的捕鼠人“乳酪”带路行刺。",
+          "src": [
+            "E201",
+            "E202"
+          ],
+          "relation_kind": "service",
+          "end_reason": "died"
         }
       ]
     }
@@ -1521,6 +5312,40 @@
         "E103",
         "CH"
       ]
+    },
+    {
+      "source": "criston_cole",
+      "target": "gwayne_hightower",
+      "from": "S02E03",
+      "src": [
+        "E203",
+        "E206"
+      ]
+    },
+    {
+      "source": "tyland_lannister",
+      "target": "sharako_lohar",
+      "from": "S02E08",
+      "src": [
+        "E208"
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "oscar_tully",
+      "from": "S02E04",
+      "src": [
+        "E204"
+      ]
+    },
+    {
+      "source": "ulf_white",
+      "target": "hugh_hammer",
+      "from": "S02E07",
+      "src": [
+        "E207",
+        "E208"
+      ]
     }
   ],
   "append_phases": [
@@ -1539,5 +5364,2022 @@
         ]
       }
     }
-  ]
+  ],
+  "patch_relationship_end": [
+    {
+      "source": "corlys_velaryon",
+      "target": "rhaenys_targaryen",
+      "to": "S02E04",
+      "end_reason": "died",
+      "src": [
+        "E204"
+      ]
+    }
+  ],
+  "extend_states": {
+    "alicent_hightower": [
+      {
+        "from": "S01E06",
+        "to": "S01E07",
+        "title_zh": "王后",
+        "political_role_zh": "绿党核心，力主雷妮拉之子是私生子",
+        "alive": true,
+        "safe_summary_zh": "与雷妮拉公开对立，以科尔为心腹，教导长子伊耿将来要与雷妮拉争夺王位。",
+        "src": [
+          "E106",
+          "E107"
+        ]
+      },
+      {
+        "from": "S01E08",
+        "to": "S01E08",
+        "title_zh": "王后",
+        "political_role_zh": "与奥托共同代理朝政",
+        "alive": true,
+        "safe_summary_zh": "韦赛里斯卧病，朝政由她和父亲奥托主持；红堡在她治下处处是七神信仰的肃穆陈设。",
+        "src": [
+          "E108"
+        ]
+      },
+      {
+        "from": "S01E09",
+        "to": "S01E10",
+        "title_zh": "太后",
+        "political_role_zh": "拥立伊耿二世的主导者",
+        "alive": true,
+        "safe_summary_zh": "认定韦赛里斯遗愿是让伊耿继位，赶在父亲之前找到伊耿并促成加冕；坚持不杀雷妮拉，要给她弃权归顺的机会。",
+        "src": [
+          "E109",
+          "E110"
+        ]
+      },
+      {
+        "from": "S02E01",
+        "to": "S02E04",
+        "title_zh": "太后",
+        "political_role_zh": "伊耿二世御前会议成员",
+        "alive": true,
+        "safe_summary_zh": "在御前会议上主张克制用兵，同时与科尔暗中私通；在儿子们眼中的分量越来越轻。",
+        "src": [
+          "E201",
+          "E202",
+          "E203",
+          "E204"
+        ]
+      },
+      {
+        "from": "S02E05",
+        "to": "S02E05",
+        "title_zh": "太后",
+        "political_role_zh": "争取摄政之位落败",
+        "alive": true,
+        "safe_summary_zh": "伊耿重伤昏迷，她自荐摄政，御前会议却选了艾蒙德。",
+        "src": [
+          "E205"
+        ]
+      },
+      {
+        "from": "S02E06",
+        "to": "S02E07",
+        "title_zh": "太后",
+        "political_role_zh": "被逐出御前会议，失去实权",
+        "alive": true,
+        "safe_summary_zh": "被摄政的艾蒙德赶出御前会议；在大圣堂外遭饥民围攻后心灰意冷，只带一名铁卫避居御林。",
+        "src": [
+          "E206",
+          "E207"
+        ]
+      },
+      {
+        "from": "S02E08",
+        "to": null,
+        "title_zh": "太后",
+        "political_role_zh": "背着绿党私下求和",
+        "alive": true,
+        "safe_summary_zh": "秘密前往龙石岛面见雷妮拉，承认自己的过错，答应在艾蒙德出征后打开君临城门。",
+        "src": [
+          "E208"
+        ]
+      }
+    ],
+    "otto_hightower": [
+      {
+        "from": "S01E07",
+        "to": "S01E08",
+        "title_zh": "御前首相",
+        "political_role_zh": "复任国王之手，实际主持朝政",
+        "alive": true,
+        "safe_summary_zh": "莱昂诺死后重任御前首相；国王病重，政务多由他与阿莉森处理。",
+        "src": [
+          "E107",
+          "E108"
+        ]
+      },
+      {
+        "from": "S01E09",
+        "to": "S02E02",
+        "title_zh": "御前首相",
+        "political_role_zh": "伊耿二世的国王之手，夺位的主谋",
+        "alive": true,
+        "safe_summary_zh": "与御前会议多数成员密谋多年，在韦赛里斯死后拥立伊耿，并出使龙石岛劝降；力劝伊耿对平民从严、对复仇克制。",
+        "src": [
+          "E109",
+          "E110",
+          "E201",
+          "E202"
+        ]
+      },
+      {
+        "from": "S02E03",
+        "to": "S02E07",
+        "title_zh": "前任御前首相",
+        "political_role_zh": "被伊耿二世罢免，离开朝廷",
+        "alive": true,
+        "safe_summary_zh": "因反对滥杀捕鼠人与伊耿激烈争吵而被罢免，首相之位由科尔接任。",
+        "src": [
+          "E202",
+          "E206"
+        ]
+      },
+      {
+        "from": "S02E08",
+        "to": null,
+        "title_zh": "前任御前首相",
+        "political_role_zh": "下落不明，遭人囚禁",
+        "alive": true,
+        "safe_summary_zh": "被关在一处不明之地。",
+        "src": [
+          "E208",
+          "CH"
+        ]
+      }
+    ],
+    "aegon_targaryen_ii": [
+      {
+        "from": "S01E06",
+        "to": "S01E07",
+        "title_zh": "王子",
+        "political_role_zh": "国王与阿莉森的长子",
+        "alive": true,
+        "safe_summary_zh": "顽劣的少年王子，被母亲告诫将来要与雷妮拉争位；在兰娜尔的葬礼上喝得烂醉。",
+        "src": [
+          "E106",
+          "E107"
+        ]
+      },
+      {
+        "from": "S01E08",
+        "to": "S01E08",
+        "title_zh": "王子",
+        "political_role_zh": "国王长子，海拉娜之夫",
+        "alive": true,
+        "safe_summary_zh": "已与妹妹海拉娜成婚，放纵无度，强暴了一名侍女，由阿莉森出面遮掩。",
+        "src": [
+          "E108"
+        ]
+      },
+      {
+        "from": "S01E09",
+        "to": "S02E04",
+        "title_zh": "国王",
+        "political_role_zh": "绿党拥立的七国之王",
+        "alive": true,
+        "safe_summary_zh": "父亲死后一度逃离红堡，被找回后在龙穴由科尔加冕；即位后急于证明自己，却屡被重臣和弟弟轻视。",
+        "src": [
+          "E109",
+          "E201",
+          "E202",
+          "E203",
+          "E204"
+        ]
+      },
+      {
+        "from": "S02E05",
+        "to": "S02E07",
+        "title_zh": "国王",
+        "political_role_zh": "重伤卧床，由艾蒙德摄政",
+        "alive": true,
+        "safe_summary_zh": "在鸦栖堡被龙焰重创，一度昏迷，全身烧伤、骨折，落下终身残疾，神志仍清楚。",
+        "src": [
+          "E204",
+          "E205",
+          "E206",
+          "E207"
+        ]
+      },
+      {
+        "from": "S02E08",
+        "to": null,
+        "title_zh": "国王",
+        "political_role_zh": "逃离君临的伤残国王",
+        "alive": true,
+        "safe_summary_zh": "听从拉里斯的劝告，藏身篷车悄悄离开君临，打算避居海外等待时机。",
+        "src": [
+          "E208"
+        ]
+      }
+    ],
+    "aemond_targaryen": [
+      {
+        "from": "S01E08",
+        "to": "S01E10",
+        "title_zh": "王子",
+        "political_role_zh": "独眼的瓦格哈尔骑手，绿党使者",
+        "alive": true,
+        "safe_summary_zh": "已长成善战的独眼王子；代表伊耿出使风息堡，以联姻换取博洛斯的支持。",
+        "src": [
+          "E108",
+          "E109",
+          "E110"
+        ]
+      },
+      {
+        "from": "S02E01",
+        "to": "S02E04",
+        "title_zh": "王子",
+        "political_role_zh": "绿党最强的龙骑士，背负弑亲之名",
+        "alive": true,
+        "safe_summary_zh": "因路斯里斯之死成为戴蒙的复仇目标；与科尔绕开国王谋划进军，并在御前会议上当众羞辱伊耿。",
+        "src": [
+          "E201",
+          "E202",
+          "E204"
+        ]
+      },
+      {
+        "from": "S02E05",
+        "to": null,
+        "title_zh": "摄政王子",
+        "political_role_zh": "代伊耿二世执政",
+        "alive": true,
+        "safe_summary_zh": "被御前会议推为摄政，下令关闭城门，把母亲逐出御前会议，并以瓦格哈尔焚毁尖角镇。",
+        "src": [
+          "E205",
+          "E206",
+          "E207",
+          "E208"
+        ]
+      }
+    ],
+    "helaena_targaryen": [
+      {
+        "from": "S01E08",
+        "to": "S01E08",
+        "title_zh": "公主",
+        "political_role_zh": "伊耿之妻",
+        "alive": true,
+        "safe_summary_zh": "已嫁给哥哥伊耿。",
+        "src": [
+          "E108"
+        ]
+      },
+      {
+        "from": "S01E09",
+        "to": "S02E01",
+        "title_zh": "王后",
+        "political_role_zh": "伊耿二世的王后",
+        "alive": true,
+        "safe_summary_zh": "随伊耿加冕成为王后，育有双胞胎杰赫里斯与杰赫妮拉。",
+        "src": [
+          "E109",
+          "E201"
+        ]
+      },
+      {
+        "from": "S02E02",
+        "to": null,
+        "title_zh": "王后",
+        "political_role_zh": "丧子的王后，拒绝参战",
+        "alive": true,
+        "safe_summary_zh": "亲眼看着儿子被害后沉浸在悲痛中；拒绝骑梦火出战，并说出自己预见的景象。",
+        "src": [
+          "E202",
+          "E203",
+          "E206",
+          "E208"
+        ]
+      }
+    ],
+    "daeron_targaryen": [
+      {
+        "from": "S02E06",
+        "to": "S02E07",
+        "title_zh": "王子",
+        "political_role_zh": "寄养在旧镇的幼子",
+        "alive": true,
+        "safe_summary_zh": "自幼留在旧镇由海塔尔家抚养，舅舅格韦恩称他坚毅、聪明而且善良；他的龙已接近可以参战。",
+        "src": [
+          "E206",
+          "E207",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E08",
+        "to": null,
+        "title_zh": "王子",
+        "political_role_zh": "随海塔尔大军出征的龙骑士",
+        "alive": true,
+        "safe_summary_zh": "骑着特赛里恩，随海塔尔大军自河湾地北上。",
+        "src": [
+          "E208"
+        ]
+      }
+    ],
+    "tessarion": [
+      {
+        "from": "S02E07",
+        "to": null,
+        "title_zh": "巨龙",
+        "political_role_zh": "戴伦王子的坐骑",
+        "alive": true,
+        "safe_summary_zh": "年轻的巨龙，已长到可以参战。",
+        "src": [
+          "E207",
+          "E208"
+        ]
+      }
+    ],
+    "jaehaerys_targaryen_prince": [
+      {
+        "from": "S02E01",
+        "to": "S02E01",
+        "title_zh": "王子",
+        "political_role_zh": "伊耿二世的长子与继承人",
+        "alive": true,
+        "safe_summary_zh": "被父亲带到御前会议上见习的年幼王储。",
+        "src": [
+          "E201"
+        ]
+      },
+      {
+        "from": "S02E02",
+        "to": null,
+        "title_zh": "已故王子",
+        "political_role_zh": "已故",
+        "alive": false,
+        "safe_summary_zh": "在母亲寝宫中被两名刺客杀害并割下头颅。",
+        "src": [
+          "E201",
+          "E202"
+        ]
+      }
+    ],
+    "jaehaera_targaryen": [
+      {
+        "from": "S02E01",
+        "to": null,
+        "title_zh": "公主",
+        "political_role_zh": "伊耿二世与海拉娜之女",
+        "alive": true,
+        "safe_summary_zh": "杰赫里斯的双胞胎姐妹，刺客闯入时被母亲抱着逃离。",
+        "src": [
+          "E201",
+          "CH"
+        ]
+      }
+    ],
+    "criston_cole": [
+      {
+        "from": "S01E06",
+        "to": "S01E08",
+        "title_zh": "御林铁卫",
+        "political_role_zh": "阿莉森的心腹",
+        "alive": true,
+        "safe_summary_zh": "资深铁卫，负责训练王子们习武，并当众影射哈尔温是雷妮拉之子的生父。",
+        "src": [
+          "E106"
+        ]
+      },
+      {
+        "from": "S01E09",
+        "to": "S02E02",
+        "title_zh": "御林铁卫队长",
+        "political_role_zh": "伊耿二世的铁卫队长",
+        "alive": true,
+        "safe_summary_zh": "在御前会议上失手杀死毕斯柏里，接替辞职的维斯特林出任队长，并亲手为伊耿加冕；与阿莉森暗中私通。",
+        "src": [
+          "E109",
+          "E201",
+          "E202"
+        ]
+      },
+      {
+        "from": "S02E03",
+        "to": "S02E05",
+        "title_zh": "御前首相兼御林铁卫队长",
+        "political_role_zh": "绿党陆上战事的统帅",
+        "alive": true,
+        "safe_summary_zh": "接替奥托出任国王之手，率军横扫王领：洗劫暮谷城，并在鸦栖堡设伏引诱敌方巨龙。",
+        "src": [
+          "E202",
+          "E203",
+          "E204",
+          "E205"
+        ]
+      },
+      {
+        "from": "S02E06",
+        "to": null,
+        "title_zh": "御前首相兼御林铁卫队长",
+        "political_role_zh": "率军进逼赫伦堡",
+        "alive": true,
+        "safe_summary_zh": "奉艾蒙德之命率海塔尔军开赴赫伦堡；亲历龙战后心灰意冷，认定大军正走向毁灭。",
+        "src": [
+          "E206",
+          "E208"
+        ]
+      }
+    ],
+    "larys_strong": [
+      {
+        "from": "S01E06",
+        "to": "S01E06",
+        "title_zh": "斯壮家次子",
+        "political_role_zh": "阿莉森身边的密谋者",
+        "alive": true,
+        "safe_summary_zh": "听出阿莉森盼望父亲复任首相，便暗中安排赫伦堡大火，烧死了父亲和兄长。",
+        "src": [
+          "E106"
+        ]
+      },
+      {
+        "from": "S01E07",
+        "to": "S01E08",
+        "title_zh": "赫伦堡伯爵",
+        "political_role_zh": "阿莉森的廷臣",
+        "alive": true,
+        "safe_summary_zh": "父兄死后继承赫伦堡，以阿莉森廷臣的身份出入宫廷。",
+        "src": [
+          "E107"
+        ]
+      },
+      {
+        "from": "S01E09",
+        "to": "S02E02",
+        "title_zh": "赫伦堡伯爵，红堡审讯官",
+        "political_role_zh": "掌管审讯与密探的阴谋家",
+        "alive": true,
+        "safe_summary_zh": "查出“白虫”的身份并奉阿莉森之命烧毁其妓院；随后清洗阿莉森的全部侍从，换上自己挑选的人，并向伊耿自荐接任首相。",
+        "src": [
+          "E109",
+          "E201",
+          "E202"
+        ]
+      },
+      {
+        "from": "S02E03",
+        "to": "S02E07",
+        "title_zh": "情报总管",
+        "political_role_zh": "伊耿二世御前会议成员",
+        "alive": true,
+        "safe_summary_zh": "被伊耿任命为情报总管；伊耿重伤后守在病榻旁，劝他把残疾当作武器，并警告他提防艾蒙德。",
+        "src": [
+          "E203",
+          "E206",
+          "E207"
+        ]
+      },
+      {
+        "from": "S02E08",
+        "to": null,
+        "title_zh": "情报总管",
+        "political_role_zh": "携国王出逃",
+        "alive": true,
+        "safe_summary_zh": "说服伊耿躲到海外坐等艾蒙德与雷妮拉两败俱伤，并带他乘篷车离开君临。",
+        "src": [
+          "E208"
+        ]
+      }
+    ],
+    "gwayne_hightower": [
+      {
+        "from": "S01E01",
+        "to": "S02E02",
+        "title_zh": "海塔尔家骑士",
+        "political_role_zh": "奥托之子",
+        "alive": true,
+        "safe_summary_zh": "参加继承人比武大会，被戴蒙挑落马下。",
+        "src": [
+          "CH",
+          "E101"
+        ]
+      },
+      {
+        "from": "S02E03",
+        "to": "S02E05",
+        "title_zh": "海塔尔家骑士",
+        "political_role_zh": "随科尔出征的将领",
+        "alive": true,
+        "safe_summary_zh": "在科尔出征之际加入其军；行军途中擅自带人进村取乐，险些被巡逻的巨龙发现。",
+        "src": [
+          "E203",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E06",
+        "to": null,
+        "title_zh": "海塔尔家骑士",
+        "political_role_zh": "进军赫伦堡的将领",
+        "alive": true,
+        "safe_summary_zh": "随科尔的军队开赴赫伦堡；发现科尔带着阿莉森的手帕后，怒斥他背弃铁卫誓言。",
+        "src": [
+          "E206",
+          "E208"
+        ]
+      }
+    ],
+    "mentioned_lynesse_hightower": [
+      {
+        "from": "S01E03",
+        "to": null,
+        "title_zh": "旧镇伯爵夫人",
+        "political_role_zh": "霍伯特之妻",
+        "alive": true,
+        "safe_summary_zh": "霍伯特的妻子、奥蒙德的母亲，在伊耿的命名日庆典上与阿莉森等贵妇交际。",
+        "src": [
+          "CH",
+          "E103"
+        ]
+      }
+    ],
+    "jason_lannister": [
+      {
+        "from": "S01E03",
+        "to": "S02E05",
+        "title_zh": "凯岩城公爵",
+        "political_role_zh": "西境守护，兰尼斯特家族族长",
+        "alive": true,
+        "safe_summary_zh": "自负的西境之主，曾向雷妮拉求婚被拒。",
+        "src": [
+          "E103",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E06",
+        "to": "S02E07",
+        "title_zh": "凯岩城公爵",
+        "political_role_zh": "绿党西境军统帅",
+        "alive": true,
+        "safe_summary_zh": "率军抵达金牙城，坚持要等艾蒙德和瓦格哈尔到来才肯进兵。",
+        "src": [
+          "E206"
+        ]
+      },
+      {
+        "from": "S02E08",
+        "to": null,
+        "title_zh": "凯岩城公爵",
+        "political_role_zh": "绿党西境军统帅",
+        "alive": true,
+        "safe_summary_zh": "与莱佛德率西境大军向东进发。",
+        "src": [
+          "E208"
+        ]
+      }
+    ],
+    "tyland_lannister": [
+      {
+        "from": "S01E09",
+        "to": "S01E10",
+        "title_zh": "海政大臣",
+        "political_role_zh": "御前会议成员，夺位密谋的参与者",
+        "alive": true,
+        "safe_summary_zh": "参与拥立伊耿的密谋，并提出把国库分散保管。",
+        "src": [
+          "CH",
+          "E109"
+        ]
+      },
+      {
+        "from": "S02E01",
+        "to": "S02E05",
+        "title_zh": "财政大臣",
+        "political_role_zh": "伊耿二世御前会议成员",
+        "alive": true,
+        "safe_summary_zh": "在御前会议上被伊耿当众羞辱，要他给小王子当马骑。",
+        "src": [
+          "E201",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E06",
+        "to": "S02E07",
+        "title_zh": "财政大臣",
+        "political_role_zh": "奉命联络三女儿王国的使者",
+        "alive": true,
+        "safe_summary_zh": "艾蒙德决定借三女儿王国的舰队打破封锁，派他出使。",
+        "src": [
+          "E206",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E08",
+        "to": null,
+        "title_zh": "财政大臣",
+        "political_role_zh": "与三女儿王国舰队同行",
+        "alive": true,
+        "safe_summary_zh": "在泰洛西谈成结盟，代价是让出石阶列岛；摔跤赢得洛哈尔的认可后随舰队西航。",
+        "src": [
+          "E208"
+        ]
+      }
+    ],
+    "sharako_lohar": [
+      {
+        "from": "S02E08",
+        "to": null,
+        "title_zh": "三女儿王国舰队司令",
+        "political_role_zh": "绿党的海上盟友",
+        "alive": true,
+        "safe_summary_zh": "行事古怪的舰队司令，与泰兰在泥地里摔了一跤后才同意率舰队驶向维斯特洛。",
+        "src": [
+          "E208",
+          "CH"
+        ]
+      }
+    ],
+    "humfrey_lefford": [
+      {
+        "from": "S02E06",
+        "to": "S02E07",
+        "title_zh": "金牙城伯爵",
+        "political_role_zh": "兰尼斯特家的封臣",
+        "alive": true,
+        "safe_summary_zh": "在金牙城接待杰森的军队，本以为两军会合后就直取赫伦堡。",
+        "src": [
+          "E206"
+        ]
+      },
+      {
+        "from": "S02E08",
+        "to": null,
+        "title_zh": "金牙城伯爵",
+        "political_role_zh": "绿党西境军将领",
+        "alive": true,
+        "safe_summary_zh": "与杰森一同率军东进。",
+        "src": [
+          "E208"
+        ]
+      }
+    ],
+    "jasper_wylde": [
+      {
+        "from": "S01E09",
+        "to": null,
+        "title_zh": "法务大臣",
+        "political_role_zh": "御前会议成员，夺位密谋的参与者",
+        "alive": true,
+        "safe_summary_zh": "参与拥立伊耿的密谋，在伊耿的御前会议任法务大臣。",
+        "src": [
+          "CH",
+          "E109",
+          "E202",
+          "E207"
+        ]
+      }
+    ],
+    "maester_orwyle": [
+      {
+        "from": "S01E09",
+        "to": "S02E03",
+        "title_zh": "大学士",
+        "political_role_zh": "御前会议成员，夺位密谋的参与者",
+        "alive": true,
+        "safe_summary_zh": "参与拥立伊耿的密谋，并随奥托出使龙石岛劝降。",
+        "src": [
+          "CH",
+          "E109",
+          "E110"
+        ]
+      },
+      {
+        "from": "S02E04",
+        "to": null,
+        "title_zh": "大学士",
+        "political_role_zh": "御前会议成员，暗中为阿莉森办事",
+        "alive": true,
+        "safe_summary_zh": "替阿莉森悄悄配制堕胎药茶；负责医治重伤的伊耿，是唯一支持阿莉森摄政的重臣。",
+        "src": [
+          "E204",
+          "E207",
+          "CH"
+        ]
+      }
+    ],
+    "grand_maester_mellos": [
+      {
+        "from": "S01E01",
+        "to": "S01E04",
+        "title_zh": "大学士",
+        "political_role_zh": "韦赛里斯一世的御医",
+        "alive": true,
+        "safe_summary_zh": "奉国王之命为难产的王后剖腹取子，后来又奉命给雷妮拉送去堕胎药茶。",
+        "src": [
+          "E101",
+          "E104"
+        ]
+      }
+    ],
+    "harrold_westerling": [
+      {
+        "from": "S01E07",
+        "to": "S01E09",
+        "title_zh": "御林铁卫队长",
+        "political_role_zh": "韦赛里斯一世的铁卫队长",
+        "alive": true,
+        "safe_summary_zh": "在潮头岛拉开了斗殴的王子们；国王死后拒绝执行刺杀雷妮拉的命令。",
+        "src": [
+          "CH",
+          "E107",
+          "E109"
+        ]
+      },
+      {
+        "from": "S01E10",
+        "to": null,
+        "title_zh": "前御林铁卫队长",
+        "political_role_zh": "已辞职",
+        "alive": true,
+        "safe_summary_zh": "不愿奉命杀害雷妮拉，交出白袍辞去队长之职。",
+        "src": [
+          "E109",
+          "CH"
+        ]
+      }
+    ],
+    "lyman_beesbury": [
+      {
+        "from": "S01E09",
+        "to": "S01E09",
+        "title_zh": "财政大臣",
+        "political_role_zh": "韦赛里斯一世的财政大臣",
+        "alive": true,
+        "safe_summary_zh": "在御前会议上发现奥托等人早已密谋拥立伊耿，当场斥责众人叛国，被克里斯顿失手杀死。",
+        "src": [
+          "E109",
+          "CH"
+        ]
+      },
+      {
+        "from": "S01E10",
+        "to": null,
+        "title_zh": "已故财政大臣",
+        "political_role_zh": "已故",
+        "alive": false,
+        "safe_summary_zh": "已死于御前会议上。",
+        "src": [
+          "E109"
+        ]
+      }
+    ],
+    "arryk_cargyll": [
+      {
+        "from": "S01E09",
+        "to": "S02E02",
+        "title_zh": "御林铁卫",
+        "political_role_zh": "伊耿二世的御林铁卫",
+        "alive": true,
+        "safe_summary_zh": "与孪生兄弟伊利克一同奉命搜寻伊耿，兄弟出走后仍留在君临效忠伊耿二世。杰赫里斯王子遇害后，克里斯顿命他冒充伊利克潜入龙石岛刺杀雷妮拉，他在决斗中被伊利克杀死。",
+        "src": [
+          "E109",
+          "E202",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E03",
+        "to": null,
+        "title_zh": "已故御林铁卫",
+        "political_role_zh": "已故",
+        "alive": false,
+        "safe_summary_zh": "已被孪生兄弟所杀，与其合葬于龙石岛。",
+        "src": [
+          "E202",
+          "E203"
+        ]
+      }
+    ],
+    "erryk_cargyll": [
+      {
+        "from": "S01E09",
+        "to": "S01E09",
+        "title_zh": "御林铁卫",
+        "political_role_zh": "御林铁卫",
+        "alive": true,
+        "safe_summary_zh": "与孪生兄弟亚历克奉奥托之命在君临搜寻伊耿。他认定伊耿只会是个傀儡国王，放出被软禁的雷妮丝，自己逃离君临。",
+        "src": [
+          "E109"
+        ]
+      },
+      {
+        "from": "S01E10",
+        "to": "S02E02",
+        "title_zh": "女王铁卫",
+        "political_role_zh": "雷妮拉的女王铁卫",
+        "alive": true,
+        "safe_summary_zh": "带着韦赛里斯一世的王冠来到龙石岛，献给雷妮拉。亚历克冒充他潜入行刺时，他赶到寝宫与兄弟死斗，杀死亚历克后悲痛自尽。",
+        "src": [
+          "E110",
+          "E202",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E03",
+        "to": null,
+        "title_zh": "已故女王铁卫",
+        "political_role_zh": "已故",
+        "alive": false,
+        "safe_summary_zh": "已自尽身亡，与孪生兄弟合葬于龙石岛。",
+        "src": [
+          "E202",
+          "E203"
+        ]
+      }
+    ],
+    "borros_baratheon": [
+      {
+        "from": "S01E10",
+        "to": null,
+        "title_zh": "风息堡公爵",
+        "political_role_zh": "风暴地之主，倒向绿党",
+        "alive": true,
+        "safe_summary_zh": "接受伊耿一方的联姻，把一个女儿许配给艾蒙德，拒绝履行父亲对雷妮拉的誓言。",
+        "src": [
+          "E110"
+        ]
+      }
+    ],
+    "rickard_thorne": [
+      {
+        "from": "S02E06",
+        "to": null,
+        "title_zh": "御林铁卫",
+        "political_role_zh": "阿莉森的贴身护卫",
+        "alive": true,
+        "safe_summary_zh": "在暴乱中护送阿莉森和海拉娜脱险，又独自陪阿莉森前往御林和龙石岛。",
+        "src": [
+          "CH",
+          "E206",
+          "E207"
+        ]
+      }
+    ],
+    "blood": [
+      {
+        "from": "S02E01",
+        "to": "S02E02",
+        "title_zh": "都城守备队士兵",
+        "political_role_zh": "受雇于戴蒙的刺客",
+        "alive": true,
+        "safe_summary_zh": "憎恨海塔尔家族的守备队士兵。戴蒙出钱让他和“乳酪”潜入红堡刺杀艾蒙德，两人找不到目标，杀死并斩首了杰赫里斯王子。他被捕后向拉里斯招供，被伊耿二世用钉头锤活活打死。",
+        "src": [
+          "E201",
+          "E202"
+        ]
+      },
+      {
+        "from": "S02E03",
+        "to": null,
+        "title_zh": "已故",
+        "political_role_zh": "已故",
+        "alive": false,
+        "safe_summary_zh": "已被伊耿二世打死。",
+        "src": [
+          "E202"
+        ]
+      }
+    ],
+    "cheese": [
+      {
+        "from": "S02E01",
+        "to": "S02E02",
+        "title_zh": "捕鼠人",
+        "political_role_zh": "受雇于戴蒙的刺客",
+        "alive": true,
+        "safe_summary_zh": "欠了一身债、熟悉红堡地形的捕鼠人，与“鲜血”一同受雇刺杀艾蒙德，结果杀了杰赫里斯王子。伊耿二世查不出同伙是谁，把捕鼠人全部吊死，他也在其中。",
+        "src": [
+          "E201",
+          "E202"
+        ]
+      },
+      {
+        "from": "S02E03",
+        "to": null,
+        "title_zh": "已故",
+        "political_role_zh": "已故",
+        "alive": false,
+        "safe_summary_zh": "已被吊死。",
+        "src": [
+          "E202"
+        ]
+      }
+    ],
+    "talya": [
+      {
+        "from": "S01E08",
+        "to": "S01E10",
+        "title_zh": "王后侍女",
+        "political_role_zh": "米莎莉娅安插在红堡的眼线",
+        "alive": true,
+        "safe_summary_zh": "表面上服侍阿莉森，暗中用信号把宫里的消息传给米莎莉娅。",
+        "src": [
+          "E108",
+          "E109",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E01",
+        "to": null,
+        "title_zh": "已故侍女",
+        "political_role_zh": "已故",
+        "alive": false,
+        "safe_summary_zh": "在拉里斯对红堡仆役的清洗中被处死。",
+        "src": [
+          "E201",
+          "CH"
+        ]
+      }
+    ],
+    "dyana": [
+      {
+        "from": "S01E08",
+        "to": "S01E10",
+        "title_zh": "红堡女仆",
+        "political_role_zh": "伊耿与海拉娜的侍女",
+        "alive": true,
+        "safe_summary_zh": "遭伊耿强暴，阿莉森给了她一笔钱要她闭口。",
+        "src": [
+          "E108",
+          "CH"
+        ]
+      }
+    ],
+    "sylvi": [
+      {
+        "from": "S01E09",
+        "to": null,
+        "title_zh": "妓院老鸨",
+        "political_role_zh": "艾蒙德常去找的人",
+        "alive": true,
+        "safe_summary_zh": "丝绸街的老鸨，艾蒙德常来她这里。",
+        "src": [
+          "CH",
+          "E109",
+          "E202",
+          "E203"
+        ]
+      }
+    ],
+    "rhaenyra_targaryen": [
+      {
+        "from": "S01E06",
+        "to": "S01E06",
+        "title_zh": "龙石岛公主",
+        "political_role_zh": "铁王座继承人",
+        "alive": true,
+        "safe_summary_zh": "与兰尼诺成婚十年，生下第三子乔佛里。三个儿子长得都不像兰尼诺，私生子的流言在宫中蔓延；她提议让杰卡里斯迎娶海拉娜未果，最终举家迁往龙石岛。",
+        "src": [
+          "E106"
+        ]
+      },
+      {
+        "from": "S01E07",
+        "to": "S01E09",
+        "title_zh": "龙石岛公主",
+        "political_role_zh": "铁王座继承人，戴蒙之妻",
+        "alive": true,
+        "safe_summary_zh": "在潮头岛与戴蒙结盟对抗阿莉森一派，兰尼诺“身亡”后按古瓦雷利亚仪式与戴蒙成婚。她长居龙石岛，为保住路斯里斯的潮头岛继承权重返君临，并为儿子们与贝妮拉、雷妮亚定下婚约。",
+        "src": [
+          "E107",
+          "E108"
+        ]
+      },
+      {
+        "from": "S01E10",
+        "to": "S02E01",
+        "title_zh": "女王",
+        "political_role_zh": "黑党女王，铁王座宣称者",
+        "alive": true,
+        "safe_summary_zh": "得知父亲去世、伊耿篡位后早产，女儿夭折；在龙石岛戴上父亲的王冠，被拥立为七国女王。她派两个儿子出使各大家族，却失去了次子路斯里斯，悲痛中要求向艾蒙德复仇。",
+        "src": [
+          "E110",
+          "E201"
+        ]
+      },
+      {
+        "from": "S02E02",
+        "to": "S02E06",
+        "title_zh": "女王",
+        "political_role_zh": "黑党女王，铁王座宣称者",
+        "alive": true,
+        "safe_summary_zh": "坐镇龙石岛主持黑党议会。因杰赫里斯王子遇害一事与戴蒙决裂，险些遭亚历克刺杀；她潜入君临求和失败，又在鸦栖堡失去雷妮丝，转而任命科利斯为首相，并着手为无主巨龙寻找骑手。",
+        "src": [
+          "E202",
+          "E203",
+          "E204",
+          "E205",
+          "E206"
+        ]
+      },
+      {
+        "from": "S02E07",
+        "to": null,
+        "title_zh": "女王",
+        "political_role_zh": "黑党女王，铁王座宣称者",
+        "alive": true,
+        "safe_summary_zh": "接纳亚当为海烟的骑手，并召集君临的龙种试龙，休与乌尔夫驯服了沃米索尔和银翼，黑党的成年巨龙数量占优。她飞赴赫伦堡接受戴蒙与河间地诸侯的效忠，阿莉森秘密来到龙石岛，提出为她打开君临城门。",
+        "src": [
+          "E207",
+          "E208"
+        ]
+      }
+    ],
+    "daemon_targaryen": [
+      {
+        "from": "S01E06",
+        "to": "S01E06",
+        "title_zh": "王子",
+        "political_role_zh": "旅居潘托斯的亲王",
+        "alive": true,
+        "safe_summary_zh": "与妻子兰娜尔及两个女儿贝妮拉、雷妮亚客居潘托斯，潘托斯亲王以土地换取他对抗三女儿王国。兰娜尔难产，命瓦格哈尔将自己焚化。",
+        "src": [
+          "E106"
+        ]
+      },
+      {
+        "from": "S01E07",
+        "to": "S01E09",
+        "title_zh": "王子",
+        "political_role_zh": "雷妮拉之夫",
+        "alive": true,
+        "safe_summary_zh": "在兰娜尔的葬礼上与雷妮拉重聚并结盟，暗中安排兰尼诺假死后与雷妮拉成婚，定居龙石岛。魏蒙德当廷辱骂雷妮拉母子是私生子时，他拔剑将其斩首。",
+        "src": [
+          "E107",
+          "E108"
+        ]
+      },
+      {
+        "from": "S01E10",
+        "to": "S02E02",
+        "title_zh": "王夫",
+        "political_role_zh": "黑党女王之夫，主战派",
+        "alive": true,
+        "safe_summary_zh": "认定韦赛里斯一世遭人谋害，联络仍效忠自己的家族并拥立雷妮拉为女王。路斯里斯死后他潜入君临，雇“鲜血”与“乳酪”刺杀艾蒙德，结果杰赫里斯王子被杀；雷妮拉为此与他争吵，他负气飞往赫伦堡。",
+        "src": [
+          "E110",
+          "E201",
+          "E202"
+        ]
+      },
+      {
+        "from": "S02E03",
+        "to": "S02E07",
+        "title_zh": "王夫",
+        "political_role_zh": "驻守赫伦堡，为黑党召集河间地军队",
+        "alive": true,
+        "safe_summary_zh": "骑凯拉克西斯接管赫伦堡，西蒙·斯壮当即归顺。他在城中被幻象纠缠，一度打算自己称王；纵容布莱伍德家族蹂躏布雷肯领地激怒了河间诸侯，最后依奥斯卡·徒利的要求处决威廉·布莱伍德，换得诸侯效忠。",
+        "src": [
+          "E203",
+          "E204",
+          "E205",
+          "E206",
+          "E207"
+        ]
+      },
+      {
+        "from": "S02E08",
+        "to": null,
+        "title_zh": "王夫",
+        "political_role_zh": "黑党河间地军队统帅",
+        "alive": true,
+        "safe_summary_zh": "在赫伦堡的鱼梁木前看到未来的幻象，明白了“冰与火之歌”预言与自己的位置。雷妮拉抵达时，他率河间地军队向她屈膝，重申效忠，并整军准备南下。",
+        "src": [
+          "E208"
+        ]
+      }
+    ],
+    "jacaerys_velaryon": [
+      {
+        "from": "S01E06",
+        "to": "S01E07",
+        "title_zh": "王子",
+        "political_role_zh": "雷妮拉的长子",
+        "alive": true,
+        "safe_summary_zh": "雷妮拉的长子，名义上是兰尼诺之子，在红堡与舅舅们一同受训。宫中盛传他与弟弟是哈尔温的私生子，他曾当面问母亲自己的生父是谁；随母亲迁居龙石岛，在潮头岛与艾蒙德打斗。",
+        "src": [
+          "E106",
+          "E107"
+        ]
+      },
+      {
+        "from": "S01E08",
+        "to": "S01E09",
+        "title_zh": "王子",
+        "political_role_zh": "雷妮拉的长子，贝妮拉的未婚夫",
+        "alive": true,
+        "safe_summary_zh": "已长成少年，随母亲回君临为弟弟的继承权辩护，与贝妮拉订下婚约。家宴上受艾蒙德挑衅，再度与舅舅们冲突。",
+        "src": [
+          "E108"
+        ]
+      },
+      {
+        "from": "S01E10",
+        "to": "S02E01",
+        "title_zh": "王子",
+        "political_role_zh": "女王的继承人，黑党使节",
+        "alive": true,
+        "safe_summary_zh": "母亲在龙石岛加冕后，他奉命出使艾林家族与史塔克家族。他取得鹰巢城的支持，又在长城说服克雷根·史塔克出兵两千，带着弟弟的死讯返回龙石岛。",
+        "src": [
+          "E110",
+          "E201"
+        ]
+      },
+      {
+        "from": "S02E02",
+        "to": "S02E06",
+        "title_zh": "王子",
+        "political_role_zh": "女王的继承人，黑党议会成员",
+        "alive": true,
+        "safe_summary_zh": "留在龙石岛辅佐母亲，想骑龙驰援鸦栖堡却被母亲拦下，雷妮拉把征服者伊耿的预言传给了他。他瞒着母亲前往孪河城，以赫伦堡为条件换得佛雷家族放北境军队过河，并提议从有坦格利安血统的贵族中寻找龙骑士。",
+        "src": [
+          "E202",
+          "E204",
+          "E205",
+          "E206"
+        ]
+      },
+      {
+        "from": "S02E07",
+        "to": null,
+        "title_zh": "王子",
+        "political_role_zh": "女王的继承人，黑党议会成员",
+        "alive": true,
+        "safe_summary_zh": "反对让出身低微的龙种骑龙，担心私生子龙骑士会动摇自己的继承资格，并向母亲挑明自己知道生父是哈尔温。贝妮拉为此开导他。",
+        "src": [
+          "E207",
+          "E208"
+        ]
+      }
+    ],
+    "joffrey_velaryon": [
+      {
+        "from": "S01E06",
+        "to": "S01E09",
+        "title_zh": "王子",
+        "political_role_zh": "雷妮拉的第三子",
+        "alive": true,
+        "safe_summary_zh": "雷妮拉的第三子，出生后由兰尼诺取名乔佛里。与两个哥哥一样长得不像兰尼诺，随母亲迁居龙石岛。",
+        "src": [
+          "E106"
+        ]
+      },
+      {
+        "from": "S01E10",
+        "to": "S02E02",
+        "title_zh": "王子",
+        "political_role_zh": "黑党女王的第三子",
+        "alive": true,
+        "safe_summary_zh": "母亲在龙石岛称女王，他年纪尚幼，留在龙石岛。",
+        "src": [
+          "E110",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E03",
+        "to": null,
+        "title_zh": "王子",
+        "political_role_zh": "鹰巢城的养子",
+        "alive": true,
+        "safe_summary_zh": "母亲遇刺未遂后，他与两个年幼的弟弟被送往鹰巢城，由雷妮亚照看，简妮·艾林收他为养子。",
+        "src": [
+          "E203",
+          "E206",
+          "CH"
+        ]
+      }
+    ],
+    "aegon_targaryen_the_younger": [
+      {
+        "from": "S01E08",
+        "to": "S02E02",
+        "title_zh": "王子",
+        "political_role_zh": "雷妮拉与戴蒙的长子",
+        "alive": true,
+        "safe_summary_zh": "雷妮拉与戴蒙所生的长子，在龙石岛长大，曾随父母回君临拜见外祖父韦赛里斯一世。",
+        "src": [
+          "E108",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E03",
+        "to": "S02E06",
+        "title_zh": "王子",
+        "political_role_zh": "避居鹰巢城的幼年王子",
+        "alive": true,
+        "safe_summary_zh": "为保住坦格利安家族的血脉，被母亲送往鹰巢城，由雷妮亚照看，受简妮·艾林庇护。",
+        "src": [
+          "E203",
+          "E205",
+          "E206"
+        ]
+      },
+      {
+        "from": "S02E07",
+        "to": null,
+        "title_zh": "王子",
+        "political_role_zh": "前往潘托斯避难的幼年王子",
+        "alive": true,
+        "safe_summary_zh": "离开鹰巢城，启程前往潘托斯，将由潘托斯亲王雷吉奥收留。",
+        "src": [
+          "E206",
+          "E207"
+        ]
+      }
+    ],
+    "viserys_targaryen_the_younger": [
+      {
+        "from": "S01E08",
+        "to": "S02E02",
+        "title_zh": "王子",
+        "political_role_zh": "雷妮拉与戴蒙的次子",
+        "alive": true,
+        "safe_summary_zh": "雷妮拉与戴蒙所生的次子，在龙石岛长大，曾随父母回君临拜见外祖父韦赛里斯一世。",
+        "src": [
+          "E108",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E03",
+        "to": "S02E06",
+        "title_zh": "王子",
+        "political_role_zh": "避居鹰巢城的幼年王子",
+        "alive": true,
+        "safe_summary_zh": "为保住坦格利安家族的血脉，被母亲送往鹰巢城，由雷妮亚照看，受简妮·艾林庇护。",
+        "src": [
+          "E203",
+          "E205",
+          "E206"
+        ]
+      },
+      {
+        "from": "S02E07",
+        "to": null,
+        "title_zh": "王子",
+        "political_role_zh": "前往潘托斯避难的幼年王子",
+        "alive": true,
+        "safe_summary_zh": "离开鹰巢城，启程前往潘托斯，将由潘托斯亲王雷吉奥收留。",
+        "src": [
+          "E206",
+          "E207"
+        ]
+      }
+    ],
+    "baela_targaryen": [
+      {
+        "from": "S01E06",
+        "to": "S01E07",
+        "title_zh": "坦格利安贵女",
+        "political_role_zh": "戴蒙与兰娜尔的长女",
+        "alive": true,
+        "safe_summary_zh": "戴蒙与兰娜尔的长女，随父母住在潘托斯。母亲难产去世，她回潮头岛参加葬礼，因艾蒙德夺走母亲的坐骑瓦格哈尔而与之打斗；祖母雷妮丝希望由她继承潮头岛。",
+        "src": [
+          "E106",
+          "E107"
+        ]
+      },
+      {
+        "from": "S01E08",
+        "to": "S02E01",
+        "title_zh": "坦格利安贵女",
+        "political_role_zh": "杰卡里斯的未婚妻",
+        "alive": true,
+        "safe_summary_zh": "与杰卡里斯订下婚约，父亲与雷妮拉成婚后她成为黑党王室的一员，战争开始时身在龙石岛。",
+        "src": [
+          "E108",
+          "E110",
+          "E201"
+        ]
+      },
+      {
+        "from": "S02E02",
+        "to": null,
+        "title_zh": "坦格利安贵女",
+        "political_role_zh": "黑党龙骑士，杰卡里斯的未婚妻",
+        "alive": true,
+        "safe_summary_zh": "骑月舞为雷妮拉侦察君临一带，发现克里斯顿与格韦恩的军队并回报议会。雷妮丝战死后，她奉命前往潮头岛，说服祖父科利斯出任女王之手；新龙骑士出现后，她开导为出身苦恼的杰卡里斯。",
+        "src": [
+          "E202",
+          "E203",
+          "E205",
+          "E208"
+        ]
+      }
+    ],
+    "rhaena_targaryen": [
+      {
+        "from": "S01E06",
+        "to": "S01E07",
+        "title_zh": "坦格利安贵女",
+        "political_role_zh": "戴蒙与兰娜尔的次女",
+        "alive": true,
+        "safe_summary_zh": "戴蒙与兰娜尔的次女，随父母住在潘托斯。母亲去世后，她本想继承瓦格哈尔，却被艾蒙德抢先驯服，为此与他冲突。",
+        "src": [
+          "E106",
+          "E107"
+        ]
+      },
+      {
+        "from": "S01E08",
+        "to": "S01E10",
+        "title_zh": "坦格利安贵女",
+        "political_role_zh": "路斯里斯的未婚妻",
+        "alive": true,
+        "safe_summary_zh": "与路斯里斯订下婚约，两人将共同继承潮头岛。战争开始时身在龙石岛。",
+        "src": [
+          "E108",
+          "E110",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E01",
+        "to": "S02E02",
+        "title_zh": "坦格利安贵女",
+        "political_role_zh": "黑党王室成员",
+        "alive": true,
+        "safe_summary_zh": "未婚夫路斯里斯已死，她留在龙石岛，没有自己的龙。",
+        "src": [
+          "E201",
+          "E203",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E03",
+        "to": "S02E06",
+        "title_zh": "坦格利安贵女",
+        "political_role_zh": "幼年王子们的监护人",
+        "alive": true,
+        "safe_summary_zh": "奉雷妮拉之命带乔佛里、少年伊耿和小韦赛里斯前往鹰巢城，并保管四枚龙蛋。她为自己没有龙而沮丧，简妮·艾林也不满她没带来成年巨龙；她在谷地发现野龙出没的痕迹。",
+        "src": [
+          "E203",
+          "E205",
+          "E206"
+        ]
+      },
+      {
+        "from": "S02E07",
+        "to": null,
+        "title_zh": "坦格利安贵女",
+        "political_role_zh": "追寻野龙的坦格利安贵女",
+        "alive": true,
+        "safe_summary_zh": "护送两位王子启程去潘托斯的途中独自离队，在谷地荒野中追踪野龙，精疲力竭时终于与正在吞食羊群的野龙迎面相遇。",
+        "src": [
+          "E207",
+          "E208"
+        ]
+      }
+    ],
+    "rhaenys_targaryen": [
+      {
+        "from": "S01E07",
+        "to": "S01E08",
+        "title_zh": "公主",
+        "political_role_zh": "潮头岛女主人",
+        "alive": true,
+        "safe_summary_zh": "女儿兰娜尔去世，儿子兰尼诺也“死于”决斗。她劝科利斯放下对铁王座的野心，把潮头岛传给外孙女贝妮拉；科利斯重伤后魏蒙德争位，她在王座厅支持路斯里斯继承潮头岛。",
+        "src": [
+          "E107",
+          "E108"
+        ]
+      },
+      {
+        "from": "S01E09",
+        "to": "S01E09",
+        "title_zh": "公主",
+        "political_role_zh": "被软禁在红堡的公主",
+        "alive": true,
+        "safe_summary_zh": "韦赛里斯一世死后被阿莉森软禁在红堡，拒绝倒向绿党。伊利克·卡盖尔放她出逃，她骑梅丽亚斯冲破龙穴地面，在伊耿加冕礼上示威后飞离君临。",
+        "src": [
+          "E109"
+        ]
+      },
+      {
+        "from": "S01E10",
+        "to": "S02E04",
+        "title_zh": "公主",
+        "political_role_zh": "黑党议会成员，龙骑士",
+        "alive": true,
+        "safe_summary_zh": "把国王的死讯和篡位的消息带到龙石岛，说服科利斯支持雷妮拉，骑梅丽亚斯巡逻喉道封锁线。她得知亚林是丈夫的私生子；鸦栖堡被围时主动请战，重创阳焰后遭瓦格哈尔伏击，与梅丽亚斯一同坠亡。",
+        "src": [
+          "E110",
+          "E201",
+          "E203",
+          "E204"
+        ]
+      }
+    ],
+    "corlys_velaryon": [
+      {
+        "from": "S01E07",
+        "to": "S01E07",
+        "title_zh": "潮汐之主",
+        "political_role_zh": "瓦列利安家族族长",
+        "alive": true,
+        "safe_summary_zh": "在潮头岛为女儿兰娜尔举行葬礼，不久又以为儿子兰尼诺死于决斗。他拒绝雷妮丝改立贝妮拉的建议，坚持让名义上的孙子继承家名。",
+        "src": [
+          "E107"
+        ]
+      },
+      {
+        "from": "S01E08",
+        "to": "S01E09",
+        "title_zh": "潮汐之主",
+        "political_role_zh": "重伤未归的瓦列利安家族族长",
+        "alive": true,
+        "safe_summary_zh": "在石阶列岛与三女儿王国作战时身负重伤，生死未卜，弟弟魏蒙德趁机向王室争夺潮头岛继承权。",
+        "src": [
+          "E108"
+        ]
+      },
+      {
+        "from": "S01E10",
+        "to": "S02E04",
+        "title_zh": "潮汐之主",
+        "political_role_zh": "黑党舰队统帅",
+        "alive": true,
+        "safe_summary_zh": "带伤归来，被雷妮丝说服支持雷妮拉，以瓦列利安舰队封锁喉道、切断君临的海路。他向救过自己的水手亚林致谢，却没有承认两人的父子关系。",
+        "src": [
+          "E110",
+          "E201",
+          "E204"
+        ]
+      },
+      {
+        "from": "S02E05",
+        "to": null,
+        "title_zh": "潮汐之主",
+        "political_role_zh": "女王之手，黑党舰队统帅",
+        "alive": true,
+        "safe_summary_zh": "雷妮丝战死后，他在贝妮拉劝说下接任女王之手。他提拔亚林为旗舰大副，准许亚当离开船坞去当龙骑士，并带着亚林登上以亡妻命名的旗舰出海，加入喉道的封锁舰队。",
+        "src": [
+          "E205",
+          "E206",
+          "E207",
+          "E208"
+        ]
+      }
+    ],
+    "laenor_velaryon": [
+      {
+        "from": "S01E06",
+        "to": "S01E07",
+        "title_zh": "雷妮拉之夫",
+        "political_role_zh": "潮头岛继承人",
+        "alive": true,
+        "safe_summary_zh": "雷妮拉的丈夫，三个孩子名义上的父亲，为第三子取名乔佛里。他另有情人夸尔·科里；妹妹的葬礼后向雷妮拉保证会尽到王夫之责，却在戴蒙安排下假死，乔装后与夸尔·科里乘船离开。",
+        "src": [
+          "E106",
+          "E107"
+        ]
+      },
+      {
+        "from": "S01E08",
+        "to": null,
+        "title_zh": "（世人以为已故）",
+        "political_role_zh": "隐姓埋名的流亡者",
+        "alive": true,
+        "safe_summary_zh": "世人都以为他死在潮头岛的大厅里，父母也认定炉中焦尸就是他；实际上他已与夸尔·科里远走他乡。",
+        "src": [
+          "E107",
+          "CH"
+        ]
+      }
+    ],
+    "qarl_correy": [
+      {
+        "from": "S01E06",
+        "to": "S01E07",
+        "title_zh": "骑士",
+        "political_role_zh": "瓦列利安家族的骑士",
+        "alive": true,
+        "safe_summary_zh": "兰尼诺的情人，获准随雷妮拉一家迁往龙石岛。他接受戴蒙的黄金，在潮头岛大厅与兰尼诺演了一场决斗，制造兰尼诺身亡的假象，然后带着乔装的兰尼诺登船。",
+        "src": [
+          "E106",
+          "E107"
+        ]
+      },
+      {
+        "from": "S01E08",
+        "to": null,
+        "title_zh": "骑士",
+        "political_role_zh": "流亡者",
+        "alive": true,
+        "safe_summary_zh": "背着杀害兰尼诺的罪名，实际与兰尼诺一同流亡海外。",
+        "src": [
+          "E107",
+          "CH"
+        ]
+      }
+    ],
+    "harwin_strong": [
+      {
+        "from": "S01E06",
+        "to": "S01E06",
+        "title_zh": "都城卫戍司令",
+        "political_role_zh": "被解职的都城卫戍司令",
+        "alive": true,
+        "safe_summary_zh": "雷妮拉的秘密情人。克里斯顿暗指他是雷妮拉孩子的生父，他当众殴打对方，被免去职务，由父亲送回赫伦堡，与父亲一同死于拉里斯指使的大火。",
+        "src": [
+          "E106",
+          "CH"
+        ]
+      }
+    ],
+    "lyonel_strong": [
+      {
+        "from": "S01E06",
+        "to": "S01E06",
+        "title_zh": "御前首相",
+        "political_role_zh": "赫伦堡伯爵，御前首相",
+        "alive": true,
+        "safe_summary_zh": "因长子与雷妮拉的流言向国王请辞，未获准许，只得送哈尔温回赫伦堡，父子二人一同死于次子拉里斯指使的大火。",
+        "src": [
+          "E106"
+        ]
+      }
+    ],
+    "mysaria": [
+      {
+        "from": "S01E08",
+        "to": "S01E09",
+        "title_zh": "“白虫”",
+        "political_role_zh": "君临的情报头目",
+        "alive": true,
+        "safe_summary_zh": "已是富有的情报头目，人称“白虫”，在阿莉森身边安插了侍女塔利亚。国王死后她藏起伊耿，以此要挟奥托整治跳蚤窝的儿童斗技场；拉里斯查出她的身份，奉阿莉森之命烧了她的宅邸。",
+        "src": [
+          "E108",
+          "E109"
+        ]
+      },
+      {
+        "from": "S02E01",
+        "to": "S02E02",
+        "title_zh": "“白虫”",
+        "political_role_zh": "龙石岛的阶下囚",
+        "alive": true,
+        "safe_summary_zh": "偷渡闯封锁线时被捕，押到龙石岛，戴蒙指控她在政变中帮助绿党。她以君临的人脉换取自由；获释离岛时认出潜入的亚历克并向守卫示警，救了雷妮拉一命。",
+        "src": [
+          "E201",
+          "E202"
+        ]
+      },
+      {
+        "from": "S02E03",
+        "to": null,
+        "title_zh": "“白虫”",
+        "political_role_zh": "雷妮拉的情报顾问",
+        "alive": true,
+        "safe_summary_zh": "因示警有功在雷妮拉的宫廷得到一席之地。她指点雷妮拉潜入君临，派艾琳达进城，散播王室挥霍的流言并送粮船收买民心，又建议到君临寻找龙种；她向雷妮拉吐露身世，两人关系变得亲密。",
+        "src": [
+          "E203",
+          "E205",
+          "E206",
+          "E207",
+          "E208"
+        ]
+      }
+    ],
+    "alyn_of_hull": [
+      {
+        "from": "S02E01",
+        "to": "S02E05",
+        "title_zh": "水手",
+        "political_role_zh": "瓦列利安舰队水手",
+        "alive": true,
+        "safe_summary_zh": "瓦列利安舰队的水手，在石阶列岛的海难中救过科利斯的命，科利斯当面致谢并自称欠他一份恩情。雷妮丝见过他后，向丈夫暗示自己知道他是科利斯的私生子。",
+        "src": [
+          "E201",
+          "E202",
+          "E204"
+        ]
+      },
+      {
+        "from": "S02E06",
+        "to": null,
+        "title_zh": "旗舰大副",
+        "political_role_zh": "科利斯旗舰的大副",
+        "alive": true,
+        "safe_summary_zh": "被科利斯任命为旗舰大副，仍剃光头发遮掩银发与身世。他奉命用船把君临的龙种送到龙石岛，自己不愿驯龙；出航前他斥责科利斯多年来对兄弟俩不闻不问，仍随舰加入封锁线。",
+        "src": [
+          "E206",
+          "E207",
+          "E208"
+        ]
+      }
+    ],
+    "addam_of_hull": [
+      {
+        "from": "S02E02",
+        "to": "S02E05",
+        "title_zh": "造船工",
+        "political_role_zh": "潮头岛的造船工",
+        "alive": true,
+        "safe_summary_zh": "亚林的弟弟，在潮头岛为瓦列利安舰队造船。他盼着哥哥借救命之恩得到科利斯的提拔，在海滩上看见无主的海烟从头顶飞过。",
+        "src": [
+          "E202",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E06",
+        "to": "S02E06",
+        "title_zh": "造船工",
+        "political_role_zh": "被海烟选中的平民",
+        "alive": true,
+        "safe_summary_zh": "在海滩上被海烟追逐、逼到崖边，巨龙没有伤他。很快就传出海烟背上有了骑手的消息。",
+        "src": [
+          "E206"
+        ]
+      },
+      {
+        "from": "S02E07",
+        "to": null,
+        "title_zh": "龙骑士",
+        "political_role_zh": "黑党龙骑士，海烟的骑手",
+        "alive": true,
+        "safe_summary_zh": "在潮头岛向雷妮拉屈膝效忠，没有说出生父是科利斯。他到龙石岛学习驭龙和高等瓦雷利亚语，科利斯准他离开船坞；雷妮拉许诺战后封他为骑士，并带他同飞赫伦堡。",
+        "src": [
+          "E207",
+          "E208"
+        ]
+      }
+    ],
+    "hugh_hammer": [
+      {
+        "from": "S02E01",
+        "to": "S02E06",
+        "title_zh": "铁匠",
+        "political_role_zh": "君临的铁匠",
+        "alive": true,
+        "safe_summary_zh": "君临的铁匠，妻子凯特，女儿重病。封锁令全城挨饿，他想带家人出城，却被艾蒙德下令关闭的城门挡回。",
+        "src": [
+          "E201",
+          "E202",
+          "E205"
+        ]
+      },
+      {
+        "from": "S02E07",
+        "to": null,
+        "title_zh": "龙骑士",
+        "political_role_zh": "黑党龙骑士，沃米索尔的骑手",
+        "alive": true,
+        "safe_summary_zh": "女儿病死后，他向妻子说出母亲是坦格利安族人，随其他龙种乘船前往龙石岛。沃米索尔烧死数十人时他挺身上前，被巨龙接纳为骑手；雷妮拉许诺战后封他为骑士。",
+        "src": [
+          "E207",
+          "E208"
+        ]
+      }
+    ],
+    "ulf_white": [
+      {
+        "from": "S02E02",
+        "to": "S02E06",
+        "title_zh": "平民",
+        "political_role_zh": "君临的酒客",
+        "alive": true,
+        "safe_summary_zh": "君临的市井酒客，在妓院里向人吹嘘自己是龙种，是韦赛里斯一世和戴蒙同父异母的兄弟。",
+        "src": [
+          "E202",
+          "E203"
+        ]
+      },
+      {
+        "from": "S02E07",
+        "to": null,
+        "title_zh": "龙骑士",
+        "political_role_zh": "黑党龙骑士，银翼的骑手",
+        "alive": true,
+        "safe_summary_zh": "被酒友怂恿去龙石岛试龙，从沃米索尔的烈焰下逃进洞穴，误入银翼的巢穴，被银翼接纳为骑手。他骑着银翼飞到君临上空招摇，引来艾蒙德追击；雷妮拉许诺战后封他为骑士。",
+        "src": [
+          "E207",
+          "E208"
+        ]
+      }
+    ],
+    "kat": [
+      {
+        "from": "S02E02",
+        "to": null,
+        "title_zh": "平民",
+        "political_role_zh": "铁匠休的妻子",
+        "alive": true,
+        "safe_summary_zh": "休的妻子，照顾重病的女儿，把日子越过越难归咎于海上封锁。一家人想离开君临却被关在城内；女儿病死后，丈夫告诉她自己有坦格利安血统，要去龙石岛驯龙。",
+        "src": [
+          "E202",
+          "E205",
+          "E207"
+        ]
+      }
+    ],
+    "simon_strong": [
+      {
+        "from": "S02E03",
+        "to": null,
+        "title_zh": "赫伦堡代理城主",
+        "political_role_zh": "归顺黑党的赫伦堡代理城主",
+        "alive": true,
+        "safe_summary_zh": "戴蒙一到便交出赫伦堡，宣布效忠雷妮拉，并指控侄孙拉里斯烧死了莱昂诺与哈尔温。他向戴蒙通报徒利家的消息；听到布鲁姆劝戴蒙称王后，他放渡鸦向雷妮拉示警。",
+        "src": [
+          "E203",
+          "E206",
+          "E208"
+        ]
+      }
+    ],
+    "alys_rivers": [
+      {
+        "from": "S02E03",
+        "to": null,
+        "title_zh": "赫伦堡的医者",
+        "political_role_zh": "赫伦堡的医者，斯壮家族的私生女",
+        "alive": true,
+        "safe_summary_zh": "在赫伦堡的鱼梁木下对戴蒙说他会死在这里。她是斯壮家族的私生女，给戴蒙喝下安神药水，劝他按兵不动，并指出徒利家族才是掌握河间地的关键；最后她带戴蒙去鱼梁木前看自己的命运。",
+        "src": [
+          "E203",
+          "E204",
+          "E205",
+          "E206",
+          "E208",
+          "CH"
+        ]
+      }
+    ],
+    "oscar_tully": [
+      {
+        "from": "S02E04",
+        "to": "S02E05",
+        "title_zh": "徒利家族继承人",
+        "political_role_zh": "代祖父出面的徒利家少年",
+        "alive": true,
+        "safe_summary_zh": "代年迈的祖父格罗佛公爵到赫伦堡见戴蒙，表示祖父在世时自己无权替河间地作决定。",
+        "src": [
+          "E204"
+        ]
+      },
+      {
+        "from": "S02E06",
+        "to": null,
+        "title_zh": "奔流城公爵",
+        "political_role_zh": "河间地总督，黑党盟友",
+        "alive": true,
+        "safe_summary_zh": "祖父去世后继任奔流城公爵和河间地总督。他率河间诸侯到赫伦堡，宣布遵守祖父对雷妮拉的誓言，同时当众斥责戴蒙纵容暴行，要求处决威廉·布莱伍德以示公正。",
+        "src": [
+          "E206",
+          "E207"
+        ]
+      }
+    ],
+    "grover_tully": [
+      {
+        "from": "S02E04",
+        "to": "S02E06",
+        "title_zh": "奔流城公爵",
+        "political_role_zh": "年迈病重的河间地总督",
+        "alive": true,
+        "safe_summary_zh": "年事已高、卧病不起，无法理事，由孙子奥斯卡代为出面。他病逝前最后为他诊治的是亚莉·河文。",
+        "src": [
+          "E204",
+          "E206"
+        ]
+      },
+      {
+        "from": "S02E07",
+        "to": null,
+        "title_zh": "已故奔流城公爵",
+        "political_role_zh": "已故",
+        "alive": false,
+        "safe_summary_zh": "已病逝，奔流城由孙子奥斯卡继承。",
+        "src": [
+          "E206"
+        ]
+      }
+    ],
+    "willem_blackwood": [
+      {
+        "from": "S02E04",
+        "to": "S02E07",
+        "title_zh": "骑士",
+        "political_role_zh": "布莱伍德家族的统兵者，黑党盟友",
+        "alive": true,
+        "safe_summary_zh": "雷妮拉当年的求婚者之一。他向戴蒙许诺出兵，条件是压服世仇布雷肯家族，并按戴蒙的命令蹂躏布雷肯领地；奥斯卡·徒利追究其暴行，戴蒙将他处决。",
+        "src": [
+          "E204",
+          "E205",
+          "E207"
+        ]
+      },
+      {
+        "from": "S02E08",
+        "to": null,
+        "title_zh": "已故骑士",
+        "political_role_zh": "已故",
+        "alive": false,
+        "safe_summary_zh": "已被戴蒙处决。",
+        "src": [
+          "E207"
+        ]
+      }
+    ],
+    "forrest_frey": [
+      {
+        "from": "S02E05",
+        "to": null,
+        "title_zh": "孪河城领主",
+        "political_role_zh": "河渡口领主，黑党盟友",
+        "alive": true,
+        "safe_summary_zh": "与妻子沙比瑟掌管南北要冲孪河城。杰卡里斯许诺把赫伦堡封给佛雷家族，他同意效忠并放北境军队过河。",
+        "src": [
+          "E205",
+          "E208"
+        ]
+      }
+    ],
+    "sabitha_frey": [
+      {
+        "from": "S02E05",
+        "to": null,
+        "title_zh": "孪河城领主夫人",
+        "political_role_zh": "河渡口领主夫人，黑党盟友",
+        "alive": true,
+        "safe_summary_zh": "与丈夫佛利斯特一同会见杰卡里斯，以得到赫伦堡为条件支持雷妮拉。",
+        "src": [
+          "E205",
+          "CH"
+        ]
+      }
+    ],
+    "cregan_stark": [
+      {
+        "from": "S02E01",
+        "to": null,
+        "title_zh": "临冬城公爵",
+        "political_role_zh": "北境守护，黑党盟友",
+        "alive": true,
+        "safe_summary_zh": "在长城接待杰卡里斯，念及旧日盟约，答应派两千人南下支援雷妮拉。北境军队经孪河城渡河南下。",
+        "src": [
+          "E201",
+          "E208"
+        ]
+      }
+    ],
+    "reggio_haratis": [
+      {
+        "from": "S01E06",
+        "to": null,
+        "title_zh": "潘托斯亲王",
+        "political_role_zh": "自由贸易城邦潘托斯的统治者",
+        "alive": true,
+        "safe_summary_zh": "在潘托斯款待戴蒙一家，提出以土地换取戴蒙对抗三女儿王国。多年后他回复雷妮亚的来信，同意收留雷妮拉的两个幼子。",
+        "src": [
+          "E106",
+          "E206"
+        ]
+      }
+    ],
+    "gerold_royce": [
+      {
+        "from": "S01E05",
+        "to": null,
+        "title_zh": "骑士",
+        "political_role_zh": "罗伊斯家族成员",
+        "alive": true,
+        "safe_summary_zh": "雷娅的堂亲。在雷妮拉与兰尼诺的婚宴上当面质问戴蒙与雷娅之死的关系。",
+        "src": [
+          "E105",
+          "CH"
+        ]
+      }
+    ],
+    "steffon_darklyn": [
+      {
+        "from": "S02E03",
+        "to": "S02E06",
+        "title_zh": "女王铁卫队长",
+        "political_role_zh": "雷妮拉的女王铁卫队长",
+        "alive": true,
+        "safe_summary_zh": "陪同乔装的雷妮拉潜入君临。因祖上有坦格利安血统，雷妮拉请他尝试驯服海烟，他明知凶险仍然答应，被海烟烧死。",
+        "src": [
+          "E203",
+          "E206",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E07",
+        "to": null,
+        "title_zh": "已故女王铁卫队长",
+        "political_role_zh": "已故",
+        "alive": false,
+        "safe_summary_zh": "已在试龙时被海烟烧死。",
+        "src": [
+          "E206"
+        ]
+      }
+    ],
+    "lorent_marbrand": [
+      {
+        "from": "S02E02",
+        "to": null,
+        "title_zh": "女王铁卫",
+        "political_role_zh": "雷妮拉的女王铁卫",
+        "alive": true,
+        "safe_summary_zh": "亚历克行刺时赶到寝宫，却分不清孪生兄弟谁是谁，无法出手相助。",
+        "src": [
+          "E202",
+          "CH"
+        ]
+      }
+    ],
+    "gerardys": [
+      {
+        "from": "S02E02",
+        "to": null,
+        "title_zh": "学士",
+        "political_role_zh": "龙石岛学士，黑党议会成员",
+        "alive": true,
+        "safe_summary_zh": "龙石岛的学士，为雷妮拉通报消息、出谋划策，并奉命教亚当高等瓦雷利亚语。",
+        "src": [
+          "CH",
+          "E202",
+          "E207"
+        ]
+      }
+    ],
+    "bartimos_celtigar": [
+      {
+        "from": "S02E06",
+        "to": null,
+        "title_zh": "蟹岛伯爵",
+        "political_role_zh": "黑党议会成员",
+        "alive": true,
+        "safe_summary_zh": "黑党议会里的领主。达克林试龙身亡后他当众批评雷妮拉，挨了她一记耳光。",
+        "src": [
+          "E206",
+          "CH"
+        ]
+      }
+    ],
+    "alfred_broome": [
+      {
+        "from": "S02E05",
+        "to": null,
+        "title_zh": "骑士",
+        "political_role_zh": "黑党议会成员，女王的使者",
+        "alive": true,
+        "safe_summary_zh": "黑党议会成员，受雷妮拉派遣前往赫伦堡与戴蒙联络。他见到戴蒙的河间地大军后，表示只要戴蒙称王自己就追随；戴蒙向雷妮拉屈膝时，他退入人群。",
+        "src": [
+          "E205",
+          "E208"
+        ]
+      }
+    ],
+    "elinda_massey": [
+      {
+        "from": "S01E06",
+        "to": "S02E04",
+        "title_zh": "侍女",
+        "political_role_zh": "雷妮拉的侍女",
+        "alive": true,
+        "safe_summary_zh": "雷妮拉的贴身侍女，乔佛里出生时在场。",
+        "src": [
+          "CH",
+          "E106"
+        ]
+      },
+      {
+        "from": "S02E05",
+        "to": null,
+        "title_zh": "侍女",
+        "political_role_zh": "潜入君临的黑党密探",
+        "alive": true,
+        "safe_summary_zh": "按米莎莉娅的建议被派往君临做密探，在城中接收指示，散布消息：有坦格利安血统的私生子可以去龙石岛试龙。",
+        "src": [
+          "E205",
+          "E207"
+        ]
+      }
+    ]
+  }
 }

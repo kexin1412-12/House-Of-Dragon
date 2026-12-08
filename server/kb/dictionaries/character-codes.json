@@ -249,6 +249,26 @@
     "other": {
       "zh": "其他",
       "kind": "other"
+    },
+    "betrothed": {
+      "zh": "婚约",
+      "kind": "marriage"
+    },
+    "liege": {
+      "zh": "君臣",
+      "kind": "service"
+    },
+    "employer": {
+      "zh": "雇佣",
+      "kind": "service"
+    },
+    "harmed": {
+      "zh": "伤害",
+      "kind": "enemy"
+    },
+    "collusion": {
+      "zh": "合谋",
+      "kind": "secret"
     }
   }
 }
