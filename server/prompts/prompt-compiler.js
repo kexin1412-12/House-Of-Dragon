@@ -37,6 +37,9 @@ const TASK_FILES = Object.freeze({
   module_planner: 'module-planner.md',
   ontology_review: 'ontology-review.md',
   narrative_extraction: 'narrative-extraction.md',
+  seed_video_facts: 'seed-video-facts.md',
+  seed_knowledge: 'seed-knowledge.md',
+  seed_visual_roles: 'seed-visual-roles.md',
 });
 
 const coreCache = new Map();

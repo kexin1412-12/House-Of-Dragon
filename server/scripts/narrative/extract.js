@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 // Usage: node scripts/narrative/extract.js <videoId> [--refresh]
+//          [--scene <path>] [--narrative <path>] [--out <path>] [--srt <path>] [--characters <path>] [--task <ai task>]
+// The path flags point the run at draft files (e.g. Seed 拉片 drafts) instead of kb/videos/<id>/;
+// --task picks the router task (default character_graph).
 // Fills uncovered scenes with model gap events, then asks the model for claims / beliefs /
 // open questions per event (in start order). Re-running replaces every source==='model'
 // record; legacy records are never touched. Model responses are cached per input hash in
@@ -50,9 +53,9 @@ function idCounter(doc) {
   };
 }
 
-async function callModel(ai, { system, user }, { refresh, stats }) {
+async function callModel(ai, { system, user }, { refresh, stats, task = 'character_graph' }) {
   const hash = crypto.createHash('sha256')
-    .update(JSON.stringify({ system, user, schema: SCHEMA, task: 'character_graph' }))
+    .update(JSON.stringify({ system, user, schema: SCHEMA, task }))
     .digest('hex').slice(0, 24);
   const file = path.join(CACHE_DIR, `${hash}.json`);
   if (!refresh && fs.existsSync(file)) {
@@ -64,7 +67,7 @@ async function callModel(ai, { system, user }, { refresh, stats }) {
     try {
       stats.calls++;
       const res = await ai.generateStructured({
-        task: 'character_graph', system, messages: [{ role: 'user', content: user }],
+        task, system, messages: [{ role: 'user', content: user }],
         schema: SCHEMA, schemaName: 'narrative_extraction', temperature: 0.2, maxTokens: 16384,
       });
       fs.mkdirSync(CACHE_DIR, { recursive: true });
@@ -83,16 +86,23 @@ async function callModel(ai, { system, user }, { refresh, stats }) {
 async function main() {
   const videoId = process.argv[2];
   const refresh = process.argv.includes('--refresh');
+  const flag = (name) => {
+    const i = process.argv.indexOf(name);
+    return i > 0 ? path.resolve(process.argv[i + 1]) : null;
+  };
+  const taskIdx = process.argv.indexOf('--task');
+  const task = taskIdx > 0 ? process.argv[taskIdx + 1] : 'character_graph';
   if (!videoId) {
     console.error('Usage: node scripts/narrative/extract.js <videoId> [--refresh]');
     process.exit(1);
   }
   const ai = require('../../lib/ai');
-  const narrativePath = kbPaths.narrativeKb(videoId);
+  const narrativePath = flag('--narrative') || kbPaths.narrativeKb(videoId);
+  const outPath = flag('--out') || narrativePath;
   const doc = readJson(narrativePath);
-  const sceneKb = readJson(kbPaths.sceneKb(videoId));
-  const charDb = readJson(kbPaths.charactersDb(doc.show_id));
-  const srtPath = path.join(__dirname, '..', '..', 'uploads', `${videoId}.srt`);
+  const sceneKb = readJson(flag('--scene') || kbPaths.sceneKb(videoId));
+  const charDb = readJson(flag('--characters') || kbPaths.charactersDb(doc.show_id));
+  const srtPath = flag('--srt') || path.join(__dirname, '..', '..', 'uploads', `${videoId}.srt`);
   const srtLines = fs.existsSync(srtPath) ? parseSrt(fs.readFileSync(srtPath, 'utf8')) : [];
   if (!srtLines.length) console.warn(`WARN no subtitles at ${srtPath}`);
 
@@ -142,7 +152,7 @@ async function main() {
       const { user, castIds } = buildExtractionInput({ event: win, sceneKb, srtLines, charDb, priorClaims });
       let raw;
       try {
-        raw = await callModel(ai, { system, user }, { refresh, stats });
+        raw = await callModel(ai, { system, user }, { refresh, stats, task });
       } catch (err) {
         stats.failedEvents.push(`${label}: ${err.message}`);
         console.error(`${label}: giving up (${err.message})`);
@@ -185,11 +195,11 @@ async function main() {
   console.log(`model calls ${stats.calls} (cache hits ${stats.cacheHits}, failed attempts ${stats.failures}, failed events ${stats.failedEvents.length})`);
   for (const d of out.dropped) console.log(`  dropped: ${d}`);
   if (errors.length) {
-    console.error(`${errors.length} validation error(s); ${narrativePath} not written`);
+    console.error(`${errors.length} validation error(s); ${outPath} not written`);
     process.exit(1);
   }
-  fs.writeFileSync(narrativePath, JSON.stringify(doc, null, 2) + '\n');
-  console.log(`wrote ${narrativePath}`);
+  fs.writeFileSync(outPath, JSON.stringify(doc, null, 2) + '\n');
+  console.log(`wrote ${outPath}`);
 }
 
 main().catch((err) => { console.error(err); process.exit(1); });

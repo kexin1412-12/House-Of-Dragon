@@ -116,6 +116,19 @@ const TASK_CONFIG = {
     fallbackModel: process.env.OPENAI_MODEL || 'gpt-4o-mini',
   },
 
+  // Seed 拉片（scripts/seed/run_episode.js）：视频 + 字幕 → 场景证据。只走火山方舟、不降级：
+  // 换厂商等于换掉视频理解能力，结果不可比。
+  seed_video: {
+    provider: process.env.AI_SEED_VIDEO_PROVIDER || 'ark',
+    model: process.env.AI_SEED_VIDEO_MODEL || process.env.ARK_MODEL || 'doubao-seed-2-1-pro-260915',
+  },
+  // 拉片之后的深度分析（storyline / stance / symbols / dialogue_riffs / narrative）：只读已保存的证据，
+  // 模型另行选定；run_episode.js 在 AI_KB_ANALYSIS_PROVIDER 未设置时拒绝运行这些阶段。
+  kb_analysis: {
+    provider: process.env.AI_KB_ANALYSIS_PROVIDER || 'openai',
+    model: process.env.AI_KB_ANALYSIS_MODEL || 'gpt-4o',
+  },
+
   // 字幕/语音转文本
   transcription: {
     provider: process.env.AI_TRANSCRIPTION_PROVIDER || 'openai',

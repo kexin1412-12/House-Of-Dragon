@@ -1,0 +1,44 @@
+{
+  "video_id": "house_of_dragon_05",
+  "show_id": "house-of-the-dragon",
+  "episode": "S01E05",
+  "title": "龙之家族 S01E05",
+  "video": "../house_of_dragon_05_fixed.mp4",
+  "srt": "../house_of_dragon_s1e05_sub_zh.srt",
+  "subtitle_language": "zh-CN",
+  "segment": {
+    "target": 360,
+    "min": 240,
+    "max": 480,
+    "rolling_from": 5,
+    "rolling_target": 300,
+    "rolling_min": 180,
+    "rolling_max": 420
+  },
+  "video_fps": 1,
+  "subtitle_aliases": {
+    "rhea_royce": [
+      "雷娅",
+      "雷娅夫人"
+    ],
+    "laenor_velaryon": [
+      "兰尼诺"
+    ],
+    "rhaenyra_targaryen": [
+      "雷妮拉"
+    ],
+    "rhaenys_targaryen": [
+      "雷妮丝"
+    ],
+    "alicent_hightower": [
+      "阿莉森"
+    ],
+    "joffrey_lonmouth": [
+      "乔佛里",
+      "隆莫斯"
+    ],
+    "viserys_targaryen": [
+      "韦赛里斯"
+    ]
+  }
+}

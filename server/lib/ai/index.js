@@ -27,10 +27,12 @@
 const TASK_CONFIG = require('./router');
 const OpenAIProvider = require('./providers/openai');
 const GeminiProvider = require('./providers/gemini');
+const ArkProvider = require('./providers/ark');
 
 const PROVIDERS = {
   openai: new OpenAIProvider(),
   gemini: new GeminiProvider(),
+  ark: new ArkProvider(),
 };
 
 function _resolve(task) {
@@ -155,7 +157,13 @@ async function chatWithTools({ task, system, messages, tools, maxTokens, tempera
 }
 
 const { traceFunction, traceStream } = require('../trace');
+// Provider-specific calls (Seed Files API, raw structured output) resolve through the router.
+function providerFor(task) {
+  return _resolve(task);
+}
+
 module.exports = {
+  providerFor,
   chat: traceFunction('LLM', chat),
   chatStream: traceStream(chatStream),
   generateStructured: traceFunction('LLM', generateStructured),
