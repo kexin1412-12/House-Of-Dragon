@@ -5,7 +5,8 @@
     "Entries marked src:[\"scene\"] or [\"subtitle\"] come from this project's own S01E05 scene evidence or subtitles, not from the wiki.",
     "Applied by scripts/seed/apply_wiki_facts.js; re-running is safe.",
     "Entries may carry: end_reason (a code from kb/dictionaries/character-codes.json), status (dragon states: wounded / wild / unknown; the rest is derived), scene (a scene id of that episode's KB) or t (seconds into the episode). Summaries describe the fact only; when and why it ends is carried by the fields.",
-    "Unnamed extras (tag 'extra': attendants, guests, the officiating septon) get no relationships and are left out of the character graph; they stay in the DB only so scenes can say who is on screen."
+    "Unnamed extras (tag 'extra': attendants, guests, the officiating septon) get no relationships and are left out of the character graph; they stay in the DB only so scenes can say who is on screen.",
+    "A death is recorded as a state from the episode after it happens (the fact itself keeps its own episode in end/end_reason), so the dead state is never visible inside the episode before the death has played. append_states / append_phases add a later phase to a timeline that already exists and close the open one before it; patch_relationship_start moves the first phase of an existing pair to the episode the show establishes it."
   ],
   "sources": {
     "CH": "https://en.wikipedia.org/wiki/List_of_House_of_the_Dragon_characters",
@@ -24,7 +25,8 @@
     "E205": "https://en.wikipedia.org/wiki/Regent_(House_of_the_Dragon)",
     "E206": "https://en.wikipedia.org/wiki/Smallfolk",
     "E207": "https://en.wikipedia.org/wiki/The_Red_Sowing",
-    "E208": "https://en.wikipedia.org/wiki/The_Queen_Who_Ever_Was"
+    "E208": "https://en.wikipedia.org/wiki/The_Queen_Who_Ever_Was",
+    "E102": "https://en.wikipedia.org/wiki/The_Rogue_Prince_(House_of_the_Dragon)"
   },
   "add_characters": [
     {
@@ -46,22 +48,6 @@
       "tags": [
         "dragon"
       ]
-    },
-    {
-      "character_id": "mentioned_hobert_hightower",
-      "canonical_name": "Hobert Hightower",
-      "display_name_zh": "霍伯特·海塔尔",
-      "short_identity_zh": "旧镇领主、海塔尔家族族长，奥托的兄长",
-      "house": "Hightower",
-      "tags": [
-        "mentioned"
-      ],
-      "first_mentioned": {
-        "episode": "S01E05",
-        "t": 2213
-      },
-      "identity_evidence_zh": "海塔尔家族及其领主霍伯特海塔尔",
-      "source": "subtitle"
     },
     {
       "character_id": "lucerys_velaryon",
@@ -105,6 +91,10 @@
     },
     "guest_corlys_brother": {
       "canonical_name": "Vaemond Velaryon"
+    },
+    "guest_alicent_uncle": {
+      "canonical_name": "Hobert Hightower",
+      "short_identity_zh": "旧镇领主、海塔尔家族族长，奥托的兄长"
     }
   },
   "states": {
@@ -177,7 +167,7 @@
     "meleys": [
       {
         "from": "S01E01",
-        "to": "S02E03",
+        "to": "S02E04",
         "title_zh": "巨龙",
         "political_role_zh": "{rhaenys_targaryen}的坐骑",
         "alive": true,
@@ -188,7 +178,7 @@
         ]
       },
       {
-        "from": "S02E04",
+        "from": "S02E05",
         "to": null,
         "title_zh": "已死的巨龙",
         "political_role_zh": null,
@@ -203,7 +193,7 @@
     "sunfyre": [
       {
         "from": "S01E06",
-        "to": "S02E03",
+        "to": "S02E04",
         "title_zh": "巨龙",
         "political_role_zh": "{aegon_targaryen_ii}的坐骑",
         "alive": true,
@@ -213,7 +203,7 @@
         ]
       },
       {
-        "from": "S02E04",
+        "from": "S02E05",
         "to": null,
         "title_zh": "重伤的巨龙",
         "political_role_zh": "{aegon_targaryen_ii}的坐骑",
@@ -362,7 +352,7 @@
     "guest_corlys_brother": [
       {
         "from": "S01E03",
-        "to": "S01E07",
+        "to": "S01E08",
         "title_zh": "瓦列利安家族骑士",
         "political_role_zh": "{corlys_velaryon}的弟弟",
         "alive": true,
@@ -372,7 +362,7 @@
         ]
       },
       {
-        "from": "S01E08",
+        "from": "S01E09",
         "to": null,
         "title_zh": "已故",
         "political_role_zh": null,
@@ -414,7 +404,7 @@
     "lucerys_velaryon": [
       {
         "from": "S01E06",
-        "to": "S01E09",
+        "to": "S01E10",
         "title_zh": "王子",
         "political_role_zh": "{rhaenyra_targaryen}的次子",
         "alive": true,
@@ -425,7 +415,7 @@
         ]
       },
       {
-        "from": "S01E10",
+        "from": "S02E01",
         "to": null,
         "title_zh": "已故",
         "political_role_zh": null,
@@ -439,18 +429,30 @@
     "arrax": [
       {
         "from": "S01E10",
+        "to": "S01E10",
+        "title_zh": "幼龙",
+        "political_role_zh": "{lucerys_velaryon}的坐骑",
+        "alive": true,
+        "safe_summary_zh": "珍珠白色的幼龙，{lucerys_velaryon}的坐骑。",
+        "src": [
+          "E110",
+          "CH"
+        ]
+      },
+      {
+        "from": "S02E01",
         "to": null,
         "title_zh": "已死的幼龙",
         "political_role_zh": null,
         "alive": false,
-        "safe_summary_zh": "{lucerys_velaryon}的坐骑。在破船湾上空攻击瓦格哈尔，随即被瓦格哈尔咬死。",
+        "safe_summary_zh": "在破船湾上空攻击瓦格哈尔，被瓦格哈尔咬死。",
         "src": [
           "E110",
           "CH"
         ]
       }
     ],
-    "mentioned_hobert_hightower": [
+    "guest_alicent_uncle": [
       {
         "from": "S01E03",
         "to": null,
@@ -461,6 +463,31 @@
         "src": [
           "CH",
           "S1"
+        ]
+      }
+    ],
+    "laena_velaryon": [
+      {
+        "from": "S01E02",
+        "to": "S01E06",
+        "title_zh": "瓦列利安家族之女",
+        "political_role_zh": "{corlys_velaryon}与{rhaenys_targaryen}的女儿",
+        "alive": true,
+        "safe_summary_zh": "{corlys_velaryon}与{rhaenys_targaryen}的女儿，{laenor_velaryon}的姐妹。",
+        "src": [
+          "E102",
+          "CH"
+        ]
+      },
+      {
+        "from": "S01E07",
+        "to": null,
+        "title_zh": "已故",
+        "political_role_zh": null,
+        "alive": false,
+        "safe_summary_zh": "难产无望，命瓦格哈尔以龙焰了结了自己。",
+        "src": [
+          "E106"
         ]
       }
     ]
@@ -526,6 +553,18 @@
     [
       "guest_wedding_guest_man",
       "viserys_targaryen"
+    ],
+    [
+      "mentioned_hobert_hightower",
+      "mentioned_lynesse_hightower"
+    ],
+    [
+      "mentioned_hobert_hightower",
+      "otto_hightower"
+    ],
+    [
+      "mentioned_hobert_hightower",
+      "alicent_hightower"
     ]
   ],
   "relationships": [
@@ -881,7 +920,7 @@
       ]
     },
     {
-      "source": "mentioned_hobert_hightower",
+      "source": "guest_alicent_uncle",
       "target": "mentioned_lynesse_hightower",
       "timeline": [
         {
@@ -987,7 +1026,7 @@
       ]
     },
     {
-      "source": "mentioned_hobert_hightower",
+      "source": "guest_alicent_uncle",
       "target": "otto_hightower",
       "timeline": [
         {
@@ -1005,7 +1044,7 @@
       ]
     },
     {
-      "source": "mentioned_hobert_hightower",
+      "source": "guest_alicent_uncle",
       "target": "alicent_hightower",
       "timeline": [
         {
@@ -1021,6 +1060,484 @@
           "relation_kind": "blood"
         }
       ]
+    },
+    {
+      "source": "corlys_velaryon",
+      "target": "laena_velaryon",
+      "timeline": [
+        {
+          "from": "S01E02",
+          "to": null,
+          "relation_zh": "父女",
+          "relation_en": "father-daughter",
+          "relation_kind": "blood",
+          "summary_zh": "{laena_velaryon}是{corlys_velaryon}的女儿。",
+          "src": [
+            "E102",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "rhaenys_targaryen",
+      "target": "laena_velaryon",
+      "timeline": [
+        {
+          "from": "S01E02",
+          "to": null,
+          "relation_zh": "母女",
+          "relation_en": "mother-daughter",
+          "relation_kind": "blood",
+          "summary_zh": "{laena_velaryon}是{rhaenys_targaryen}的女儿。",
+          "src": [
+            "E102",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "corlys_velaryon",
+      "target": "laenor_velaryon",
+      "timeline": [
+        {
+          "from": "S01E03",
+          "to": null,
+          "relation_zh": "父子",
+          "relation_en": "father-son",
+          "relation_kind": "blood",
+          "summary_zh": "{laenor_velaryon}是{corlys_velaryon}的儿子。",
+          "src": [
+            "E103",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "rhaenys_targaryen",
+      "target": "laenor_velaryon",
+      "timeline": [
+        {
+          "from": "S01E03",
+          "to": null,
+          "relation_zh": "母子",
+          "relation_en": "mother-son",
+          "relation_kind": "blood",
+          "summary_zh": "{laenor_velaryon}是{rhaenys_targaryen}的儿子。",
+          "src": [
+            "E103",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "laenor_velaryon",
+      "target": "laena_velaryon",
+      "timeline": [
+        {
+          "from": "S01E03",
+          "to": null,
+          "relation_zh": "兄弟姐妹",
+          "relation_en": "siblings",
+          "relation_kind": "blood",
+          "summary_zh": "{laenor_velaryon}和{laena_velaryon}同为{corlys_velaryon}与{rhaenys_targaryen}的孩子。",
+          "src": [
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "laena_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": "S01E06",
+          "relation_zh": "夫妻",
+          "relation_en": "spouse",
+          "relation_kind": "marriage",
+          "summary_zh": "{daemon_targaryen}与{laena_velaryon}结为夫妻，育有两个女儿。",
+          "src": [
+            "E106"
+          ],
+          "end_reason": "died"
+        }
+      ]
+    },
+    {
+      "source": "laena_velaryon",
+      "target": "baela_targaryen",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "母女",
+          "relation_en": "mother-daughter",
+          "relation_kind": "blood",
+          "summary_zh": "{baela_targaryen}是{laena_velaryon}与{daemon_targaryen}的长女。",
+          "src": [
+            "E106",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "laena_velaryon",
+      "target": "rhaena_targaryen",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "母女",
+          "relation_en": "mother-daughter",
+          "relation_kind": "blood",
+          "summary_zh": "{rhaena_targaryen}是{laena_velaryon}与{daemon_targaryen}的次女。",
+          "src": [
+            "E106",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "baela_targaryen",
+      "target": "rhaena_targaryen",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "姐妹",
+          "relation_en": "siblings",
+          "relation_kind": "blood",
+          "summary_zh": "{baela_targaryen}是姐姐，{rhaena_targaryen}是妹妹。",
+          "src": [
+            "E106",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "rhea_royce",
+      "target": "daemon_targaryen",
+      "timeline": [
+        {
+          "from": "S01E01",
+          "to": "S01E05",
+          "relation_zh": "夫妻",
+          "relation_en": "spouse",
+          "relation_kind": "marriage",
+          "summary_zh": "{rhea_royce}是{daemon_targaryen}的妻子，两人长期分居。",
+          "src": [
+            "E101",
+            "CH"
+          ],
+          "end_reason": "died",
+          "ended_at_time": 290.1,
+          "ended_by_scene_id": "s004"
+        }
+      ]
+    },
+    {
+      "source": "gerold_royce",
+      "target": "rhea_royce",
+      "timeline": [
+        {
+          "from": "S01E05",
+          "to": null,
+          "relation_zh": "堂亲",
+          "relation_en": "cousin",
+          "relation_kind": "blood",
+          "summary_zh": "{gerold_royce}是{rhea_royce}的堂亲。",
+          "src": [
+            "CH",
+            "E105"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "jason_lannister",
+      "target": "tyland_lannister",
+      "timeline": [
+        {
+          "from": "S01E03",
+          "to": null,
+          "relation_zh": "孪生兄弟",
+          "relation_en": "siblings",
+          "relation_kind": "blood",
+          "summary_zh": "{jason_lannister}与{tyland_lannister}是孪生兄弟。",
+          "src": [
+            "E103",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "laenor_velaryon",
+      "target": "jacaerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "父子",
+          "relation_en": "father-son",
+          "relation_kind": "blood",
+          "summary_zh": "{laenor_velaryon}是{jacaerys_velaryon}的父亲。",
+          "src": [
+            "E106",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "laenor_velaryon",
+      "target": "lucerys_velaryon",
+      "timeline": [
+        {
+          "from": "S01E06",
+          "to": null,
+          "relation_zh": "父子",
+          "relation_en": "father-son",
+          "relation_kind": "blood",
+          "summary_zh": "{laenor_velaryon}是{lucerys_velaryon}的父亲。",
+          "src": [
+            "E106",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "addam_of_hull",
+      "target": "alyn_of_hull",
+      "timeline": [
+        {
+          "from": "S02E02",
+          "to": null,
+          "relation_zh": "兄弟",
+          "relation_en": "siblings",
+          "relation_kind": "blood",
+          "summary_zh": "{alyn_of_hull}是哥哥，{addam_of_hull}是弟弟。",
+          "src": [
+            "E202",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "addam_of_hull",
+      "target": "corlys_velaryon",
+      "timeline": [
+        {
+          "from": "S02E07",
+          "to": null,
+          "relation_zh": "父子",
+          "relation_en": "father-son",
+          "relation_kind": "blood",
+          "summary_zh": "{corlys_velaryon}是{addam_of_hull}的生父。",
+          "src": [
+            "E207",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "alyn_of_hull",
+      "target": "corlys_velaryon",
+      "timeline": [
+        {
+          "from": "S02E08",
+          "to": null,
+          "relation_zh": "父子",
+          "relation_en": "father-son",
+          "relation_kind": "blood",
+          "summary_zh": "{corlys_velaryon}是{alyn_of_hull}的生父。",
+          "src": [
+            "E208",
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "gwayne_hightower",
+      "target": "otto_hightower",
+      "timeline": [
+        {
+          "from": "S03E01",
+          "to": null,
+          "relation_zh": "父子",
+          "relation_en": "father-son",
+          "relation_kind": "blood",
+          "summary_zh": "{gwayne_hightower}是{otto_hightower}的儿子。",
+          "src": [
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "gwayne_hightower",
+      "target": "alicent_hightower",
+      "timeline": [
+        {
+          "from": "S03E01",
+          "to": null,
+          "relation_zh": "兄妹",
+          "relation_en": "siblings",
+          "relation_kind": "blood",
+          "summary_zh": "{gwayne_hightower}是{alicent_hightower}的兄弟。",
+          "src": [
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "ormund_hightower",
+      "target": "guest_alicent_uncle",
+      "timeline": [
+        {
+          "from": "S03E01",
+          "to": null,
+          "relation_zh": "父子",
+          "relation_en": "father-son",
+          "relation_kind": "blood",
+          "summary_zh": "{ormund_hightower}是霍伯特与琳妮丝之子。",
+          "src": [
+            "CH"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "ormund_hightower",
+      "target": "otto_hightower",
+      "timeline": [
+        {
+          "from": "S03E01",
+          "to": null,
+          "relation_zh": "叔侄",
+          "relation_en": "uncle-of",
+          "relation_kind": "blood",
+          "summary_zh": "{otto_hightower}是{ormund_hightower}的叔叔。",
+          "src": [
+            "CH"
+          ]
+        }
+      ]
+    }
+  ],
+  "remove_characters": [
+    "mentioned_hobert_hightower"
+  ],
+  "append_states": {
+    "harwin_strong": {
+      "from": "S01E07",
+      "to": null,
+      "title_zh": "已故",
+      "political_role_zh": null,
+      "alive": false,
+      "safe_summary_zh": "死于哈伦堡的大火。",
+      "src": [
+        "E106"
+      ]
+    },
+    "lyonel_strong": {
+      "from": "S01E07",
+      "to": null,
+      "title_zh": "已故",
+      "political_role_zh": null,
+      "alive": false,
+      "safe_summary_zh": "死于哈伦堡的大火。",
+      "src": [
+        "E106"
+      ]
+    },
+    "rhaenys_targaryen": {
+      "from": "S02E05",
+      "to": null,
+      "title_zh": "已故",
+      "political_role_zh": null,
+      "alive": false,
+      "safe_summary_zh": "在鸦栖堡与梅丽亚斯一同战死。",
+      "src": [
+        "E204"
+      ]
+    }
+  },
+  "patch_relationship_start": [
+    {
+      "source": "rhaenyra_targaryen",
+      "target": "jacaerys_velaryon",
+      "from": "S01E06",
+      "src": [
+        "E106",
+        "CH"
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "baela_targaryen",
+      "from": "S01E06",
+      "src": [
+        "E106",
+        "CH"
+      ]
+    },
+    {
+      "source": "daemon_targaryen",
+      "target": "rhaena_targaryen",
+      "from": "S01E06",
+      "src": [
+        "E106",
+        "CH"
+      ]
+    },
+    {
+      "source": "aegon_targaryen_ii",
+      "target": "viserys_targaryen",
+      "from": "S01E03",
+      "src": [
+        "E103",
+        "CH"
+      ]
+    },
+    {
+      "source": "aegon_targaryen_ii",
+      "target": "alicent_hightower",
+      "from": "S01E03",
+      "src": [
+        "E103",
+        "CH"
+      ]
+    }
+  ],
+  "append_phases": [
+    {
+      "source": "rhaenyra_targaryen",
+      "target": "daemon_targaryen",
+      "phase": {
+        "from": "S01E07",
+        "to": null,
+        "relation_zh": "夫妻",
+        "relation_en": "spouse",
+        "relation_kind": "marriage",
+        "summary_zh": "{rhaenyra_targaryen}与叔叔{daemon_targaryen}按古瓦雷利亚的仪式成婚。",
+        "src": [
+          "E107"
+        ]
+      }
     }
   ]
 }

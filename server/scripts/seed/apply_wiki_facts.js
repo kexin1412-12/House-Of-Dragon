@@ -24,6 +24,12 @@ function main() {
     for (const s of src || []) if (!known.has(s)) errors.push(`${where}: unknown source ${s}`);
   };
 
+  // a record that turned out to duplicate an existing character
+  const gone = new Set(facts.remove_characters || []);
+  db.characters = db.characters.filter(c => !gone.has(c.character_id));
+  for (const id of gone) byId.delete(id);
+  db.relationships = db.relationships.filter(r => !gone.has(r.source) && !gone.has(r.target));
+
   let added = 0;
   for (const c of facts.add_characters || []) {
     if (byId.has(c.character_id)) continue;
@@ -77,6 +83,40 @@ function main() {
       source: r.source, target: r.target,
       timeline: r.timeline.map((t, i) => clean(t, `relationship ${r.source}>${r.target}[${i}]`)),
     });
+  }
+
+  // ── later phases appended to timelines that already exist ───────────────────
+  const prevEpisode = (ep) => {
+    const m = /^S(\d\d)E(\d\d)$/.exec(ep); if (!m) return ep;
+    const e = +m[2] - 1;
+    return e >= 1 ? `S${m[1]}E${String(e).padStart(2, '0')}` : ep;
+  };
+  // Re-running first undoes the previous append: drop the appended entry, reopen what it closed.
+  const appendTo = (timeline, entry, where) => {
+    for (let i = timeline.length - 1; i >= 0; i--) if (timeline[i].appended) timeline.splice(i, 1);
+    for (const e of timeline) if (e.closed_by_append) { e.to = null; delete e.closed_by_append; }
+    const open = timeline.filter(e => e.to == null && e.from < entry.from).sort((a, b) => String(a.from).localeCompare(String(b.from))).pop();
+    if (open) { open.to = prevEpisode(entry.from); open.closed_by_append = true; }
+    timeline.push({ ...clean(entry, where), appended: true });
+  };
+  for (const [id, entry] of Object.entries(facts.append_states || {})) {
+    const ch = byId.get(id);
+    if (!ch) { errors.push(`append_states: unknown character ${id}`); continue; }
+    ch.state_timeline = ch.state_timeline || [];
+    appendTo(ch.state_timeline, entry, `append_states.${id}`);
+  }
+  const findPair = (a, b) => db.relationships.find(r => r.source === a && r.target === b);
+  for (const p of facts.append_phases || []) {
+    const rel = findPair(p.source, p.target);
+    if (!rel) { errors.push(`append_phases: no relationship ${p.source}>${p.target}`); continue; }
+    appendTo(rel.timeline, p.phase, `append_phases ${p.source}>${p.target}`);
+  }
+  for (const p of facts.patch_relationship_start || []) {
+    const rel = findPair(p.source, p.target);
+    if (!rel) { errors.push(`patch_relationship_start: no relationship ${p.source}>${p.target}`); continue; }
+    checkSrc(`patch_relationship_start ${p.source}>${p.target}`, p.src);
+    const first = [...rel.timeline].sort((a, b) => String(a.from).localeCompare(String(b.from)))[0];
+    if (first.from > p.from) { first.from = p.from; first.start_refs = p.src; }
   }
 
   characterTime.normalizeDb(db, scenesByEpisode);
