@@ -1583,11 +1583,13 @@ ${JSON.stringify(prepared.context, null, 2)}
 
     // 三档输出：一句；简明（事实 / 解读）；深挖（事实 / 解读 / 关联）。
     // depth 在前面 wantClipFrames 那段已经规整过 → 这里直接复用 requestedDepth
+    // `cursor` above lives inside the visual-mode block; resolve the episode here for both modes.
+    const promptCursor = kb ? charactersLib.cursorAtTime(kb, prepared.cursorTime) : null;
     const promptOptions = {
       showId: kb?.show_id || videoId,
       season: kb?.season,
-      episode: cursor || kb?.episode,
-      cursor: cursor || kb?.episode,
+      episode: promptCursor || kb?.episode,
+      cursor: promptCursor || kb?.episode,
     };
     const baseSystem = visualMode
       ? buildVisionSystemPrompt(promptOptions)

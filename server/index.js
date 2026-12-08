@@ -342,8 +342,20 @@ app.use((err, req, res, next) => {
   if (err instanceof multer.MulterError && err.code === 'LIMIT_FILE_SIZE') {
     return res.status(413).json({ error: `Video exceeds the ${MAX_UPLOAD_MB} MB upload limit` });
   }
-  if (err) return res.status(400).json({ error: err.message || 'Request failed' });
-  return next();
+  if (!err) return next();
+  // A streaming route has already sent its headers: setting a status now throws a second
+  // error, hides the real one and drops the connection. Log it, close the stream with a
+  // `done` event the client understands, and end.
+  if (res.headersSent) {
+    console.error(`[${req.method} ${req.path}] failed after the response started:`, err);
+    try {
+      if (String(res.getHeader('Content-Type') || '').includes('text/event-stream')) {
+        res.write(`event: done\ndata: ${JSON.stringify({ source: 'error', reason: 'server_error' })}\n\n`);
+      }
+    } catch { /* the socket is already gone */ }
+    return res.end();
+  }
+  return res.status(400).json({ error: err.message || 'Request failed' });
 });
 
 app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
