@@ -29,6 +29,7 @@ const showsDir      = () => path.join(KB, 'shows');
 const showDir       = (showId) => path.join(showsDir(), showId);
 const showProfile   = (showId) => path.join(showDir(showId), 'show-profile.json');
 const sourceRegistry = (showId) => path.join(showDir(showId), 'sources', 'source-registry.json');
+const showGlossary  = (showId) => path.join(showDir(showId), 'glossary.json');
 const showSeasonDir = (showId, season) => path.join(
   showDir(showId),
   'seasons',
@@ -52,6 +53,6 @@ module.exports = {
   KB_ROOT: KB, videoDir, sceneKb, stanceKb, storylineKb, sceneSymbols, dialogueRiffs, narrativeKb,
   charactersDb, roleplayDb, dragonRefsDir, faceRefsDir, symbolsDict, locations,
   loreCardsDir, showDialogueRiffsDir, seasonsDir, vectors,
-  showsDir, showDir, showProfile, sourceRegistry, showSeasonDir, seasonState,
+  showsDir, showDir, showProfile, sourceRegistry, showGlossary, showSeasonDir, seasonState,
   eachVideoFile, _enumerate,
 };

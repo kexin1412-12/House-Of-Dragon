@@ -298,7 +298,7 @@ function chunkLore(knowledgeJson, meta) {
     if (!content) continue;
     out.push(genericChunk({
       meta, id: `${meta.show_id}:lore:${i}`, knowledge_type: 'lore_card', content,
-      episode: 'S01E01', character_ids: kp.related_characters || [], source_type: 'wiki',
+      episode: 'S01E01', character_ids: characterIds(kp.related_characters, meta), source_type: 'wiki',
       canon_layer: kp.canon_layer || 'community',
       authority_class: kp.authority_class || 'community',
       source_id: kp.source_id,
@@ -309,6 +309,14 @@ function chunkLore(knowledgeJson, meta) {
   return out;
 }
 
+// Lore and recap files name people the way their source wrote them (戴蒙, 艾莉森). Everything
+// downstream matches on character ids, so the build passes a resolver; names it cannot place
+// are dropped rather than kept as ids that match nobody.
+function characterIds(names, meta) {
+  const list = [...new Set((Array.isArray(names) ? names : (names ? [names] : [])).filter(Boolean))];
+  return typeof (meta && meta.resolveCharacterIds) === 'function' ? [...new Set(meta.resolveCharacterIds(list))] : list;
+}
+
 function chunkRecap(taggedPoints, meta) {
   const out = [];
   for (const [i, p] of (taggedPoints || []).entries()) {
@@ -317,7 +325,7 @@ function chunkRecap(taggedPoints, meta) {
     if (!content) continue;
     out.push(genericChunk({
       meta, id: `${meta.show_id}:recap:${i}`, knowledge_type: 'external_knowledge', content,
-      episode: p.available_from_episode, character_ids: p.related_characters || p.related_character || [], source_type: 'recap',
+      episode: p.available_from_episode, character_ids: characterIds(p.related_characters || p.related_character, meta), source_type: 'recap',
       canon_layer: p.canon_layer || 'screen_canon',
       authority_class: p.authority_class || 'screen_content',
       source_id: p.source_id,

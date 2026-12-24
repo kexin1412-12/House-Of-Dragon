@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "show_id": "house-of-the-dragon",
+  "_notes": [
+    "本剧术语表：世界观、制度、器物等不属于某个人物或地点的专有名词。",
+    "只用于检索时把问题和知识块里的同一个概念对上（中文、英文、不同译法算同一个词），不参与可见性判断，也不会交给模型当素材。",
+    "人物名来自人物库，地点名来自地点库，家族名由人物库推出，这里不要重复。",
+    "只收故事开始前就存在的设定和制度；不收会透露后续剧情的名词。"
+  ],
+  "terms": [
+    { "id": "iron_throne", "zh": ["铁王座"], "en": ["Iron Throne"] },
+    { "id": "hand_of_the_king", "zh": ["国王之手", "御前首相", "首相"], "en": ["Hand of the King"] },
+    { "id": "kingsguard", "zh": ["御林铁卫", "白骑士"], "en": ["Kingsguard"] },
+    { "id": "small_council", "zh": ["御前会议"], "en": ["Small Council"] },
+    { "id": "great_council", "zh": ["大议会"], "en": ["Great Council"] },
+    { "id": "maester", "zh": ["大学士", "学士"], "en": ["Grand Maester", "Maester"] },
+    { "id": "citadel", "zh": ["学城"], "en": ["Citadel"] },
+    { "id": "moon_tea", "zh": ["月亮茶"], "en": ["moon tea"] },
+    { "id": "faith_of_the_seven", "zh": ["七神", "七神信仰"], "en": ["Faith of the Seven"] },
+    { "id": "septon", "zh": ["修士", "总主教"], "en": ["Septon", "High Septon"] },
+    { "id": "westeros", "zh": ["维斯特洛"], "en": ["Westeros"] },
+    { "id": "essos", "zh": ["厄索斯", "埃索斯"], "en": ["Essos"] },
+    { "id": "seven_kingdoms", "zh": ["七大王国", "七国"], "en": ["Seven Kingdoms"] },
+    { "id": "free_cities", "zh": ["自由贸易城邦", "自由城邦"], "en": ["Free Cities"] },
+    { "id": "triarchy", "zh": ["三城同盟"], "en": ["Triarchy"] },
+    { "id": "high_valyrian", "zh": ["高等瓦雷利亚语", "瓦雷利亚语"], "en": ["High Valyrian"] },
+    { "id": "valyrian_steel", "zh": ["瓦雷利亚钢"], "en": ["Valyrian steel"] },
+    { "id": "doom_of_valyria", "zh": ["瓦雷利亚的毁灭", "末日浩劫"], "en": ["Doom of Valyria"] },
+    { "id": "dragonrider", "zh": ["龙骑士", "驭龙者"], "en": ["dragonrider"] },
+    { "id": "dragon_egg", "zh": ["龙蛋"], "en": ["dragon egg"] },
+    { "id": "dragonkeepers", "zh": ["驯龙人", "护龙者"], "en": ["Dragonkeepers"] },
+    { "id": "house_sigil", "zh": ["家徽", "族徽", "纹章", "徽记"], "en": ["sigil"] },
+    { "id": "house_words", "zh": ["族语", "箴言", "家训", "家族口号"], "en": ["house words"] },
+    { "id": "tourney", "zh": ["比武大会", "比武"], "en": ["tourney", "tournament"] },
+    { "id": "city_watch", "zh": ["都城守备队", "金袍子"], "en": ["City Watch", "gold cloaks"] },
+    { "id": "wildfire", "zh": ["野火"], "en": ["wildfire"] },
+    { "id": "old_gods", "zh": ["旧神"], "en": ["Old Gods"] },
+    { "id": "master_of_ships", "zh": ["海政大臣"], "en": ["Master of Ships"] },
+    { "id": "master_of_coin", "zh": ["财政大臣"], "en": ["Master of Coin"] },
+    { "id": "master_of_laws", "zh": ["法务大臣"], "en": ["Master of Laws"] },
+    { "id": "master_of_whisperers", "zh": ["情报总管"], "en": ["Master of Whisperers"] }
+  ]
+}

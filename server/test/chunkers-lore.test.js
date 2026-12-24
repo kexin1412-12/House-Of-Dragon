@@ -27,3 +27,12 @@ test('chunkRecap keeps only tagged points', () => {
   assert.strictEqual(chunks[0].available_from_episode, 'S01E03');
   assert.strictEqual(chunks[0].canon_layer, 'screen_canon');
 });
+
+test('recap and lore chunks carry character ids, not the names the source file used', () => {
+  const known = { '戴蒙': 'daemon_targaryen', '艾莉森': 'alicent_hightower', daemon_targaryen: 'daemon_targaryen' };
+  const withResolver = { ...meta, resolveCharacterIds: names => names.map(n => known[n]).filter(Boolean) };
+  const [recap] = chunkRecap([{ title: '戴蒙的暴力', summary: '惩戒', available_from_episode: 'S01E01', related_characters: ['戴蒙', '艾莉森', '某个没收录的人'] }], withResolver);
+  assert.deepStrictEqual(recap.character_ids, ['daemon_targaryen', 'alicent_hightower']);
+  const [lore] = chunkLore({ knowledge_points: [{ title: '龙', summary: '龙', related_characters: ['daemon_targaryen', '戴蒙'] }] }, withResolver);
+  assert.deepStrictEqual(lore.character_ids, ['daemon_targaryen']);
+});

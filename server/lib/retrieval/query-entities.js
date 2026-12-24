@@ -1,3 +1,5 @@
+const { tagTerms, compactText } = require('./term-dictionary');
+
 function compact(value) {
   return String(value || '').toLowerCase().replace(/[\s·・._-]+/g, '');
 }
@@ -96,14 +98,37 @@ function matchQueryByIndex(query, characterDb, { episode = null, cursorTime = nu
   return [...byChar.values()].map(m => ({ ...m, terms: [...m.terms] }));
 }
 
+// Places, houses and world terms the question names, as vocabulary tokens (@l: / @h: / @t:), in
+// reading order. People are resolved by matchQueryCharacters, which knows about time.
+function matchQueryTerms(query, dictionary) {
+  if (!dictionary) return [];
+  return [...new Set(tagTerms(query, dictionary).map(t => t.token).filter(token => !token.startsWith('@c:')))];
+}
+
+// The question with every place, house and world term blanked out. The spelling heuristics
+// below compare raw characters, and 瓦[雷利亚] is one edit away from 雷妮亚.
+function withoutWorldTerms(query, dictionary) {
+  if (!dictionary) return query;
+  const compact = compactText(query);
+  let out = '', from = 0;
+  for (const tag of tagTerms(query, dictionary)) {
+    if (tag.token.startsWith('@c:')) continue;
+    out += compact.slice(from, tag.start) + ' / ';
+    from = tag.end;
+  }
+  return out + compact.slice(from);
+}
+
 function matchQueryCharacters(query, characterDb, context) {
   // the name index first; the spelling heuristics below only when it finds nobody
   // (a typo, or 妮/尼-style variants nobody has recorded)
   const indexed = matchQueryByIndex(query, characterDb, context || {});
   if (indexed.length) return indexed;
 
-  const normalizedQuery = compact(query);
-  const transliteratedQuery = normalizeTransliteration(query);
+  // a separator that survives compact() keeps the pieces around a blanked term apart
+  const pieces = withoutWorldTerms(query, context && context.dictionary).split(' / ');
+  const normalizedQuery = pieces.map(compact).join('/');
+  const transliteratedQuery = pieces.map(normalizeTransliteration).join('/');
   const matches = [];
   for (const character of (characterDb && characterDb.characters) || []) {
     const terms = characterTerms(character);
@@ -116,7 +141,7 @@ function matchQueryCharacters(query, characterDb, context) {
       return normalized.length >= 2 && transliteratedQuery.includes(normalized);
     });
     const fuzzy = !exact && !transliteration && [character.display_name_zh, ...(character.aliases || [])]
-      .some(name => fuzzyCjkMention(query, name));
+      .some(name => pieces.some(piece => fuzzyCjkMention(piece, name)));
     if (exact || transliteration || fuzzy) {
       matches.push({
         characterId: character.character_id,
@@ -151,5 +176,6 @@ module.exports = {
   fuzzyCjkMention,
   matchQueryCharacters,
   matchQueryByIndex,
+  matchQueryTerms,
   inferKnowledgeTypes,
 };

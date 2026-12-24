@@ -57,3 +57,29 @@ test('structured rank treats a confident state route as a candidate constraint',
     ['current-state', 'old-state'],
   );
 });
+
+// ── show vocabulary ──
+const { buildTermDictionary } = require('../lib/retrieval/term-dictionary');
+const { matchQueryTerms } = require('../lib/retrieval/query-entities');
+const vocab = buildTermDictionary({
+  characterDb: db,
+  locationDb: { locations: [{ location_id: 'valyria', display_name_zh: '瓦雷利亚', canonical_name: 'Valyria' }] },
+  glossary: { terms: [{ id: 'house_sigil', zh: ['家徽'], en: ['sigil'] }] },
+});
+
+test('a world term is not fuzzy-matched to a character with a similar name', () => {
+  // 瓦[雷利亚] is one edit away from 雷妮亚 — without the vocabulary this resolves to Rhaena
+  assert.deepStrictEqual(matchQueryCharacters('瓦雷利亚有哪些习俗', db).map(x => x.characterId), ['rhaena_targaryen']);
+  assert.deepStrictEqual(matchQueryCharacters('瓦雷利亚有哪些习俗', db, { dictionary: vocab }), []);
+});
+
+test('a character is still found next to a world term', () => {
+  const found = matchQueryCharacters('雷妮亚去过瓦雷利亚吗', db, { dictionary: vocab });
+  assert.deepStrictEqual(found.map(x => x.characterId), ['rhaena_targaryen']);
+});
+
+test('the places, houses and world terms a question names', () => {
+  assert.deepStrictEqual(matchQueryTerms('家徽和瓦雷利亚，还有家徽', vocab), ['@t:house_sigil', '@l:valyria']);
+  assert.deepStrictEqual(matchQueryTerms('雷妮亚现在在哪', vocab), []);
+  assert.deepStrictEqual(matchQueryTerms('任何问题', null), []);
+});

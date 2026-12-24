@@ -40,3 +40,42 @@ test('zero-score chunks dropped', () => {
   const chunks = [{ id: 'x', retrieval_text: '无关内容', character_ids: [] }];
   assert.deepStrictEqual(rankLexical(chunks, { query: 'zzz', nameKeys: [] }), []);
 });
+
+// ── show vocabulary (lib/retrieval/term-dictionary.js) ──
+const { buildTermDictionary } = require('../lib/retrieval/term-dictionary');
+const vocab = buildTermDictionary({
+  characterDb: { characters: [
+    { character_id: 'rhaenyra_targaryen', display_name_zh: '雷妮拉·坦格利安', canonical_name: 'Rhaenyra Targaryen', house: 'Targaryen' },
+    { character_id: 'rhaenys_targaryen', display_name_zh: '雷妮丝·坦格利安', canonical_name: 'Rhaenys Targaryen', house: 'Targaryen' },
+  ] },
+  glossary: { terms: [{ id: 'house_sigil', zh: ['家徽', '纹章'], en: ['sigil'] }] },
+});
+
+test('a known term is one token and its inner bigrams are not emitted', () => {
+  const tokens = lexicalTokens('雷妮拉沉默', vocab);
+  assert.ok(tokens.includes('@c:rhaenyra_targaryen'));
+  assert.ok(!tokens.includes('雷妮'), 'the half-name bigram is what made 雷妮拉 match 雷妮丝');
+  assert.ok(tokens.includes('沉默'));
+});
+
+test('without a dictionary the tokens are unchanged', () => {
+  assert.deepStrictEqual(lexicalTokens('雷妮拉沉默'), ['雷妮', '妮拉', '拉沉', '沉默']);
+});
+
+test('a question about one person does not score a similarly named person', () => {
+  const chunks = [
+    { id: 'rhaenys', retrieval_text: '雷妮丝在比武场上', character_ids: [] },
+    { id: 'other', retrieval_text: '国王在比武场上', character_ids: [] },
+  ];
+  assert.deepStrictEqual(rankLexical(chunks, { query: '雷妮拉', dictionary: vocab }), []);
+});
+
+test('Chinese and English spellings of the same term meet', () => {
+  const chunks = [
+    { id: 'en', retrieval_text: 'House Targaryen 的 sigil 是三头红龙', character_ids: [] },
+    { id: 'noise-a', retrieval_text: '家族之间的联姻谈判', character_ids: [] },
+    { id: 'noise-b', retrieval_text: '家族成员的座次安排', character_ids: [] },
+  ];
+  const ranked = rankLexical(chunks, { query: '坦格利安家族的家徽是什么', dictionary: vocab });
+  assert.strictEqual(ranked[0], 'en');
+});

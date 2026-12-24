@@ -53,15 +53,20 @@ async function main() {
     const charChunks = chunkCharacters(charDb, { show_id: showId, video_id: null, season: 1 });
     fresh.push(...timeCharacterChunks(charChunks, gatherEpisodeTimes(videoIds, charDb)));
   }
+  // lore and recap files name people in their own spellings; resolve them to character ids
+  const { loadTermDictionary, resolveCharacterIds } = require('../lib/retrieval/term-dictionary');
+  const dictionary = loadTermDictionary(showId);
+  const knownIds = new Set(((charDb && charDb.characters) || []).map(c => c.character_id));
+  const showMeta = { show_id: showId, video_id: null, season: 1, resolveCharacterIds: names => resolveCharacterIds(names, dictionary, knownIds) };
   const refsDir = path.join(SERVER, 'references');
   for (const f of fs.readdirSync(refsDir)) {
     if (f.startsWith('wiki-') && f.endsWith('.knowledge.json')) {
-      fresh.push(...chunkLore(readJson(path.join(refsDir, f)), { show_id: showId, video_id: null, season: 1 }));
+      fresh.push(...chunkLore(readJson(path.join(refsDir, f)), showMeta));
     }
   }
   const taggedRecap = kbPaths.vectors(showId).replace('.vectors.json', '.recap-tagged.json');
   if (fs.existsSync(taggedRecap)) {
-    fresh.push(...chunkRecap(readJson(taggedRecap), { show_id: showId, video_id: null, season: 1 }));
+    fresh.push(...chunkRecap(readJson(taggedRecap), showMeta));
   }
 
   const outDir = path.dirname(kbPaths.vectors(showId));

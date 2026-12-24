@@ -2,21 +2,31 @@
   "showId": "house-of-the-dragon",
   "k": 8,
   "_note": "Retrieval recall@k eval set. expected_ids / must_not_recall_ids are real chunk ids from the built vectors index. must_not_recall_ids are future-episode chunks the temporal filter must never surface at the given cursor. knowledge_type is used only for per-type grouping in the report; it is not passed to retrieve().",
+  "_note_source_policy": "source_policy 题：世界观知识卡只用于界面展示，来源策略不放行社区来源，所以这些题没有应召回的知识块，只检查知识卡没有被召回。",
   "questions": [
     {
       "id": "q_rhaenyra_identity_s1e5",
       "knowledge_type": "character_state",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 2135,
+      "cursorTime": 3500,
       "query": "雷妮拉现在是什么身份？",
       "expected_ids": ["house-of-the-dragon:char:rhaenyra_targaryen:state:2"],
       "must_not_recall_ids": ["house-of-the-dragon:char:rhaenyra_targaryen:state:3"]
     },
     {
-      "id": "q_alicent_side_s1e5",
+      "id": "q_rhaenyra_identity_before_wedding_s1e5",
       "knowledge_type": "character_state",
       "videoId": "house_of_dragon_05",
       "cursorTime": 2135,
+      "query": "雷妮拉现在是什么身份？",
+      "expected_ids": ["house-of-the-dragon:char:rhaenyra_targaryen:state:1"],
+      "must_not_recall_ids": ["house-of-the-dragon:char:rhaenyra_targaryen:state:2", "house-of-the-dragon:char:rhaenyra_targaryen:state:3"]
+    },
+    {
+      "id": "q_alicent_side_s1e5",
+      "knowledge_type": "character_state",
+      "videoId": "house_of_dragon_05",
+      "cursorTime": 2700,
       "query": "阿莉森特现在站在哪一边？",
       "expected_ids": ["house-of-the-dragon:char:alicent_hightower:state:2"],
       "must_not_recall_ids": ["house-of-the-dragon:char:alicent_hightower:state:3"]
@@ -34,7 +44,7 @@
       "id": "q_criston_cole_state_s1e5",
       "knowledge_type": "character_state",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 2135,
+      "cursorTime": 3400,
       "query": "克里斯顿·科尔这个御林铁卫在婚宴上出了什么事？",
       "expected_ids": ["house-of-the-dragon:char:criston_cole:state:1"],
       "must_not_recall_ids": ["house-of-the-dragon:char:criston_cole:state:2"]
@@ -52,7 +62,7 @@
       "id": "q_laenor_state_s1e5",
       "knowledge_type": "character_state",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 2135,
+      "cursorTime": 3500,
       "query": "莱诺·瓦列利安现在和谁成婚了？",
       "expected_ids": ["house-of-the-dragon:char:laenor_velaryon:state:1"],
       "must_not_recall_ids": []
@@ -75,25 +85,25 @@
       "videoId": "house_of_dragon_05",
       "cursorTime": 2135,
       "query": "月亮茶是怎么回事？国王为什么派人送月亮茶去龙石岛？",
-      "expected_ids": ["house-of-the-dragon:rel:41:0"],
+      "expected_ids": ["house-of-the-dragon:rel:36:0"],
       "must_not_recall_ids": []
     },
     {
       "id": "q_daemon_dance_whisper_s1e5",
       "knowledge_type": "character_relationship",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 2135,
+      "cursorTime": 3300,
       "query": "戴蒙在婚宴舞池里贴着雷妮拉耳边说话，这段暧昧是什么意思？",
-      "expected_ids": ["house-of-the-dragon:rel:44:0"],
+      "expected_ids": ["house-of-the-dragon:rel:39:0"],
       "must_not_recall_ids": []
     },
     {
       "id": "q_criston_kills_joffrey_s1e5",
       "knowledge_type": "character_relationship",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 2135,
+      "cursorTime": 3400,
       "query": "克里斯顿在婚礼上当众打死的那个人是谁？",
-      "expected_ids": ["house-of-the-dragon:rel:46:0"],
+      "expected_ids": ["house-of-the-dragon:rel:41:0"],
       "must_not_recall_ids": []
     },
     {
@@ -102,7 +112,7 @@
       "videoId": "house_of_dragon_05",
       "cursorTime": 2135,
       "query": "戴蒙的妻子瑞亚·罗伊斯是怎么死的？",
-      "expected_ids": ["house-of-the-dragon:rel:48:0"],
+      "expected_ids": ["house-of-the-dragon:rel:43:0"],
       "must_not_recall_ids": []
     },
     {
@@ -111,7 +121,7 @@
       "videoId": "house_of_dragon_05",
       "cursorTime": 2135,
       "query": "雷妮拉和莱诺在海滩上达成了什么样的婚姻协议？",
-      "expected_ids": ["house-of-the-dragon:rel:42:0"],
+      "expected_ids": ["house-of-the-dragon:rel:37:0"],
       "must_not_recall_ids": []
     },
     {
@@ -120,7 +130,7 @@
       "videoId": "house_of_dragon_05",
       "cursorTime": 2135,
       "query": "韦赛里斯和奥托这对多年君臣为什么突然决裂？",
-      "expected_ids": ["house-of-the-dragon:rel:40:0"],
+      "expected_ids": ["house-of-the-dragon:rel:35:0"],
       "must_not_recall_ids": []
     },
     {
@@ -136,7 +146,7 @@
       "id": "q_alicent_green_motive_s1e5",
       "knowledge_type": "character_motivation",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 2135,
+      "cursorTime": 2700,
       "query": "阿莉森特在婚宴上穿那身祖母绿到底想表达什么动机？",
       "expected_ids": ["house-of-the-dragon:char:alicent_hightower:motive:0"],
       "must_not_recall_ids": []
@@ -145,37 +155,37 @@
       "id": "q_criston_turn_motive_s1e5",
       "knowledge_type": "character_motivation",
       "videoId": "house_of_dragon_05",
-      "cursorTime": 2135,
+      "cursorTime": 3400,
       "query": "克里斯顿的忠诚为什么从对雷妮拉的私人感情转成了怨恨？",
       "expected_ids": ["house-of-the-dragon:char:criston_cole:motive:0"],
       "must_not_recall_ids": []
     },
     {
       "id": "q_valyria_dragons_lore",
-      "knowledge_type": "lore_card",
+      "knowledge_type": "source_policy",
       "videoId": "house_of_dragon_05",
       "cursorTime": 2135,
       "query": "坦格利安家族的龙是从哪来的？瓦雷利亚是什么？",
-      "expected_ids": ["house-of-the-dragon:lore:4", "house-of-the-dragon:lore:3"],
-      "must_not_recall_ids": []
+      "expected_ids": [],
+      "must_not_recall_ids": ["house-of-the-dragon:lore:4", "house-of-the-dragon:lore:3"]
     },
     {
       "id": "q_targaryen_sigil_lore",
-      "knowledge_type": "lore_card",
+      "knowledge_type": "source_policy",
       "videoId": "house_of_dragon_05",
       "cursorTime": 2135,
       "query": "坦格利安家族的家徽和族语是什么？",
-      "expected_ids": ["house-of-the-dragon:lore:0"],
-      "must_not_recall_ids": []
+      "expected_ids": [],
+      "must_not_recall_ids": ["house-of-the-dragon:lore:0"]
     },
     {
       "id": "q_valyria_customs_lore",
-      "knowledge_type": "lore_card",
+      "knowledge_type": "source_policy",
       "videoId": "house_of_dragon_05",
       "cursorTime": 2135,
       "query": "瓦雷利亚有哪些在别处被禁止的习俗，比如近亲结婚？",
-      "expected_ids": ["house-of-the-dragon:lore:5"],
-      "must_not_recall_ids": []
+      "expected_ids": [],
+      "must_not_recall_ids": ["house-of-the-dragon:lore:5"]
     },
     {
       "id": "q_iron_throne_symbol_s1e5",
@@ -278,6 +288,42 @@
       "query": "小杰赫里斯王子的葬礼那幅画，把复仇引向了什么地方？",
       "expected_ids": ["house_of_dragon_s03e01:scene:s002:prince_jaehaerys_funeral:reading"],
       "must_not_recall_ids": ["house_of_dragon_s03e01:scene:s025:rhaena_calms_sheepstealer:reading"]
+    },
+    {
+      "id": "q_runestone_claim_s1e5",
+      "knowledge_type": "world_term",
+      "videoId": "house_of_dragon_05",
+      "cursorTime": 3500,
+      "query": "符石城的继承权是怎么回事？",
+      "expected_ids": ["house_of_dragon_05:scene:s029:s029.b3:fact", "house_of_dragon_05:scene-window:s029:fact"],
+      "must_not_recall_ids": []
+    },
+    {
+      "id": "q_citadel_keeper_s1e5",
+      "knowledge_type": "world_term",
+      "videoId": "house_of_dragon_05",
+      "cursorTime": 3500,
+      "query": "谁是学城守护者？",
+      "expected_ids": ["house_of_dragon_05:scene:s021:s021.b1:fact", "house_of_dragon_05:narr:cl_068"],
+      "must_not_recall_ids": []
+    },
+    {
+      "id": "q_old_valyria_houses_s1e5",
+      "knowledge_type": "world_term",
+      "videoId": "house_of_dragon_05",
+      "cursorTime": 3500,
+      "query": "两大家族和古瓦雷利亚有什么渊源？",
+      "expected_ids": ["house_of_dragon_05:scene:s011:s011.b3:fact", "house_of_dragon_05:scene:s024:s024.b2:fact"],
+      "must_not_recall_ids": []
+    },
+    {
+      "id": "q_dragonstone_english_s1e5",
+      "knowledge_type": "world_term",
+      "videoId": "house_of_dragon_05",
+      "cursorTime": 3500,
+      "query": "谁说要去 Dragonstone？",
+      "expected_ids": ["house_of_dragon_05:scene:s033:s033.b2:fact", "house_of_dragon_05:scene-window:s033:fact", "house_of_dragon_05:narr:cl_106"],
+      "must_not_recall_ids": []
     }
   ]
 }

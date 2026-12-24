@@ -32,8 +32,10 @@ function saveEmbedCache(map) {
   fs.writeFileSync(EMBED_CACHE_FILE, JSON.stringify(Object.fromEntries(map), null, 0));
 }
 function makeEmbedClient() {
-  if (!process.env.OPENAI_API_KEY || process.env.RETRIEVAL_DENSE === 'off') return null;
-  try { const { createOpenAIClient } = require(path.join(SERVER, 'lib', 'ai', 'openai-client')); return createOpenAIClient(); }
+  // Same client the retriever uses in production (Gemini); the index and the query must share
+  // one embedding model, so an OpenAI client here would silently score lexical-only.
+  if (process.env.RETRIEVAL_DENSE === 'off') return null;
+  try { return require(path.join(SERVER, 'lib', 'retrieval', 'embed-client')).createEmbedClient(); }
   catch { return null; }
 }
 async function prewarmEmbeddings(queries, client, cache) {
